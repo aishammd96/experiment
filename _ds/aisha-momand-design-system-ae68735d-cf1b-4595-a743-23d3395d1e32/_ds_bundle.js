@@ -379,7 +379,7 @@ function Footer({
       letterSpacing: "1.4px",
       textDecoration: "none"
     }
-  }, /*#__PURE__*/React.createElement(ConnectIcon, null), "Let\u2019s Connect"), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement(ConnectIcon, null), "Contact"), /*#__PURE__*/React.createElement("a", {
     className: "ds-footer-link",
     href: linkedinHref,
     target: "_blank",

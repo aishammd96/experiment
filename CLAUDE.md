@@ -22,7 +22,7 @@ This file is the working context for future Claude sessions. Read it before chan
 - `contact.html` — contact form that emails Aisha
 - `play.html` — redirects old links to `contact.html`
 
-Navigation and global footers should use `contact.html` as the single obvious connection destination, labelled “Let’s Connect.”
+Navigation and global footers should use `contact.html` as the single obvious connection destination. The navigation button says “Let’s Connect”; the footer link says “Contact.”
 
 ## Design system
 
@@ -48,7 +48,7 @@ Visual direction:
 - Keep numbering badges, navigation spacing, action treatments, and heading levels consistent between pages.
 - Avoid decorative blobs. Gradients should be restrained and structural rather than floating decoration.
 - Keep the custom cursor working on every page.
-- The global navy footer contains “Let’s Connect,” LinkedIn, the copyright line, and the dry-humour signoff.
+- The global navy footer contains “Contact,” LinkedIn, the copyright line, and the dry-humour signoff.
 
 ## Contact page
 
