@@ -13,6 +13,7 @@
 --coral-500:#ee6a5c;
 --coral-600:#e05c4e;
 --coral-700:#c14538;
+--coral-800:#b03c30;
 /* ── Primitives: neutral scale (cool, desaturated — replaces flat slate/sand) ── */
 --gray-25:#fbfaf7;
 --gray-50:#f6f4ee;
@@ -58,9 +59,9 @@
 --surface-media-placeholder:var(--gray-200);
 --surface-navbar-glass:color-mix(in oklch, var(--surface-page) 70%, transparent);
 /* ── Semantic: interaction ── */
---action-primary:var(--brand-accent);
---action-primary-hover:var(--brand-accent-hover);
---action-primary-active:var(--brand-accent-active);
+--action-primary:var(--coral-700); /* cream label 4.8:1 */
+--action-primary-hover:var(--coral-800);
+--action-primary-active:var(--coral-800);
 --action-secondary-hover:rgba(27,51,116,0.06);
 --action-secondary-active:rgba(27,51,116,0.12);
 --action-disabled-bg:var(--gray-100);
@@ -72,11 +73,11 @@
 --border-subtle:var(--gray-200);
 --border-interactive:var(--navy-900);
 /* ── Semantic: status (added for future forms/alerts — not yet used in the portfolio UI) ── */
---status-success:#1f8a5f;
+--status-success:#17704c;
 --status-success-bg:#e6f4ee;
---status-warning:#b6790a;
+--status-warning:#8a5a06;
 --status-warning-bg:#fbf0dd;
---status-error:var(--coral-700);
+--status-error:var(--coral-800);
 --status-error-bg:#fbeae7;
 --status-info:var(--navy-800);
 --status-info-bg:#eaeef7;

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Chat with AI-sha, a guide to Aisha Momand’s portfolio, or write a message to Aisha.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect with AI-sha — Aisha Momand</title>
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
@@ -9,15 +10,15 @@
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=global-footer-1">
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=global-footer-1"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>
 body{margin:0;background:var(--surface-page)}
 a{color:var(--text-accent-on-light)}
-a:hover{color:var(--coral-600)}
+a:hover{color:var(--coral-800)}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}
 .skip-link:focus{left:16px;top:16px}
 .navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -44,7 +45,7 @@ a:hover{color:var(--coral-600)}
 .msg-row.user>div{display:flex;flex-direction:column;align-items:flex-end;flex:0 1 auto;min-width:0}
 .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 4px 14px rgba(20,30,50,0.18)}
 .msg-text.bot{font:500 17px/1.7 var(--font-body);color:var(--navy-900);max-width:790px;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
-.msg-text.user{font:700 16px/1.5 Inter,sans-serif;color:#fff;text-align:left;background:linear-gradient(135deg,var(--coral-500),var(--coral-600));padding:10px 20px;border-radius:20px 20px 4px 20px;box-shadow:0 6px 16px rgba(224,92,78,0.3);width:fit-content;max-width:560px;overflow-wrap:anywhere;word-break:break-word}
+.msg-text.user{font:700 16px/1.5 Inter,sans-serif;color:#fff;text-align:left;background:linear-gradient(135deg,var(--coral-700),var(--coral-800));padding:10px 20px;border-radius:20px 20px 4px 20px;box-shadow:0 6px 16px rgba(224,92,78,0.3);width:fit-content;max-width:560px;overflow-wrap:anywhere;word-break:break-word}
 .portfolio-link{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:min(390px,100%);margin:18px 0 4px;padding:11px 12px;border:1.5px solid rgba(24,55,122,.42);border-radius:6px;background:rgba(255,255,255,.42);color:var(--navy-900);font-family:Inter,sans-serif;font-style:normal;text-decoration:none;transition:transform 180ms ease,border-color 180ms ease,background 180ms ease,box-shadow 180ms ease}
 .portfolio-link:hover{color:var(--navy-900);background:rgba(255,242,193,.64);border-color:var(--navy-900);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--navy-900)}
 .link-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--navy-900);border-radius:4px;background:var(--butter-100);font:900 17px/1 Inter,sans-serif}
@@ -52,7 +53,7 @@ a:hover{color:var(--coral-600)}
 .link-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:750 13px/1.2 Inter,sans-serif;letter-spacing:.1px}
 .link-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gray-500);font:500 11px/1.2 Inter,sans-serif}
 .link-open{flex-shrink:0;border-left:1px solid rgba(24,55,122,.25);padding-left:11px;font:750 11px/1 Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase}
-.who-label{font:700 11px/1.2 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral-500);margin-bottom:6px;display:block}
+.who-label{font:700 11px/1.2 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-accent-on-light);margin-bottom:6px;display:block}
 .typing-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral-500);margin-right:4px;animation:typingBounce 1s infinite}
 .typing-dot:nth-child(2){animation-delay:0.15s}
 .typing-dot:nth-child(3){animation-delay:0.3s}
@@ -79,7 +80,7 @@ a:hover{color:var(--coral-600)}
 .confidence-tag.low{background:#ffd7d2}
 .suggestion-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .chip-btn{min-height:42px;border:2px solid var(--navy-900);background:rgba(255,242,193,.9);border-radius:2px;padding:9px 14px;color:var(--navy-900);font:750 12px/1.25 Inter,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--navy-900);transition:transform 180ms ease,box-shadow 180ms ease,background 180ms ease,color 180ms ease,border-color 180ms ease}
-.chip-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--coral-500);border-color:var(--coral-500);background:var(--coral-500);color:#fff}
+.chip-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--coral-500);border-color:var(--action-primary);background:var(--action-primary);color:#fff}
 .chip-btn:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}
 .draft-preview{display:flex;align-items:flex-start;gap:16px;width:min(900px,100%);margin-inline:auto;animation:msgIn 420ms cubic-bezier(0.16,1,0.3,1) both}
 .draft-preview-content{min-width:0;flex:1}
@@ -87,18 +88,18 @@ a:hover{color:var(--coral-600)}
 .draft-intro{margin:0 0 18px;color:var(--gray-500);font:500 13px/1.5 Inter,sans-serif}
 .draft-editor{display:grid;gap:26px;padding:20px 0;border-top:2px solid var(--navy-900);border-bottom:2px solid var(--navy-900)}
 .draft-field{display:grid;gap:9px}
-.draft-field-label{color:var(--coral-600);font:800 11px/1.2 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;user-select:none}
+.draft-field-label{color:var(--text-accent-on-light);font:800 11px/1.2 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;user-select:none}
 .draft-field-value{box-sizing:border-box;width:100%;border:0;border-bottom:1px solid rgba(24,55,122,.3);background:transparent;color:var(--navy-900);outline:none;padding:3px 0 9px;font:750 15px/1.4 Inter,sans-serif}
 .draft-field-value-multiline{min-height:200px;padding:10px 12px;resize:vertical;border:1px solid rgba(24,55,122,.3);border-radius:6px;font:500 15px/1.65 Inter,sans-serif}
 .draft-field-value:focus{border-color:var(--coral-500)}
 .draft-field-value-multiline:focus{background:rgba(255,255,255,.32)}
-.draft-field-required{color:var(--coral-500);margin-left:3px}
+.draft-field-required{color:var(--text-accent-on-light);margin-left:3px}
 .draft-field-invalid{border-color:#c0392b !important}
 .draft-field-error{color:#c0392b;font:600 11px/1.3 Inter,sans-serif}
 .draft-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
 .draft-secondary-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .contact-primary,.contact-secondary{min-height:42px;border:2px solid var(--navy-900);border-radius:2px;background:var(--butter-100);color:var(--navy-900);padding:9px 14px;font:800 11px/1 Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--navy-900);transition:transform 160ms ease,box-shadow 160ms ease,background 160ms ease,color 160ms ease}
-.contact-primary{background:var(--coral-500);color:#fff}
+.contact-primary{background:var(--action-primary);color:#fff}
 .contact-primary:hover,.contact-secondary:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--navy-900);background:var(--navy-900);color:#fff}
 .contact-primary:active,.contact-secondary:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}
 .contact-primary:disabled,.contact-secondary:disabled{cursor:wait;opacity:.55;transform:none;box-shadow:3px 3px 0 var(--navy-900)}
@@ -109,14 +110,15 @@ a:hover{color:var(--coral-600)}
 .contact-flow-label{display:flex;align-items:center;gap:8px;color:var(--navy-900);font:700 11px/1.2 Inter,sans-serif;letter-spacing:.3px}
 .contact-flow-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral-500);flex-shrink:0}
 .contact-cancel{min-height:34px;border:2px solid var(--navy-900);border-radius:2px;background:#fff;color:var(--navy-900);padding:7px 12px;font:800 11px/1 Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 var(--navy-900);transition:transform 160ms ease,background 160ms ease,color 160ms ease,box-shadow 160ms ease,border-color 160ms ease}
-.contact-cancel:hover{transform:translate(-1px,-1px);background:var(--coral-500);color:#fff;border-color:var(--coral-500);box-shadow:3px 3px 0 var(--navy-900)}
+.contact-cancel:hover{transform:translate(-1px,-1px);background:var(--action-primary);color:#fff;border-color:var(--action-primary);box-shadow:3px 3px 0 var(--navy-900)}
 .contact-cancel:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}
 .chat-form{display:flex;align-items:flex-end;gap:14px;border:0;border-top:2px solid var(--navy-900);background:transparent;padding:14px 0 0}
 .chat-input{flex:1;box-sizing:border-box;min-height:46px;max-height:148px;overflow-y:auto;resize:none;border:none;background:transparent;font:500 17px/1.5 var(--font-body);color:var(--navy-900);padding:7px 0;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
-.chat-input::placeholder{color:var(--gray-300)}
+.chat-input::placeholder{color:var(--text-muted);opacity:1}
 .chat-input:focus{outline:none}
-.send-fab{width:48px;height:48px;border-radius:2px;border:2px solid var(--navy-900);background:var(--coral-500);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform 180ms ease,box-shadow 180ms ease,background 180ms ease;box-shadow:3px 3px 0 var(--navy-900)}
-.send-fab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--navy-900);background:var(--coral-600)}
+.chat-form:focus-within{border-top-color:var(--focus-ring);box-shadow:0 -2px 0 var(--focus-ring)}
+.send-fab{width:48px;height:48px;border-radius:2px;border:2px solid var(--navy-900);background:var(--action-primary);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform 180ms ease,box-shadow 180ms ease,background 180ms ease;box-shadow:3px 3px 0 var(--navy-900)}
+.send-fab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--navy-900);background:var(--action-primary-hover)}
 .send-fab:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}
 .composer-hint{margin:7px 0 0;color:var(--gray-500);font:600 10px/1.4 Inter,sans-serif}
 .chip-btn:disabled,.send-fab:disabled,.chat-input:disabled{cursor:wait;opacity:.55}
@@ -387,17 +389,19 @@ function isDraftFieldValid(name, value) {
 }
 
 function DraftField({ label, name, draft, setDraft, multiline, type = "text", required = true }) {
+  const fieldId = "draft-" + name;
+  const errorId = fieldId + "-error";
   const value = draft[name];
   const invalid = required && !isDraftFieldValid(name, value);
   const onChange = event => setDraft(current => ({ ...current, [name]: event.target.value }));
   const className = "draft-field-value" + (multiline ? " draft-field-value-multiline" : "") + (invalid ? " draft-field-invalid" : "");
   return (
     <div className="draft-field">
-      <span className="draft-field-label">{label}{required && <span className="draft-field-required" aria-hidden="true">*</span>}</span>
+      <label className="draft-field-label" htmlFor={fieldId}>{label}{required && <span className="draft-field-required" aria-hidden="true">*</span>}</label>
       {multiline
-        ? <textarea className={className} value={value} onChange={onChange} aria-invalid={invalid} maxLength="4000" />
-        : <input className={className} type={type} value={value} onChange={onChange} aria-invalid={invalid} maxLength="160" />}
-      {invalid && <span className="draft-field-error">{name === "email" ? "Enter a valid email address" : "This field can’t be empty"}</span>}
+        ? <textarea id={fieldId} aria-required={required} aria-describedby={invalid ? errorId : undefined} className={className} value={value} onChange={onChange} aria-invalid={invalid} maxLength="4000" />
+        : <input id={fieldId} aria-required={required} aria-describedby={invalid ? errorId : undefined} className={className} type={type} value={value} onChange={onChange} aria-invalid={invalid} maxLength="160" />}
+      {invalid && <span id={errorId} className="draft-field-error">{name === "email" ? "Enter a valid email address" : "This field can’t be empty"}</span>}
     </div>
   );
 }
@@ -739,7 +743,7 @@ function ChatBox({ onConversationStart }) {
 
   return (
     <div className="play-hero">
-      <div className="transcript" ref={scrollRef}>
+      <div className="transcript" ref={scrollRef} role="log" aria-label="Conversation with AI-sha" tabIndex="0">
         {messages.map((m, i) => (
           <div key={i} className={"msg-row " + (m.role === "user" ? "user" : "bot")}>
             {m.role === "bot" && <img className="avatar" src="assets/logo_navy_bluebckg.png" alt="" />}
@@ -761,7 +765,7 @@ function ChatBox({ onConversationStart }) {
           </div>
         ))}
         {typing && (
-          <div className="msg-row bot">
+          <div className="msg-row bot" aria-live="off">
             <img className="avatar" src="assets/logo_navy_bluebckg.png" alt="" />
             <div>
               <span className="who-label">AI-sha</span>
@@ -823,7 +827,7 @@ function App() {
         <Navbar mobile={mobile} />
         <main id="main" className="play-main">
           <div className={"play-layout" + (conversationStarted ? " is-chatting" : "")}>
-            <h1 className="talk-heading">Connect with <span className="accent-hl" style={{color:"var(--coral-500)",fontStyle:"italic"}}>AI&#8209;sha</span></h1>
+            <h1 className="talk-heading">Connect with <span className="accent-hl" style={{color:"var(--coral-600)",fontStyle:"italic"}}>AI&#8209;sha</span></h1>
             <ChatBox onConversationStart={() => setConversationStarted(true)} />
           </div>
         </main>
