@@ -319,7 +319,7 @@ function LinkedInIcon() {
 function Footer({
   heading = "Let\u2019s connect and build clarity.",
   body = "Whether you have a complex system to untangle or a new product to launch, I can help you find the clarity in the noise.",
-  connectHref = "play.html",
+  connectHref = "contact.html",
   linkedinHref = "https://www.linkedin.com/in/aisha-momand/",
   compact = false
 }) {
