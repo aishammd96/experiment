@@ -17,6 +17,7 @@ This file is the working context for future Claude sessions. Read it before chan
 
 - `index.html` — homepage and selected work
 - `kindex.html` — Kindex case study
+- `digital-alignment.html` — Digital Alignment case study, built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/digital-alignment-cover.webp`.
 - `about.html` — about Aisha and Ora
 - `resume.html` — resume
 - `contact.html` — contact form that emails Aisha

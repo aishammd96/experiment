@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="My Digital Alignment case study: research into who owns the answer, before anyone builds AI.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Alignment — Aisha Momand</title>
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=contact-5">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
+<meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
+<style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:8px !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}button{border-radius:10px !important}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--text-accent-on-light);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width 220ms cubic-bezier(0.16,1,0.3,1),height 220ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease}.cursor-dot.active{opacity:1}.cursor-ring{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-divider);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:width 280ms cubic-bezier(0.16,1,0.3,1),height 280ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease,border-color 280ms cubic-bezier(0.16,1,0.3,1)}.cursor-ring.active{opacity:1}.cursor-dot.hovering{width:6px;height:6px}.cursor-ring.hovering{width:44px;height:44px;border-color:var(--text-accent-on-light)}@media (hover:none){.cursor-dot,.cursor-ring{display:none}}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.reveal{opacity:0;transform:translateY(48px) scale(0.98);transition:opacity 800ms cubic-bezier(0.16,1,0.3,1),transform 800ms cubic-bezier(0.16,1,0.3,1)}
+.reveal.in-view{opacity:1;transform:translateY(0) scale(1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.toc-index-link{position:relative}
+.toc-index-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.toc-index-link:hover::after{transform:scaleX(1)}
+.toc-bar-trigger{display:inline-flex;align-items:center;gap:12px;background:none;border:none;padding:4px 0;cursor:pointer;font:inherit;color:inherit;min-height:32px}
+.toc-bar-num{font:var(--text-hero);font-style:italic;font-weight:500;font-size:17px;line-height:1;color:var(--text-accent-on-light)}
+.toc-bar-label{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-bar-chev{width:8px;height:8px;border-right:1.5px solid var(--text-muted,#62748e);border-bottom:1.5px solid var(--text-muted,#62748e);transform:rotate(45deg) translateY(-2px);transition:transform 240ms cubic-bezier(0.16,1,0.3,1)}
+.toc-bar-trigger[aria-expanded="true"] .toc-bar-chev{transform:rotate(-135deg) translateY(-2px)}
+.toc-bar-trigger:hover .toc-bar-label{color:var(--coral-700)}
+.toc-bar-count{font:600 11px/1.3 Inter,sans-serif;color:var(--text-muted,#62748e);flex-shrink:0;letter-spacing:0.4px}
+.toc-bar-track{height:2px;background:var(--border-divider)}
+.toc-bar-fill{height:100%;background:var(--text-accent-on-light);transition:width 120ms linear}
+.toc-menu{position:absolute;top:calc(100% + 6px);left:80px;min-width:280px;background:var(--surface-page);border:1px solid var(--border-divider);border-radius:14px;box-shadow:0 18px 44px rgba(20,30,50,0.14);padding:8px;display:flex;flex-direction:column;z-index:20}
+.toc-menu-item{display:flex;align-items:baseline;gap:14px;padding:10px 14px;border-radius:9px;text-decoration:none;font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy-900);transition:background 200ms ease,color 200ms ease}
+.toc-menu-num{font:var(--text-hero);font-style:italic;font-weight:500;font-size:16px;line-height:1;color:var(--coral-500);flex-shrink:0}
+.toc-menu-item:hover{background:color-mix(in oklch, var(--text-accent-on-light) 8%, transparent)}
+.toc-menu-item.active{color:var(--text-accent-on-light)}
+.toc-bar-inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:8px 80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (max-width:1100px){.toc-bar-inner{padding:8px 20px}.toc-menu{left:20px;right:20px;min-width:0}}
+@media (max-width:768px){.s04-grid{grid-template-columns:1fr !important}.s04-col{padding:32px 24px !important}.s04-grid .media-noise{padding:32px 24px !important}
+.sec-num{font-size:var(--size-num-badge) !important}
+
+}.cta-chip{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--navy-900);background:var(--butter-100);border-radius:999px;padding:12px 22px;font:700 13px/1.2 Inter,sans-serif;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;color:var(--navy-900);box-shadow:4px 4px 0 var(--navy-900);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1),border-color 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-500);border-color:var(--coral-500);color:var(--navy-900)}.cta-chip:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}.cta-chip .arrow{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.num-badge{display:inline-flex;align-items:center;justify-content:center;font-size:var(--size-num-badge);min-width:1.5em;padding:0.08em 0.5em;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;box-shadow:3px 3px 0 var(--coral-500);flex-shrink:0}.num-badge-sm{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;padding:0.15em 0.5em;border:1.5px solid var(--navy-900);border-radius:6px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;font-size:13px !important;box-shadow:2px 2px 0 var(--coral-500);flex-shrink:0;transition:box-shadow 200ms cubic-bezier(0.16,1,0.3,1),transform 200ms cubic-bezier(0.16,1,0.3,1)}.toc-menu-item:hover .num-badge-sm,.toc-bar-trigger:hover .num-badge-sm{box-shadow:3px 3px 0 var(--coral-500);transform:translate(-1px,-1px)}.cta-chip:hover .arrow{transform:translateX(4px)}.cta-chip .arrow-back{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover .arrow-back{transform:translateX(-4px)}.accent-hl{position:relative;display:inline-block}.accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}</style>
+<style>.toc-bar{position:relative !important;top:auto !important;z-index:auto !important;background:transparent !important;border-bottom:none;box-shadow:none}</style>
+<style>
+h2[id^="sec-"]{scroll-margin-top:205px;text-wrap:balance}h3{text-wrap:balance}
+.short-version{border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--white);box-shadow:8px 8px 0 var(--coral-500);padding:clamp(24px,3vw,40px)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.answer-option{display:flex;flex-direction:column;gap:16px;text-align:left;cursor:pointer;padding:24px;border-radius:var(--radius-card);background:var(--white);border:2px solid var(--gray-200);transition:border-color 200ms ease,box-shadow 200ms ease}
+.answer-option:hover{border-color:var(--navy-900)}
+.answer-option[aria-pressed="true"]{border-color:var(--navy-900);box-shadow:4px 4px 0 var(--coral-500)}
+.answer-vs{align-self:center;justify-self:center;font:800 14px/1 var(--font-body);letter-spacing:1px;color:var(--navy-900);background:var(--butter-100);border:2px solid var(--navy-900);border-radius:8px;padding:12px;box-shadow:3px 3px 0 var(--coral-500)}
+.plan{list-style:none;margin:0;padding:0;max-width:820px}
+.plan li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;padding-bottom:40px}
+.plan li:last-child{padding-bottom:0}
+.plan li:not(:last-child)::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--gray-300)}
+.plan .num-badge{position:relative;align-self:start;justify-self:center;line-height:1.5}
+.plan-gate{display:inline-block;margin:0 0 20px;font:700 14px/1.4 var(--font-body);color:var(--text-accent-on-light);border:2px dashed var(--coral-600);border-radius:8px;padding:10px 14px;background:var(--white)}
+@media (max-width:768px){.answer-grid{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:40px minmax(0,1fr);gap:16px}.plan li:not(:last-child)::before{left:19px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="root"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<script>(function(){const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');if(!dot||!ring||window.matchMedia('(hover:none)').matches)return;let rx=0,ry=0,tx=0,ty=0;window.addEventListener('mousemove',e=>{dot.classList.add('active');ring.classList.add('active');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);const hovering=!!(el&&el.closest('a,button'));dot.classList.toggle('hovering',hovering);ring.classList.toggle('hovering',hovering);});function loop(){rx+=(tx-rx)*0.18;ry+=(ty-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}loop();})();</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#FDF8F2"><rect width="100" height="100" fill="#FDF8F2"></rect><text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="600" fill="#F0634C">D</text></svg></template>
+<script type="text/babel" data-presets="react">
+const { Link, Tag, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
+function SiteLogo({ size = 40 }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
+      <img src="assets/logo-mark.png" alt="" style={{ height: size, width: "auto", flexShrink: 0, display: "block" }} />
+      <span style={{ font: "var(--text-name)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
+    </div>
+  );
+}
+
+
+function useIsMobile() {
+  const [mobile, setMobile] = React.useState(window.innerWidth < 1000);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1000px)");
+    const onChange = () => setMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return mobile;
+}
+
+function MenuIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-900)" strokeWidth="2" strokeLinecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+  );
+}
+
+function Navbar() {
+  const mobile = useIsMobile();
+  const [open, setOpen] = React.useState(false);
+  if (mobile) {
+    return (
+      <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 20px"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={36} /></a>
+          <button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)} style={{background:"none",border:"none",padding:10,cursor:"pointer",minHeight:44,minWidth:44,display:"inline-flex",alignItems:"center",justifyContent:"center"}}><MenuIcon /></button>
+        </div>
+        {open && (
+          <nav style={{display:"flex",flexDirection:"column",padding:"0 20px 16px",gap:4}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <div style={{paddingTop:8}}><Button variant="primary" size="sm" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button></div>
+          </nav>
+        )}
+        <TableOfContents />
+      </div>
+    );
+  }
+  return (
+    <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+      <div style={{display:"flex",justifyContent:"center",padding:"20px 80px"}}>
+        <div style={{maxWidth:"var(--container-max)",width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={46} /></a>
+          <nav style={{display:"flex",gap:40,alignItems:"center"}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <Button variant="primary" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button>
+          </nav>
+        </div>
+      </div>
+      <TableOfContents />
+    </div>
+  );
+}
+
+const container = {maxWidth:"var(--container-max)",margin:"0 auto",padding:"0 80px 60px"};
+const hr = <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"88px 0"}} />;
+const h2Style = {font:"var(--text-display-md)",fontSize:"var(--size-h2)",letterSpacing:"-0.02em",color:"var(--navy-900)",margin:"0 0 40px"};
+const h3Style = {font:"var(--text-display-sm)",fontSize:26,color:"var(--navy-900)",margin:"0 0 16px"};
+const bodyStyle = {margin:0,font:"var(--text-body-lg)",color:"var(--text-body)",maxWidth:"70ch"};
+const cardTitleStyle = {font:"var(--text-display-sm)",color:"var(--navy-900)"};
+const cardBodyStyle = {margin:0,font:"400 var(--size-body-sm)/1.6 Inter,sans-serif",color:"var(--text-muted,#62748e)"};
+const labelStyle = {font:"700 12px/1.3 Inter,sans-serif",letterSpacing:1,textTransform:"uppercase",color:"var(--text-accent-on-light)"};
+const captionStyle = {textAlign:"center",font:"italic 400 var(--size-body-sm)/1.8 Inter,sans-serif",color:"var(--text-muted,#62748e)",margin:0};
+const SECTIONS = [
+  ["01","The Ask vs. the Real Problem","sec-01"],
+  ["02","How I Found Out","sec-02"],
+  ["03","What I Found","sec-03"],
+  ["04","Where It Breaks","sec-04"],
+  ["05","What the Fix Needs","sec-05"],
+  ["06","The Hard Call: AI Can Wait","sec-06"],
+  ["07","What Happened Next","sec-07"],
+];
+
+function TableOfContents() {
+  const [activeIdx, setActiveIdx] = React.useState(0);
+  const [hoverIdx, setHoverIdx] = React.useState(null);
+  const [progress, setProgress] = React.useState(0);
+  const [segFill, setSegFill] = React.useState(0);
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(()=>{const onDoc=e=>{if(!e.target.closest(".toc-bar-inner"))setOpen(false);};document.addEventListener("click",onDoc);return()=>document.removeEventListener("click",onDoc);},[]);
+  React.useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      setProgress(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
+      const positions = SECTIONS.map(([,,id]) => {
+        const el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top : Infinity;
+      });
+      let idx = 0;
+      positions.forEach((top, i) => { if (top - 220 <= 0) idx = i; });
+      setActiveIdx(idx);
+      const start = positions[idx];
+      const next = positions[idx+1];
+      if (next !== undefined && isFinite(next)) {
+        const span = next - start;
+        setSegFill(span > 0 ? Math.min(1, Math.max(0, (220 - start) / span)) : 1);
+      } else { setSegFill(1); }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="toc-bar">
+      <div className="toc-bar-inner">
+        <button className="toc-bar-trigger" aria-expanded={open} aria-haspopup="true" onClick={()=>setOpen(o=>!o)}>
+          <span className="toc-bar-num num-badge-sm">{SECTIONS[activeIdx][0]}</span>
+          <span className="toc-bar-label">{SECTIONS[activeIdx][1]}</span>
+          <span className="toc-bar-chev" aria-hidden="true"></span>
+        </button>
+        <span className="toc-bar-count">{activeIdx+1}/{SECTIONS.length}</span>
+        {open && (
+          <div className="toc-menu" role="menu">
+            {SECTIONS.map(([num,label,id],i)=>(
+              <a key={id} href={`#${id}`} role="menuitem" className={`toc-menu-item${i===activeIdx?" active":""}`} onClick={()=>setOpen(false)}>
+                <span className="toc-menu-num num-badge-sm">{num}</span><span>{label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="toc-bar-track" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(progress*100)} aria-valuemin={0} aria-valuemax={100}><div className="toc-bar-fill" style={{width:`${progress*100}%`}}></div></div>
+    </div>
+  );
+}
+
+/* ── Images ────────────────────────────────────────────────────────────────
+   To swap a drawing for a real image: put the file in assets/ and set its path
+   here, for example  newHire: "assets/da-new-hire.webp".  Leave it "" to keep
+   the drawing. Update the matching description in IMAGE_ALT if it changes. */
+const IMAGES = {
+  hero: "",
+  newHire: "",
+  stepOne: "",
+  stepTwo: "",
+  stepThree: "",
+  hubSteward: "",
+  provenPathOwner: "",
+  familiarSourceSeeker: "",
+  results: "",
+};
+const IMAGE_ALT = {
+  hero: "Four clusters of guidance pages and a central hub, all connected to one question: which one wins?",
+  newHire: "The new hire, with a question",
+  stepOne: "The new hire turning to a teammate",
+  stepTwo: "Two pages giving different answers",
+  stepThree: "The new hire asking instead of reading a long page",
+  hubSteward: "A hub steward publishing a page",
+  provenPathOwner: "A team lead with their own standards",
+  familiarSourceSeeker: "Someone asking a coworker they already know",
+  results: "One owned answer connected to ownership, links, findability and, later, AI",
+};
+
+const NAVY = "var(--navy-900)", CORAL = "var(--coral-500)", BUTTER = "var(--butter-100)", MUTED = "var(--gray-500)", RULE = "var(--gray-200)";
+const DISPLAY = "var(--font-display)", BODY = "var(--font-body)";
+
+const cardStyle = {display:"flex",flexDirection:"column",gap:16,border:"1px solid var(--border-divider)",borderRadius:"var(--radius-card)",padding:"clamp(22px,2.4vw,32px)"};
+const panelStyle = {borderRadius:"var(--radius-card)",padding:"clamp(22px,3vw,40px)",boxSizing:"border-box"};
+const grid = (min, gap=32) => ({display:"grid",gridTemplateColumns:`repeat(auto-fit,minmax(min(100%,${min}px),1fr))`,gap});
+const letterStyle = {font:"var(--text-display-sm)",fontSize:20,color:"var(--text-accent-on-light)",flexShrink:0,lineHeight:1.4};
+const statStyle = {font:"700 clamp(48px,5.4vw,80px)/1 var(--font-display)",fontVariantNumeric:"lining-nums",letterSpacing:"-0.02em",color:NAVY};
+const leadStyle = {margin:0,font:"var(--text-display-sm)",fontSize:"var(--size-h3)",lineHeight:1.3,color:NAVY};
+const strong = (t) => <strong style={{color:NAVY}}>{t}</strong>;
+
+const SectionHeading = ({ n, id, children }) => (
+  <h2 id={id} style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="sec-num num-badge">{n}</span><span>{children}</span></h2>
+);
+const Caption = ({ children }) => <p style={{...captionStyle,marginTop:24}}>{children}</p>;
+const FigLabel = ({ children }) => <span style={{...labelStyle,display:"block",marginBottom:24}}>{children}</span>;
+
+function LetterList({ items }) {
+  return items.map(([letter,title,blurb],i)=>{
+    const last = i === items.length-1;
+    return (
+      <div key={letter} style={{display:"flex",gap:20,alignItems:"flex-start",paddingBottom:last?0:28,borderBottom:last?"none":"1px solid var(--border-divider)"}}>
+        <span style={letterStyle}>{letter}</span>
+        <div style={{display:"flex",flexDirection:"column",gap:8}}>
+          <h3 style={{...cardTitleStyle,margin:0}}>{title}</h3>
+          <p style={cardBodyStyle}>{blurb}</p>
+        </div>
+      </div>
+    );
+  });
+}
+
+/* ── Drawing kit: every stand-in drawing is made from these few pieces ── */
+const Doc = ({ x=0, y=0, r=0, s=1, mark=CORAL }) => (
+  <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}>
+    <rect x="-26" y="-34" width="52" height="68" rx="3" fill="#fff" stroke={NAVY} strokeWidth="1.8" />
+    <path d="M-16 -22H10" stroke={mark} strokeWidth="2.6" />
+    <path d="M-16 -11H16M-16 -2H12M-16 7H16M-16 16H6" stroke={NAVY} strokeOpacity=".45" strokeWidth="1.8" />
+  </g>
+);
+const Person = ({ x=0, y=0, s=1, fill=NAVY }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`} fill={fill}>
+    <circle cy="-26" r="17" /><path d="M-31 34V22C-31 4 -18 -4 0 -4S31 4 31 22V34Z" />
+  </g>
+);
+const Bubble = ({ x=0, y=0, w=54, flip=false, fill="#fff", children }) => (
+  <g transform={`translate(${x},${y})`}>
+    <path d={flip ? `M${w/2-12} 18L${w/2-2} 32L${w/2-24} 20Z` : `M${-w/2+12} 18L${-w/2+2} 32L${-w/2+24} 20Z`} fill={fill} stroke={NAVY} strokeWidth="1.8" strokeLinejoin="round" />
+    <rect x={-w/2} y="-20" width={w} height="40" rx="12" fill={fill} stroke={NAVY} strokeWidth="1.8" />
+    <path d={`M${-w/2+12} 19.1H${w/2-12}`} stroke={fill} strokeWidth="2.6" />
+    {children}
+  </g>
+);
+const Question = ({ size=28, fill="#fff", y }) => <text y={y ?? size*0.34} textAnchor="middle" fontFamily={DISPLAY} fontSize={size} fontWeight="700" fill={fill}>?</text>;
+const Lines = ({ w=28 }) => <path d={`M${-w/2} -5H${w/2}M${-w/2} 5H${w/4}`} stroke={NAVY} strokeWidth="2.2" strokeLinecap="round" />;
+const Spark = ({ x=0, y=0, s=1, fill="#fff" }) => <path transform={`translate(${x},${y}) scale(${s})`} d="M0 -9C1 -3 3 -1 9 0C3 1 1 3 0 9C-1 3 -3 1 -9 0C-3 -1 -1 -3 0 -9Z" fill={fill} />;
+
+const DRAWINGS = {
+  newHire: ["0 0 260 240", <React.Fragment><Person x={118} y={150} s={1.9} /><path d="M66 214H172L180 228H58Z" fill="#fff" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" /><path d="M78 214V172H160V214" fill="#fff" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" /><circle cx="119" cy="193" r="4" fill={CORAL} /><Bubble x={196} y={62} w={58} fill={CORAL}><Question /></Bubble></React.Fragment>],
+  stepOne: ["0 0 320 180", <React.Fragment><g opacity=".4"><Doc x={272} y={50} r={6} s={.8} /></g><Person x={100} y={128} s={1.25} /><Person x={206} y={128} s={1.25} fill={CORAL} /><Bubble x={118} y={38} w={50}><Question size={26} fill="var(--coral-700)" /></Bubble></React.Fragment>],
+  stepTwo: ["0 0 320 180", <React.Fragment><path d="M160 40V166" stroke={NAVY} strokeWidth="4" strokeLinecap="round" /><path d="M160 52H84L70 68L84 84H160Z" fill={BUTTER} stroke={NAVY} strokeWidth="1.8" strokeLinejoin="round" /><path d="M160 94H236L250 110L236 126H160Z" fill={CORAL} stroke={NAVY} strokeWidth="1.8" strokeLinejoin="round" /><Doc x={42} y={68} r={-6} s={.85} /><Doc x={280} y={110} r={6} s={.85} /></React.Fragment>],
+  stepThree: ["0 0 320 180", <React.Fragment><rect x="38" y="18" width="70" height="146" rx="4" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><path d="M50 36H86" stroke={CORAL} strokeWidth="3" /><path d="M50 52H96M50 64H90M50 76H96M50 88H80M50 100H96M50 112H88M50 124H96M50 136H76" stroke={NAVY} strokeOpacity=".4" strokeWidth="2" /><Person x={166} y={128} s={1.2} /><Bubble x={234} y={44} w={92}><Lines w={56} /></Bubble><Person x={256} y={128} s={1.2} fill={CORAL} /></React.Fragment>],
+  hubSteward: ["0 0 320 180", <React.Fragment><rect x="138" y="24" width="144" height="108" rx="6" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><Doc x={178} y={80} r={-4} s={.9} /><Doc x={240} y={76} r={4} s={.9} /><circle cx="178" cy="46" r="5" fill={CORAL} /><circle cx="240" cy="42" r="5" fill={CORAL} /><Person x={82} y={128} s={1.25} /></React.Fragment>],
+  provenPathOwner: ["0 0 320 180", <React.Fragment><Person x={116} y={128} s={1.25} /><g transform="translate(222,108)"><rect x="-40" y="-52" width="80" height="112" rx="5" fill={BUTTER} stroke={NAVY} strokeWidth="1.8" /><path d="M-26 -52V60" stroke={NAVY} strokeWidth="1.8" /><path d="M-10 -28H26M-10 -16H16" stroke={NAVY} strokeWidth="2.4" /><circle cx="8" cy="22" r="14" fill={CORAL} /><path d="M2 22L7 27L15 17" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g></React.Fragment>],
+  familiarSourceSeeker: ["0 0 320 180", <React.Fragment><Person x={104} y={128} s={1.25} /><Person x={218} y={128} s={1.25} fill={CORAL} /><Bubble x={98} y={38} w={50}><Question size={26} fill="var(--coral-700)" /></Bubble><Bubble x={222} y={38} w={72} flip><Lines w={40} /></Bubble></React.Fragment>],
+  results: ["0 0 280 280", <React.Fragment>
+    <path d="M140 140L56 56M140 140L224 56M140 140L56 224M140 140L224 224" stroke={NAVY} strokeOpacity=".35" strokeWidth="1.8" strokeDasharray="5 6" />
+    <circle cx="140" cy="140" r="56" fill={BUTTER} stroke={NAVY} strokeWidth="2" /><Person x={140} y={142} s={.95} />
+    {[[56,56],[224,56],[56,224],[224,224]].map(([x,y])=><circle key={x+"-"+y} cx={x} cy={y} r="32" fill="#fff" stroke={NAVY} strokeWidth="2" />)}
+    <g fill="none" stroke={NAVY} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M56 40L70 46V58C70 66 63 71 56 74C49 71 42 66 42 58V46Z" /><path d="M50 57L55 62L63 52" stroke={CORAL} />
+      <path d="M221 48H216A8 8 0 0 0 216 64H221M227 48H232A8 8 0 0 1 232 64H227" />
+      <path d="M218 56H230" stroke={CORAL} />
+      <circle cx="53" cy="221" r="10" /><path d="M61 229L69 237" stroke={CORAL} />
+      <path d="M210 212H238V232H224L216 240V232H210Z" />
+    </g>
+    <Spark x={224} y={222} s={.8} fill={CORAL} />
+  </React.Fragment>],
+};
+
+/* decorative: the text beside the drawing already says it */
+function Art({ name, style }) {
+  if (IMAGES[name]) return <img src={IMAGES[name]} alt={IMAGE_ALT[name]} loading="lazy" style={{width:"100%",height:"100%",objectFit:"contain",display:"block",...style}} />;
+  const [viewBox, drawing] = DRAWINGS[name];
+  return <svg viewBox={viewBox} aria-hidden="true" style={{width:"100%",height:"100%",display:"block",...style}}>{drawing}</svg>;
+}
+const CardArt = ({ name }) => <div style={{height:190,marginBottom:8}}><Art name={name} /></div>;
+
+function HeroFigure({ mobile }) {
+  if (IMAGES.hero) return <img src={IMAGES.hero} alt={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",borderRadius:"var(--radius-card)"}} />;
+  const size = mobile ? 30 : 14;
+  const label = (x,y,t) => <text x={x} y={y} textAnchor="middle" fontFamily={BODY} fontSize={size} fontWeight="700" letterSpacing="1.5" fill={NAVY}>{t}</text>;
+  const below = mobile ? 88 : 72;
+  return (
+    <svg viewBox={mobile ? "70 30 1060 620" : "0 36 1200 600"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block"}}>
+      <g fill="none" stroke={NAVY} strokeOpacity=".35" strokeWidth={mobile?2.6:1.6} strokeDasharray="5 6">
+        <path d="M600 340Q415 205 230 150M600 340Q785 205 970 150M600 340Q415 390 230 520M600 340Q785 390 970 520M600 340V175" />
+      </g>
+      {[[230,150,"ENTERPRISE"],[970,150,"BUSINESS UNITS"],[230,520,"REGIONAL"],[970,520,"TECHNICAL"]].map(([x,y,t])=>(
+        <g key={t}><Doc x={x-34} y={y+6} r={-8} s={mobile?1.3:1.1} /><Doc x={x} y={y-4} r={3} s={mobile?1.3:1.1} /><Doc x={x+34} y={y+8} r={9} s={mobile?1.3:1.1} />{label(x,y+below,t)}</g>
+      ))}
+      <Doc x={600} y={105} s={mobile?1.3:1.1} /><circle cx={mobile?634:628} cy={mobile?62:70} r="10" fill={BUTTER} stroke={NAVY} strokeWidth="1.6" />
+      {label(600,mobile?190:172,"CENTRAL HUB")}
+      <g transform="translate(600,350)"><circle r="92" fill={CORAL} fillOpacity=".1" /><circle r="66" fill="#fff" stroke={NAVY} strokeWidth="2" />
+        <Question size={82} fill={CORAL} y={26} />
+        <text y={mobile?150:128} textAnchor="middle" fontFamily={DISPLAY} fontSize={mobile?50:32} fontStyle="italic" fontWeight="600" fill={NAVY}>Which one wins?</text></g>
+    </svg>
+  );
+}
+
+/* n filled dots out of 18 */
+const Dots = ({ n }) => <div aria-hidden="true" style={{display:"flex",flexWrap:"wrap",gap:5,margin:"14px 0"}}>{Array.from({length:18},(_,i)=><span key={i} style={{width:10,height:10,borderRadius:"50%",background:i<n?CORAL:"var(--gray-300)"}} />)}</div>;
+
+function PeopleFigure() {
+  const groups = [[11,"asked a person",CORAL],[5,"searched",NAVY],[2,"browsed a site","var(--gray-300)"]];
+  const people = groups.flatMap(([n,,c])=>Array(n).fill(c));
+  return (
+    <React.Fragment>
+      <div aria-hidden="true" style={{display:"grid",gridTemplateColumns:"repeat(9,1fr)",gap:"16px 8px",maxWidth:640,marginBottom:24}}>
+        {people.map((c,i)=><svg key={i} viewBox="-34 -46 68 84" style={{width:"100%",maxWidth:44,display:"block"}}><Person fill={c} /></svg>)}
+      </div>
+      <ul style={{display:"flex",flexWrap:"wrap",gap:"10px 28px",listStyle:"none",margin:0,padding:0,font:"var(--text-body-md)",color:"var(--text-body)"}}>
+        {groups.map(([n,t,c])=><li key={t} style={{display:"inline-flex",alignItems:"center",gap:8}}><span aria-hidden="true" style={{width:12,height:12,borderRadius:"50%",background:c}} />{strong(n)} {t}</li>)}
+      </ul>
+    </React.Fragment>
+  );
+}
+
+const SCATTER = "48,24 73,29 21,53 157,91 132,35 96,41 38,24 44,103 143,91 138,33 60,74 127,96 151,22 107,78 91,31 86,23 160,97 98,43 155,69 151,95 91,54 106,55 36,43 140,18 17,74 55,65 85,47 170,33 76,33 111,41 67,86 61,68 155,24 20,36 132,73 48,46 38,58 17,81 153,106 128,106 13,42 165,88 76,105 109,93 57,32 81,27 71,106 63,15 17,30 135,49 56,23 167,55 43,20 19,30 118,28 17,61 50,110 30,65 134,53 168,60 49,53 16,54 50,99 143,62 15,38 49,34 47,97 33,19 158,68 168,53 154,77 137,85 89,23 44,98 154,103 64,77 138,76 140,65 115,80 53,103 163,21 165,106 117,18 154,26 165,78 20,30 112,69 129,103 45,14 158,15 150,25 140,89 150,67 151,33 117,46 153,88".split(" ").map(p=>p.split(",").map(Number));
+const THEMES = [["Ecosystem","Where guidance lives"],["Findability","How people find it"],["Governance","Who maintains it, how often"],["Authority","Who says what\u2019s official"],["Hub vs. local","Where hub and team sites clash"],["Trust","Which source people believe"],["Priorities","What to fix first"],["Cross-cutting","What showed up everywhere"]];
+function ThemesFigure({ mobile }) {
+  return (
+    <div style={{display:"flex",flexDirection: mobile ? "column" : "row",alignItems:"center",gap: mobile ? 28 : 40}}>
+      <svg viewBox="0 0 184 124" aria-hidden="true" style={{width: mobile ? "min(240px,70%)" : 210,flexShrink:0,display:"block"}}>
+        {SCATTER.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="2.6" fill={i%8===5?CORAL:NAVY} fillOpacity={i%8===5?1:.55} />)}
+      </svg>
+      <span aria-hidden="true" style={{font:`600 32px/1 ${DISPLAY}`,color:"var(--text-accent-on-light)",transform: mobile ? "rotate(90deg)" : "none"}}>&rarr;</span>
+      <ul style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "24px 16px" : "28px 24px",listStyle:"none",margin:0,padding:0,flex:1,width:"100%"}}>
+        {THEMES.map(([name,blurb])=>{ const hot = name==="Trust"; return (
+          <li key={name} style={{display:"flex",flexDirection:"column",gap:4}}>
+            <svg viewBox="0 0 66 64" aria-hidden="true" style={{width:46,marginBottom:4}}><path d="M2 2H24L30 10H64V62H2Z" fill={hot?"var(--coral-200)":"#fff"} stroke={hot?"var(--coral-700)":NAVY} strokeWidth={hot?3:2} strokeLinejoin="round" /><g fill={hot?"var(--coral-700)":NAVY}><circle cx="19" cy="38" r="3.4" /><circle cx="33" cy="38" r="3.4" /><circle cx="47" cy="38" r="3.4" /></g></svg>
+            <span style={{font:`600 20px/1.2 ${DISPLAY}`,color:hot?"var(--text-accent-on-light)":NAVY}}>{name}</span>
+            <span style={{font:`400 14px/1.45 ${BODY}`,color:MUTED}}>{blurb}</span>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  );
+}
+
+function WhichAnswer() {
+  const [picked, setPicked] = React.useState(null);
+  const option = (id, source, quote, asks) => (
+    <button type="button" aria-pressed={picked===id} onClick={()=>setPicked(id)} className="answer-option">
+      <span style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}><span style={labelStyle}>{source}</span><span style={{font:`700 12px/1.3 ${BODY}`,color:NAVY,background:BUTTER,borderRadius:6,padding:"4px 8px"}}>✓ Official</span></span>
+      <span style={{...cardTitleStyle,flex:1}}>{quote}</span>
+      <span style={{font:`400 14px/1.5 ${BODY}`,color:MUTED,borderTop:"1px solid var(--border-divider)",paddingTop:12}}>Quietly answering: <em>{asks}</em></span>
+    </button>
+  );
+  return (
+    <div className="media-noise" style={{...panelStyle}}>
+      <div style={{position:"relative",zIndex:1}}>
+        <span style={{...labelStyle,display:"block",marginBottom:10}}>You’re the new hire</span>
+        <h3 style={{...h3Style,margin:"0 0 24px"}}>Can you use this software on your project? Which answer would you follow?</h3>
+        <div className="answer-grid">
+          {option("hub","Central hub","\u201cApproved for use across the company.\u201d","Is it allowed?")}
+          <span aria-hidden="true" className="answer-vs">VS</span>
+          {option("team","Your team\u2019s site","\u201cOur team doesn\u2019t use it. Use our standard tool instead.\u201d","Is it right for my work?")}
+        </div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:"20px 40px",alignItems:"center",borderTop:"1px solid var(--border-divider)",marginTop:28,paddingTop:28}}>
+          <div style={{flex:"1 1 260px"}}>
+            <p style={{...cardTitleStyle,margin:"0 0 8px"}}>Both say “official.” Both are right.</p>
+            <p style={{...bodyStyle,font:"var(--text-body-md)"}}>They answer different questions, and neither page says which. So the new hire does what most people did: asks someone.</p>
+          </div>
+          <div><span style={{...statStyle,fontSize:56}}>11<span style={{fontSize:24,color:MUTED}}> / 18</span></span><span style={{display:"block",font:`400 14px/1.5 ${BODY}`,color:MUTED}}>asked a person first</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const BLUEPRINT_STEPS = ["Where do I go?","Which source wins?","Does this apply to me?"];
+const BLUEPRINT = [
+  ["What they do","seen",["Asks a teammate","Finds two pages that disagree","Reads a page, still unsure, asks someone"]],
+  ["What they see","seen",["Colleagues, team site","Central hub, business site","Page content, colleagues"]],
+  ["Behind the scenes","hidden",["Informal expertise","No agreed precedence between sources","No owner or review cadence for the page"]],
+  ["Where it breaks","break",["Depends on who you know","Conflicting answers","Unclear audience, so people stop digging"]],
+];
+const cellStyle = (kind) => ({font:`${kind==="break"?600:400} 15px/1.45 ${BODY}`,padding:"14px 16px",borderRadius:10,boxSizing:"border-box",
+  color: kind==="break" ? "var(--status-error)" : "var(--text-body)",
+  background: kind==="break" ? "var(--status-error-bg)" : kind==="seen" ? "#fff" : "transparent",
+  border: kind==="break" ? "1px solid var(--coral-300)" : kind==="seen" ? "1px solid var(--border-subtle)" : "1.5px dashed var(--gray-500)"});
+const StepHead = ({ i }) => <span style={{display:"flex",alignItems:"center",gap:12}}><span className="num-badge-sm" aria-hidden="true">{i+1}</span><span style={cardTitleStyle}>{BLUEPRINT_STEPS[i]}</span></span>;
+const rowLabel = (kind) => ({font:`700 12px/1.4 ${BODY}`,letterSpacing:1,textTransform:"uppercase",color: kind==="break" ? "var(--text-accent-on-light)" : kind==="hidden" ? MUTED : NAVY});
+const VISIBILITY = "Line of visibility: below here, nobody sees it";
+
+function Blueprint({ mobile }) {
+  const line = <div style={{display:"flex",alignItems:"center",gap:12,font:`700 12px/1.4 ${BODY}`,letterSpacing:1,textTransform:"uppercase",color:MUTED}}><span style={{flex:1,borderTop:"2px dashed var(--gray-500)"}} /><span style={{maxWidth: mobile ? "75%" : "none",textAlign:"center"}}>{VISIBILITY}</span><span style={{flex:1,borderTop:"2px dashed var(--gray-500)"}} /></div>;
+  if (mobile) return (
+    <div style={{display:"flex",flexDirection:"column",gap:40}}>
+      {BLUEPRINT_STEPS.map((step,i)=>(
+        <div key={step} style={{display:"flex",flexDirection:"column",gap:14}}>
+          <h3 style={{margin:0}}><StepHead i={i} /></h3>
+          {BLUEPRINT.map(([label,kind,cells],r)=>(
+            <React.Fragment key={label}>{r===2 && line}<div style={{display:"flex",flexDirection:"column",gap:6}}><span style={rowLabel(kind)}>{label}</span><div style={cellStyle(kind)}>{cells[i]}</div></div></React.Fragment>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <table style={{width:"calc(100% + 28px)",borderCollapse:"separate",borderSpacing:"14px 12px",margin:"0 -14px",tableLayout:"fixed",textAlign:"left"}}>
+      <colgroup><col style={{width:150}} /><col /><col /><col /></colgroup>
+      <thead><tr><td></td>{BLUEPRINT_STEPS.map((s,i)=><th key={s} scope="col" style={{paddingBottom:8,fontWeight:"inherit"}}><StepHead i={i} /></th>)}</tr></thead>
+      <tbody>{BLUEPRINT.map(([label,kind,cells],r)=>(
+        <React.Fragment key={label}>
+          {r===2 && <tr><td colSpan={4} style={{padding:"8px 0"}}>{line}</td></tr>}
+          <tr><th scope="row" style={rowLabel(kind)}>{label}</th>{cells.map(c=><td key={c} style={cellStyle(kind)}>{c}</td>)}</tr>
+        </React.Fragment>
+      ))}</tbody>
+    </table>
+  );
+}
+
+const FIX_ART = [
+  <g><rect x="76" y="20" width="168" height="112" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><rect x="88" y="32" width="144" height="42" rx="5" fill={BUTTER} /><text fontFamily={BODY} fontSize="12" fill={NAVY}><tspan x="98" y="49"><tspan fontWeight="700">For:</tspan> project teams</tspan><tspan x="98" y="66"><tspan fontWeight="700">Next:</tspan> request access</tspan></text><path d="M91 90H224M91 103H190M91 116H208" stroke={RULE} strokeWidth="6" strokeLinecap="round" /></g>,
+  <g><rect x="70" y="42" width="96" height="88" rx="8" fill="#fff" stroke="var(--gray-300)" strokeWidth="1.8" /><path d="M84 66H138M84 82H122" stroke={RULE} strokeWidth="6" strokeLinecap="round" /><rect x="132" y="24" width="136" height="98" rx="8" fill={CORAL} /><rect x="126" y="18" width="136" height="98" rx="8" fill="#fff" stroke={NAVY} strokeWidth="2.2" /><text x="138" y="42" fontFamily={BODY} fontSize="12" fontWeight="700" fill={NAVY}>Takes precedence</text><path d="M140 62H232M140 78H206M140 94H220" stroke={RULE} strokeWidth="6" strokeLinecap="round" /></g>,
+  <g><rect x="36" y="52" width="96" height="46" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><rect x="188" y="52" width="96" height="46" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><text fontFamily={BODY} fontSize="13" fontWeight="700" fill={NAVY} textAnchor="middle"><tspan x="84" y="80">Team site</tspan><tspan x="236" y="80">Central hub</tspan></text><path d="M142 68H176M169 61L177 68L169 75M178 84H144M151 77L143 84L151 91" fill="none" stroke="var(--coral-700)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></g>,
+];
+
+function Chat({ label, question, answer, source, sourceLabel="Source", owner, verdict }) {
+  return (
+    <div style={{background:"#fff",border:"1px solid var(--border-subtle)",borderRadius:"var(--radius-card)",padding:"clamp(18px,2vw,26px)",display:"flex",flexDirection:"column",gap:16,position:"relative",zIndex:1}}>
+      <span style={labelStyle}>{label}</span>
+      <p style={{margin:0,alignSelf:"flex-end",background:NAVY,color:"var(--text-inverse)",borderRadius:"14px 14px 4px 14px",padding:"12px 16px",font:`400 16px/1.5 ${BODY}`,maxWidth:"85%",boxSizing:"border-box"}}>{question}</p>
+      <div style={{display:"flex",gap:10,alignItems:"flex-start"}}>
+        <svg viewBox="-16 -16 32 32" aria-hidden="true" style={{width:32,flexShrink:0}}><circle r="16" fill={NAVY} /><Spark /></svg>
+        <div style={{background:"var(--surface-page)",border:"1px solid var(--border-subtle)",borderRadius:"14px 14px 14px 4px",padding:"14px 16px",font:`400 16px/1.55 ${BODY}`,color:"var(--text-body)"}}>
+          <p style={{margin:0}}>{answer}</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:"6px 16px",marginTop:12,paddingTop:12,borderTop:"1px solid var(--border-divider)",font:`400 13px/1.5 ${BODY}`,color:MUTED}}><span>{strong(sourceLabel+":")} {source}</span><span>{strong("Owner:")} {owner}</span><span style={{color:"var(--text-accent-on-light)",fontWeight:700}}>{verdict}</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const STOPS = [["Asks a teammate","\u201cSomeone will know.\u201d",95],["Team site","\u201cUse our tool.\u201d",60],["Central hub","\u201cApproved company-wide.\u201d",50],["They clash","Which one is right?",185,1],["Asks again","Maybe they know.",140],["Still unsure","Guesses.",200,1]];
+function ConfidenceFigure({ mobile }) {
+  if (mobile) return (
+    <ol style={{listStyle:"none",margin:0,padding:0,display:"flex",flexDirection:"column",gap:18}}>
+      {STOPS.map(([t,q,y,bad],i)=>(
+        <li key={t} style={{display:"grid",gridTemplateColumns:"32px 1fr",gap:"4px 12px"}}>
+          <span aria-hidden="true" style={{gridRow:"1 / span 2",width:28,height:28,borderRadius:"50%",boxSizing:"border-box",border:`2px solid ${bad?"var(--coral-700)":NAVY}`,background:bad?"var(--coral-700)":"#fff",color:bad?"#fff":NAVY,font:`800 13px/24px ${BODY}`,textAlign:"center"}}>{i+1}</span>
+          <span style={{font:`400 16px/1.5 ${BODY}`,color:"var(--text-body)"}}><strong style={{color:bad?"var(--text-accent-on-light)":NAVY}}>{t}</strong> <em style={{color:MUTED}}>{q}</em></span>
+          <span aria-hidden="true" style={{display:"block",height:6,borderRadius:3,background:RULE}}><span style={{display:"block",height:"100%",borderRadius:3,width:`${Math.round((225-y)/1.85)}%`,background:bad?CORAL:NAVY}} /></span>
+        </li>
+      ))}
+    </ol>
+  );
+  const X = i => 200+170*i;
+  const curve = "M200 95"+STOPS.slice(1).map(([,,y],i)=>`C${X(i)+70} ${STOPS[i][2]} ${X(i+1)-70} ${y} ${X(i+1)} ${y}`).join("");
+  return (
+    <svg viewBox="0 0 1140 290" role="img" aria-label={"Confidence at six stops. It starts fairly high, peaks at the central hub, crashes when the answers clash, and ends low. "+STOPS.map(([t,q],i)=>`${i+1}: ${t}, ${q}`).join(" ")} style={{width:"100%",height:"auto",display:"block"}}>
+      <path d="M130 40H1120M130 215H1120" stroke={NAVY} strokeOpacity=".12" />
+      <text fontFamily={BODY} fontSize="13" fontWeight="700" letterSpacing="1"><tspan x="0" y="45" fill={NAVY}>CONFIDENT</tspan><tspan x="0" y="220" fill="var(--coral-700)">LOST</tspan></text>
+      <path d={curve+"V215H200Z"} fill={CORAL} fillOpacity=".08" /><path d={curve} fill="none" stroke={NAVY} strokeWidth="2.5" />
+      {STOPS.map(([t,q,y,bad],i)=>(
+        <g key={t} textAnchor="middle"><path d={`M${X(i)} ${y+14}V230`} stroke={NAVY} strokeOpacity=".2" strokeDasharray="2 4" />
+          <circle cx={X(i)} cy={y} r="15" fill={bad?"var(--coral-700)":"#fff"} stroke={bad?"var(--coral-700)":NAVY} strokeWidth="2" /><text x={X(i)} y={y+5} fontFamily={BODY} fontSize="14" fontWeight="800" fill={bad?"#fff":NAVY}>{i+1}</text>
+          <text x={X(i)} y="252" fontFamily={BODY} fontSize="15" fontWeight="700" fill={bad?"var(--coral-700)":NAVY}>{t}</text><text x={X(i)} y="276" fontFamily={DISPLAY} fontSize="18" fontStyle="italic" fontWeight="500" fill={MUTED}>{q}</text></g>
+      ))}
+    </svg>
+  );
+}
+
+function BrowseVsAsk() {
+  const source = (x,y,t,faded) => <g key={t} opacity={faded?.35:1}><g transform={`translate(${x},${y})`}><Doc s={1.15} /></g>{!faded && <React.Fragment><rect x={x-40} y={y+47} width="80" height="24" rx="5" fill={BUTTER} /><text x={x} y={y+64} textAnchor="middle" fontFamily={BODY} fontSize="13" fontWeight="700" fill={NAVY}>{t}</text></React.Fragment>}</g>;
+  const fig = {margin:0,display:"flex",flexDirection:"column",gap:16,textAlign:"center"};
+  const cap = (t,b) => <figcaption style={{display:"flex",flexDirection:"column",gap:4}}><span style={cardTitleStyle}>{t}</span><span style={{font:"italic 400 var(--size-body-sm)/1.5 var(--font-body)",color:MUTED}}>{b}</span></figcaption>;
+  return (
+    <div className="media-noise" style={{...panelStyle}}><div style={{...grid(260,40),position:"relative",zIndex:1}}>
+      <figure style={fig}>
+        <svg viewBox="0 0 320 210" aria-hidden="true" style={{width:"100%",maxWidth:380,margin:"0 auto",display:"block"}}>{source(60,50,"Hub")}{source(160,50,"Team site")}{source(260,50,"Regional")}<path d="M60 126Q90 160 132 172M160 126V148M260 126Q230 160 188 172" fill="none" stroke={NAVY} strokeOpacity=".35" strokeWidth="1.6" strokeDasharray="3 4" /><g fill="none" stroke="var(--coral-700)" strokeLinecap="round"><circle cx="160" cy="172" r="18" strokeWidth="2.8" /><path d="M173 185L186 198" strokeWidth="3.4" /></g></svg>
+        {cap("Browsing","Every source in view. You judge.")}
+      </figure>
+      <figure style={fig}>
+        <svg viewBox="0 0 320 210" aria-hidden="true" style={{width:"100%",maxWidth:380,margin:"0 auto",display:"block"}}>{source(60,42,"a",1)}{source(160,42,"b",1)}{source(260,42,"c",1)}<path d="M60 86Q90 108 140 114M160 86V100M260 86Q230 108 180 114" fill="none" stroke={NAVY} strokeOpacity=".4" strokeWidth="1.6" /><circle cx="160" cy="116" r="17" fill={NAVY} /><Spark x={160} y={116} /><path d="M160 133V150" stroke={NAVY} strokeWidth="1.8" /><rect x="50" y="150" width="220" height="54" rx="12" fill="#fff" stroke={NAVY} strokeWidth="2" /><path d="M68 169H250" stroke={NAVY} strokeWidth="2.4" /><path d="M68 187H160" stroke={NAVY} strokeOpacity=".5" strokeWidth="2.4" /><text x="252" y="193" textAnchor="end" fontFamily={BODY} fontSize="13" fontWeight="700" fill="var(--coral-700)">Source?</text></svg>
+        {cap("Asking","One blended answer. The system judges.")}
+      </figure>
+    </div></div>
+  );
+}
+
+function App() {
+  const mobile = useIsMobile();
+  return (
+    <React.Fragment>
+      <Navbar />
+      <main id="main">
+        <div style={{...container,padding: mobile ? "0 20px 60px" : "0 80px 60px",paddingTop: mobile ? 32 : 60}}>
+          <nav aria-label="Breadcrumb" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10,marginBottom:24,font:"400 14px/1.14 Inter,sans-serif",letterSpacing:"0.6px",textTransform:"uppercase"}}>
+            <a href="index.html" style={{color:"var(--text-muted,#62748e)",textDecoration:"none"}}>Work</a>
+            <span aria-hidden="true" style={{color:"var(--text-muted,#62748e)"}}>/</span>
+            <span aria-current="page" style={{color:"var(--navy-900)",fontWeight:600}}>Digital Alignment</span>
+          </nav>
+          <div className="hero-reveal" style={{display:"flex",gap:16,flexWrap:"wrap",marginBottom:40}}>
+            {["case study","Product Strategy","Service Design","UX Research","AI Readiness","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
+          </div>
+          <h1 className="hero-reveal" style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>Digital Alignment</span></h1>
+          <p className="hero-reveal" style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,color:"var(--slate-500)",margin:"0 0 60px"}}>How 18 conversations got Stantec to sort out who owns its guidance, before anyone builds AI.</p>
+          <div className="hero-reveal" style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
+            <p style={{flex:"1 1 300px",...bodyStyle,maxWidth:"none"}}>People are moving from browsing for answers to asking for them. I led the research that showed what Stantec has to fix first: who owns the answer.</p>
+            <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
+              {[["role","UX Researcher, research lead"],["constraints","Confidential tools, so no UI to show"],["focus","Product strategy, service design, research, AI readiness"],["team","Enterprise digital team"],["timeline","2026"]].map(([l,v])=>(
+                <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
+                  <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
+                  <span style={{margin:0,font:"400 clamp(16px,1.25vw,18px)/1.6 Inter,sans-serif",color:"var(--text-body)"}}>{v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="media-noise hero-reveal" style={{borderRadius:"var(--radius-card)",marginBottom:24,border:"1px solid var(--border-divider)",padding: mobile ? 12 : 24}}><HeroFigure mobile={mobile} /></div>
+          <p style={captionStyle}>Guidance lives in many places. I wanted to know where people start, which source they trust, and what changes when they can just ask.</p>
+          <div style={{...grid(240,mobile?32:40),marginTop:60,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
+            {[["The outcome",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"org-wide content ownership model, endorsed by leadership"],["The study",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"guidance study across business units and regions"],["The voices","18","people interviewed, most walking me through it live"]].map(([l,n,t])=>(
+              <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={labelStyle}>{l}</span><span style={{...statStyle,color:l==="The outcome"?"var(--coral-600)":NAVY}}>{n}</span><p style={{...bodyStyle,font:"var(--text-body-md)",maxWidth:"30ch"}}>{t}</p></div>
+            ))}
+          </div>
+          <div className="short-version" style={{marginTop:60}}>
+            <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
+            <div style={grid(240,mobile?28:40)}>
+              {[["A","The problem","Guidance lived in four kinds of sites, and none said which one wins."],["B","What I did","18 interviews, a map of where it breaks, and a plan: ownership first, AI later."],["C","The outcome","Leadership endorsed Stantec’s first org-wide content ownership model."]].map(([n,l,t])=>(
+                <div key={n} style={{display:"flex",gap:16,alignItems:"flex-start"}}><span style={letterStyle}>{n}</span><div style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{t}</p></div></div>
+              ))}
+            </div>
+          </div>
+          <nav aria-label="Table of contents" style={{marginTop:60,marginBottom:0,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
+            <span style={{...labelStyle,display:"block",marginBottom:28}}>On This Page</span>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",columnGap:40,rowGap:0}}>
+              {SECTIONS.map(([num,label,id])=>(
+                <a key={id} href={`#${id}`} className="toc-inline-link toc-index-link" style={{display:"flex",alignItems:"center",gap:18,textDecoration:"none",padding:"14px 0",minHeight:64}}>
+                  <span className="num-badge-sm">{num}</span>
+                  <span style={{font:"600 13px/1.4 Inter,sans-serif",letterSpacing:1.5,textTransform:"uppercase",color:"var(--navy-900)"}}>{label}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+          <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"28px 0 88px"}} />
+
+          <SectionHeading n="01" id="sec-01">The Ask vs. the Real Problem</SectionHeading>
+          <div style={{display:"flex",flexWrap:"wrap",gap:"16px 40px",alignItems:"baseline",marginBottom:48}}>
+            <span style={labelStyle}>About Stantec</span>
+            {[["1954","founded"],["30,000+","people"],["450+","locations"],["130+","acquisitions"]].map(([n,l])=><span key={l} style={{display:"inline-flex",alignItems:"baseline",gap:8,font:"400 15px/1.4 Inter,sans-serif",color:MUTED}}><span style={{...statStyle,fontSize:"clamp(28px,2.8vw,40px)"}}>{n}</span>{l}</span>)}
+          </div>
+          <h3 style={h3Style}>Now picture seventy years of guidance.</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:60}}>
+            <p style={bodyStyle}>{strong("30,000 people. 130+ acquisitions.")} Every team, and every firm that joined, brought its own way of writing things down.</p>
+            <p style={bodyStyle}>Teams still run their own SharePoint sites and standards. Then a central hub began pulling enterprise guidance into one place. Helpful, but it could also {strong("duplicate or contradict")} what teams already owned.</p>
+            <p style={{...leadStyle,fontStyle:"italic",color:"var(--text-accent-on-light)"}}>So which one should people trust?</p>
+            <p style={bodyStyle}>Now imagine you’re new, with one simple question. {strong("That new hire is who this story follows.")}</p>
+          </div>
+          <div style={{display:"flex",gap:mobile?40:60,marginBottom:60,flexWrap:"wrap"}}>
+            <div style={{flex:"1 1 300px"}}>
+              <span style={{...labelStyle,color:NAVY,display:"block",marginBottom:12}}>The Ask</span>
+              <h3 style={h3Style}>Help people find guidance faster.</h3>
+              <p style={bodyStyle}>Top request: {strong("an AI tool they could just ask.")}</p>
+            </div>
+            <div style={{flex:"1 1 300px"}}>
+              <span style={{...labelStyle,display:"block",marginBottom:12}}>The Real Problem</span>
+              <h3 style={{...h3Style,color:"var(--text-accent-on-light)"}}>Nobody decided which source wins.</h3>
+              <p style={bodyStyle}>A person can work around that. {strong("An AI tool can’t.")}</p>
+            </div>
+          </div>
+          <FigLabel>What I heard, in numbers</FigLabel>
+          <div style={grid(240,mobile?28:40)}>
+            {[[11,"asked a person first, before searching anything"],[14,"ran into friction just getting around"],[8,"said their guidance was spread across several places"]].map(([n,t])=>(
+              <div key={n}><span style={{...statStyle,fontSize:"clamp(44px,4.4vw,64px)"}}>{n}<span style={{fontSize:22,color:MUTED,letterSpacing:0}}> / 18</span></span><Dots n={n} /><p style={{...cardBodyStyle,maxWidth:"34ch"}}>{t}</p></div>
+            ))}
+          </div>
+          {hr}
+
+          <SectionHeading n="02" id="sec-02">How I Found Out</SectionHeading>
+          <h3 style={h3Style}>A first for Stantec.</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:60}}>
+            <p style={bodyStyle}>Nobody had ever looked at how people find guidance {strong("across every business unit and region at once.")} Each team only knew its own corner.</p>
+            <p style={bodyStyle}>That matters at this scale. You can’t decide who owns an answer until you can see everywhere it lives. This study gave leadership {strong("the first company-wide picture")} to make that call.</p>
+            <p style={{...bodyStyle,font:"var(--text-body-md)",color:MUTED}}>How: people showed me, live, how they find guidance, then rated it on a 1 to 5 scale.</p>
+          </div>
+          <FigLabel>Who I spoke with</FigLabel>
+          <div style={{...grid(220,24),marginBottom:20}}>
+            {["Digital practice leads","IT and Functional Services","Business units and regions"].map((t,i)=><div key={t} style={{display:"flex",gap:16,alignItems:"baseline",borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><span style={cardTitleStyle}>{t}</span></div>)}
+          </div>
+          <p style={{...cardBodyStyle,marginBottom:60}}>Most create or maintain guidance, so everyday users were a known gap.</p>
+          <FigLabel>What I set out to learn</FigLabel>
+          <div style={{...grid(260,32),marginBottom:20}}>
+            {["Where does guidance live, and who owns it?","When sources disagree, which one wins?","What would make the hub easy to find and trust?"].map((q,i)=><div key={q} style={cardStyle}><span style={labelStyle}>Research question {i+1}</span><span style={{...cardTitleStyle,fontStyle:"italic"}}>“{q}”</span></div>)}
+          </div>
+          <p style={{...cardBodyStyle,marginBottom:60}}>{strong("7 research questions")} in total, boiled down to these 3.</p>
+          <FigLabel>From conversations to insights</FigLabel>
+          <div style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "32px 20px" : 32,marginBottom:60}}>
+            {[["18","Conversations","with live walkthroughs"],["353","Observations","coded in MAXQDA"],["8","Themes","grouped by what they were about"],["3","Insights","the patterns that held"]].map(([n,l,t],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10,borderTop:`2px solid ${i===3?"var(--coral-600)":NAVY}`,paddingTop:20}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{t}</span></div>)}
+          </div>
+          <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
+          <p style={{...captionStyle,marginBottom:60}}>Most people’s first move was to ask someone. Not to search. Asking is already the main way people navigate; AI would just make it the default.</p>
+          <h3 style={{...h3Style,marginBottom:32}}>353 observations, sorted into 8 themes, from where guidance lives to who decides what’s official.</h3>
+          <ThemesFigure mobile={mobile} />
+          <p style={{...bodyStyle,margin:"48px 0 40px"}}>The 1 to 5 ratings sharpened it: {strong("ownership was mostly clear, trust was not.")} People knew who made a page, just not whether to believe it over another one.</p>
+          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24}}>
+            <span style={{...labelStyle,display:"block",marginBottom:10}}>Limitations</span>
+            <p style={{...cardBodyStyle,maxWidth:"76ch"}}>Most of the people I spoke with create or maintain guidance, so everyday users are under-represented. And with 18 interviews, this shows what happens, not how often. Here’s what happened.</p>
+          </div>
+          {hr}
+
+          <SectionHeading n="03" id="sec-03">What I Found</SectionHeading>
+          <div style={{display:"flex",gap:48,alignItems:"center",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:40}}>
+            <p style={{...bodyStyle,maxWidth:"none",flex:"1 1 300px",margin:0}}>Back to the new hire. They feel every one of these problems in their first month, and they’re exactly who an AI tool would be built for. So I’ll tell the three insights through them.</p>
+            <div style={{flex:"0 0 260px",width:260,height:240}}><Art name="newHire" /></div>
+          </div>
+          <div style={{...grid(280,32),marginBottom:60}}>
+            {[
+              ["stepOne","Step 1 · Where do I go?","Start Close to Work","Most people ask a teammate or check their own team’s site first. Not out of laziness. Local guidance just fits their work better.","What is relevant to people is always going to be the thing that is closest to them."],
+              ["stepTwo","Step 2 · Which source wins?","It Depends on the Question","The hub says a tool is approved. The team site says use something else. Both can be right. Nobody can say which wins without knowing the context.","We prioritize the local standard over the whole-of-company one."],
+              ["stepThree","Step 3 · Does this apply to me?","Ask Instead of Digging","Even on the right page, it’s not clear who it’s for. So people wish they could just ask, which is exactly why they wanted an AI tool.","It would be far easier if I could just specifically ask the question that I’m looking for."],
+            ].map(([art,stage,title,text,quote])=>(
+              <div key={art} style={cardStyle}>
+                <CardArt name={art} />
+                <span style={labelStyle}>{stage}</span>
+                <h3 style={{...cardTitleStyle,margin:0}}>{title}</h3>
+                <p style={{...cardBodyStyle,flex:1}}>{text}</p>
+                <p style={{...cardBodyStyle,fontStyle:"italic",borderTop:"1px solid var(--border-divider)",paddingTop:16}}>“{quote}”</p>
+              </div>
+            ))}
+          </div>
+          <WhichAnswer />
+          {hr}
+
+          <SectionHeading n="04" id="sec-04">Where It Breaks</SectionHeading>
+          <p style={{...bodyStyle,maxWidth:"72ch",marginBottom:40}}>So where exactly does it go wrong, and what would an AI tool inherit? When I mapped the new hire’s search end to end, the cracks showed up behind the scenes: no agreed answer on which source wins, unclear owners, and a feedback channel that only ran one way.</p>
+          <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Service blueprint of the new hire’s search</FigLabel><Blueprint mobile={mobile} /></div></div>
+          <p style={{...captionStyle,marginBottom:60}}>Every pain point traces back to ownership.</p>
+          <h3 style={{...h3Style,marginBottom:32}}>Three kinds of people kept showing up.</h3>
+          <div style={grid(280,32)}>
+            {[
+              ["hubSteward","Hub Steward","Publishing the guidance is only half the job. I need teams to actually adopt it.","Clearer ownership and less duplicate content."],
+              ["provenPathOwner","Proven-Path Owner","Show me why this is relevant before asking me to replace what already works.","Clarity on which source takes precedence."],
+              ["familiarSourceSeeker","Familiar-Source Seeker","I just need the right answer. I’ll start with the place or person I already know.","A fast, obvious path to it."],
+            ].map(([art,name,quote,need])=>(
+              <div key={art} style={cardStyle}>
+                <CardArt name={art} />
+                <h3 style={{...cardTitleStyle,margin:0}}>{name}</h3>
+                <p style={{...cardBodyStyle,fontStyle:"italic",flex:1}}>“{quote}”</p>
+                <span style={labelStyle}>What they need</span>
+                <p style={cardBodyStyle}>{need}</p>
+              </div>
+            ))}
+          </div>
+          {hr}
+
+          <SectionHeading n="05" id="sec-05">What the Fix Needs</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:40}}>Whatever gets built, it has to do three things.</p>
+          <div style={{...grid(280,32),marginBottom:80}}>
+            {[["Label every page","Say who the page is for and what to do next, right at the top."],["Show which source wins","When guidance overlaps, point to the source that takes precedence."],["Link both ways","Link team sites and the hub both ways, so either door gets you there."]].map(([title,text],i)=>(
+              <div key={title} style={cardStyle}>
+                <svg viewBox="0 0 320 150" aria-hidden="true" style={{width:"100%",height:170,display:"block"}}>{FIX_ART[i]}</svg>
+                <span style={labelStyle}>Requirement {i+1}</span>
+                <h3 style={{...cardTitleStyle,margin:0}}>{title}</h3>
+                <p style={cardBodyStyle}>{text}</p>
+              </div>
+            ))}
+          </div>
+          <FigLabel>Ownership model</FigLabel>
+          <h3 style={{...h3Style,maxWidth:"36ch",marginBottom:32}}>Four ways the hub can treat a topic, depending on who should own the answer.</h3>
+          <div style={{...grid(230,32),marginBottom:24}}>
+            {[["A","Host","it’s common across the company.","owns the one version."],["B","Summarize","expert detail is needed.","explains; experts own the detail."],["C","Connect","local context changes the answer.","routes to the owner and says who wins."],["D","Identify + graduate","no formal source exists yet.","flags it to become official."]].map(([l,title,when,hub])=>{ const main = l==="C"; return (
+              <div key={l} style={{display:"flex",flexDirection:"column",gap:12,borderTop:`2px solid ${main?"var(--coral-600)":NAVY}`,paddingTop:16}}>
+                <span style={{display:"flex",justifyContent:"space-between",alignItems:"center",minHeight:28}}><span style={letterStyle}>{l}</span>{main && <span style={labelStyle}>Most cases</span>}</span>
+                <h3 style={{...cardTitleStyle,margin:0,color:main?"var(--text-accent-on-light)":NAVY}}>{title}</h3>
+                <p style={cardBodyStyle}>{strong("When:")} {when}</p>
+                <p style={cardBodyStyle}>{strong("The hub:")} {hub}</p>
+              </div>
+            ); })}
+          </div>
+          <Caption>A draft, still to be checked with content owners.</Caption>
+          {hr}
+
+          <SectionHeading n="06" id="sec-06">The Hard Call: AI Can Wait</SectionHeading>
+          <blockquote style={{margin:"0 0 48px",padding:"28px 0 28px 32px",maxWidth:"62ch",borderLeft:"2px solid var(--text-accent-on-light)"}}>
+            <p className="s04-quote" style={{margin:"0 0 16px",font:"var(--text-display-sm)",fontStyle:"italic",fontWeight:500,fontSize:"var(--size-h3)",lineHeight:1.45,color:"var(--navy-900)"}}>You can’t just slap an AI answer tool on top of guidance that’s still tangled up and nobody officially owns. That’s just a more confident way to be wrong.</p>
+            <p style={{margin:0,font:"600 13px/1.3 Inter,sans-serif",letterSpacing:0.4,color:"var(--navy-900)"}}>Aisha Momand<span style={{fontWeight:400,color:"var(--text-muted,#62748e)"}}> — on why governance comes before AI</span></p>
+          </blockquote>
+          <p style={{...bodyStyle,maxWidth:"72ch",marginBottom:40}}>An AI tool was the most requested fix. But when you browse, you can judge the source yourself. When AI answers, it blends sources into one reply, and the system has to know which one wins. Nobody has decided to build one. If it launched today, here’s what would happen.</p>
+          <div className="media-noise" style={{...panelStyle,marginBottom:80}}>
+            <div style={{...grid(300,mobile?28:48),alignItems:"center"}}>
+              <Chat label="What could happen: an AI tool launched without clear ownership" question="Which PDF tool should I use for markups?" answer="Use the company-standard PDF editor. It’s approved for all staff and supports markups." source="enterprise software catalog" owner="unclear" verdict="? For your role" />
+              <div style={{position:"relative",zIndex:1}}>
+                <h3 style={{...h3Style,color:"var(--text-accent-on-light)"}}>Confident. Sourced. Would be wrong for this team.</h3>
+                <p style={bodyStyle}>Their business unit has its own preferred tool. With no owner saying which source wins, the AI would have no way of knowing that.</p>
+              </div>
+            </div>
+          </div>
+          <FigLabel>Same question, before and after</FigLabel>
+          <h3 style={{...h3Style,marginBottom:32}}>“Can I use this software on my project?”</h3>
+          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24,marginBottom:48}}>
+            <p style={{...cardTitleStyle,color:"var(--text-accent-on-light)",margin:"0 0 4px"}}>Today</p>
+            <p style={{...cardBodyStyle,marginBottom:28}}>Confidence at each of 6 stops: it climbs, then crashes when the answers clash.</p>
+            <ConfidenceFigure mobile={mobile} />
+          </div>
+          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24,marginBottom:80}}>
+            <p style={{...cardTitleStyle,margin:"0 0 4px"}}>With clear ownership</p>
+            <p style={{...cardBodyStyle,marginBottom:28}}>1 question, 1 owned answer, with AI as the go-between.</p>
+            <div style={{maxWidth:760}}><Chat label="If an AI tool were built on owned content" question="Can I use this software on my project?" answer="It’s approved company-wide, but for project work your team’s standard tool takes precedence. Use that one." sourceLabel="Source that wins" source="your team’s standard" owner="named content owner" verdict="✓ For your role" /></div>
+          </div>
+          <h3 style={{...h3Style,marginBottom:32}}>Why fix the foundation before adding AI</h3>
+          <div style={{...grid(280,32),marginBottom:80}}>
+            {[["Conflicting sources become confident wrong answers","Two pages disagree? It picks one, and sounds sure about it."],["The model can’t tell which source wins","Pages don’t say who they’re for, so it has nothing to go on."],["Asking hides the source","People can’t judge a page they never see. The system has to know who owns the answer."]].map(([title,text],i)=>(
+              <div key={title} style={cardStyle}><span style={letterStyle}>{"ABC"[i]}</span><h3 style={{...cardTitleStyle,margin:0}}>{title}</h3><p style={cardBodyStyle}>{text}</p></div>
+            ))}
+          </div>
+          <h3 style={{...h3Style,marginBottom:32}}>The plan, in order</h3>
+          <ol className="plan">
+            {[["First: Clarify Ownership","Build a source-of-truth matrix: for each topic, which source wins and who owns it.","Which source wins?"],["Then: Connect and Label","Link business sites and the hub both ways. Label each page with who it’s for and what to do next.","Where do I go?"],["Last: Ask, Don’t Browse","If an AI tool gets built, it answers only from validated content. Measure accuracy before expanding.","Does this apply to me?"]].map(([title,text,answers],i)=>(
+              <li key={title}>
+                <span className="num-badge" aria-hidden="true">{i+1}</span>
+                <div>
+                  {i===2 && <p className="plan-gate">Gate: measure accuracy before step 3</p>}
+                  <h3 style={{...cardTitleStyle,margin:"0 0 8px"}}>{title}</h3>
+                  <p style={{...bodyStyle,font:"var(--text-body-md)"}}>{text}</p>
+                  <p style={{...cardBodyStyle,fontStyle:"italic",marginTop:8}}>Answers “{answers}”</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p style={{...bodyStyle,marginTop:40}}>I sized each step Small, Medium or Larger, so leadership could pick where to start.</p>
+          {hr}
+
+          <SectionHeading n="07" id="sec-07">What Happened Next</SectionHeading>
+          <div style={{display:"flex",gap:56,alignItems:"center",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:80}}>
+            <div style={{flex:"0 0 auto",width:"min(280px,60vw)",aspectRatio:"1"}}><Art name="results" /></div>
+            <div style={{display:"flex",flexDirection:"column",gap:32,flex:"1 1 300px",minWidth:0}}>
+              <LetterList items={[["A","Leadership Endorsed the Next Phase","Leadership backed validating the source-of-truth matrix as the next step."],["B","First Org-Wide Content Ownership","It’s the first time Stantec will set ownership for content across the whole organization."],["C","Groundwork for What Comes Next","The matrix feeds straight into cross-linking. (Its own case study, coming soon.)"]]} />
+            </div>
+          </div>
+          <h3 style={h3Style}>Then: prove it before scaling it</h3>
+          <p style={{...bodyStyle,marginBottom:40}}>Before rolling anything out, I recommended testing it with real people.</p>
+          <div style={{...grid(260,32),marginBottom:80}}>
+            {[["Before","Watch people do real tasks with things as they are today."],["During","Same tasks, with the changes in place. Did they pick the right source? Know the next step? Need help?"],["After","Compare the two, and let that decide what’s next."]].map(([l,t])=><div key={l} style={{display:"flex",flexDirection:"column",gap:10,borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={labelStyle}>{l}</span><p style={cardBodyStyle}>{t}</p></div>)}
+          </div>
+          <FigLabel>Looking ahead</FigLabel>
+          <h3 style={h3Style}>What AI changes for designers</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
+            <p style={bodyStyle}>When people browse, they see the source and judge it themselves. When they ask an AI, they get one answer and the source disappears behind it.</p>
+            <p style={bodyStyle}>That moves the judgement from the reader to the system. As designers, it means the work shifts from designing pages to designing what’s underneath them.</p>
+          </div>
+          <BrowseVsAsk />
+          <div style={{...grid(280,32),margin:"48px 0 80px"}}>
+            {[["Design the ownership, not just the interface","An AI is only as right as the content it draws on. Someone has to own each answer before any chat window can be trusted."],["Make the source visible again","Show which source won, who owns it and who it applies to, so people can still check the answer like they would a page."],["Design for context, not one truth","The right answer often depends on team and role. The system has to know when local guidance should beat the company-wide one."]].map(([title,text],i)=><div key={title} style={{display:"flex",flexDirection:"column",gap:10,borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><h3 style={{...cardTitleStyle,margin:0}}>{title}</h3><p style={cardBodyStyle}>{text}</p></div>)}
+          </div>
+          <h3 style={h3Style}>What I learned</h3>
+          <div style={{marginBottom:60,display:"flex",flexDirection:"column",gap:20}}>
+            <p style={bodyStyle}>The new hire doesn’t need more pages. They need one answer someone owns.</p>
+            <p style={bodyStyle}>I went in looking at a findability problem. It turned out to be an ownership problem, and one that gets bigger, not smaller, as people move from browsing to asking.</p>
+          </div>
+          <p style={{margin:"0 0 40px",font:"italic 600 var(--size-h2)/1.2 var(--font-display)",color:NAVY,maxWidth:"24em",textWrap:"balance"}}>People wanted an AI tool. I said: <span style={{color:"var(--coral-600)"}}>first, decide who owns each answer.</span> Then the AI can be trusted.</p>
+          <p style={{...cardBodyStyle,fontSize:"var(--size-body-lg)",lineHeight:1.7,maxWidth:"70ch"}}>{strong("Next chapter:")} We turned the matrix into surveys, tailored one for each group, and analyzed the answers in MAXQDA. Case study coming soon.</p>
+          {hr}
+          <div style={{display:"flex",justifyContent: mobile ? "center" : "flex-start"}}>
+            <a href="index.html#work" className="cta-chip">
+              <span className="arrow-back">&larr;</span>See more work
+            </a>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+<script>(function(){function initReveal(){const main=document.getElementById("main");if(!main||main.dataset.revealInit)return;main.dataset.revealInit="1";const targets=main.querySelectorAll("h2[id^='sec-'], main > div > div > p, .media-noise, figure, blockquote");targets.forEach(el=>{if(el.closest(".toc-index-link")||el.closest("nav"))return;el.classList.add("reveal");});
+const heroEls=main.querySelectorAll(".hero-reveal");heroEls.forEach((el,idx)=>{el.classList.add("reveal");});
+const heroIo=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add("in-view"),i*100);heroIo.unobserve(e.target);}});},{threshold:0.1});
+heroEls.forEach(el=>heroIo.observe(el));const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{e.target.classList.toggle("in-view",e.isIntersecting);});},{threshold:0.2,rootMargin:"0px 0px -120px 0px"});main.querySelectorAll(".reveal").forEach(el=>io.observe(el));}setTimeout(initReveal,400);setTimeout(initReveal,1200);})();</script>
+</body>
+</html>
