@@ -239,7 +239,7 @@ try { (() => {
 const h = React.createElement;
 const EMAIL = "aisha.momand1@gmail.com";
 // Web3Forms access key. It is meant to be public: it can only send mail to the inbox it was made for.
-const ACCESS_KEY = "WEB3FORMS_ACCESS_KEY";
+const ACCESS_KEY = "7d4ef448-fcc6-4ab3-a184-9eb46d8cd6b9";
 const TIMEOUT_MS = 15000;
 const EMPTY = { name: "", email: "", message: "" };
 function check(values) {
