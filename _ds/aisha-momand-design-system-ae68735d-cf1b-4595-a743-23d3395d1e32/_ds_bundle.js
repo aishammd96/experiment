@@ -238,6 +238,9 @@ Object.assign(__ds_scope, { ProjectCard });
 try { (() => {
 const h = React.createElement;
 const EMAIL = "aisha.momand1@gmail.com";
+// Web3Forms access key. It is meant to be public: it can only send mail to the inbox it was made for.
+const ACCESS_KEY = "WEB3FORMS_ACCESS_KEY";
+const TIMEOUT_MS = 15000;
 const EMPTY = { name: "", email: "", message: "" };
 function check(values) {
   const errors = {};
@@ -269,18 +272,21 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
     const first = Object.keys(EMPTY).find(name => found[name]);
     if (first) { refs[first].current.focus(); return; }
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const response = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Accept": "application/json" },
-        body: new URLSearchParams({
+        signal: controller.signal,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "Portfolio message from " + values.name.trim(),
+          from_name: "aishamomand.com",
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          _replyto: values.email.trim(),
-          _subject: "Portfolio message from " + values.name.trim(),
-          _honey: trapRef.current.value,
-          _template: "table"
+          ...(trapRef.current.value ? { botcheck: true } : {})
         })
       });
       const result = await response.json();
@@ -289,6 +295,8 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
       setStatus("sent");
     } catch (error) {
       setStatus("failed");
+    } finally {
+      clearTimeout(timer);
     }
   }
 

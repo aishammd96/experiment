@@ -55,7 +55,7 @@ Visual direction:
 The form asks for name, email and message. It is one shared component, `ContactForm` in `_ds_bundle.js`, used by `contact.html` and by the footer on every other page. Do not rewrite the footer’s HTML from a script: that disconnects the form.
 
 - Recipient: `aisha.momand1@gmail.com`
-- Service: FormSubmit AJAX endpoint, with a hidden `_honey` spam trap
+- Service: Web3Forms, with a hidden spam trap and a 15 second limit. The access key in `_ds_bundle.js` is public by design. FormSubmit was dropped because it stopped answering.
 - Errors appear beside each field. If sending fails, the message stays in the form and the page offers the email address.
 
 ## AI-sha (paused)
@@ -79,7 +79,7 @@ Before publishing:
 
 1. Run `git diff --check`.
 2. Test desktop and mobile layouts.
-3. Test the contact form: empty fields, a bad email address, a successful send and a failed send, all with FormSubmit stubbed.
+3. Test the contact form: empty fields, a bad email address, a successful send and a failed send, all with Web3Forms stubbed.
 4. Do not send a real test email unless explicitly requested.
 5. Stage only files related to the requested change.
 6. Push `main` to publish through GitHub Pages.
