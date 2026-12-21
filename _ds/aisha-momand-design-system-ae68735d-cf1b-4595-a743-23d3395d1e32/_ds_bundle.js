@@ -234,6 +234,103 @@ function ProjectCard({
 Object.assign(__ds_scope, { ProjectCard });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/ProjectCard.jsx", error: String((e && e.message) || e) }); }
 
+// components/forms/ContactForm.jsx
+try { (() => {
+const h = React.createElement;
+const EMAIL = "aisha.momand1@gmail.com";
+const EMPTY = { name: "", email: "", message: "" };
+function check(values) {
+  const errors = {};
+  if (!values.name.trim()) errors.name = "Add your name";
+  if (!values.email.trim()) errors.email = "Add your email so I can reply";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = "Enter a full email address, like name@example.com";
+  if (!values.message.trim()) errors.message = "Write a short message";
+  return errors;
+}
+// onDark: for use on the navy footer. sentHeading: tag for the confirmation heading.
+function ContactForm({ onDark = false, sentHeading = "h2" }) {
+  const uid = React.useId();
+  const [values, setValues] = React.useState(EMPTY);
+  const [errors, setErrors] = React.useState({});
+  const [status, setStatus] = React.useState("idle");
+  const trapRef = React.useRef(null);
+  const sentRef = React.useRef(null);
+  const nameRef = React.useRef(null);
+  const emailRef = React.useRef(null);
+  const messageRef = React.useRef(null);
+  const refs = { name: nameRef, email: emailRef, message: messageRef };
+  React.useEffect(() => { if (status === "sent" && sentRef.current) sentRef.current.focus(); }, [status]);
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const found = check(values);
+    setErrors(found);
+    const first = Object.keys(EMPTY).find(name => found[name]);
+    if (first) { refs[first].current.focus(); return; }
+    setStatus("sending");
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new URLSearchParams({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+          _replyto: values.email.trim(),
+          _subject: "Portfolio message from " + values.name.trim(),
+          _honey: trapRef.current.value,
+          _template: "table"
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== "true") throw new Error(result.message);
+      setValues(EMPTY);
+      setStatus("sent");
+    } catch (error) {
+      setStatus("failed");
+    }
+  }
+
+  function field(name, label, extra) {
+    const id = uid + name;
+    const error = errors[name];
+    const { multiline, ...rest } = extra;
+    return h("div", { className: "field" },
+      h("label", { htmlFor: id }, label),
+      h(multiline ? "textarea" : "input", {
+        id, name, ref: refs[name], value: values[name],
+        "aria-required": "true",
+        "aria-invalid": error ? "true" : undefined,
+        "aria-describedby": error ? id + "-error" : undefined,
+        onChange: event => {
+          const value = event.target.value;
+          setValues(current => ({ ...current, [name]: value }));
+          setErrors(current => ({ ...current, [name]: undefined }));
+        },
+        ...rest
+      }),
+      error && h("p", { className: "field-error", id: id + "-error" }, error));
+  }
+
+  const dark = onDark ? " on-dark" : "";
+  if (status === "sent") {
+    return h("div", { className: "contact-sent" + dark },
+      h(sentHeading, { ref: sentRef, tabIndex: -1 }, "It\u2019s on its way to me."),
+      h("p", null, "Thanks for reaching out. I\u2019ll reply to the email you shared."),
+      h(__ds_scope.Button, { variant: "secondary", onClick: () => setStatus("idle") }, "Write another message"));
+  }
+  return h("form", { className: "contact-form" + dark, onSubmit, noValidate: true, "aria-label": "Contact Aisha" },
+    field("name", "Your name", { autoComplete: "name", maxLength: 160 }),
+    field("email", "Your email", { type: "email", autoComplete: "email", maxLength: 160 }),
+    field("message", "Message", { multiline: true, maxLength: 4000 }),
+    h("div", { className: "contact-trap", "aria-hidden": "true" }, h("input", { ref: trapRef, type: "text", name: "_honey", tabIndex: -1, autoComplete: "off" })),
+    h("div", { role: "alert" }, status === "failed" && h("p", { className: "form-error" }, "That didn\u2019t send. Your message is still here, so try once more, or email me at ", h("a", { href: "mailto:" + EMAIL }, EMAIL), ".")),
+    h("div", null, h(__ds_scope.Button, { variant: onDark ? "secondary" : "primary", size: "lg", type: "submit" }, status === "sending" ? "Sending\u2026" : "Send message")));
+}
+Object.assign(__ds_scope, { ContactForm });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/ContactForm.jsx", error: String((e && e.message) || e) }); }
+
 // components/navigation/Footer.jsx
 try { (() => {
 function ArrowIcon() {
@@ -286,21 +383,6 @@ function CopyrightIcon() {
   }, "C"));
 }
 // Phosphor Icons (MIT) — Copyright (c) 2020 Phosphor Icons.
-function ConnectIcon() {
-  return /*#__PURE__*/React.createElement("svg", {
-    width: "22",
-    height: "22",
-    viewBox: "0 0 256 256",
-    fill: "currentColor",
-    "aria-hidden": "true",
-    style: {
-      flexShrink: 0,
-      display: "block"
-    }
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M132,20A104.11,104.11,0,0,0,28,124v84a20,20,0,0,0,20,20h84a104,104,0,0,0,0-208Zm0,184H52V124a80,80,0,1,1,80,80Zm-8-76a16,16,0,1,1-16-16A16,16,0,0,1,124,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,172,128Z"
-  }));
-}
 function LinkedInIcon() {
   return /*#__PURE__*/React.createElement("svg", {
     width: "22",
@@ -317,9 +399,9 @@ function LinkedInIcon() {
   }));
 }
 function Footer({
-  heading = "Let\u2019s connect and build clarity.",
+  heading = "Let\u2019s build clarity.",
   body = "Whether you have a complex system to untangle or a new product to launch, I can help you find the clarity in the noise.",
-  connectHref = "contact.html",
+  showForm = true,
   linkedinHref = "https://www.linkedin.com/in/aisha-momand/",
   compact = false
 }) {
@@ -341,11 +423,15 @@ function Footer({
       flexDirection: "column"
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: showForm ? "ds-footer-main has-form" : "ds-footer-main",
+    style: {
+      paddingBottom: c ? 40 : 60
+    }
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
-      gap: c ? 16 : 20,
-      paddingBottom: c ? 40 : 60
+      gap: c ? 16 : 20
     }
   }, /*#__PURE__*/React.createElement("h2", {
     style: {
@@ -367,20 +453,6 @@ function Footer({
     }
   }, /*#__PURE__*/React.createElement("a", {
     className: "ds-footer-link",
-    href: connectHref,
-    style: {
-      font: c ? "800 14px/1.2 var(--font-body)" : "800 17px/1.2 var(--font-body)",
-      color: "var(--text-accent-on-dark)",
-      display: "inline-flex",
-      alignItems: "center",
-      gap: 10,
-      width: "max-content",
-      textTransform: "uppercase",
-      letterSpacing: "1.4px",
-      textDecoration: "none"
-    }
-  }, /*#__PURE__*/React.createElement(ConnectIcon, null), "Contact"), /*#__PURE__*/React.createElement("a", {
-    className: "ds-footer-link",
     href: linkedinHref,
     target: "_blank",
     rel: "noopener",
@@ -395,7 +467,10 @@ function Footer({
       letterSpacing: "1.4px",
       textDecoration: "none"
     }
-  }, /*#__PURE__*/React.createElement(LinkedInIcon, null), "LinkedIn"))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(LinkedInIcon, null), "LinkedIn"))), showForm && /*#__PURE__*/React.createElement(__ds_scope.ContactForm, {
+    onDark: true,
+    sentHeading: "h3"
+  })), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "0.56px solid var(--border-hairline)",
       padding: c ? "40px 0 0" : "60px 0",
@@ -415,7 +490,7 @@ function Footer({
       gap: 6,
       whiteSpace: "nowrap"
     }
-  }, /*#__PURE__*/React.createElement(CopyrightIcon, null), " 2026 AISHA MOMAND"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(CopyrightIcon, null), " " + new Date().getFullYear() + " AISHA MOMAND"), /*#__PURE__*/React.createElement("span", {
     style: {
       font: "400 14px/1.14 var(--font-body)",
       color: "var(--text-inverse)",
@@ -467,6 +542,8 @@ __ds_ns.MetaField = __ds_scope.MetaField;
 __ds_ns.ProjectCard = __ds_scope.ProjectCard;
 
 __ds_ns.Tag = __ds_scope.Tag;
+
+__ds_ns.ContactForm = __ds_scope.ContactForm;
 
 __ds_ns.Footer = __ds_scope.Footer;
 

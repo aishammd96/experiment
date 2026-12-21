@@ -22,7 +22,7 @@ This file is the working context for future Claude sessions. Read it before chan
 - `contact.html` — contact form that emails Aisha
 - `play.html` — redirects old links to `contact.html`
 
-Navigation and global footers should use `contact.html` as the single obvious connection destination. The navigation button says “Let’s Connect”; the footer link says “Contact.”
+The navigation button, “Let’s Connect,” opens `contact.html`. Every other page has the same contact form in its footer.
 
 ## Design system
 
@@ -48,11 +48,11 @@ Visual direction:
 - Keep numbering badges, navigation spacing, action treatments, and heading levels consistent between pages.
 - Avoid decorative blobs. Gradients should be restrained and structural rather than floating decoration.
 - Keep the custom cursor working on every page.
-- The global navy footer contains “Contact,” LinkedIn, the copyright line, and the dry-humour signoff.
+- The global navy footer contains the contact form (except on `contact.html`), LinkedIn, the copyright line, and the dry-humour signoff.
 
 ## Contact page
 
-`contact.html` is a simple form: name, email, message.
+The form asks for name, email and message. It is one shared component, `ContactForm` in `_ds_bundle.js`, used by `contact.html` and by the footer on every other page. Do not rewrite the footer’s HTML from a script: that disconnects the form.
 
 - Recipient: `aisha.momand1@gmail.com`
 - Service: FormSubmit AJAX endpoint, with a hidden `_honey` spam trap
