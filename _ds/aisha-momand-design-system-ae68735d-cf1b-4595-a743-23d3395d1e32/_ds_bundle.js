@@ -303,14 +303,15 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
   function field(name, label, extra) {
     const id = uid + name;
     const error = errors[name];
-    const { multiline, ...rest } = extra;
+    const { multiline, hint, ...rest } = extra;
+    const describedBy = [hint && id + "-hint", error && id + "-error"].filter(Boolean).join(" ") || undefined;
     return h("div", { className: "field" },
       h("label", { htmlFor: id }, label),
       h(multiline ? "textarea" : "input", {
         id, name, ref: refs[name], value: values[name],
         "aria-required": "true",
         "aria-invalid": error ? "true" : undefined,
-        "aria-describedby": error ? id + "-error" : undefined,
+        "aria-describedby": describedBy,
         onChange: event => {
           const value = event.target.value;
           setValues(current => ({ ...current, [name]: value }));
@@ -318,6 +319,7 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
         },
         ...rest
       }),
+      hint && h("p", { className: "field-hint", id: id + "-hint" }, hint),
       error && h("p", { className: "field-error", id: id + "-error" }, error));
   }
 
@@ -331,7 +333,7 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
   return h("form", { className: "contact-form" + dark, onSubmit, noValidate: true, "aria-label": "Contact Aisha" },
     field("name", "Your name", { autoComplete: "name", maxLength: 160 }),
     field("email", "Your email", { type: "email", autoComplete: "email", maxLength: 160 }),
-    field("message", "Message", { multiline: true, maxLength: 4000 }),
+    field("message", "Message", { multiline: true, maxLength: 4000, hint: "A line or two about the role or project is plenty." }),
     h("div", { className: "contact-trap", "aria-hidden": "true" }, h("input", { ref: trapRef, type: "text", name: "_honey", tabIndex: -1, autoComplete: "off" })),
     h("div", { role: "alert" }, status === "failed" && h("p", { className: "form-error" }, "That didn\u2019t send. Your message is still here, so try once more, or email me at ", h("a", { href: "mailto:" + EMAIL }, EMAIL), ".")),
     h("div", null, h(__ds_scope.Button, { variant: onDark ? "secondary" : "primary", size: "lg", type: "submit" }, status === "sending" ? "Sending\u2026" : "Send message")));
