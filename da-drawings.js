@@ -101,31 +101,32 @@ window.DA_DRAWINGS={
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
 /* a smooth closed outline through points */
 const n1=v=>+v.toFixed(1),round=(a,b)=>{const p=a.concat(b.reverse()),m=(i,j)=>n1((p[i][0]+p[j][0])/2)+" "+n1((p[i][1]+p[j][1])/2),L=p.length;return"M"+m(L-1,0)+p.map((q,i)=>`Q${n1(q[0])} ${n1(q[1])} ${m(i,(i+1)%L)}`).join("")+"Z"};
-/* one loose curl: a solid ink ribbon that swings as it falls, with a tapered paper highlight on each bend. w width, a swing, l length of one wave, h phase */
-const curl=(path,w,a,l,h=0,lit=.1)=>{const s=[];for(let i=0;i<path.length-1;i++){const p=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<20;k++){const t=k/20,c=j=>.5*(2*b[j]+(q[j]-p[j])*t+(2*p[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-p[j]-3*q[j]+e[j])*t*t*t);s.push([c(0),c(1)])}}s.push(path[path.length-1]);
-  let run=0;const N=s.length-1,at=[],nrm=(m,i)=>{const q=m[Math.min(N,i+1)],o=m[Math.max(0,i-1)],d=Math.hypot(q[0]-o[0],q[1]-o[1])||1;return[-(q[1]-o[1])/d,(q[0]-o[0])/d]};
-  const m=s.map((p,i)=>{if(i)run+=Math.hypot(p[0]-s[i-1][0],p[1]-s[i-1][1]);at.push(run);const n=nrm(s,i),g=a*Math.min(1,.2+i/N*2)*Math.sin(run/l*6.283+h);return[p[0]+n[0]*g,p[1]+n[1]*g]});
-  const wide=i=>w/2*Math.min(1,.5+i/N*3)*Math.pow(1-i/N,.34),off=(i,k)=>{const n=nrm(m,i);return[m[i][0]+n[0]*k,m[i][1]+n[1]*k]},side=k=>m.map((_,i)=>i).filter(i=>i%3===0||i===N).map(i=>off(i,wide(i)*k));
-  /* highlights: one crescent per half wave, thick in the middle, on the outside of the bend */
-  let c="";for(let z=0;z<run/l*2+1;z++){const from=((z+.14)*Math.PI-h)/6.283*l,to=((z+.86)*Math.PI-h)/6.283*l;if(from<run*lit||to>run*.93)continue;const g=z%2?-1:1,id=at.map((d,i)=>i).filter(i=>at[i]>=from&&at[i]<=to);if(id.length<4)continue;
-    const edge=k=>id.map((i,n)=>off(i,wide(i)*g*.4+g*k*w*.07*Math.sin(Math.PI*n/(id.length-1))));c+=round(edge(1),edge(-1))}
-  return[`<path d="${round(side(1),side(-1))}" fill="${INK}"/>`,`<path d="${c}" fill="${PAPER}"/>`]};
-/* a long highlight that tapers to a point at both ends */
-const gleam=(p,w)=>{const s=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],q=p[i+1],e=p[Math.min(p.length-1,i+2)];for(let k=0;k<6;k++){const t=k/6,c=j=>.5*(2*b[j]+(q[j]-a[j])*t+(2*a[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-a[j]-3*q[j]+e[j])*t*t*t);s.push([c(0),c(1)])}}s.push(p[p.length-1]);
-  const N=s.length-1,edge=k=>s.map((q,i)=>{const a=s[Math.max(0,i-1)],b=s[Math.min(N,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,r=k*w/2*Math.pow(Math.sin(Math.PI*i/N),.7);return[q[0]-(b[1]-a[1])/d*r,q[1]+(b[0]-a[0])/d*r]});return`<path d="${round(edge(1),edge(-1))}" fill="${PAPER}"/>`};
-/* all the ink first, then all the highlights, so the hair reads as one mass */
-const mass=list=>{const all=list.flatMap(([p,w,a,l,h=0,lit])=>[curl(p,w,a,l,h,lit),curl(p.map(([x,y])=>[24-x,y+4]),w*.97,a,l*1.05,-h-.6,lit)]);return all.map(c=>c[0]).join("")+all.map(c=>c[1]).join("")};
-/* Aisha's own hair: parted in the middle, smooth on top, loose curls that widen to the shoulders */
-const GLEAMS=[[[4,-214],[-54,-198],[-104,-154],[-130,-92]],[[-4,-178],[-42,-142],[-86,-108],[-112,-64],[-116,-14]]];
-HAIR.waves={back:shape("M12 -236C-80 -246 -156 -194 -176 -104C-206 -20 -222 60 -224 130C-222 180 -196 236 -150 250L-30 226V120H54V226L174 250C220 236 246 180 248 130C246 60 230 -20 200 -104C180 -194 104 -246 12 -236Z",INK,3)+
-    mass([[[[-84,-160],[-140,-142],[-192,-78],[-218,10],[-232,110],[-236,220]],84,19,116,.5,.34],
-      [[[-150,-60],[-176,30],[-186,120],[-190,200],[-184,290]],70,16,112,2.9,2],
-      [[[-112,20],[-130,100],[-138,190],[-132,304]],66,17,112,.9,.12],
-      [[[-78,70],[-86,140],[-92,204],[-80,272]],50,12,96,3.4,2]]),
-  front:shape("M-84 -60C-60 -110 -20 -134 16 -168C46 -134 84 -110 106 -60Z",PAPER,0)+
-    shape("M16 -172C-6 -128 -40 -106 -70 -78C-90 -58 -98 -20 -106 30C-156 10 -182 -80 -148 -156C-112 -218 -48 -240 12 -235C76 -240 142 -216 174 -154C206 -80 178 0 130 30C126 -20 116 -58 94 -78C66 -104 34 -126 16 -172Z",INK,3)+
-    curl([[-70,-140],[-112,-84],[-130,-20],[-130,50],[-142,120]],58,10,112,.4,2)[0]+curl([[94,-140],[136,-84],[154,-20],[154,50],[166,120]],58,10,112,2.7,2)[0]+
-    GLEAMS.map(g=>gleam(g,10)+gleam(g.map(([x,y])=>[26-x,y]),10)).join("")};
+/* a path that swings from side to side as it falls. a swing, l length of one wave, h phase */
+const sway=(path,a,l,h=0)=>{const s=[];for(let i=0;i<path.length-1;i++){const p=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<14;k++){const t=k/14,c=j=>.5*(2*b[j]+(q[j]-p[j])*t+(2*p[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-p[j]-3*q[j]+e[j])*t*t*t);s.push([c(0),c(1)])}}s.push(path[path.length-1]);
+  let run=0;const N=s.length-1;return s.map((p,i)=>{if(i)run+=Math.hypot(p[0]-s[i-1][0],p[1]-s[i-1][1]);const q=s[Math.min(N,i+1)],o=s[Math.max(0,i-1)],d=Math.hypot(q[0]-o[0],q[1]-o[1])||1,g=a*Math.min(1,i/N*2.4)*(1+.12*i/N)*Math.sin(run/(l*(1-.06*i/N))*6.283+h);return[p[0]-(q[1]-o[1])/d*g,p[1]+(q[0]-o[0])/d*g]})};
+/* a tapered stroke along points. grow: where it is widest, from 0 (the root) to 1 (the tip) */
+const lick=(m,w,c,grow=.5,from=0,to=1)=>{const p=m.slice(Math.round((m.length-1)*from),Math.round((m.length-1)*to)+1),N=p.length-1,e=Math.log(.5)/Math.log(grow),edge=k=>p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(N,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,r=k*w/2*Math.pow(Math.sin(Math.PI*Math.pow(i/N,e)),.62);return[q[0]-(b[1]-a[1])/d*r,q[1]+(b[0]-a[0])/d*r]});return`<path d="${round(edge(1),edge(-1))}" fill="${c}"/>`};
+/* a lock of hair, and the fine lines of light that run along it: [offset, from, to, width] */
+const tresses=list=>{const m=list.map(([p,w,a,l,h,shine=[]])=>[sway(p,a,l,h),w,shine]);return m.map(([s,w])=>lick(s,w,INK,.42)).join("")+m.map(([s,,shine])=>shine.map(([o,from,to,w=6])=>lick(s.map(([x,y])=>[x+o,y]),w,PAPER,.5,from,to)).join("")).join("")};
+/* Aisha's own hair: parted in the middle, close to the head, swept off the forehead, then loose waves that open out to wispy ends */
+HAIR.waves={back:shape("M8 -232C-66 -236 -122 -200 -146 -138C-172 -72 -178 10 -184 90C-190 150 -186 206 -160 238C-134 268 -96 262 -58 210L-34 120H44L58 210C94 264 140 270 176 240C206 206 214 150 208 90C202 10 198 -72 174 -138C150 -198 84 -234 8 -232Z",INK,3)+
+    tresses([[[[-120,-150],[-160,-70],[-182,20],[-196,110],[-214,196],[-206,262]],52,10,80,.4,[[-2,.3,.58]]],
+      [[[-130,-60],[-168,40],[-178,130],[-184,220],[-176,300]],50,11,76,2.4,[[4,.42,.8]]],
+      [[[-120,20],[-140,110],[-146,200],[-150,262],[-132,322]],48,11,72,.8,[[2,.5,.88]]],
+      [[[-96,60],[-110,140],[-110,210],[-104,268],[-116,306]],40,10,68,3.2,[[2,.52,.86,5.5]]],
+      [[[-160,110],[-182,190],[-184,246],[-194,292]],56,11,66,1.6],[[[190,120],[206,190],[204,246],[218,296]],54,11,68,3.6],
+      [[[150,-150],[188,-66],[206,24],[222,104],[226,180],[244,246]],52,10,84,2.8,[[0,.24,.5]]],
+      [[[160,-50],[194,40],[206,134],[204,216],[214,286]],50,11,74,.2,[[-4,.4,.78]]],
+      [[[150,30],[166,116],[172,196],[164,262],[176,316]],48,11,78,2.2,[[-2,.5,.88]]],
+      [[[122,60],[134,140],[132,206],[124,262],[106,300]],40,10,70,.6,[[0,.5,.84,5.5]]]]),
+  front:shape("M-92 -60C-60 -118 -20 -140 16 -172C50 -138 88 -116 116 -60Z",PAPER,0)+
+    /* the two curtains, each its own shape */
+    shape("M18 -178C8 -148 -16 -130 -46 -106C-74 -82 -90 -48 -96 -8C-106 22 -102 48 -92 72C-88 96 -98 116 -90 140C-112 150 -140 140 -150 112C-164 40 -168 -60 -140 -140C-112 -206 -50 -236 10 -232C16 -214 20 -196 18 -178Z",INK,3)+
+    shape("M14 -180C28 -150 52 -132 78 -108C102 -84 114 -50 122 -14C134 12 126 36 118 58C112 84 124 104 116 132C142 146 168 134 176 104C190 40 194 -60 168 -140C142 -204 78 -236 8 -232C6 -214 8 -196 14 -180Z",INK,3)+
+    tresses([[[[-60,-110],[-104,-40],[-122,40],[-118,110],[-128,176]],40,8,86,1.2],[[[88,-112],[134,-40],[150,40],[144,112],[156,182]],40,8,84,2.2]])+
+    /* light falling away from the parting */
+    [[[6,-206],[-44,-184],[-86,-138],[-116,-76],[-128,-6],[-140,60]],[[2,-184],[-36,-140],[-74,-100],[-100,-50],[-112,4]],[[22,-208],[78,-190],[120,-146],[148,-84],[156,-14]],[[30,-178],[66,-138],[104,-104],[128,-52],[138,10],[150,74]]]
+      .map((p,i)=>lick(sway(p,[4,3,3,4.5][i],104,i),[7,5.5,5.5,6.5][i],PAPER,.4)).join("")};
 /* a smooth open line through points */
 const thru=p=>p.reduce((d,c,i)=>{if(!i)return`M${f(c[0])} ${f(c[1])}`;const z=p[Math.max(0,i-2)],a=p[i-1],n=p[Math.min(p.length-1,i+1)];return d+`C${f(a[0]+(c[0]-z[0])/6)} ${f(a[1]+(c[1]-z[1])/6)} ${f(c[0]-(n[0]-a[0])/6)} ${f(c[1]-(n[1]-a[1])/6)} ${f(c[0])} ${f(c[1])}`},"");
 /* an arm: rounded shoulder, soft elbow, a forearm that swells and then narrows. s, e, w: shoulder, elbow, wrist. t: their widths */
