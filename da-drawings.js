@@ -139,13 +139,13 @@ Object.assign(window.DA_DRAWINGS,{
 
 /* ── Contact page: Aisha on a tin can phone. contact-line.js draws the string (.ph-string) and moves the ph- parts ── */
 /* a tin can on its side: open end left, string end right */
-const TIN="color-mix(in srgb,var(--navy-900) 14%,var(--surface-page))",arc=(x,w=3)=>line(`M${x} -42A13 42 0 0 1 ${x} 42`,w),can=shape("M-58 -42H36A13 42 0 0 1 36 42H-58A13 42 0 0 1 -58 -42Z",TIN,6)+shape("M-34 -42H12A13 42 0 0 1 12 42H-34A13 42 0 0 0 -34 -42Z",BUTTER,4.5)+arc(-51)+arc(-43)+arc(19)+arc(26)+
-  dot(-3,-14,12,HOT)+pen([[-10,-26],[-3,-22],[5,-27]],5,INK,.4)+
-  `<ellipse cx="37" cy="0" rx="15" ry="46" fill="${TIN}" stroke="${INK}" stroke-width="6"/><ellipse cx="38" cy="0" rx="8.5" ry="33" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>`+dot(39,0,6);
+const TIN="color-mix(in srgb,var(--navy-900) 14%,var(--surface-page))",arc=(x,w=3)=>line(`M${x} -42A14 42 0 0 0 ${x} 42`,w),can=shape("M-46 -42H36V42H-46A14 42 0 0 1 -46 -42Z",TIN,6)+shape("M-27 -42H17A14 42 0 0 0 17 42H-27A14 42 0 0 1 -27 -42Z",BUTTER,4.5)+arc(-37,3.2)+arc(26.5,3.2)+
+  dot(-19,-8,12.5,HOT)+shape("M-19 -17L-28 -22L-20 -23L-17 -30L-14 -23L-7 -21L-15 -17Z",INK,2)+
+  `<ellipse cx="36" cy="0" rx="14" ry="42" fill="${TIN}" stroke="${INK}" stroke-width="6"/><ellipse cx="36" cy="0" rx="8.5" ry="31" fill="none" stroke="${INK}" stroke-width="3"/>`+dot(36,0,5.5);
 Object.assign(window.DA_DRAWINGS,{
   phone:["0 0 640 420",at(162,190,.56,me("smile"))+arm("M200 440C240 412 272 374 290 342")+at(300,250,1,can)+
-    `<g class="ph-you">${line("M640 430C628 390 612 360 592 338",64)+at(572,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
-    at(292,310,.8,grip,14)+at(582,310,.8,grip,-12,true)+
+    `<g class="ph-you">${line("M640 430C628 390 612 360 592 338",64)+at(568,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
+    at(286,312,.8,grip,14)+at(586,312,.8,grip,-12,true)+
     `<g class="ph-got">${at(330,90,1.25,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(34,70,1,plus)+at(566,110,1,spark)+line("M0 417H640",6)],
 });
 

@@ -1,7 +1,7 @@
 /* The tin can phone on the Contact page. The string starts in a tangle, straightens as the three fields are filled in,
    and carries a coral dot to Aisha on every key press. It only checks whether each field is empty, and keeps nothing that is typed. */
 window.contactLine=function(svg,main){
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,path=svg.querySelector(".ph-string"),dot=svg.querySelector(".ph-word"),A=[339,250],B=[533,250],N=160;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,path=svg.querySelector(".ph-string"),dot=svg.querySelector(".ph-word"),A=[336,250],B=[532,250],N=160;
 let now=0,want=0,buzz=0,trip=-1,raf=0,last=0,time=0;
 const at=t=>{const k=Math.sin(Math.PI*t),e=k*k*(1-now),a=t*Math.PI*2;
   return[A[0]+(B[0]-A[0])*t+e*(44*Math.sin(a*4.5)+24*Math.sin(a*7.3+1)),A[1]+k*16*now+e*(66*Math.sin(a*3.6+.6)+42*Math.cos(a*6.1))+k*buzz*9*Math.sin(t*38-time/22)]};
