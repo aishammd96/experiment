@@ -157,12 +157,12 @@ HAIR.waves={back:shape("M8 -232C-66 -236 -122 -200 -146 -138C-172 -72 -178 10 -1
       [[[150,-50],[160,-8],[154,36],[148,84],[140,128]],5.4,8,64,3.4],[[[172,-30],[182,24],[178,78],[168,120]],4.8,8,60,.2],[[[132,34],[132,76],[128,114]],3.6,4,46,4]])};
 /* a smooth open line through points */
 const thru=p=>p.reduce((d,c,i)=>{if(!i)return`M${f(c[0])} ${f(c[1])}`;const z=p[Math.max(0,i-2)],a=p[i-1],n=p[Math.min(p.length-1,i+1)];return d+`C${f(a[0]+(c[0]-z[0])/6)} ${f(a[1]+(c[1]-z[1])/6)} ${f(c[0]-(n[0]-a[0])/6)} ${f(c[1]-(n[1]-a[1])/6)} ${f(c[0])} ${f(c[1])}`},"");
-/* an arm: rounded shoulder, soft elbow, a forearm that swells and then narrows. s, e, w: shoulder, elbow, wrist. t: their widths */
-const bent=(s,e,w,[a,b,c])=>{const L1=Math.hypot(e[0]-s[0],e[1]-s[1]),L2=Math.hypot(w[0]-e[0],w[1]-e[1]),u=[(e[0]-s[0])/L1,(e[1]-s[1])/L1],v=[(w[0]-e[0])/L2,(w[1]-e[1])/L2],k=u[0]*v[1]-u[1]*v[0]>0?-1:1,R=Math.min(L1*.5,L2*.5,b*.62),mid=[];
+/* an arm: rounded shoulder, soft elbow, a forearm that swells and then narrows. s, e, w: shoulder, elbow, wrist. t: their widths. bow: 0 keeps both halves straight, so the elbow is the only bend */
+const bent=(s,e,w,[a,b,c],bow=1)=>{const L1=Math.hypot(e[0]-s[0],e[1]-s[1]),L2=Math.hypot(w[0]-e[0],w[1]-e[1]),u=[(e[0]-s[0])/L1,(e[1]-s[1])/L1],v=[(w[0]-e[0])/L2,(w[1]-e[1])/L2],k=u[0]*v[1]-u[1]*v[0]>0?-1:1,R=Math.min(L1*.5,L2*.5,b*.62),mid=[];
   /* the middle of the arm, bowed a little outwards, with its width at each point */
-  for(let i=0;i<6;i++){const q=i/6,l=(L1-R)*q,h=Math.sin(q*Math.PI)*4*k;mid.push([s[0]+u[0]*l-u[1]*h,s[1]+u[1]*l+u[0]*h,a+(b-a)*q])}
+  for(let i=0;i<6;i++){const q=i/6,l=(L1-R)*q,h=Math.sin(q*Math.PI)*4*k*bow;mid.push([s[0]+u[0]*l-u[1]*h,s[1]+u[1]*l+u[0]*h,a+(b-a)*q])}
   for(let i=0;i<=6;i++){const q=i/6,m=1-q;mid.push([m*m*(e[0]-u[0]*R)+2*m*q*e[0]+q*q*(e[0]+v[0]*R),m*m*(e[1]-u[1]*R)+2*m*q*e[1]+q*q*(e[1]+v[1]*R),b*(1+.05*Math.sin(q*Math.PI))])}
-  for(let i=1;i<=7;i++){const q=i/7,l=R+(L2-R)*q,h=Math.sin(q*Math.PI)*5*k;mid.push([e[0]+v[0]*l-v[1]*h,e[1]+v[1]*l+v[0]*h,b+(c-b)*q*q*(1.6-.6*q)])}
+  for(let i=1;i<=7;i++){const q=i/7,l=R+(L2-R)*q,h=Math.sin(q*Math.PI)*5*k*bow;mid.push([e[0]+v[0]*l-v[1]*h,e[1]+v[1]*l+v[0]*h,b+(c-b)*(bow?q*q*(1.6-.6*q):q)])}
   const side=z=>mid.map(([x,y,h],i)=>{const p=mid[Math.max(0,i-1)],n=mid[Math.min(mid.length-1,i+1)],l=Math.hypot(n[0]-p[0],n[1]-p[1])||1;return[x-(n[1]-p[1])/l*h/2*z,y+(n[0]-p[0])/l*h/2*z,h]}),
     out=side(k),inn=side(-k).filter(([x,y,h])=>mid.every(m=>Math.hypot(m[0]-x,m[1]-y)>=m[2]/2-2.5)),
     cap=[180,150,120].map(d=>{const g=d*Math.PI/180;return[s[0]+u[0]*Math.cos(g)*a*.46-u[1]*k*Math.sin(g)*a/2,s[1]+u[1]*Math.cos(g)*a*.46+u[0]*k*Math.sin(g)*a/2]}),
@@ -172,7 +172,7 @@ const bent=(s,e,w,[a,b,c])=>{const L1=Math.hypot(e[0]-s[0],e[1]-s[1]),L2=Math.hy
   return{fill:thru([...cap,...out,...soft.slice().reverse(),...cap2])+"Z",outer:thru([...cap,...out]),edge:thru(out.slice(1)),inner:thru(soft.slice(Math.min(3,soft.length-3))),
     box:[Math.min(s[0],e[0],w[0])-a/2,Math.min(s[1],e[1],w[1])-a/2,Math.max(s[0],e[0],w[0])+a/2,Math.max(s[1],e[1],w[1])+a/2]}};
 /* a coral sweater sleeve */
-const knit=(s,e,w,t=[80,66,50],k=7)=>{const b=bent(s,e,w,t);return`<path d="${b.fill}" fill="${HOT}"/>`+line(b.outer,k)+line(b.inner,k)};
+const knit=(s,e,w,t=[80,66,50],k=7,bow=1)=>{const b=bent(s,e,w,t,bow);return`<path d="${b.fill}" fill="${HOT}"/>`+line(b.outer,k)+line(b.inner,k)};
 /* a whole arm: the sleeve ends in the hand's cuff, and the hand always lines up with the forearm. h: the hand. z: 1 or -1, which way it faces */
 const reach=(s,e,h,z=1,k=1.15,sleeve=knit,hand=grip,t)=>{const d=Math.hypot(e[0]-h[0],e[1]-h[1]),x=(e[0]-h[0])/d,y=(e[1]-h[1])/d;return[sleeve(s,e,[h[0]+x*70*k,h[1]+y*70*k],t),`<g transform="translate(${f(h[0])} ${f(h[1])}) rotate(${f(Math.atan2(-x,y)*180/Math.PI)}) scale(${k*z} ${k})">${hand}</g>`]};
 const PULL=reach([146,284],[226,424],[242,206]),SHOW=reach([146,284],[256,396],[250,130]),FIX=reach([146,284],[190,446],[241,285]),CALL=reach([146,284],[222,436],[236,226]);
@@ -287,10 +287,10 @@ window.heroDrawing=function(host,label){
     `<g data-near></g>`+at(532,346,.66,head({hair:"waves",mood:"bright"})+collar,0,true)+`<g data-b>${half(1)}</g><g data-f>${half(-1)}</g><g data-far-hand>${grip}</g><g data-near-hand>${grip}</g>`+dot(X,Y,8)+`</svg>`;
   const g=k=>host.querySelector(`[data-${k}]`);let now=0,id=0;
   /* angle: 0 is resting, negative is open, positive is shut */
-  const pose=a=>{now=a;const o=7-a;[["b",1,"near",[592,700],[634,542],-1],["f",-1,"far",[446,596],[480,520],1]].forEach(([k,s,arm,e,sh,side])=>{const r=(TURN+o*s)*Math.PI/180,hx=X+104*Math.cos(r)-24*s*Math.sin(r),hy=Y+104*Math.sin(r)+24*s*Math.cos(r);
+  const pose=a=>{now=a;const o=7-a;[["b",1,"near",[560,700],[628,542],-1],["f",-1,"far",[446,596],[480,520],1]].forEach(([k,s,arm,e,sh,side])=>{const r=(TURN+o*s)*Math.PI/180,hx=X+104*Math.cos(r)-24*s*Math.sin(r),hy=Y+104*Math.sin(r)+24*s*Math.cos(r);
     g(k).setAttribute("transform",`translate(${X} ${Y}) rotate(${(TURN+o*s).toFixed(2)})`);
     /* the hand closes around the handle */
-    [g(arm).innerHTML,g(arm+"-hand").innerHTML]=reach(sh,e,[hx,hy],side,.86,(...p)=>knit(p[0],p[1],p[2],[60,52,40],6))})};
+    [g(arm).innerHTML,g(arm+"-hand").innerHTML]=reach(sh,e,[hx,hy],side,.86,(...p)=>knit(p[0],p[1],p[2],[66,54,40],6,0))})};
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   /* go through [angle, milliseconds] steps */
   const play=steps=>{cancelAnimationFrame(id);let from=now,n=0,t0=null;const go=t=>{t0=t0??t;const[to,ms]=steps[n],k=Math.min(1,(t-t0)/ms);pose(from+(to-from)*ease(k));if(k===1){from=to;t0=null;if(++n>=steps.length)return}id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
