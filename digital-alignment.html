@@ -565,7 +565,7 @@ function App() {
           </div>
           <div className="hero-panel hero-reveal" style={{marginBottom:24,padding: IMAGES.hero ? 0 : mobile ? 12 : 24}}><HeroFigure mobile={mobile} /></div>
           <p style={captionStyle}>Guidance lives in many places. I wanted to know where people start, which source they trust, and what changes when they can just ask.</p>
-          <div style={{...grid(240,mobile?32:40),marginTop:60,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
+          <div style={{...grid(240,mobile?32:40),marginTop:72}}>
             {[["The outcome","3","steps in my plan, starting with ownership. That direction was endorsed."],["The study",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"guidance study across business units and regions"],["The voices","18","people interviewed, most walking me through it live"]].map(([l,n,t])=>(
               <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={labelStyle}>{l}</span><span style={{...statStyle,color:l==="The outcome"?"var(--coral-600)":NAVY}}>{n}</span><p style={{...bodyStyle,font:"var(--text-body-md)",maxWidth:"30ch"}}>{t}</p></div>
             ))}
@@ -632,7 +632,7 @@ function App() {
           </div>
           <FigLabel>Who I spoke with</FigLabel>
           <div style={{...grid(220,24),marginBottom:20}}>
-            {["Digital leads","Support teams","Business units and regions"].map((t,i)=><div key={t} style={{display:"flex",gap:16,alignItems:"baseline",borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><span style={cardTitleStyle}>{t}</span></div>)}
+            {["Digital leads","Support teams","Business units and regions"].map((t,i)=><div key={t} style={{display:"flex",gap:16,alignItems:"baseline"}}><span style={letterStyle}>{"ABC"[i]}</span><span style={cardTitleStyle}>{t}</span></div>)}
           </div>
           <p style={{...cardBodyStyle,marginBottom:60}}>Most create or maintain guidance, so everyday users were a known gap.</p>
           <FigLabel>What I set out to learn</FigLabel>
@@ -642,14 +642,14 @@ function App() {
           <p style={{...cardBodyStyle,marginBottom:60}}>{strong("7 research questions")} in total, boiled down to these 3.</p>
           <FigLabel>From conversations to insights</FigLabel>
           <div style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "32px 20px" : 32,marginBottom:60}}>
-            {[["18","Conversations","with live walkthroughs"],["353","Observations","coded in MAXQDA"],["8","Themes","grouped by what they were about"],["3","Insights","the patterns that held"]].map(([n,l,t],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10,borderTop:`2px solid ${i===3?"var(--coral-600)":NAVY}`,paddingTop:20}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{t}</span></div>)}
+            {[["18","Conversations","with live walkthroughs"],["353","Observations","coded in MAXQDA"],["8","Themes","grouped by what they were about"],["3","Insights","the patterns that held"]].map(([n,l,t],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{t}</span></div>)}
           </div>
           <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
           <p style={{...captionStyle,marginBottom:60}}>Most people’s first move was to ask someone. Not to search. Asking is already the main way people navigate; AI would just make it the default.</p>
           <h3 style={{...h3Style,marginBottom:32}}>353 observations, sorted into 8 themes, from where guidance lives to who decides what’s official.</h3>
           <ThemesFigure mobile={mobile} />
           <p style={{...bodyStyle,margin:"48px 0 40px"}}>The 1 to 5 ratings sharpened it: {strong("ownership was mostly clear, trust was not.")} People knew who made a page, just not whether to believe it over another one.</p>
-          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24}}>
+          <div>
             <span style={{...labelStyle,display:"block",marginBottom:10}}>Limitations</span>
             <p style={{...cardBodyStyle,maxWidth:"76ch"}}>Most of the people I spoke with create or maintain guidance, so everyday users are under-represented. And with 18 interviews, this shows what happens, not how often. Here’s what happened.</p>
           </div>
@@ -716,7 +716,7 @@ function App() {
           <h3 style={{...h3Style,maxWidth:"36ch",marginBottom:32}}>Four ways the hub can treat a topic, depending on who should own the answer.</h3>
           <div style={{...grid(230,32),marginBottom:24}}>
             {[["A","Host","it’s common across the company.","owns the one version."],["B","Summarize","expert detail is needed.","explains; experts own the detail."],["C","Connect","local context changes the answer.","routes to the owner and says who wins."],["D","Identify + graduate","no formal source exists yet.","flags it to become official."]].map(([l,title,when,hub])=>{ const main = l==="C"; return (
-              <div key={l} style={{display:"flex",flexDirection:"column",gap:12,borderTop:`2px solid ${main?"var(--coral-600)":NAVY}`,paddingTop:16}}>
+              <div key={l} style={{display:"flex",flexDirection:"column",gap:12}}>
                 <span style={{display:"flex",justifyContent:"space-between",alignItems:"center",minHeight:28}}><span style={letterStyle}>{l}</span>{main && <span style={labelStyle}>Most cases</span>}</span>
                 <h3 style={{...cardTitleStyle,margin:0,color:main?"var(--text-accent-on-light)":NAVY}}>{title}</h3>
                 <p style={cardBodyStyle}>{strong("When:")} {when}</p>
@@ -744,12 +744,12 @@ function App() {
           </div>
           <FigLabel>Same question, before and after</FigLabel>
           <h3 style={{...h3Style,marginBottom:32}}>“Can I use this software on my project?”</h3>
-          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24,marginBottom:48}}>
+          <div style={{marginBottom:56}}>
             <p style={{...cardTitleStyle,color:"var(--text-accent-on-light)",margin:"0 0 4px"}}>Today</p>
             <p style={{...cardBodyStyle,marginBottom:28}}>Confidence at each of 6 stops: it climbs, then crashes when the answers clash.</p>
             <ConfidenceFigure mobile={mobile} />
           </div>
-          <div style={{borderTop:"1px solid var(--border-divider)",paddingTop:24,marginBottom:80}}>
+          <div style={{marginBottom:80}}>
             <p style={{...cardTitleStyle,margin:"0 0 4px"}}>With clear ownership</p>
             <p style={{...cardBodyStyle,marginBottom:28}}>1 question, 1 owned answer, with AI as the go-between.</p>
             <div style={{maxWidth:760}}><Chat label="If an AI tool were built on owned content" question="Can I use this software on my project?" answer="It’s approved company-wide, but for project work your team’s standard tool takes precedence. Use that one." sourceLabel="Source that wins" source="your team’s standard" owner="named content owner" verdict="✓ For your role" /></div>
@@ -787,7 +787,7 @@ function App() {
           <h3 style={h3Style}>Then: prove it before scaling it</h3>
           <p style={{...bodyStyle,marginBottom:40}}>Before rolling anything out, I recommended testing it with real people.</p>
           <div style={{...grid(260,32),marginBottom:80}}>
-            {[["Before","Watch people do real tasks with things as they are today."],["During","Same tasks, with the changes in place. Did they pick the right source? Know the next step? Need help?"],["After","Compare the two, and let that decide what’s next."]].map(([l,t])=><div key={l} style={{display:"flex",flexDirection:"column",gap:10,borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={labelStyle}>{l}</span><p style={cardBodyStyle}>{t}</p></div>)}
+            {[["Before","Watch people do real tasks with things as they are today."],["During","Same tasks, with the changes in place. Did they pick the right source? Know the next step? Need help?"],["After","Compare the two, and let that decide what’s next."]].map(([l,t])=><div key={l} style={{display:"flex",flexDirection:"column",gap:10}}><span style={labelStyle}>{l}</span><p style={cardBodyStyle}>{t}</p></div>)}
           </div>
           <FigLabel>Looking ahead</FigLabel>
           <h3 style={h3Style}>What AI changes for designers</h3>
@@ -797,7 +797,7 @@ function App() {
           </div>
           <BrowseVsAsk />
           <div style={{...grid(280,32),margin:"48px 0 80px"}}>
-            {[["Design the ownership, not just the interface","An AI is only as right as the content it draws on. Someone has to own each answer before any chat window can be trusted."],["Make the source visible again","Show which source won, who owns it and who it applies to, so people can still check the answer like they would a page."],["Design for context, not one truth","The right answer often depends on team and role. The system has to know when local guidance should beat the company-wide one."]].map(([title,text],i)=><div key={title} style={{display:"flex",flexDirection:"column",gap:10,borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><h3 style={{...cardTitleStyle,margin:0}}>{title}</h3><p style={cardBodyStyle}>{text}</p></div>)}
+            {[["Design the ownership, not just the interface","An AI is only as right as the content it draws on. Someone has to own each answer before any chat window can be trusted."],["Make the source visible again","Show which source won, who owns it and who it applies to, so people can still check the answer like they would a page."],["Design for context, not one truth","The right answer often depends on team and role. The system has to know when local guidance should beat the company-wide one."]].map(([title,text],i)=><div key={title} style={{display:"flex",flexDirection:"column",gap:10}}><span style={letterStyle}>{"ABC"[i]}</span><h3 style={{...cardTitleStyle,margin:0}}>{title}</h3><p style={cardBodyStyle}>{text}</p></div>)}
           </div>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{marginBottom:60,display:"flex",flexDirection:"column",gap:20}}>
