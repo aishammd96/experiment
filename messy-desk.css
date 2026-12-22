@@ -13,7 +13,7 @@
 .desk-tag{text-transform:uppercase;letter-spacing:.06em}
 .desk-flag{background:#fff;border-radius:999px;font-weight:600}
 .desk-note{width:100%;height:100%;box-sizing:border-box;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c,var(--butter-100));font:600 italic var(--cap,20px)/1.12 var(--font-display);clip-path:polygon(0 0,100% 0,100% 82%,84% 100%,0 100%)}
-.desk-red{width:100%;height:100%;box-sizing:border-box;border:3px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:inset 0 -8px 0 rgba(20,30,70,.28),inset 0 6px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 17%;font:800 12px/1.15 Inter,sans-serif;text-transform:uppercase}
+.desk-red{width:100%;height:100%;box-sizing:border-box;border:3px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:inset 0 -8px 0 rgba(20,30,70,.28),inset 0 6px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 13%;font:800 13px/1.12 Inter,sans-serif;text-transform:uppercase}
 .desk-item .desk-ears{position:absolute;left:9%;top:-19%;width:82%;height:auto}
 .desk-label{position:absolute;left:0;top:0;font:700 12px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--butter-100);opacity:0;transition:opacity 400ms;pointer-events:none}
 .desk.tidy .desk-label{opacity:1;transition-delay:500ms}
@@ -22,7 +22,10 @@
 .desk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
 .desk-bar p{margin:0;font:500 15px/1.45 Inter,sans-serif;color:var(--text-body)}
 .desk-heart{position:absolute;left:0;top:0;z-index:49;pointer-events:none;color:var(--coral-500);font-size:24px;line-height:1}
-/* ten seconds of 2004 */
+/* a visit to 2004 */
+.y2k-card{position:fixed;left:50%;top:46%;z-index:65;width:min(480px,calc(100vw - 48px));box-sizing:border-box;padding:24px 22px;transform:translate(-50%,-50%);background:#3b00a0;border:8px ridge #ff8be4;color:#fff;text-align:center;font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive;pointer-events:none;transition:opacity 500ms;animation:y2k-in 420ms cubic-bezier(.2,1.6,.4,1)}
+.y2k-card.off{opacity:0}.y2k-card b{display:block;font-size:18px;color:#fff27a}.y2k-card strong{display:block;margin:8px 0 10px;font-size:clamp(28px,7vw,40px);line-height:1.12;color:#ff8be4;text-shadow:2px 2px 0 #12003a}.y2k-card p{margin:0;font-size:17px;line-height:1.4}
+@keyframes y2k-in{from{transform:translate(-50%,-50%) scale(.6) rotate(-4deg)}}
 .y2k-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:16px;padding:10px 16px;background:#000;color:#0f0;font:700 15px/1.3 "Courier New",monospace;border-top:4px ridge #ff5fd2;overflow:hidden}
 .y2k-bar button{flex:none;min-height:44px;padding:8px 14px;border:4px outset #ddd;border-radius:0!important;background:#c3c3c3;color:#000;font:700 14px/1 Tahoma,Verdana,sans-serif;cursor:pointer}
 .y2k-run{flex:1;min-width:0;overflow:hidden;white-space:nowrap}.y2k-run span{display:inline-block;padding-left:100%;animation:y2k 13s linear -5s infinite}@keyframes y2k{to{transform:translateX(-100%)}}
@@ -31,6 +34,6 @@ body.y2k main,body.y2k main :is(h1,h2,h3,p,span,a){font-family:"Comic Sans MS","
 body.y2k main :is(h1,h2,h3),body.y2k main h1 span{color:#ff8be4!important;letter-spacing:0!important;text-shadow:2px 2px 0 #3b00a0}
 body.y2k main :is(p,.desk-bar p){color:#d8ffd0!important}body.y2k main a:not(.cta-chip){color:#7df9ff!important}
 body.y2k .accent-hl::after{display:none}body.y2k main>div>div>span{color:#fff27a!important}
-body.y2k .desk{border:8px ridge #ff8be4;border-radius:0;box-shadow:none;background:#0a0050 radial-gradient(#fff 1px,transparent 1.6px) 0 0/46px 46px}
+body.y2k .desk{outline:6px ridge #ff8be4;border-radius:0;box-shadow:none;background:#0a0050 radial-gradient(#fff 1px,transparent 1.6px) 0 0/46px 46px}
 .y2k-star{position:fixed;left:0;top:0;z-index:70;pointer-events:none;color:#fff27a;font-size:18px;text-shadow:0 0 6px #ff5fd2}
-@media (prefers-reduced-motion:reduce){.desk,.desk *{transition:none!important}.y2k-run span{animation:none;padding-left:0}}
+@media (prefers-reduced-motion:reduce){.desk,.desk *{transition:none!important}.y2k-run span{animation:none;padding-left:0}.y2k-card{animation:none;transition:none}}

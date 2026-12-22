@@ -19,7 +19,7 @@ const THINGS={
   ora:[196,176,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora","Ora, Aisha’s cat","Ora, project manager"),"Pet Ora the cat"],
   art1:[126,126,photo("desk-art-1","Digital artwork by Aisha Momand")],art2:[126,152,photo("desk-art-2","Digital artwork by Aisha Momand")],art3:[156,122,photo("desk-art-3","Digital artwork by Aisha Momand")],art4:[122,156,photo("desk-art-4","Digital artwork by Aisha Momand")],
   pad:[142,94,ART.pad,"Game controller"],bell:[158,70,ART.bell,"Dumbbell"],mug:[94,91,ART.mug,"Mug of coffee"],book:[114,88,ART.book,"Book"],
-  red:[96,96,`<div class="desk-red">Do not press</div>`,"Do not press"],
+  red:[116,116,`<div class="desk-red">Do not press</div>`,"Do not press. No really, press me"],
 };
 ["Figma","Figma Make","FigJam","Claude Design","Claude Code","Lovable","MAXQDA"].forEach((t,i)=>THINGS["t"+i]=[34+t.length*10.4,36,`<div class="desk-tag">${t}</div>`]);
 [["🇨🇦","Canada"],["🇩🇪","Germany"],["🇩🇰","Denmark"],["🇳🇴","Norway"],["🇪🇸","Spain"],["🇮🇹","Italy"]].forEach(([f,t],i)=>THINGS["f"+i]=[56+t.length*8,36,`<div class="desk-flag"><span aria-hidden="true">${f}</span>${t}</div>`]);
@@ -47,7 +47,7 @@ function plan(){
 }
 function size(){
   W=desk.clientWidth;slim=W<760;const s=slim?.57:Math.min(1,Math.max(.84,W/1115));
-  items.forEach(i=>{const k=/^[tf]\d/.test(i.k)?(slim?.78:.94):s;i.w=i.w0*k;i.h=i.h0*k;i.e.style.width=i.w+"px";i.e.style.height=i.h+"px";i.e.style.setProperty("--cap",(i.k==="hello"?20:17)*s+"px");const g=i.e.querySelector(".desk-tag,.desk-flag,.desk-red");if(g)g.style.fontSize=(i.k==="red"?12*Math.max(s,.8):13*k)+"px"});
+  items.forEach(i=>{const k=/^[tf]\d/.test(i.k)?(slim?.78:.94):i.k==="red"?Math.max(s,.74):s;i.w=i.w0*k;i.h=i.h0*k;i.e.style.width=i.w+"px";i.e.style.height=i.h+"px";i.e.style.setProperty("--cap",(i.k==="hello"?20:17)*s+"px");const g=i.e.querySelector(".desk-tag,.desk-flag,.desk-red");if(g)g.style.fontSize=(i.k==="red"?13.5*k:13*k)+"px"});
   const need=plan();H=tidy?need:slim?Math.max(470,Math.min(580,innerHeight*.66)):Math.max(460,Math.min(600,innerHeight*.68));desk.style.height=H+"px";
   M.Composite.clear(engine.world,false);const wall=(x,y,w,h)=>M.Bodies.rectangle(x,y,w,h,{isStatic:true,friction:.8});
   walls=[wall(W/2,H+100,W+800,200),wall(-100,H/2-900,200,H+2600),wall(W+100,H/2-900,200,H+2600),wall(W/2,-1900,W+800,200)];M.Composite.add(engine.world,walls);
@@ -112,13 +112,21 @@ items.forEach(i=>{const e=i.e;let sx,sy,far;
 });
 btn.addEventListener("click",()=>tidy?mess():order());
 
-/* ten seconds of 2004 */
+/* the red button changes its mind a few times, then settles on being pressed */
+const face=by("red").e.firstElementChild,MIND=["Do not press","No really, press me"];let mind=0;
+const flip=()=>{mind++;face.textContent=MIND[mind%2];if(!calm)face.animate([{transform:"scale(1)"},{transform:"scale(1.14)"},{transform:"scale(1)"}],{duration:360,easing:"ease-out"});if(mind<7)setTimeout(flip,mind%2?3200:2200)};
+if(calm)face.textContent=MIND[1];else setTimeout(flip,5200);
+
+/* a visit to 2004 */
+let card=null,count=0,left=0;
 let bar=null,end=0;
 function y2k(){
-  if(bar)return over();document.body.classList.add("y2k");bar=document.createElement("div");bar.className="y2k-bar";bar.innerHTML='<button type="button">Make it stop</button><div class="y2k-run"><span>~*~ WeLcOmE 2 mY pAgE ~*~ you are visitor no. 2004 ~*~ sign my guestbook ~*~ best viewed in Netscape ~*~ brb homework ~*~</span></div>';document.body.append(bar);bar.querySelector("button").onclick=over;live.textContent="You pressed it. The page looks like 2004 for fifteen seconds.";
-  end=setTimeout(over,15000);addEventListener("pointermove",stars);
+  if(bar)return over();document.body.classList.add("y2k");bar=document.createElement("div");bar.className="y2k-bar";bar.innerHTML=`<button type="button">Back to ${new Date().getFullYear()} <span aria-hidden="true"></span></button><div class="y2k-run"><span>~*~ WeLcOmE 2 mY pAgE ~*~ you are visitor no. 2004 ~*~ sign my guestbook ~*~ best viewed in Netscape ~*~ brb homework ~*~</span></div>`;document.body.append(bar);bar.querySelector("button").onclick=over;live.textContent="You pressed it. Welcome to my website in 2004. The page changes back by itself in twenty seconds.";
+  card=document.createElement("div");card.className="y2k-card";card.setAttribute("aria-hidden","true");card.innerHTML="<b>You pressed it.</b><strong>Welcome to my website in 2004</strong><p>I used to make Piczo pages and Tumblr themes. This is where it all started.</p>";document.body.append(card);
+  left=20;const n=bar.querySelector("button span");n.textContent=`(${left})`;count=setInterval(()=>{n.textContent=`(${--left})`;if(left===14&&card)card.classList.add("off")},1000);
+  end=setTimeout(over,20000);addEventListener("pointermove",stars);
 }
-function over(){clearTimeout(end);document.body.classList.remove("y2k");if(bar){const f=bar.contains(document.activeElement);bar.remove();bar=null;if(f)by("red").e.focus({preventScroll:true})}removeEventListener("pointermove",stars)}
+function over(){clearTimeout(end);clearInterval(count);if(card){card.remove();card=null}document.body.classList.remove("y2k");if(bar){const f=bar.contains(document.activeElement);bar.remove();bar=null;if(f)by("red").e.focus({preventScroll:true})}removeEventListener("pointermove",stars)}
 let ls=0;const stars=v=>{const n=performance.now();if(calm||n-ls<55)return;ls=n;const s=document.createElement("span");s.className="y2k-star";s.textContent="★";document.body.append(s);s.animate([{transform:`translate(${v.clientX}px,${v.clientY}px)`,opacity:1},{transform:`translate(${v.clientX+(Math.random()-.5)*40}px,${v.clientY+60}px) rotate(120deg)`,opacity:0}],{duration:800}).onfinish=()=>s.remove()};
 
 if(calm){desk.classList.add("tidy");btn.style.display="none";hint.textContent="Tap things to see what they do."}
