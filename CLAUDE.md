@@ -17,7 +17,7 @@ This file is the working context for future Claude sessions. Read it before chan
 
 - `index.html` — homepage and selected work
 - `kindex.html` — Kindex case study
-- `digital-alignment.html` — Digital Alignment case study, built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/digital-alignment-cover-2.webp`.
+- `digital-alignment.html` — Digital Alignment case study, built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/digital-alignment-cover-4.webp`, made from the page’s lead drawing: remake it when that drawing changes.
 - `about.html` — about Aisha and Ora
 - `resume.html` — resume
 - `contact.html` — contact form that emails Aisha
@@ -51,6 +51,10 @@ Visual direction:
 - Avoid decorative blobs. Gradients should be restrained and structural rather than floating decoration.
 - Keep the custom cursor working on every page.
 - The global navy footer contains the contact form (except on `contact.html`), LinkedIn, the copyright line, and the dry-humour signoff.
+
+## Ora the cat
+
+`ora.js` draws Ora in code and runs on every page. On `index.html` and `about.html` she follows the cursor along the bottom of the screen (taps and scrolling on a phone) and hops onto the nearest button marked `data-ora-seat` when things go quiet. On the other pages (`data-stay` on the script tag) she only sits on the bottom button, or on the footer’s edge if there is none. Keep about 100px clear above a seat so she covers no words. She can be petted or sent away for the visit, and with reduced motion she only sits.
 
 ## Contact page
 

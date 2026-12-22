@@ -27,7 +27,7 @@ const T=["t0","t1","t2","t3","t4","t5","t6"],F=["f0","f1","f2","f3","f4","f5"],A
 /* tidy layout: rows of [label, things, share of the width] */
 const WIDE=[[["Me",["me","hello"],.19],["My tools",T,.18],["Made for fun",A,.31],["Off the clock",O,.32]],[["Places I’ve been",F,1]]],SLIM=[[["Me",["me","hello"],.46],["My tools",T,.54]],[["Made for fun",A,1]],[["Off the clock",O,1]],[["Places I’ve been",F,1]]];
 
-host.innerHTML='<div class="desk"></div><div class="desk-bar"><button type="button" class="cta-chip" style="cursor:pointer;border-radius:999px!important">Make it make sense</button><p>Drag it. Throw it. Tap things to see what they do.</p></div><div role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>';
+host.innerHTML='<div class="desk"></div><div class="desk-bar"><button type="button" data-ora-seat class="cta-chip" style="cursor:pointer;border-radius:999px!important">Make it make sense</button><p>Drag it. Throw it. Tap things to see what they do.</p></div><div role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>';
 const desk=host.children[0],btn=host.querySelector("button"),hint=host.querySelector("p"),live=host.children[2],say=document.createElement("div");say.className="desk-say";say.setAttribute("aria-hidden","true");desk.append(say);
 let W=0,H=0,slim=false,tidy=calm,items=[],walls=[],engine,seen=calm,visible=false,raf=0,last=0,acc=0,held=null,jitter=0,cap=38,labels=[];
 engine=M.Engine.create({enableSleeping:true,positionIterations:8});

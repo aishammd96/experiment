@@ -19,7 +19,8 @@
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
 <script src="da-drawings.js?v=13"></script>
 <script src="matter.min.js"></script>
-<script src="messy-desk.js?v=3"></script>
+<script src="messy-desk.js?v=4"></script>
+<script defer src="ora.js?v=1"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}
 .hw-draw{display:block;width:100%;max-width:440px;height:auto;margin:0 0 20px;border-bottom:3px solid var(--navy-900)}
@@ -259,9 +260,9 @@ function App() {
             </div>
           </div>
           {hr}
-          <h2 style={{...h2Style,marginBottom:28}}>Got something overwhelming? <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Good.</span> That's my favourite kind.</h2>
+          <h2 style={{...h2Style,marginBottom: mobile ? 84 : 100}}>Got something overwhelming? <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Good.</span> That's my favourite kind.</h2>
           <div style={{display:"flex",gap:20,justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap"}}>
-            <a href="index.html#work" className="cta-chip">
+            <a href="index.html#work" data-ora-seat className="cta-chip">
               <span className="arrow-back">&larr;</span>See my work
             </a>
             <a href="resume.html" className="cta-chip">
