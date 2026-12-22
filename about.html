@@ -17,10 +17,23 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script src="da-drawings.js?v=2"></script>
 <script src="matter.min.js"></script>
 <script src="messy-desk.js?v=2"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}
+.hw-draw{display:block;width:100%;max-width:440px;height:auto;margin:0 0 20px;border-bottom:3px solid var(--navy-900)}
+.hw-draw g[class]{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.hw-draw .hw-pop{opacity:0}.hw-draw.in .hw-pop{animation:hw-pop 520ms calc(300ms + var(--i)*170ms) cubic-bezier(.2,1.5,.4,1) both}
+.hw-draw.in .hw-wobble{animation:hw-wobble 900ms 2 ease-in-out}.hw-draw.in .hw-blink{animation:hw-blink 500ms 200ms 4 ease-in-out}
+.hw-draw.in .hw-lift{animation:hw-lift 800ms 900ms cubic-bezier(.2,1.5,.4,1) both}
+.hw-draw .hw-turn{transform-origin:20% 90%!important}.hw-draw.in .hw-turn{animation:hw-turn 800ms 300ms 3 ease-in-out}
+.hw-draw.in .hw-drip{animation:hw-drip 900ms calc(var(--i)*260ms) 3 ease-in}}
+@keyframes hw-pop{from{opacity:0;transform:translateY(16px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes hw-wobble{25%{transform:rotate(-7deg) scale(1.03)}75%{transform:rotate(7deg) scale(.98)}}
+@keyframes hw-blink{50%{opacity:.25}}@keyframes hw-lift{from{transform:translateY(46px)}to{transform:none}}
+@keyframes hw-turn{50%{transform:rotate(-14deg)}}@keyframes hw-drip{from{opacity:0;transform:translateY(-6px)}30%{opacity:1}to{opacity:0;transform:translateY(16px)}}
 .scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}
 a:hover .scroll-cue-text{color:var(--text-accent-on-light)}
 .scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}
@@ -136,6 +149,19 @@ function ArtworkCarousel({ mobile }) {
   );
 }
 
+/* A drawing from da-drawings.js. It moves once when it scrolls into view, and again on hover or tap. */
+function Drawing({ name, label }) {
+  const ref = React.useRef(null);
+  const [viewBox, drawing] = window.DA_DRAWINGS[name];
+  const play = () => { const e = ref.current; e.classList.remove("in"); void e.getBoundingClientRect(); e.classList.add("in"); };
+  React.useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); seen.disconnect(); } }, { threshold: 0.4 });
+    seen.observe(ref.current);
+    return () => seen.disconnect();
+  }, []);
+  return <svg ref={ref} className="hw-draw" viewBox={viewBox} role="img" aria-label={label} onPointerEnter={play} dangerouslySetInnerHTML={{__html: drawing}} />;
+}
+
 /* Built by messy-desk.js. React only gives it a place to live. */
 function MessyDesk() {
   const ref = React.useRef(null);
@@ -195,15 +221,18 @@ function App() {
           <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>How I Work</span></h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:40,marginBottom:40}}>
             <div>
+              <Drawing name="structure" label="Aisha pulls a thread out of a tangle and connects it to three neat boxes" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Structure First</h3>
               <p style={{...cardBodyStyle,maxWidth:"none"}}>I start with structure, not screens. Before I design anything, I want to understand where people actually get stuck, through research, interviews, and watching how they really move through a system. Confusion is usually just a sign I haven't found the structure yet.</p>
-              <p style={{...cardBodyStyle,maxWidth:"none",marginTop:16}}>In practice, that means using a method from human-computer interaction (HCI): I break a system down into the real tasks people are trying to get done, not the screens or features already on a roadmap, and map what information each task needs and where it tends to break down. That keeps the design honest to how the work actually happens, so what I build fits people's jobs instead of forcing them to adapt to it.</p>
+              <p style={{...cardBodyStyle,maxWidth:"none",marginTop:16}}>In practice, I use a method from human-computer interaction (HCI): I break a system down into the real tasks people are trying to get done, then map what each one needs and where it tends to break down.</p>
             </div>
             <div>
+              <Drawing name="drafts" label="A robot hands over a stack of drafts while Aisha holds up the chosen one" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>AI as Acceleration</h3>
               <p style={{...cardBodyStyle,maxWidth:"none"}}>I use AI to move faster, not to think for me. It helps me get through synthesis and iteration more quickly, but I still make the calls, the same way I'd push a design through a few rough drafts before landing on the right one.</p>
             </div>
             <div>
+              <Drawing name="process" label="Aisha tightens the pipes underneath a finished-looking screen" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>The Process Matters Too</h3>
               <p style={{...cardBodyStyle,maxWidth:"none"}}>A great-looking screen inside a broken process doesn't actually fix anything. So I try to fix both: the process behind the scenes and what people actually see. That way it holds up once it's out in the real world, not just in a design file.</p>
             </div>
