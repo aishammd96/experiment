@@ -1,0 +1,106 @@
+/* Digital Alignment drawings, made only of code. Navy ink on paper: tapered lines, speckled clothes, small doodles,
+   and one coral accent. Each drawing is [viewBox, svg markup]; the page reads them from window.DA_DRAWINGS. */
+(function(){
+const INK="var(--navy-900)",PAPER="var(--surface-page)",HOT="var(--coral-500)",BUTTER="var(--butter-100)";
+let seed=11,uid=0;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,f=n=>+n.toFixed(1);
+/* a smooth curve through points */
+const curve=(p,close)=>{const g=i=>close?p[(i+p.length)%p.length]:p[Math.max(0,Math.min(p.length-1,i))];let d=`M${f(p[0][0])} ${f(p[0][1])}`;
+  for(let i=0;i<p.length-(close?0:1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${f(b[0]+(c[0]-a[0])/6)} ${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)} ${f(c[1]-(e[1]-b[1])/6)} ${f(c[0])} ${f(c[1])}`}return d+(close?"Z":"")};
+/* a pen stroke that swells in the middle and thins at both ends */
+const pen=(p,w=6,c=INK,lo=.25)=>{const s=[],n=9;for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],q=p[i+1],e=p[Math.min(p.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,h=j=>.5*(2*b[j]+(q[j]-a[j])*t+(2*a[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-a[j]-3*q[j]+e[j])*t*t*t);s.push([h(0),h(1)])}}s.push(p[p.length-1]);
+  const L=[],R=[];s.forEach((q,i)=>{const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,r=w/2*(lo+(1-lo)*Math.pow(Math.sin(Math.PI*i/(s.length-1)),.6));L.push([q[0]-(b[1]-a[1])/l*r,q[1]+(b[0]-a[0])/l*r]);R.unshift([q[0]+(b[1]-a[1])/l*r,q[1]-(b[0]-a[0])/l*r])});
+  return `<path fill="${c}" d="M${L.concat(R).map(q=>f(q[0])+" "+f(q[1])).join("L")}Z"/>`};
+const pens=(list,w,c,lo)=>list.map(p=>pen(p,w,c,lo)).join("");
+const shape=(d,fill=PAPER,w=6,c=INK)=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const line=(d,w=6,c=INK)=>shape(d,"none",w,c);
+const dot=(x,y,r,c=INK)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const at=(x,y,s,m,r=0,flip)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${flip?-s:s} ${s})">${m}</g>`;
+/* dark cloth with paper speckles */
+const cloth=(d,[x0,y0,x1,y1],n=170)=>{const id="da-c"+(++uid),k=["","",""];for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0),q=rnd();k[q<.55?0:q<.88?1:2]+=`M${f(x)} ${f(y)}l${f(rnd()*3)} ${f(rnd()*4)}`}
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath>${shape(d,INK,5)}<g clip-path="url(#${id})" fill="none" stroke="${PAPER}" stroke-linecap="round"><path stroke-width="2.4" d="${k[0]}"/><path stroke-width="4" d="${k[1]}"/><path stroke-width="6.5" d="${k[2]}"/></g>`};
+
+/* ── a head, three-quarter view, facing right. Chin near 0,155 ── */
+const FACE="M-104 -40C-106 10 -104 60 -92 90C-66 122 -22 150 20 156C72 152 112 112 124 62C127 30 126 0 122 -46L60 -110L-60 -110Z";
+const MOODS={
+  think:{brow:[[[-72,-18],[-40,-29],[-2,-25]],[[50,-33],[82,-42],[116,-39]]],lid:1,look:7,up:-7,mouth:[[20,100],[40,92],[60,94]]},
+  worry:{brow:[[[-70,-14],[-38,-28],[-6,-40]],[[58,-46],[84,-38],[114,-24]]],lid:0,look:0,up:-2,mouth:[[14,98],[26,92],[38,99],[50,92],[62,97]]},
+  smile:{brow:[[[-70,-24],[-38,-36],[-4,-30]],[[52,-36],[82,-44],[114,-36]]],lid:0,look:2,up:0,mouth:[[12,88],[32,101],[58,91]]},
+  sure:{brow:[[[-72,-22],[-38,-28],[-4,-20]],[[52,-26],[82,-38],[114,-34]]],lid:1,look:4,up:0,mouth:[[16,96],[36,99],[62,88]]},
+};
+const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>pen([[x-28,y+3],[x-6,y-11],[x+28,y-5]],7,INK,.3)+`<ellipse cx="${x+m.look}" cy="${y+8+m.up*.5}" rx="11.5" ry="${m.lid?15:17}" fill="${INK}"/>`+(m.lid?`<path d="M${x-26} ${y-1}Q${x} ${y-16} ${x+28} ${y-6}V${y-26}H${x-26}Z" fill="${PAPER}"/>`+pen([[x-28,y+3],[x-6,y-10],[x+28,y-5]],7,INK,.3):"")+pen([[x-8,y+30],[x+4,y+32],[x+14,y+30]],2.6);
+  return eye(-34,4)+eye(84,-6)+pens(m.brow,7,INK,.3)+pen([[40,6],[48,28],[60,46],[56,56],[46,60]],6,INK,.3)+pen(m.mouth,5.5,INK,.35)};
+const ear=shape("M-98 14C-122 -8 -156 6 -154 42C-152 76 -118 96 -92 86",PAPER,6)+pen([[-110,34],[-126,28],[-137,44],[-126,56],[-122,70]],5);
+const jaw=pen([[-93,88],[-66,118],[-22,145],[20,155],[70,142],[108,102],[124,60],[124,10],[122,-44]],9,INK,.35);
+const locks=(l,w=4)=>pens(l,w,INK,.05);
+const curls=(c,r)=>c.map(([x,y,k=1])=>dot(x,y,f(r*k))).join("")+c.map(([x,y,k=1],i)=>{const a=(i*2.1)%6.28,q=r*k*.52,g=t=>[x+q*Math.cos(a+t),y+q*Math.sin(a+t)];return pen([g(0),g(.9),g(1.8),g(2.7)],r*.24,PAPER,.05)}).join("");
+const HAIR={
+  bun:{back:shape("M-96 -196C-122 -262 -52 -300 -6 -276C44 -262 46 -196 4 -180Z")+locks([[[-84,-202],[-78,-250],[-32,-270]],[[-60,-196],[-54,-238],[-12,-256]],[[-28,-192],[-18,-228],[18,-238]],[[-100,-226],[-70,-272],[-30,-282]]])+shape("M-92 -196C-60 -212 -30 -210 2 -188L-2 -172C-30 -190 -60 -190 -86 -178Z",INK,4),
+    front:shape("M-104 32C-146 -30 -140 -120 -82 -164C-30 -200 56 -196 98 -150C132 -112 134 -70 123 -34C112 -62 96 -80 70 -94C20 -90 -30 -104 -58 -132C-54 -80 -70 -30 -92 -4C-94 10 -98 22 -104 32Z")+locks([[[-122,-10],[-126,-70],[-92,-130]],[[-108,-8],[-108,-64],[-76,-124]],[[-94,-14],[-88,-60],[-68,-104]],[[-52,-138],[-4,-112],[62,-102]],[[-40,-156],[14,-130],[82,-104]],[[-26,-170],[36,-152],[100,-104]],[[-70,-150],[-60,-164],[-44,-172]],[[10,-178],[62,-162],[104,-118]]])+pens([[[-96,20],[-104,60],[-96,104],[-102,128]],[[124,-40],[134,-8],[130,28]]],5)},
+  bob:{back:shape("M-60 -170C-150 -150 -160 -40 -172 40C-180 90 -214 120 -214 150C-196 176 -170 172 -164 164C-150 184 -120 182 -112 172C-96 186 -70 180 -56 160L104 150C120 160 140 158 150 146C172 150 196 134 200 108C196 70 168 30 156 -30C150 -110 120 -170 40 -186Z")+locks([[[-160,30],[-176,90],[-194,144]],[[-146,60],[-160,110],[-160,160]],[[-128,86],[-136,130],[-116,170]],[[-104,106],[-104,140],[-80,170]],[[150,10],[172,70],[170,126]],[[140,50],[158,96],[148,138]]]),
+    front:shape("M-104 36C-150 0 -156 -100 -92 -152C-40 -196 50 -196 98 -152C134 -116 138 -70 128 -30C80 -40 -10 -84 -52 -140C-60 -90 -80 -40 -98 -8C-98 10 -100 24 -104 36Z")+locks([[[-116,-6],[-118,-70],[-84,-128]],[[-134,-30],[-126,-100],[-76,-154]],[[-40,-132],[20,-84],[96,-48]],[[-20,-150],[44,-108],[112,-56]],[[10,-168],[76,-130],[120,-70]],[[-60,-156],[-40,-172],[-10,-178]]])},
+  curly:{back:curls([[-126,-20],[-140,-66],[-124,-112],[-92,-150],[-46,-176],[4,-186],[54,-178],[98,-150],[126,-108],[134,-62],[122,-26,.6],[-118,18,.7]],38),
+    front:curls([[-104,-66],[-84,-108],[-46,-132],[-2,-140],[44,-134],[84,-112],[108,-78,.9],[-108,-22,.8],[-64,-84,.7],[-20,-104,.8],[26,-104,.8],[68,-86,.7]],33)},
+  crop:{back:"",front:shape("M-106 30C-118 0 -134 -60 -118 -108C-98 -168 -30 -196 34 -188C92 -190 140 -150 134 -92C132 -70 128 -50 122 -34C118 -56 110 -72 92 -86C60 -78 20 -84 -14 -100C-40 -88 -66 -84 -80 -68C-84 -36 -92 0 -106 30Z",INK,5)+pens([[[-96,-40],[-92,-90],[-56,-134]],[[-70,-96],[-34,-134],[24,-154]],[[-28,-118],[24,-138],[84,-132]],[[30,-104],[74,-112],[108,-96]],[[-108,-84],[-88,-134],[-40,-166]],[[40,-172],[86,-162],[112,-132]]],5,PAPER,.05)},
+  long:{back:shape("M-60 -170C-160 -150 -176 -40 -172 50C-168 120 -196 180 -206 250C-150 268 -96 262 -60 240L70 240C120 258 168 248 186 226C168 170 150 110 146 40C152 -60 130 -160 40 -186Z",INK,5)+pens([[[-150,40],[-150,130],[-176,226]],[[-128,90],[-126,170],[-146,244]],[[-106,120],[-100,180],[-112,248]],[[136,90],[140,150],[160,216]],[[118,120],[120,170],[134,228]]],5,PAPER,.05),
+    front:shape("M-106 40C-150 0 -156 -100 -92 -152C-40 -196 50 -196 98 -152C134 -116 138 -60 126 -14C116 -58 84 -98 18 -148C0 -96 -50 -50 -88 -30C-96 -4 -98 20 -106 40Z",INK,5)+pens([[[-116,-8],[-116,-74],[-66,-130]],[[-94,-46],[-56,-84],[-10,-142]],[[-128,-40],[-112,-110],[-50,-160]],[[32,-150],[84,-116],[116,-62]],[[30,-172],[90,-138],[122,-84]]],5,PAPER,.05)},
+};
+const glasses=line("M-68 12C-70 -14 -4 -20 2 6C6 40 -58 46 -68 12ZM54 0C58 -24 112 -26 114 -4C116 32 62 38 54 0ZM2 2Q28 -10 54 -2M-68 6L-104 12",5.5);
+const beard=shape("M-96 74C-84 116 -30 162 22 164C78 160 116 116 126 58C112 70 92 78 76 80C56 68 24 68 6 82C-24 92 -62 92 -96 74Z",INK,4)+`<path d="M14 96Q40 110 64 94Q42 86 14 96Z" fill="${PAPER}"/>`+pens([[[-60,104],[-36,126],[-10,140]],[[-20,112],[4,130],[30,138]],[[60,130],[84,112],[102,90]]],4,PAPER,.05);
+const head=({hair,mood,specs,bearded})=>HAIR[hair].back+shape("M-58 100C-54 150 -58 190 -74 220L66 224C52 200 48 176 50 140Z",PAPER,6)+`<path d="M-52 112C-20 146 10 160 50 150V178C10 178 -30 158 -54 132Z" fill="${INK}"/>`+`<path d="${FACE}" fill="${PAPER}"/>`+ear+jaw+face(mood)+(bearded?beard:"")+(specs?glasses:"")+HAIR[hair].front;
+
+/* ── clothes ── */
+const TORSO="M-78 206C-120 226 -178 232 -208 262C-244 300 -250 400 -258 560H250C244 400 240 300 206 262C178 234 112 226 70 208C40 250 -40 250 -78 206Z",BOX=[-260,200,255,560];
+const sleeve=(c)=>pens([[[-168,344],[-160,430],[-170,560]],[[164,344],[158,430],[166,560]]],6,c,.05);
+const BODY={
+  jacket:()=>shape("M-80 200L-6 420L72 204Z",PAPER,5)+pen([[-52,262],[-6,276],[46,262]],5)+cloth("M-80 200C-120 222 -178 230 -208 262C-244 300 -250 400 -258 560H250C244 400 240 300 206 262C178 234 112 226 70 204C60 280 34 350 0 430C-34 350 -66 280 -80 200Z",BOX,230)+sleeve(PAPER)+pens([[[-96,232],[-112,300],[-78,304],[-20,410]],[[86,232],[102,298],[70,304],[24,404]]],5,PAPER,.1),
+  sweater:()=>cloth(TORSO,BOX,230)+sleeve(PAPER)+pen([[-92,220],[-46,264],[0,274],[44,264],[84,222]],5,PAPER,.3),
+  shirt:()=>shape(TORSO)+sleeve(INK)+shape("M-78 200L-14 262L-62 310L-108 224Z")+shape("M70 204L-14 262L36 312L96 226Z")+line("M-14 264V560",4)+dot(0,340,5)+dot(0,420,5)+dot(0,500,5)+line("M84 350H148V404L116 420L84 404Z",4),
+};
+const badge=line("M-64 236C-50 320 -30 360 -8 392M58 238C46 320 20 362 -8 392",7,PAPER)+shape("M-50 392H34V500H-50Z",PAPER,5)+shape("M-22 380H6V398H-22Z",HOT,4)+dot(-8,430,15)+`<path d="M-32 470C-28 446 12 446 16 470Z" fill="${INK}"/>`+line("M-34 484H18",4);
+const person=o=>BODY[o.wear]()+(o.badge?badge:"")+head(o);
+
+/* a hand holding an edge: thumb side toward the viewer */
+const grip=shape("M-34 60C-44 24 -40 -8 -20 -26C-4 -40 22 -36 34 -20C46 -6 44 14 34 26C36 44 30 62 22 74Z",PAPER,6)+pens([[[-14,-14],[6,-12],[30,-8]],[[-14,6],[8,8],[34,10]],[[-10,26],[8,28],[30,28]]],4.5);
+/* ── objects ── */
+const sheet=(w,h,n,{fill=PAPER,hot=true}={})=>{let s=shape(`M${-w/2} ${-h/2+2}L${w/2-22} ${-h/2}L${w/2} ${-h/2+22}L${w/2-1} ${h/2}L${-w/2+1} ${h/2-1}Z`,fill,5)+line(`M${w/2-22} ${-h/2}L${w/2-21} ${-h/2+23}L${w/2} ${-h/2+22}`,4);
+  for(let i=0;i<n;i++){const y=-h/2+26+i*((h-44)/Math.max(1,n-1)),e=[.36,.3,.38,.1,.34,.24][i%6]*w;s+=i||!hot?pen([[-w*.36,y],[-w*.05,y+1.5],[e,y-.5]],4.5,INK,.4):pen([[-w*.36,y],[-w*.1,y+1],[w*.14,y]],9,HOT,.5)}return s};
+const bubble=(w,h,m,fill=PAPER,tail=-1)=>shape(`M${-w/2+16} ${-h/2}C${-w/6} ${-h/2-4} ${w/6} ${-h/2-3} ${w/2-16} ${-h/2}Q${w/2+2} ${-h/2} ${w/2} ${-h/2+18}V${h/2-18}Q${w/2} ${h/2} ${w/2-16} ${h/2}H${tail<0?-w/2+40:w/2-18}L${tail<0?-w/2+15:w/2-15} ${h/2+25}L${tail<0?-w/2+18:w/2-40} ${h/2}H${-w/2+16}Q${-w/2-1} ${h/2} ${-w/2} ${h/2-18}V${-h/2+18}Q${-w/2} ${-h/2} ${-w/2+16} ${-h/2}Z`,fill,5)+m;
+const ask=(c=HOT)=>pen([[-15,-16],[-10,-31],[6,-35],[18,-24],[12,-8],[0,2],[-1,16]],8.5,c,.6)+dot(-1,30,5.4,c);
+const talk=(w)=>pens([[[-w/2,-9],[0,-11],[w/2,-9]],[[-w/2,9],[-w/8,8],[w/5,9]]],5.5,INK,.4);
+/* ── doodles ── */
+const plus=pens([[[-13,1],[0,-1],[13,0]],[[1,-14],[-1,0],[0,14]]],4.5),loop=pen([[-30,8],[-14,14],[2,6],[4,-10],[-8,-12],[-10,2],[6,12],[28,0]],4),wave=pen([[-24,2],[-12,-5],[0,3],[12,-4],[24,2]],4),spark=`<path fill="${INK}" d="M0 -16C2 -5 5 -2 16 0C5 2 2 5 0 16C-2 5 -5 2 -16 0C-5 -2 -2 -5 0 -16Z"/>`;
+const rays=(r,n,a0=0,a1=6.28,w=4,c=INK)=>Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/(a1-a0>6?n:n-1),k=[Math.cos(a),Math.sin(a)];return pen([[k[0]*r,k[1]*r],[k[0]*(r+11),k[1]*(r+11)],[k[0]*(r+22),k[1]*(r+22)]],w,c)}).join("");
+
+const NEW={hair:"bun",wear:"sweater",badge:true},MATE={hair:"curly",wear:"shirt",specs:true},STEW={hair:"long",wear:"jacket"},LEAD={hair:"crop",wear:"jacket",bearded:true};
+const laptop=shape("M-150 0L-132 -176Q-130 -190 -116 -190H116Q130 -190 132 -176L150 0Z",PAPER,6)+line("M-112 -172H112",3)+pen([[0,-112],[14,-124],[26,-106],[4,-84],[-22,-104],[-12,-122],[0,-112]],7,HOT,.6)+shape("M-190 0H190L176 20H-176Z",PAPER,6);
+
+const words=(x,y,rows,anchor="start")=>`<text font-family="var(--font-body)" font-size="26" fill="${INK}" text-anchor="${anchor}">${rows.map(([b,n],i)=>`<tspan x="${x}" y="${y+i*36}"><tspan font-weight="700">${b}</tspan>${n}</tspan>`).join("")}</text>`;
+
+window.DA_DRAWINGS={
+  newHire:["0 0 600 560",at(290,226,.74,person({...NEW,badge:false,mood:"think"}))+at(290,520,.94,laptop)+line("M30 541C200 536 400 545 580 540",6)+pens([[[80,552],[130,550],[180,553]],[[400,551],[450,553],[520,550]]],3)+at(476,86,1.45,bubble(74,66,at(0,2,.72,ask())))+at(84,110,1.1,plus)+at(100,214,1,loop)+at(490,232,1,plus)+at(462,318,1,wave)+at(76,322,1,wave)],
+  stepOne:["0 0 640 400",at(176,196,.6,person({...NEW,mood:"worry"}))+at(470,196,.6,person({...MATE,mood:"smile"}),0,true)+at(300,64,1.15,bubble(74,66,at(0,2,.72,ask())))+at(42,120,1,plus)+at(604,90,1,spark)+at(600,226,.9,wave)+at(330,190,.9,loop)],
+  stepTwo:["0 0 640 400",at(318,212,.58,person({...NEW,mood:"think"}))+at(104,164,1,sheet(140,184,6),-7)+at(536,164,1,sheet(140,184,6,{fill:BUTTER}),7)+at(104,304,1.3,pen([[-14,0],[-4,11],[18,-14]],8,INK,.5))+at(536,304,1.3,pen([[-14,0],[-4,11],[18,-14]],8,INK,.5))+at(410,60,1.15,ask())+at(222,50,1,plus)],
+  stepThree:["0 0 640 400",(()=>{const d="M34 30C80 26 130 32 176 28C182 130 172 250 178 338C180 372 140 382 124 360C116 348 128 336 138 344M34 30C40 140 30 240 36 340C38 366 60 374 124 373";return line(d,5)+pen([[56,62],[80,64],[112,61]],10,HOT,.5)+Array.from({length:11},(_,i)=>pen([[56,88+i*23],[90,90+i*23],[[156,140,150,118][i%4],88+i*23]],4.5,INK,.4)).join("")})()+at(310,214,.52,person({...NEW,mood:"sure"}))+at(518,214,.52,person({...MATE,mood:"smile"}),0,true)+at(410,56,1.05,bubble(110,62,talk(66)))+at(212,60,1,plus)+at(600,70,.9,spark)],
+  hubSteward:["0 0 640 400",shape("M262 40L604 36L608 300L258 304Z",PAPER,7)+line("M276 54L590 50L594 286L272 290Z",3)+at(420,160,.92,sheet(110,150,5),-4)+at(534,176,.92,sheet(110,150,5,{fill:BUTTER}),5)+dot(418,84,8,HOT)+dot(540,102,8,HOT)+line("M300 304L286 400M572 302L586 400",7)+at(186,196,.6,person({...STEW,mood:"smile"}))+shape("M228 408C238 350 284 300 330 262L366 292C334 330 314 366 308 408Z",INK,5)+pens([[[252,396],[268,352],[300,314]],[[322,276],[338,286],[352,300]]],3.4,PAPER,.1)+at(362,262,.74,grip,40)+at(40,110,1,spark)+at(66,64,.7,spark)],
+  provenPathOwner:["0 0 640 400",at(236,196,.6,person({...LEAD,mood:"sure"}))+shape("M352 410V372C404 392 440 376 452 348L486 366C482 392 472 404 462 410Z",INK,5)+at(378,316,.95,shape("M-76 -88L62 -94L72 84L-66 92Z",BUTTER,6)+line("M-48 -89L-38 90",5)+pens([[[-22,-56],[10,-59],[42,-58]],[[-20,-36],[0,-38],[22,-37]]],6,INK,.5)+dot(14,20,27,HOT)+pen([[1,20],[11,31],[29,6]],8,PAPER,.6)+at(-70,44,.72,grip,-4)+at(80,30,.72,grip,4,true))+dot(470,104,9)+pens([[[476,104],[512,90],[526,116],[502,140],[514,172],[552,176]]],5)+at(572,176,.9,spark)+at(74,90,1,plus)+at(60,210,.9,loop)+at(560,270,.9,plus)],
+  familiarSourceSeeker:["0 0 640 400",at(172,204,.58,person({hair:"bob",wear:"jacket",mood:"worry"}))+at(474,204,.58,person({...LEAD,wear:"shirt",mood:"smile"}),0,true)+at(262,54,1.05,bubble(74,66,at(0,2,.72,ask())))+at(398,58,1.05,bubble(104,62,talk(62),PAPER,1))+at(40,90,1,plus)+at(606,110,1,spark)+at(322,214,.9,wave)],
+  results:["0 0 600 600",at(300,300,.72,person({...NEW,mood:"smile"}))+pens([[[176,92],[290,54],[404,86]],[[500,190],[540,270],[528,360]],[[100,190],[60,270],[70,360]]],5)+
+    at(112,120,1,dot(0,0,50)+line("M0 -28L24 -19V0C24 16 12 25 0 30C-12 25 -24 16 -24 0V-19Z",5,PAPER)+pen([[-11,0],[-3,9],[13,-10]],6.5,HOT,.6))+
+    at(488,120,1,shape("M-46 -16C-30 -44 6 -40 12 -14C16 6 0 20 -20 20C-44 20 -54 0 -46 -16Z",PAPER,7)+shape("M-8 -8C8 -34 46 -28 50 0C52 22 34 34 16 32C-8 30 -18 10 -8 -8Z","none",7)+rays(58,5,-2.6,-.6))+
+    at(82,436,1,shape("M-34 -8A32 32 0 1 1 30 -8A32 32 0 1 1 -34 -8Z",PAPER,7)+pen([[-18,-14],[-10,-26],[4,-28]],5)+pen([[20,18],[34,32],[48,48]],13,HOT,.7))+
+    at(520,432,1.05,bubble(96,72,`<path fill="${HOT}" transform="scale(1.3)" d="M0 -16C2 -5 5 -2 16 0C5 2 2 5 0 16C-2 5 -5 2 -16 0C-5 -2 -2 -5 0 -16Z"/>`))+at(206,40,.9,spark)+at(556,40,.8,plus)+at(36,40,.8,plus)],
+  fixLabel:["0 0 640 300",at(320,150,1,shape("M-190 -124L158 -128L188 -98L186 122L-188 126Z",PAPER,6)+line("M158 -128L159 -97L188 -98",5)+shape("M-160 -98C-60 -102 60 -101 146 -98V-12C40 -9 -80 -8 -160 -11Z",BUTTER,5)+pens([[[-158,24],[-20,27],[150,23]],[[-158,56],[-40,54],[92,57]],[[-158,88],[-10,91],[126,87]]],6,INK,.4)+words(-142,-64,[["For: ","project teams"],["Next: ","request access"]]))+at(70,80,1,spark)+at(574,220,1,plus)+at(566,70,.9,loop)],
+  fixWins:["0 0 640 300",at(216,170,1,sheet(170,200,6,{hot:false}),-8)+at(356,146,1,shape("M-150 -112L122 -116L150 -88L147 104L-148 108Z",PAPER,7)+line("M122 -116L123 -87L150 -88",5)+words(-124,-62,[["Takes precedence",""]])+pens([[[-124,-26],[-10,-23],[108,-27]],[[-124,8],[-30,6],[70,9]],[[-124,42],[-40,44],[36,41]]],6,INK,.4))+at(476,226,1,shape("M-18 20L-34 66L-10 56L2 72L10 24Z",HOT,5)+shape("M14 22L38 62L14 58L0 70L-6 24Z",HOT,5)+shape(curve(Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,q=i%2?32:41;return[q*Math.cos(a),q*Math.sin(a)]}),true),HOT,5)+pen([[-14,1],[-3,13],[18,-13]],9,PAPER,.6))+at(560,70,1,spark)+at(64,64,1,plus)],
+  fixLink:["0 0 640 300",[[132,"Team site"],[508,"Central hub"]].map(([x,w],i)=>at(x,150,1,shape("M-106 -84C-40 -88 50 -87 104 -84L106 82C40 86 -50 85 -104 82Z",i?BUTTER:PAPER,6)+line("M-104 -52H105",5)+dot(-86,-68,5,HOT)+dot(-68,-68,5)+dot(-50,-68,5)+words(0,2,[[w,""]],"middle")+pens([[[-56,34],[0,36],[56,33]]],6,INK,.4))).join("")+pen([[258,122],[300,96],[348,98],[380,122]],8,HOT,.5)+pen([[356,120],[382,124],[384,98]],8,HOT,.5)+pen([[382,178],[340,204],[292,202],[260,178]],8,HOT,.5)+pen([[284,180],[258,176],[256,202]],8,HOT,.5)+at(320,150,.9,spark)+at(320,40,.9,plus)],
+};
+
+/* The lead picture: the new hire in the middle of four piles of guidance and a hub, on the navy panel */
+window.DA_HERO=big=>{const s=big?1.12:.95,z=big?30:18,C="var(--cream-50)",text=(x,y,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--font-body)" font-size="${z}" font-weight="700" letter-spacing="1.5" fill="#fff">${w}</text>`;
+  const strand=(p,c,w)=>pen(p,w,c,.5),pile=(x,y,w)=>at(x-38,y+6,s,sheet(62,82,5),-10)+at(x+38,y+8,s,sheet(62,82,5),10)+at(x,y-6,s,sheet(62,82,5,{fill:BUTTER}),2)+text(x,y+(big?90:78),w);
+  const side=(m,c)=>strand([[300,176],[350,214],[404,196],[398,160],[366,170],[384,222],[450,262],[492,282]].map(([x,y])=>[m(x),y]),c,4)+strand([[300,504],[352,470],[398,494],[380,526],[354,500],[396,446],[450,408],[494,386]].map(([x,y])=>[m(x),y]),c===HOT?C:HOT,4);
+  return side(x=>x,C)+side(x=>1200-x,HOT)+strand([[600,big?200:184],[592,200],[606,212],[600,224]],C,4)+
+    pile(230,150,"ENTERPRISE")+pile(970,150,"BUSINESS UNITS")+pile(230,520,"REGIONAL")+pile(970,520,"TECHNICAL")+at(600,100,s,sheet(62,82,5),-2)+text(600,big?190:172,"CENTRAL HUB")+
+    `<clipPath id="da-disc"><circle cx="600" cy="340" r="112"/></clipPath><circle cx="600" cy="340" r="124" fill="${HOT}"/><circle cx="600" cy="340" r="114" fill="${PAPER}"/><g clip-path="url(#da-disc)">${at(592,362,.41,person({...NEW,mood:"think"}))}</g>`+
+    at(706,262,big?1.15:1,bubble(66,60,at(0,1,.66,ask())))+
+    `<text x="600" y="${big?518:506}" text-anchor="middle" font-family="var(--font-display)" font-size="${big?50:34}" font-style="italic" font-weight="600" fill="${BUTTER}">Which one wins?</text>`};
+})();

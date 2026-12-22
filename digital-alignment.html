@@ -16,6 +16,7 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script src="da-drawings.js?v=1"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:8px !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}button{border-radius:10px !important}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 .toc-index-link{position:relative}
@@ -229,7 +230,7 @@ const IMAGES = {
   results: "",
 };
 const IMAGE_ALT = {
-  hero: "Four clusters of guidance pages and a central hub, all connected to one question: which one wins?",
+  hero: "The new hire, surrounded by four piles of guidance pages and a central hub. All of them tangle back to one question: which one wins?",
   newHire: "The new hire, with a question",
   stepOne: "The new hire turning to a teammate",
   stepTwo: "Two pages giving different answers",
@@ -272,7 +273,7 @@ function LetterList({ items }) {
   });
 }
 
-/* ── Drawing kit: every stand-in drawing is made from these few pieces ── */
+/* ── Drawing kit: the small diagrams are made from these few pieces. The drawings of people are in da-drawings.js ── */
 const Doc = ({ x=0, y=0, r=0, s=1, mark=CORAL, fill="#fff" }) => (
   <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}>
     <rect x="-26" y="-34" width="52" height="68" rx="3" fill={fill} stroke={NAVY} strokeWidth="1.8" />
@@ -299,57 +300,17 @@ const Question = ({ size=28, fill="#fff", y }) => <text y={y ?? size*0.34} textA
 const Lines = ({ w=28 }) => <path d={`M${-w/2} -5H${w/2}M${-w/2} 5H${w/4}`} stroke={NAVY} strokeWidth="2.2" strokeLinecap="round" />;
 const Spark = ({ x=0, y=0, s=1, fill="#fff" }) => <path transform={`translate(${x},${y}) scale(${s})`} d="M0 -9C1 -3 3 -1 9 0C3 1 1 3 0 9C-1 3 -3 1 -9 0C-3 -1 -1 -3 0 -9Z" fill={fill} />;
 
-const DRAWINGS = {
-  newHire: ["0 0 260 240", <React.Fragment><Person x={118} y={150} s={1.9} /><path d="M66 214H172L180 228H58Z" fill="#fff" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" /><path d="M78 214V172H160V214" fill="#fff" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" /><circle cx="119" cy="193" r="4" fill={CORAL} /><Bubble x={196} y={62} w={58} fill={CORAL}><Question /></Bubble></React.Fragment>],
-  stepOne: ["0 0 320 180", <React.Fragment><g opacity=".4"><Doc x={272} y={50} r={6} s={.8} /></g><Person x={100} y={128} s={1.25} /><Person x={206} y={128} s={1.25} fill={CORAL} /><Bubble x={118} y={38} w={50}><Question size={26} fill="var(--coral-700)" /></Bubble></React.Fragment>],
-  stepTwo: ["0 0 320 180", <React.Fragment><path d="M160 40V166" stroke={NAVY} strokeWidth="4" strokeLinecap="round" /><path d="M160 52H84L70 68L84 84H160Z" fill={BUTTER} stroke={NAVY} strokeWidth="1.8" strokeLinejoin="round" /><path d="M160 94H236L250 110L236 126H160Z" fill={CORAL} stroke={NAVY} strokeWidth="1.8" strokeLinejoin="round" /><Doc x={42} y={68} r={-6} s={.85} /><Doc x={280} y={110} r={6} s={.85} /></React.Fragment>],
-  stepThree: ["0 0 320 180", <React.Fragment><rect x="38" y="18" width="70" height="146" rx="4" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><path d="M50 36H86" stroke={CORAL} strokeWidth="3" /><path d="M50 52H96M50 64H90M50 76H96M50 88H80M50 100H96M50 112H88M50 124H96M50 136H76" stroke={NAVY} strokeOpacity=".4" strokeWidth="2" /><Person x={166} y={128} s={1.2} /><Bubble x={234} y={44} w={92}><Lines w={56} /></Bubble><Person x={256} y={128} s={1.2} fill={CORAL} /></React.Fragment>],
-  hubSteward: ["0 0 320 180", <React.Fragment><rect x="138" y="24" width="144" height="108" rx="6" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><Doc x={178} y={80} r={-4} s={.9} /><Doc x={240} y={76} r={4} s={.9} /><circle cx="178" cy="46" r="5" fill={CORAL} /><circle cx="240" cy="42" r="5" fill={CORAL} /><Person x={82} y={128} s={1.25} /></React.Fragment>],
-  provenPathOwner: ["0 0 320 180", <React.Fragment><Person x={116} y={128} s={1.25} /><g transform="translate(222,108)"><rect x="-40" y="-52" width="80" height="112" rx="5" fill={BUTTER} stroke={NAVY} strokeWidth="1.8" /><path d="M-26 -52V60" stroke={NAVY} strokeWidth="1.8" /><path d="M-10 -28H26M-10 -16H16" stroke={NAVY} strokeWidth="2.4" /><circle cx="8" cy="22" r="14" fill={CORAL} /><path d="M2 22L7 27L15 17" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g></React.Fragment>],
-  familiarSourceSeeker: ["0 0 320 180", <React.Fragment><Person x={104} y={128} s={1.25} /><Person x={218} y={128} s={1.25} fill={CORAL} /><Bubble x={98} y={38} w={50}><Question size={26} fill="var(--coral-700)" /></Bubble><Bubble x={222} y={38} w={72} flip><Lines w={40} /></Bubble></React.Fragment>],
-  results: ["0 0 280 280", <React.Fragment>
-    <path d="M140 140L56 56M140 140L224 56M140 140L56 224M140 140L224 224" stroke={NAVY} strokeOpacity=".35" strokeWidth="1.8" strokeDasharray="5 6" />
-    <circle cx="140" cy="140" r="56" fill={BUTTER} stroke={NAVY} strokeWidth="2" /><Person x={140} y={142} s={.95} />
-    {[[56,56],[224,56],[56,224],[224,224]].map(([x,y])=><circle key={x+"-"+y} cx={x} cy={y} r="32" fill="#fff" stroke={NAVY} strokeWidth="2" />)}
-    <g fill="none" stroke={NAVY} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M56 40L70 46V58C70 66 63 71 56 74C49 71 42 66 42 58V46Z" /><path d="M50 57L55 62L63 52" stroke={CORAL} />
-      <path d="M221 48H216A8 8 0 0 0 216 64H221M227 48H232A8 8 0 0 1 232 64H227" />
-      <path d="M218 56H230" stroke={CORAL} />
-      <circle cx="53" cy="221" r="10" /><path d="M61 229L69 237" stroke={CORAL} />
-      <path d="M210 212H238V232H224L216 240V232H210Z" />
-    </g>
-    <Spark x={224} y={222} s={.8} fill={CORAL} />
-  </React.Fragment>],
-};
-
 /* decorative: the text beside the drawing already says it */
 function Art({ name, style }) {
   if (IMAGES[name]) return <img src={IMAGES[name]} alt={IMAGE_ALT[name]} loading="lazy" style={{width:"100%",height:"100%",objectFit:"contain",display:"block",...style}} />;
-  const [viewBox, drawing] = DRAWINGS[name];
-  return <svg viewBox={viewBox} aria-hidden="true" style={{width:"100%",height:"100%",display:"block",...style}}>{drawing}</svg>;
+  const [viewBox, drawing] = window.DA_DRAWINGS[name];
+  return <svg viewBox={viewBox} aria-hidden="true" style={{width:"100%",height:"100%",display:"block",...style}} dangerouslySetInnerHTML={{__html:drawing}} />;
 }
-const CardArt = ({ name }) => <div style={{height:190,marginBottom:8}}><Art name={name} /></div>;
+const CardArt = ({ name }) => <div style={{height:210,marginBottom:8}}><Art name={name} /></div>;
 
 function HeroFigure({ mobile }) {
   if (IMAGES.hero) return <img src={IMAGES.hero} alt={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",borderRadius:"var(--radius-card)"}} />;
-  const size = mobile ? 30 : 18;
-  const label = (x,y,t) => <text x={x} y={y} textAnchor="middle" fontFamily={BODY} fontSize={size} fontWeight="700" letterSpacing="1.5" fill="#fff">{t}</text>;
-  const below = mobile ? 88 : 76;
-  return (
-    <svg viewBox={mobile ? "70 30 1060 620" : "0 36 1200 600"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",position:"relative",zIndex:1}}>
-      <g fill="none" stroke={BUTTER} strokeOpacity=".75" strokeWidth={mobile?2.6:1.6} strokeDasharray="5 6">
-        <path d={`M600 340Q415 205 230 150M600 340Q785 205 970 150M600 340Q415 390 230 520M600 340Q785 390 970 520M600 340V${mobile?206:182}`} />
-      </g>
-      {[[230,150,"ENTERPRISE"],[970,150,"BUSINESS UNITS"],[230,520,"REGIONAL"],[970,520,"TECHNICAL"]].map(([x,y,t])=>(
-        <g key={t}><Doc x={x-34} y={y+6} r={-8} s={mobile?1.3:1.1} /><Doc x={x} y={y-4} r={3} fill={BUTTER} s={mobile?1.3:1.1} /><Doc x={x+34} y={y+8} r={9} s={mobile?1.3:1.1} />{label(x,y+below,t)}</g>
-      ))}
-      <Doc x={600} y={105} s={mobile?1.3:1.1} /><circle cx={mobile?634:628} cy={mobile?62:70} r="10" fill={BUTTER} stroke={NAVY} strokeWidth="1.6" />
-      {label(600,mobile?190:172,"CENTRAL HUB")}
-      <g transform="translate(600,350)"><circle r="92" fill={CORAL} fillOpacity=".35" /><circle r="66" fill={CORAL} stroke="#fff" strokeWidth="4" />
-        <Question size={82} fill="#fff" y={26} />
-        <text y={mobile?150:128} textAnchor="middle" fontFamily={DISPLAY} fontSize={mobile?50:32} fontStyle="italic" fontWeight="600" fill={BUTTER}>Which one wins?</text></g>
-    </svg>
-  );
+  return <svg viewBox={mobile ? "70 30 1060 620" : "0 36 1200 600"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",position:"relative",zIndex:1}} dangerouslySetInnerHTML={{__html:window.DA_HERO(mobile)}} />;
 }
 
 /* n filled dots out of 18 */
@@ -466,11 +427,7 @@ function Blueprint({ mobile }) {
   );
 }
 
-const FIX_ART = [
-  <g><rect x="76" y="20" width="168" height="112" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><rect x="88" y="32" width="144" height="42" rx="5" fill={BUTTER} /><text fontFamily={BODY} fontSize="12" fill={NAVY}><tspan x="98" y="49"><tspan fontWeight="700">For:</tspan> project teams</tspan><tspan x="98" y="66"><tspan fontWeight="700">Next:</tspan> request access</tspan></text><path d="M91 90H224M91 103H190M91 116H208" stroke={RULE} strokeWidth="6" strokeLinecap="round" /></g>,
-  <g><rect x="70" y="42" width="96" height="88" rx="8" fill="#fff" stroke="var(--gray-300)" strokeWidth="1.8" /><path d="M84 66H138M84 82H122" stroke={RULE} strokeWidth="6" strokeLinecap="round" /><rect x="132" y="24" width="136" height="98" rx="8" fill={CORAL} /><rect x="126" y="18" width="136" height="98" rx="8" fill="#fff" stroke={NAVY} strokeWidth="2.2" /><text x="138" y="42" fontFamily={BODY} fontSize="12" fontWeight="700" fill={NAVY}>Takes precedence</text><path d="M140 62H232M140 78H206M140 94H220" stroke={RULE} strokeWidth="6" strokeLinecap="round" /></g>,
-  <g><rect x="36" y="52" width="96" height="46" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><rect x="188" y="52" width="96" height="46" rx="8" fill="#fff" stroke={NAVY} strokeWidth="1.8" /><text fontFamily={BODY} fontSize="13" fontWeight="700" fill={NAVY} textAnchor="middle"><tspan x="84" y="80">Team site</tspan><tspan x="236" y="80">Central hub</tspan></text><path d="M142 68H176M169 61L177 68L169 75M178 84H144M151 77L143 84L151 91" fill="none" stroke="var(--coral-700)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></g>,
-];
+const FIX_ART = ["fixLabel","fixWins","fixLink"];
 
 function Chat({ label, question, answer, source, sourceLabel="Source", owner, verdict }) {
   return (
@@ -706,7 +663,7 @@ function App() {
           <div style={{...grid(280,32),marginBottom:"var(--space-block)"}}>
             {[["Label every page","Say who the page is for and what to do next, right at the top."],["Show which source wins","When guidance overlaps, point to the source that takes precedence."],["Link both ways","Link team sites and the hub both ways, so either door gets you there."]].map(([title,text],i)=>(
               <div key={title} style={cardStyle}>
-                <svg viewBox="0 0 320 150" aria-hidden="true" style={{width:"100%",height:170,display:"block"}}>{FIX_ART[i]}</svg>
+                <div style={{height:170}}><Art name={FIX_ART[i]} /></div>
                 <span style={labelStyle}>Requirement {i+1}</span>
                 <h3 style={{...cardTitleStyle,margin:0}}>{title}</h3>
                 <p style={cardBodyStyle}>{text}</p>
