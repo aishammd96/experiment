@@ -5,12 +5,14 @@
 <meta name="description" content="I design order in places most people find overwhelming. How I work across enterprise systems, data platforms and design systems.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Aisha Momand</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=contact-5">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=1">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=2">
 <link rel="stylesheet" href="messy-desk.css?v=3">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
@@ -72,7 +74,7 @@ const { Link, Tag, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
 function SiteLogo({ size = 40 }) {
   return (
     <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
-      <img src="assets/logo-mark.svg" alt="" style={{ height: size, width: "auto", flexShrink: 0, display: "block" }} />
+      <span className="logo-mark" style={{ height: size }}><span className="logo-ears"></span><img src="assets/logo-mark.svg" alt="" /></span>
       <span style={{ font: "var(--text-name)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
     </div>
   );

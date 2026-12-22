@@ -52,6 +52,10 @@ Visual direction:
 - Keep the custom cursor working on every page.
 - The global navy footer contains the contact form (except on `contact.html`), LinkedIn, the copyright line, and the dry-humour signoff.
 
+## Logo
+
+`assets/logo-mark.svg` is one curl that is also a lowercase “a”. It sits next to the name in every header and on the resume, always in navy, always without a face. On hover, press or keyboard focus Ora’s ears (`assets/logo-ears.svg`, same units as the mark) pop up behind it; the rules are in `effects.css` under “Logo”. The resume document and print keep it plain. The browser tab icon (`assets/favicon.svg`, `assets/icon-180.png`) is the version with ears. The older line-art marks (`logo-mark.png`, `logo-mark-resume.png`) are kept but unused.
+
 ## Ora the cat
 
 `ora.js` draws Ora in code and runs on every page. On `index.html` and `about.html` she follows the cursor along the bottom of the screen (taps and scrolling on a phone) and hops onto the nearest button marked `data-ora-seat` when things go quiet. On the other pages (`data-stay` on the script tag) she only sits on the bottom button, or on the footer’s edge if there is none. Keep about 100px clear above a seat so she covers no words. She can be petted (a “Pet me” tag shows on hover; what she says clears after two seconds) or sent away for the visit, and then she walks to the “Call Ora back” button on the footer’s edge and ducks behind it until she is called. While the 2004 bar is up she stands on top of it. With reduced motion she only sits.
