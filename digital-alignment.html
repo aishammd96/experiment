@@ -551,11 +551,11 @@ function App() {
             {["case study","Product Strategy","Service Design","UX Research","AI Readiness","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
           </div>
           <h1 className="hero-reveal" style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>Digital Alignment</span></h1>
-          <p className="hero-reveal" style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,color:"var(--slate-500)",margin:"0 0 60px"}}>How 18 conversations got Stantec to sort out who owns its guidance, before anyone builds AI.</p>
+          <p className="hero-reveal" style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,color:"var(--slate-500)",margin:"0 0 60px"}}>How 18 conversations got a global firm to sort out who owns its guidance, before anyone builds AI.</p>
           <div className="hero-reveal" style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
-            <p style={{flex:"1 1 300px",...bodyStyle,maxWidth:"none"}}>People are moving from browsing for answers to asking for them. I led the research that showed what Stantec has to fix first: who owns the answer.</p>
+            <p style={{flex:"1 1 300px",...bodyStyle,maxWidth:"none"}}>People are moving from browsing for answers to asking for them. I led the research that showed what the company has to fix first: who owns the answer.</p>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
-              {[["role","UX Researcher, research lead"],["constraints","Confidential tools, so no UI to show"],["focus","Product strategy, service design, research, AI readiness"],["team","Enterprise digital team"],["timeline","2026"]].map(([l,v])=>(
+              {[["role","UX Researcher, research lead"],["constraints","Confidential tools, so no UI to show"],["focus","Product strategy, service design, research, AI readiness"],["team","Digital team"],["timeline","2026"]].map(([l,v])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
                   <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
                   <span style={{margin:0,font:"400 clamp(16px,1.25vw,18px)/1.6 Inter,sans-serif",color:"var(--text-body)"}}>{v}</span>
@@ -566,14 +566,14 @@ function App() {
           <div className="hero-panel hero-reveal" style={{marginBottom:24,padding: IMAGES.hero ? 0 : mobile ? 12 : 24}}><HeroFigure mobile={mobile} /></div>
           <p style={captionStyle}>Guidance lives in many places. I wanted to know where people start, which source they trust, and what changes when they can just ask.</p>
           <div style={{...grid(240,mobile?32:40),marginTop:60,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
-            {[["The outcome",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"org-wide content ownership model, endorsed by leadership"],["The study",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"guidance study across business units and regions"],["The voices","18","people interviewed, most walking me through it live"]].map(([l,n,t])=>(
+            {[["The outcome","3","steps in my plan, starting with ownership. That direction was endorsed."],["The study",<React.Fragment>1<sup style={{fontSize:"0.4em",fontStyle:"italic"}}>st</sup></React.Fragment>,"guidance study across business units and regions"],["The voices","18","people interviewed, most walking me through it live"]].map(([l,n,t])=>(
               <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={labelStyle}>{l}</span><span style={{...statStyle,color:l==="The outcome"?"var(--coral-600)":NAVY}}>{n}</span><p style={{...bodyStyle,font:"var(--text-body-md)",maxWidth:"30ch"}}>{t}</p></div>
             ))}
           </div>
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(240,mobile?28:40)}>
-              {[["A","The problem","Guidance lived in four kinds of sites, and none said which one wins."],["B","What I did","18 interviews, a map of where it breaks, and a plan: ownership first, AI later."],["C","The outcome","Leadership endorsed Stantec’s first org-wide content ownership model."]].map(([n,l,t])=>(
+              {[["A","The problem","Guidance lived in four kinds of sites, and none said which one wins."],["B","What I did","18 interviews, a map of where it breaks, and a plan: ownership first, AI later."],["C","The outcome","The recommendation to settle ownership first was endorsed as the next step."]].map(([n,l,t])=>(
                 <div key={n} style={{display:"flex",gap:16,alignItems:"flex-start"}}><span style={letterStyle}>{n}</span><div style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{t}</p></div></div>
               ))}
             </div>
@@ -593,13 +593,13 @@ function App() {
 
           <SectionHeading n="01" id="sec-01">The Ask vs. the Real Problem</SectionHeading>
           <div style={{display:"flex",flexWrap:"wrap",gap:"16px 40px",alignItems:"baseline",marginBottom:48}}>
-            <span style={labelStyle}>About Stantec</span>
-            {[["1954","founded"],["30,000+","people"],["450+","locations"],["130+","acquisitions"]].map(([n,l])=><span key={l} style={{display:"inline-flex",alignItems:"baseline",gap:8,font:"400 15px/1.4 Inter,sans-serif",color:MUTED}}><span style={{...statStyle,fontSize:"clamp(28px,2.8vw,40px)"}}>{n}</span>{l}</span>)}
+            <span style={labelStyle}>About the company</span>
+            {[["Global","engineering and design firm"],["Decades","of guidance"],["Many","acquisitions"]].map(([n,l])=><span key={l} style={{display:"inline-flex",alignItems:"baseline",gap:8,font:"400 15px/1.4 Inter,sans-serif",color:MUTED}}><span style={{...statStyle,fontSize:"clamp(28px,2.8vw,40px)"}}>{n}</span>{l}</span>)}
           </div>
-          <h3 style={h3Style}>Now picture seventy years of guidance.</h3>
+          <h3 style={h3Style}>Now picture decades of guidance.</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:60}}>
-            <p style={bodyStyle}>{strong("30,000 people. 130+ acquisitions.")} Every team, and every firm that joined, brought its own way of writing things down.</p>
-            <p style={bodyStyle}>Teams still run their own SharePoint sites and standards. Then a central hub began pulling enterprise guidance into one place. Helpful, but it could also {strong("duplicate or contradict")} what teams already owned.</p>
+            <p style={bodyStyle}>{strong("A global workforce. Many acquisitions.")} Every team, and every firm that joined, brought its own way of writing things down.</p>
+            <p style={bodyStyle}>Teams still run their own sites and standards. Then a central hub began pulling enterprise guidance into one place. Helpful, but it could also {strong("duplicate or contradict")} what teams already owned.</p>
             <p style={{...leadStyle,fontStyle:"italic",color:"var(--text-accent-on-light)"}}>So which one should people trust?</p>
             <p style={bodyStyle}>Now imagine you’re new, with one simple question. {strong("That new hire is who this story follows.")}</p>
           </div>
@@ -624,15 +624,15 @@ function App() {
           {hr}
 
           <SectionHeading n="02" id="sec-02">How I Found Out</SectionHeading>
-          <h3 style={h3Style}>A first for Stantec.</h3>
+          <h3 style={h3Style}>A first for the company.</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:60}}>
             <p style={bodyStyle}>Nobody had ever looked at how people find guidance {strong("across every business unit and region at once.")} Each team only knew its own corner.</p>
-            <p style={bodyStyle}>That matters at this scale. You can’t decide who owns an answer until you can see everywhere it lives. This study gave leadership {strong("the first company-wide picture")} to make that call.</p>
+            <p style={bodyStyle}>That matters at this scale. You can’t decide who owns an answer until you can see everywhere it lives. This study gave decision-makers {strong("the first company-wide picture")} to make that call.</p>
             <p style={{...bodyStyle,font:"var(--text-body-md)",color:MUTED}}>How: people showed me, live, how they find guidance, then rated it on a 1 to 5 scale.</p>
           </div>
           <FigLabel>Who I spoke with</FigLabel>
           <div style={{...grid(220,24),marginBottom:20}}>
-            {["Digital practice leads","IT and Functional Services","Business units and regions"].map((t,i)=><div key={t} style={{display:"flex",gap:16,alignItems:"baseline",borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><span style={cardTitleStyle}>{t}</span></div>)}
+            {["Digital leads","Support teams","Business units and regions"].map((t,i)=><div key={t} style={{display:"flex",gap:16,alignItems:"baseline",borderTop:"2px solid var(--navy-900)",paddingTop:16}}><span style={letterStyle}>{"ABC"[i]}</span><span style={cardTitleStyle}>{t}</span></div>)}
           </div>
           <p style={{...cardBodyStyle,marginBottom:60}}>Most create or maintain guidance, so everyday users were a known gap.</p>
           <FigLabel>What I set out to learn</FigLabel>
@@ -662,16 +662,16 @@ function App() {
           </div>
           <div style={{...grid(280,32),marginBottom:60}}>
             {[
-              ["stepOne","Step 1 · Where do I go?","Start Close to Work","Most people ask a teammate or check their own team’s site first. Not out of laziness. Local guidance just fits their work better.","What is relevant to people is always going to be the thing that is closest to them."],
-              ["stepTwo","Step 2 · Which source wins?","It Depends on the Question","The hub says a tool is approved. The team site says use something else. Both can be right. Nobody can say which wins without knowing the context.","We prioritize the local standard over the whole-of-company one."],
-              ["stepThree","Step 3 · Does this apply to me?","Ask Instead of Digging","Even on the right page, it’s not clear who it’s for. So people wish they could just ask, which is exactly why they wanted an AI tool.","It would be far easier if I could just specifically ask the question that I’m looking for."],
+              ["stepOne","Step 1 · Where do I go?","Start Close to Work","Most people ask a teammate or check their own team’s site first. Not out of laziness. Local guidance just fits their work better.","What I heard: the closest source feels like the most relevant one."],
+              ["stepTwo","Step 2 · Which source wins?","It Depends on the Question","The hub says a tool is approved. The team site says use something else. Both can be right. Nobody can say which wins without knowing the context.","What I heard: when the two differ, the local standard often comes first."],
+              ["stepThree","Step 3 · Does this apply to me?","Ask Instead of Digging","Even on the right page, it’s not clear who it’s for. So people wish they could just ask, which is exactly why they wanted an AI tool.","What I heard: asking one specific question would beat digging through pages."],
             ].map(([art,stage,title,text,quote])=>(
               <div key={art} style={cardStyle}>
                 <CardArt name={art} />
                 <span style={labelStyle}>{stage}</span>
                 <h3 style={{...cardTitleStyle,margin:0}}>{title}</h3>
                 <p style={{...cardBodyStyle,flex:1}}>{text}</p>
-                <p style={{...cardBodyStyle,fontStyle:"italic",borderTop:"1px solid var(--border-divider)",paddingTop:16}}>“{quote}”</p>
+                <p style={{...cardBodyStyle,fontStyle:"italic",borderTop:"1px solid var(--border-divider)",paddingTop:16}}>{quote}</p>
               </div>
             ))}
           </div>
@@ -685,14 +685,14 @@ function App() {
           <h3 style={{...h3Style,marginBottom:32}}>Three kinds of people kept showing up.</h3>
           <div style={grid(280,32)}>
             {[
-              ["hubSteward","Hub Steward","Publishing the guidance is only half the job. I need teams to actually adopt it.","Clearer ownership and less duplicate content."],
-              ["provenPathOwner","Proven-Path Owner","Show me why this is relevant before asking me to replace what already works.","Clarity on which source takes precedence."],
-              ["familiarSourceSeeker","Familiar-Source Seeker","I just need the right answer. I’ll start with the place or person I already know.","A fast, obvious path to it."],
+              ["hubSteward","Hub Steward","Sees publishing as half the job. The other half is getting teams to use it.","Clearer ownership and less duplicate content."],
+              ["provenPathOwner","Proven-Path Owner","Has a way that works, and wants a good reason before changing it.","Clarity on which source takes precedence."],
+              ["familiarSourceSeeker","Familiar-Source Seeker","Wants the right answer fast, and starts with a place or person they know.","A fast, obvious path to it."],
             ].map(([art,name,quote,need])=>(
               <div key={art} style={cardStyle}>
                 <CardArt name={art} />
                 <h3 style={{...cardTitleStyle,margin:0}}>{name}</h3>
-                <p style={{...cardBodyStyle,fontStyle:"italic",flex:1}}>“{quote}”</p>
+                <p style={{...cardBodyStyle,flex:1}}>{quote}</p>
                 <span style={labelStyle}>What they need</span>
                 <p style={cardBodyStyle}>{need}</p>
               </div>
@@ -774,14 +774,14 @@ function App() {
               </li>
             ))}
           </ol>
-          <p style={{...bodyStyle,marginTop:40}}>I sized each step Small, Medium or Larger, so leadership could pick where to start.</p>
+          <p style={{...bodyStyle,marginTop:40}}>I sized each step Small, Medium or Larger, so the team could pick where to start.</p>
           {hr}
 
           <SectionHeading n="07" id="sec-07">What Happened Next</SectionHeading>
           <div style={{display:"flex",gap:56,alignItems:"center",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:80}}>
             <div style={{flex:"0 0 auto",width:"min(280px,60vw)",aspectRatio:"1"}}><Art name="results" /></div>
             <div style={{display:"flex",flexDirection:"column",gap:32,flex:"1 1 300px",minWidth:0}}>
-              <LetterList items={[["A","Leadership Endorsed the Next Phase","Leadership backed validating the source-of-truth matrix as the next step."],["B","First Org-Wide Content Ownership","It’s the first time Stantec will set ownership for content across the whole organization."],["C","Groundwork for What Comes Next","The matrix feeds straight into cross-linking. (Its own case study, coming soon.)"]]} />
+              <LetterList items={[["A","The Direction Was Endorsed","Checking the source-of-truth matrix with content owners came next."],["B","Ownership Comes First","The plan settles who owns each answer before anyone builds an AI tool."],["C","Groundwork for What Comes Next","The matrix lays the base for linking sources together."]]} />
             </div>
           </div>
           <h3 style={h3Style}>Then: prove it before scaling it</h3>
@@ -805,7 +805,7 @@ function App() {
             <p style={bodyStyle}>I went in looking at a findability problem. It turned out to be an ownership problem, and one that gets bigger, not smaller, as people move from browsing to asking.</p>
           </div>
           <p style={{margin:"0 0 40px",font:"italic 600 var(--size-h2)/1.2 var(--font-display)",color:NAVY,maxWidth:"24em",textWrap:"balance"}}>People wanted an AI tool. I said: <span style={{color:"var(--coral-600)"}}>first, decide who owns each answer.</span> Then the AI can be trusted.</p>
-          <p style={{...cardBodyStyle,fontSize:"var(--size-body-lg)",lineHeight:1.7,maxWidth:"70ch"}}>{strong("Next chapter:")} We turned the matrix into surveys, tailored one for each group, and analyzed the answers in MAXQDA. Case study coming soon.</p>
+          <p style={{...cardBodyStyle,fontSize:"var(--size-body-lg)",lineHeight:1.7,maxWidth:"70ch"}}>{strong("Next chapter:")} I’m building on this with more research. Case study coming soon.</p>
           {hr}
           <div style={{display:"flex",justifyContent: mobile ? "center" : "flex-start"}}>
             <a href="index.html#work" className="cta-chip">
