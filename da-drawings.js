@@ -95,16 +95,23 @@ window.DA_DRAWINGS={
 };
 
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
-/* one ringlet: overlapping ink discs along a path, each with a paper crescent, swinging from side to side */
-const ringlet=(path,r,first=1)=>{const s=[];for(let i=0;i<path.length-1;i++){const a=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,h=j=>.5*(2*b[j]+(q[j]-a[j])*t+(2*a[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-a[j]-3*q[j]+e[j])*t*t*t);s.push([h(0),h(1)])}}
-  let d="",c="",run=0,side=first,n=0;for(let i=1;i<s.length;i++){const dx=s[i][0]-s[i-1][0],dy=s[i][1]-s[i-1][1],l=Math.hypot(dx,dy)||1;run+=l;if(i>1&&run<r*1.02)continue;run=0;const u=dx/l,v=dy/l,R=r*[1,.9,1.06][n++%3],x=s[i][0]-v*side*r*.34,y=s[i][1]+u*side*r*.34,p=(a,b)=>f(x+u*a*R-v*b*R*side)+" "+f(y+v*a*R+u*b*R*side);
-    d+=`M${f(x-R)} ${f(y)}a${f(R)} ${f(R)} 0 1 0 ${f(2*R)} 0a${f(R)} ${f(R)} 0 1 0 ${f(-2*R)} 0Z`;c+=`M${p(-.66,-.2)}Q${p(-.1,1.05)} ${p(.7,.05)}Q${p(-.05,.42)} ${p(-.66,-.2)}Z`;side=-side}
-  return `<path d="${d}" fill="${INK}"/><path d="${c}" fill="${PAPER}"/>`};
-const both=(list,r)=>list.map((p,i)=>ringlet(p,r,i%2?1:-1)+ringlet(p.map(([x,y])=>[24-x,y+4]),r,i%2?-1:1)).join("");
-HAIR.waves={back:shape("M12 -236C-120 -240 -200 -150 -206 -20C-214 90 -210 170 -176 226L-60 222L-40 160H60L84 222L200 226C234 170 238 90 230 -20C224 -150 144 -240 12 -236Z",INK,4)+
-    both([[[-20,-232],[-112,-222],[-186,-160],[-226,-72],[-240,24],[-246,116],[-226,204]],[[-10,-204],[-104,-188],[-162,-120],[-184,-30],[-196,64],[-198,156],[-182,234]],[[-120,-110],[-140,-30],[-150,60],[-152,150],[-138,232]],[[-104,70],[-108,150],[-98,216]]],35)+ringlet([[-96,-222],[-40,-248],[12,-256],[66,-248],[122,-218]],33),
-  front:shape("M-104 34C-136 -10 -142 -90 -104 -140C-64 -194 90 -196 126 -140C152 -96 150 -30 130 6C124 -40 112 -72 78 -94C52 -108 36 -122 24 -144C10 -112 -20 -96 -52 -76C-78 -56 -92 -20 -104 34Z",INK,4)+
-    both([[[0,-206],[-70,-186],[-120,-134],[-138,-62],[-140,14],[-136,70]]],28)+[ringlet([[22,-172],[-30,-138],[-74,-98],[-100,-48],[-112,10],[-116,52]],24),ringlet([[26,-172],[72,-142],[106,-100],[126,-52],[136,2]],24,-1),ringlet([[24,-150],[54,-118],[82,-92]],19)].join("")};
+/* one loose curl: a tapering ribbon that swings wider as it falls, with paper strands inside. w width, a swing, l length of one wave, h phase */
+const curl=(path,w,a,l,h=0,lit=1)=>{const s=[];for(let i=0;i<path.length-1;i++){const p=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<20;k++){const t=k/20,c=j=>.5*(2*b[j]+(q[j]-p[j])*t+(2*p[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-p[j]-3*q[j]+e[j])*t*t*t);s.push([c(0),c(1)])}}s.push(path[path.length-1]);
+  let run=0;const N=s.length-1,m=s.map((p,i)=>{const q=s[Math.min(N,i+1)],o=s[Math.max(0,i-1)],d=Math.hypot(q[0]-o[0],q[1]-o[1])||1,nx=-(q[1]-o[1])/d,ny=(q[0]-o[0])/d;if(i)run+=Math.hypot(p[0]-o[0],p[1]-o[1]);const u=i/N,g=a*Math.min(1,.12+u*1.5)*Math.sin(run/l*6.283+h);return[p[0]+nx*g,p[1]+ny*g]});
+  const side=(k,z=1)=>m.map((p,i)=>{const q=m[Math.min(N,i+1)],o=m[Math.max(0,i-1)],d=Math.hypot(q[0]-o[0],q[1]-o[1])||1,u=i/N,r=w/2*k*Math.min(1,.45+u*3)*Math.pow(1-u,.3)*z;return f(p[0]-(q[1]-o[1])/d*r)+" "+f(p[1]+(q[0]-o[0])/d*r)});
+  const strand=(k,from,to)=>`<path d="M${side(k).slice(Math.floor(N*from),Math.floor(N*to)).join("L")}" fill="none" stroke="${PAPER}" stroke-width="2.6" stroke-linecap="round"/>`;
+  return `<path d="M${side(1).join("L")}L${side(-1).reverse().join("L")}Z" fill="${INK}" stroke="${PAPER}" stroke-width="2.6" stroke-linejoin="round"/>`+(lit?strand(.05,.2,.84):"")};
+const pair=list=>list.map(([p,w,a,l,h=0])=>curl(p,w,a,l,h)+curl(p.map(([x,y])=>[24-x,y+3]),w*.97,a,l*1.06,-h-.5)).join("");
+/* Aisha's own hair: parted in the middle, smooth on top, loose curls that widen to the shoulders */
+HAIR.waves={back:shape("M12 -232C-80 -240 -150 -190 -168 -104C-186 -20 -196 60 -196 130C-194 190 -170 232 -124 250L-58 226L-44 150H66L82 226L148 250C194 232 218 190 220 130C220 60 210 -20 192 -104C174 -190 104 -240 12 -232Z",INK,3)+
+    pair([[[[-70,-206],[-136,-160],[-180,-76],[-208,14],[-222,100],[-236,186]],50,17,88,.4],
+      [[[-96,-140],[-164,-40],[-190,50],[-202,140],[-206,250]],52,18,92,2.4],
+      [[[-94,60],[-108,130],[-112,200],[-118,276]],46,16,84,1],
+      [[[-110,-60],[-146,40],[-160,130],[-164,210],[-162,300]],52,18,94,4]]),
+  front:shape("M16 -178C-14 -132 -44 -114 -74 -86C-96 -60 -100 -10 -108 44C-150 10 -172 -80 -138 -152C-104 -212 -46 -236 12 -231C74 -236 134 -210 164 -150C196 -80 172 0 132 44C128 -10 122 -56 98 -86C70 -110 38 -132 16 -178Z",INK,3)+
+    pens([[[6,-222],[-52,-206],[-104,-158],[-134,-98]],[[8,-204],[-42,-180],[-88,-132]],[[22,-222],[80,-206],[130,-160],[160,-100]],[[22,-204],[68,-180],[112,-132]]],4,PAPER,.3)+
+    pair([[[[-20,-176],[-76,-134],[-122,-70],[-140,10],[-146,90],[-156,190]],46,16,86,.6]])+
+    curl([[12,-184],[-20,-138],[-62,-108],[-96,-66],[-106,-14],[-116,34]],38,7,92,.2)+curl([[18,-184],[46,-140],[86,-110],[120,-68],[130,-16],[140,30]],37,7,92,3)};
 BODY.turtle=()=>shape(TORSO,HOT)+sleeve(INK)+pens([[[-214,330],[-196,322],[-178,326]],[[-60,470],[-36,478],[-10,474]],[[60,400],[84,408],[108,402]]],4);
 const collar=shape("M-62 172C-30 192 30 192 58 168C64 190 72 210 80 226C40 258 -44 262 -86 228C-76 210 -68 190 -62 172Z",HOT)+pens([[[-40,192],[-44,214],[-50,234]],[[-12,198],[-13,222],[-15,246]],[[18,197],[20,220],[24,242]],[[44,188],[50,208],[58,228]]],3.6);
 const me=(mood)=>person({hair:"waves",wear:"turtle",mood})+collar;
@@ -165,7 +172,7 @@ window.heroDrawing=function(host,label){
     pens([[[150,560],[162,500],[206,448],[262,418]],[[186,566],[196,524],[226,488],[262,466]],[[250,762],[318,800],[392,816],[456,812]],[[286,742],[340,768],[396,778],[450,774]]],7)+
     `<g data-far></g>`+cloth("M486 764C478 800 470 832 462 862H726C720 830 712 798 704 764Z",[460,760,728,864],150)+
     shape("M540 474C506 488 472 492 454 514C444 570 470 690 478 776Q590 804 710 774C716 690 744 570 734 514C714 492 676 488 642 474Z",HOT)+pens([[[496,700],[520,716],[548,718]],[[640,748],[668,744],[690,732]],[[486,742],[520,752],[560,754]]],5)+
-    at(592,350,.63,head({hair:"waves",mood:"smile"})+collar,0,true)+`<g data-near></g><g data-b>${half(1)}</g><g data-f>${half(-1)}</g>`+dot(X,Y,8)+`</svg>`;
+    at(592,346,.66,head({hair:"waves",mood:"smile"})+collar,0,true)+`<g data-near></g><g data-b>${half(1)}</g><g data-f>${half(-1)}</g>`+dot(X,Y,8)+`</svg>`;
   const g=k=>host.querySelector(`[data-${k}]`),limb=(e,d)=>{e.innerHTML=line(d,68)+line(d,56,HOT)};let now=0,id=0;
   /* angle: 0 is resting, negative is open, positive is shut */
   const pose=a=>{now=a;const o=7-a;[["b",1,"near"],["f",-1,"far"]].forEach(([k,s,arm])=>{const r=(TURN+o*s)*Math.PI/180,w=[X+158*Math.cos(r)-24*s*Math.sin(r),Y+158*Math.sin(r)+24*s*Math.cos(r)].map(f);
