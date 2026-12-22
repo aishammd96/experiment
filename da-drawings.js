@@ -24,12 +24,14 @@ const FACE="M-104 -40C-106 10 -104 60 -92 90C-66 122 -22 150 20 156C72 152 112 1
 const MOODS={
   think:{brow:[[[-72,-18],[-40,-29],[-2,-25]],[[50,-33],[82,-42],[116,-39]]],lid:1,look:7,up:-7,mouth:[[20,100],[40,92],[60,94]]},
   worry:{brow:[[[-70,-14],[-38,-28],[-6,-40]],[[58,-46],[84,-38],[114,-24]]],lid:0,look:0,up:-2,mouth:[[14,98],[26,92],[38,99],[50,92],[62,97]]},
-  smile:{brow:[[[-70,-24],[-38,-36],[-4,-30]],[[52,-36],[82,-44],[114,-36]]],lid:0,look:2,up:0,mouth:[[12,88],[32,101],[58,91]]},
-  sure:{brow:[[[-72,-22],[-38,-28],[-4,-20]],[[52,-26],[82,-38],[114,-34]]],lid:1,look:4,up:0,mouth:[[16,96],[36,99],[62,88]]},
+  smile:{brow:[[[-72,-34],[-40,-47],[-6,-42]],[[52,-46],[83,-53],[114,-40]]],lid:0,look:2,up:0,mouth:[[12,88],[32,101],[58,91]]},
+  sure:{brow:[[[-72,-34],[-40,-44],[-6,-37]],[[52,-43],[83,-53],[114,-42]]],lid:0,look:4,up:0,mouth:[[16,96],[36,99],[62,88]]},
 };
-/* wide awake: a lifted lash line, a taller eye with a catch of light, and nothing drawn underneath */
-const awake=(m,x,y)=>`<ellipse cx="${x+m.look}" cy="${y+9}" rx="12.5" ry="18" fill="${INK}"/><circle cx="${x+m.look+4}" cy="${y+2}" r="4.2" fill="${PAPER}"/>`+pen([[x-25,y+2],[x-14,y-10],[x+3,y-15],[x+19,y-10],[x+29,y+1]],7.5,INK,.35);
-const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>m.awake?awake(m,x,y):pen([[x-28,y+3],[x-6,y-11],[x+28,y-5]],7,INK,.3)+`<ellipse cx="${x+m.look}" cy="${y+8+m.up*.5}" rx="11.5" ry="${m.lid?15:17}" fill="${INK}"/>`+(m.lid?`<path d="M${x-26} ${y-1}Q${x} ${y-16} ${x+28} ${y-6}V${y-26}H${x-26}Z" fill="${PAPER}"/>`+pen([[x-28,y+3],[x-6,y-10],[x+28,y-5]],7,INK,.3):"")+pen([[x-8,y+30],[x+4,y+32],[x+14,y+30]],2.6);
+/* everyone's eyes: a clean curved lid and a catch of light. lid:1 lowers the lid, for people who are worn out or puzzled */
+const eyeAt=(m,x,y)=>{const X=x+m.look,Y=y+(m.lid?11+m.up*.4:9);
+  return`<ellipse cx="${X}" cy="${Y}" rx="12.5" ry="${m.lid?16:18}" fill="${INK}"/>`+(m.lid?`<path d="M${x-26} ${y+2}Q${x-2} ${y-13} ${x+28} ${y-1}V${y-24}H${x-26}Z" fill="${PAPER}"/>`:"")+
+    `<circle cx="${X+4}" cy="${m.lid?y+7:y+2}" r="${m.lid?3.8:4.2}" fill="${PAPER}"/>`+pen(m.lid?[[x-27,y+4],[x-13,y-4],[x+3,y-7],[x+18,y-5],[x+30,y+1]]:[[x-25,y+2],[x-14,y-10],[x+3,y-15],[x+19,y-10],[x+29,y+1]],7.5,INK,.35)};
+const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>eyeAt(m,x,y);
   return eye(-34,4)+eye(84,-6)+pens(m.brow,7,INK,.3)+pen([[40,6],[48,28],[60,46],[56,56],[46,60]],6,INK,.3)+pen(m.mouth,5.5,INK,.35)};
 const ear=shape("M-98 14C-122 -8 -156 6 -154 42C-152 76 -118 96 -92 86",PAPER,6)+pen([[-110,34],[-126,28],[-137,44],[-126,56],[-122,70]],5);
 const jaw=pen([[-93,88],[-66,118],[-22,145],[20,155],[70,142],[108,102],[124,60],[124,10],[122,-44]],9,INK,.35);
@@ -102,8 +104,8 @@ window.DA_DRAWINGS={
 
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
 /* Aisha's own two expressions: bright, and quietly sure of herself */
-MOODS.bright={awake:1,brow:[[[-76,-40],[-46,-55],[-12,-50]],[[54,-51],[86,-55],[114,-37]]],look:3,up:0,mouth:[[2,88],[14,100],[34,105],[56,99],[70,84]]};
-MOODS.bold={awake:1,brow:[[[-76,-38],[-46,-52],[-12,-46]],[[54,-54],[86,-60],[114,-42]]],look:4,up:0,mouth:[[6,94],[22,102],[44,100],[66,84]]};
+MOODS.bright={lid:0,brow:[[[-76,-40],[-46,-55],[-12,-50]],[[54,-51],[86,-55],[114,-37]]],look:3,up:0,mouth:[[2,88],[14,100],[34,105],[56,99],[70,84]]};
+MOODS.bold={lid:0,brow:[[[-76,-38],[-46,-52],[-12,-46]],[[54,-54],[86,-60],[114,-42]]],look:4,up:0,mouth:[[6,94],[22,102],[44,100],[66,84]]};
 /* a smooth closed outline through points */
 const n1=v=>+v.toFixed(1),round=(a,b)=>{const p=a.concat(b.reverse()),m=(i,j)=>n1((p[i][0]+p[j][0])/2)+" "+n1((p[i][1]+p[j][1])/2),L=p.length;return"M"+m(L-1,0)+p.map((q,i)=>`Q${n1(q[0])} ${n1(q[1])} ${m(i,(i+1)%L)}`).join("")+"Z"};
 /* a path that swings from side to side as it falls. a swing, l length of one wave, h phase */
