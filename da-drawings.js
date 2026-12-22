@@ -137,6 +137,15 @@ Object.assign(window.DA_DRAWINGS,{
   rules:["0 0 640 300",[[96,210,-16],[186,232,9],[286,214,-6],[392,234,14],[478,212,-10],[560,232,8]].map(([x,y,r],i)=>put(x,y,mv("sc-pop",at(0,0,1,sheet(104,134,5,{fill:i%3===1?BUTTER:PAPER,hot:i===3}),r),i*.6))).join("")+[[132,86,20],[300,58,-14],[520,80,12]].map(([x,y,r],i)=>put(x,y,mv("sc-flutter",at(0,0,.62,sheet(104,134,4,{hot:false}),r),i))).join("")+put(300,170,mv("sc-search",lens))+at(414,72,1.2,ask())+ground],
 });
 
+/* ── Contact page: Aisha on a tin can phone. contact-line.js draws the string (.ph-string) and moves the ph- parts ── */
+const can=(m="")=>shape("M-34 -34H30C40 -34 40 34 30 34H-34C-44 34 -44 -34 -34 -34Z",BUTTER,6)+line("M-20 -33C-28 -20 -28 20 -20 33M12 -33C20 -20 20 20 12 33",4)+m;
+Object.assign(window.DA_DRAWINGS,{
+  phone:["0 0 640 420",at(170,190,.56,me("smile"))+`<path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" opacity="0"/>`+
+    arm("M200 440C240 412 268 372 284 334")+at(288,250,1,can())+at(290,300,.8,grip,14)+
+    `<g class="ph-you">${line("M650 420C640 380 628 350 606 326",64)+at(592,250,1,can())+at(596,300,.8,grip,-12,true)}</g>`+
+    `<g class="ph-got">${at(330,96,1.25,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(40,70,1,plus)+at(560,110,1,spark)+line("M0 417H640",6)],
+});
+
 /* The lead picture: the new hire in the middle of four piles of guidance and a hub, on the navy panel */
 window.DA_HERO=big=>{const s=big?1.12:.95,z=big?30:18,C="var(--cream-50)",text=(x,y,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--font-body)" font-size="${z}" font-weight="700" letter-spacing="1.5" fill="#fff">${w}</text>`;
   const strand=(p,c,w)=>pen(p,w,c,.5),pile=(x,y,w)=>at(x-38,y+6,s,sheet(62,82,5),-10)+at(x+38,y+8,s,sheet(62,82,5),10)+at(x,y-6,s,sheet(62,82,5,{fill:BUTTER}),2)+text(x,y+(big?90:78),w);

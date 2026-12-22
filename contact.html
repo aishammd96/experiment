@@ -16,6 +16,8 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script src="da-drawings.js?v=4"></script>
+<script src="contact-line.js?v=1"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>
 body{margin:0;background:var(--surface-page)}
@@ -34,7 +36,11 @@ a:hover{color:var(--coral-800)}
 .contact-intro{margin:0 0 28px;max-width:46ch;font:var(--text-body-lg,400 18px/1.6 var(--font-body));font-size:18px;line-height:1.6;color:var(--text-body)}
 .contact-direct{margin:0;font:500 15px/1.6 var(--font-body);color:var(--text-body)}
 .contact-direct a{display:inline-block;padding:4px 0;font-weight:700}
-@media (max-width:1000px){.contact-main{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 20px 80px}}
+.contact-phone{display:block;width:100%;max-width:520px;height:auto;margin-top:44px;overflow:hidden}
+.ph-got{opacity:0;transform:translateY(14px) scale(.7);transform-box:fill-box;transform-origin:0 100%;transition:opacity 200ms,transform 420ms cubic-bezier(.2,1.5,.4,1)}
+.sent .ph-got{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ph-got{transition:none}}
+@media (max-width:1000px){.contact-phone{max-width:340px;margin-top:28px}.contact-main{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 20px 80px}}
 </style>
 </head>
 <body>
@@ -114,6 +120,14 @@ function Navbar({ mobile }) {
 
 const EMAIL = "aisha.momand1@gmail.com";
 
+/* The drawing is in da-drawings.js and the moving string in contact-line.js. */
+function Phone() {
+  const ref = React.useRef(null);
+  const [viewBox, drawing] = window.DA_DRAWINGS.phone;
+  React.useEffect(() => { window.contactLine(ref.current, document.getElementById("main")); }, []);
+  return <svg ref={ref} className="contact-phone" viewBox={viewBox} role="img" aria-label="Aisha listening on a tin can phone. The string leads to you, and untangles as you fill in the form." dangerouslySetInnerHTML={{__html: drawing}} />;
+}
+
 function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
@@ -125,6 +139,7 @@ function App() {
           <h1 className="contact-title">Let’s <span className="accent-hl">connect</span></h1>
           <p className="contact-intro">Have a complex system to untangle, a role in mind, or a question about my work? Send me a note. It comes straight to my inbox.</p>
           <p className="contact-direct">Prefer email? <a href={"mailto:" + EMAIL}>{EMAIL}</a></p>
+          <Phone />
         </div>
         <ContactForm />
       </main>
