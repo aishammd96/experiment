@@ -43,7 +43,7 @@
 <style>
 /* Type ladder, 375px → 1440px: section 34→56, sub-heading 25→34, lead 19→23, card title 20→24, body 17→20 */
 #main{--type-section:clamp(34px,26.25px + 2.066vw,56px);--type-sub:clamp(25px,21.83px + .845vw,34px);--type-card:clamp(20px,18.59px + .376vw,24px);--type-lead:clamp(19px,17.59px + .376vw,23px);--space-block:clamp(56px,6vw,88px)}
-h2[id^="sec-"]{scroll-margin-top:205px;text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
+h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
 /* Scroll motion: initMotion adds .m-wait before first paint and removes it once, on entry. Without it everything is simply visible. */
 .m-rise.m-wait{opacity:0;transform:translateY(28px)}
 .m-rise:not(.m-wait){transition:opacity 700ms var(--ease-out) var(--d,0ms),transform 700ms var(--ease-out) var(--d,0ms)}
