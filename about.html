@@ -189,32 +189,21 @@ function App() {
         <div style={{...container,padding: mobile ? "0 28px 0 20px" : "0 80px"}}><MessyDesk /></div>
         <div data-motion-root style={{...container,padding: mobile ? "56px 20px 60px" : "88px 80px 60px"}}>
           <div data-motion-group style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 24 : 60}}>
-            <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}><span style={{float:"left",font:"var(--text-hero)",fontStyle:"italic",fontWeight:500,fontSize:"clamp(52px,41.3px + 2.85vw,84px)",lineHeight:0.72,color:"var(--coral-500)",padding:"6px 10px 0 0"}}>H</span>ello, I'm Aisha. I'm a UX/Product Designer based in the GTA, currently on the Digital Solutions team at Stantec, where I design tools that help engineers and infrastructure teams make sense of huge amounts of data.</p>
+            <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}><span style={{float:"left",font:"var(--text-hero)",fontStyle:"italic",fontWeight:500,fontSize:"clamp(52px,41.3px + 2.85vw,84px)",lineHeight:0.72,color:"var(--coral-500)",padding:"6px 10px 0 0"}}>H</span>ello, I'm Aisha, a UX/Product Designer in the GTA. At Stantec, I design tools that help engineers and infrastructure teams make sense of huge amounts of data.</p>
             <div>
-              <p style={{...bodyStyle,maxWidth:"none"}}>I start with old-fashioned research, then use AI to move faster once I know what I'm building. Either way, the goal is the same: take something genuinely complicated and make it feel obvious.</p>
+              <p style={{...bodyStyle,maxWidth:"none"}}>I start with old-fashioned research, then use AI to move faster. The goal never changes: take something complicated and make it feel obvious.</p>
               <div style={{display:"flex",flexWrap:"wrap",gap:12,marginTop:24}}>
                 {["Figma","Figma Make","FigJam","Claude Design","Claude Code","Lovable","MAXQDA"].map((t,i)=><Tag key={i}>{t}</Tag>)}
               </div>
             </div>
           </div>
           {hr}
-          <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">01</span><span>What I've Built</span></h2>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:40,marginBottom:40}}>
+          <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">01</span><span>What I Do</span></h2>
+          <div data-motion-group style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 20 : 60,alignItems:"start"}}>
+            <p style={{font:"var(--text-display-md)",fontSize:"clamp(30px,24px + 1.7vw,46px)",lineHeight:1.12,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>I work on the stuff people <span style={{color:"var(--coral-600)",fontStyle:"italic",whiteSpace:"nowrap"}}>get lost in.</span></p>
             <div>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Enterprise &amp; Data Systems</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>I've designed tools for pavement management, solar farm planning, mapping software (GIS), and AirLogic, an app that tracks emissions and helped Blue Sky Resources become a Google Cloud partner. I've also designed 3D interfaces used inside Unreal Engine, a game-development tool, for an interactive facility simulation.</p>
-            </div>
-            <div>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Research &amp; Design Systems</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>At Stantec, I've led user research, helped build a shared design system so our products look and feel consistent, and designed tools built on Power Apps and Power BI (Microsoft's business software), including for a U.S. federal agency.</p>
-            </div>
-            <div>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Fixing How Teams Work</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>Right now I'm researching how internal rules and approvals actually work across the company, so we can turn that into one clear, guided tool instead of a maze of policies. Alongside that, I'm looking at how teams find and reuse existing resources, so we can bring scattered tools together into one place.</p>
-            </div>
-            <div>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Solar Design Tooling</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>I designed the interface and ran usability testing for a tool that automates layout design for one of Canada's largest solar facilities.</p>
+              <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>Roads. Solar farms. Emissions. Company rules nobody can find. The subject keeps changing, but the problem doesn't: too much information, and no clear way through it.</p>
+              <p style={{...bodyStyle,maxWidth:"none"}}>I find out where people get stuck, sort out what's underneath, and design something that feels obvious.</p>
             </div>
           </div>
           {hr}
@@ -223,28 +212,27 @@ function App() {
             <div>
               <Drawing name="structure" label="Aisha pulls a thread out of a tangle and connects it to three neat boxes" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Structure First</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>I start with structure, not screens. Before I design anything, I want to understand where people actually get stuck, through research, interviews, and watching how they really move through a system. Confusion is usually just a sign I haven't found the structure yet.</p>
-              <p style={{...cardBodyStyle,maxWidth:"none",marginTop:16}}>In practice, I use a method from human-computer interaction (HCI): I break a system down into the real tasks people are trying to get done, then map what each one needs and where it tends to break down.</p>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>If people are confused, I haven't found the structure yet. So I watch how they really work, break the job into real tasks, and find where it falls apart. Screens come after.</p>
             </div>
             <div>
               <Drawing name="drafts" label="A robot hands over a stack of drafts while Aisha holds up the chosen one" />
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>AI as Acceleration</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>I use AI to move faster, not to think for me. It helps me get through synthesis and iteration more quickly, but I still make the calls, the same way I'd push a design through a few rough drafts before landing on the right one.</p>
+              <h3 style={{...cardTitleStyle,marginBottom:12}}>AI Drafts. I Decide.</h3>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>I use AI to move faster, not to think for me. It gets me through the rough versions quicker. Choosing the right one is still my job.</p>
             </div>
             <div>
               <Drawing name="process" label="Aisha tightens the pipes underneath a finished-looking screen" />
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>The Process Matters Too</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>A great-looking screen inside a broken process doesn't actually fix anything. So I try to fix both: the process behind the scenes and what people actually see. That way it holds up once it's out in the real world, not just in a design file.</p>
+              <h3 style={{...cardTitleStyle,marginBottom:12}}>Fix What's Behind the Screen</h3>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>A beautiful screen on a broken process is still broken. So I work on both: what people see, and what happens behind it.</p>
             </div>
           </div>
           {hr}
           <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">03</span><span>Off the Clock</span></h2>
           <div style={{display:"flex",gap:48,alignItems:"flex-start",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:40}}>
             <div data-motion-group style={{flex:"1 1 340px"}}>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Origins in Play</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none",marginBottom:24}}>Honestly, this started with a lot of questionable late-night decisions: unpaid art director for my Piczo page, surgeon on Tumblr themes, and way too many hours of "user research" in video games. Turns out that same obsession with tinkering just grew up into a career.</p>
-              <h3 style={{...cardTitleStyle,marginBottom:12}}>Outside of Work</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none",marginBottom:24}}>I care a lot about humane technology and thinking through where AI actually belongs in a design process versus where a person needs to stay in charge. Outside of that, you'll find me weightlifting, playing video games, reading, tinkering on side projects, or falling down a rabbit hole about tech and human behaviour. My cat Ora is usually nearby, pretending she's my project manager (mostly she just wants naps and snacks).</p>
+              <h3 style={{...cardTitleStyle,marginBottom:12}}>It Started with Piczo</h3>
+              <p style={{...cardBodyStyle,maxWidth:"none",marginBottom:24}}>I was the unpaid art director of my own Piczo page, a surgeon of Tumblr themes, and did far too much "user research" in video games. I never stopped tinkering. Now it's my job.</p>
+              <h3 style={{...cardTitleStyle,marginBottom:12}}>These Days</h3>
+              <p style={{...cardBodyStyle,maxWidth:"none",marginBottom:24}}>Lifting weights, playing games, reading, and falling down rabbit holes about tech and human behaviour. I care a lot about where AI belongs and where a person should stay in charge. My cat Ora manages my projects, mostly by napping through them.</p>
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Places I've Travelled</h3>
               <div style={{display:"flex",flexWrap:"wrap",gap:10}}>
                 {[["🇨🇦","Canada"],["🇩🇪","Germany"],["🇩🇰","Denmark"],["🇳🇴","Norway"],["🇪🇸","Spain"],["🇮🇹","Italy"]].map(([flag,name])=>(
@@ -256,10 +244,11 @@ function App() {
               <img src="assets/cat-photo.png" alt="Ora, Aisha's cat" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} />
             </div>
           </div>
-          <h3 style={{...cardTitleStyle,marginBottom:12}}>Some Things I've Made for Fun</h3>
-          <p style={{...cardBodyStyle,maxWidth:"72ch",marginBottom:32}}>Design isn't the only thing I make. I also create digital art, mostly for fun and to keep the same experimental muscle warm. Here are a few pieces.</p>
+          <h3 style={{...cardTitleStyle,marginBottom:12}}>Things I Make for Fun</h3>
+          <p style={{...cardBodyStyle,maxWidth:"72ch",marginBottom:32}}>Digital art, with no brief and no stakeholders.</p>
           <div><ArtworkCarousel mobile={mobile} /></div>
           {hr}
+          <h2 style={{...h2Style,marginBottom:28}}>Got something overwhelming? <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Good.</span> That's my favourite kind.</h2>
           <div style={{display:"flex",gap:20,justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap"}}>
             <a href="index.html#work" className="cta-chip">
               <span className="arrow-back">&larr;</span>See my work
