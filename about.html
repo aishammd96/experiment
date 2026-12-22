@@ -23,6 +23,7 @@
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}
 .hw-draw{display:block;width:100%;max-width:440px;height:auto;margin:0 0 20px;border-bottom:3px solid var(--navy-900)}
+main p{text-wrap:pretty}
 .lost-scene{display:block;width:100%;max-width:520px;height:auto;margin-top:28px;overflow:hidden}
 .lost-scene g[class]{transform-box:fill-box;transform-origin:center}
 .lost-word{display:inline;margin:0;padding:0;border:0!important;border-radius:0!important;background:linear-gradient(var(--butter-100),var(--butter-100)) 0 100%/0 45% no-repeat;font:inherit;color:inherit;text-decoration:underline dotted 2px var(--coral-600);text-underline-offset:5px;cursor:pointer;transition:background-size 300ms}
@@ -180,12 +181,12 @@ function LostIn({ mobile }) {
   return (
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 24 : 60,alignItems:"center"}}>
       <div ref={ref}>
-        <p style={{font:"var(--text-display-md)",fontSize:"clamp(30px,24px + 1.7vw,46px)",lineHeight:1.12,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>I work on the stuff people <span style={{color:"var(--coral-600)",fontStyle:"italic",whiteSpace:"nowrap"}}>get lost in.</span></p>
+        <p style={{font:"var(--text-display-md)",fontSize:"clamp(36px,27px + 2.6vw,60px)",textWrap:"balance",lineHeight:1.04,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>I work on the stuff people <span style={{color:"var(--coral-600)",fontStyle:"italic",whiteSpace:"nowrap"}}>get lost in.</span></p>
         <svg key={plays} className="lost-scene" viewBox={viewBox} role="img" aria-label={SUBJECTS[i][2]} dangerouslySetInnerHTML={{__html: drawing}} />
       </div>
       <div>
-        <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>{word(0)}. {word(1)}. {word(2)}. {word(3)} nobody can find. The subject keeps changing, but the problem doesn't: too much information, and no clear way through it.</p>
-        <p style={{...bodyStyle,maxWidth:"none"}}>I find out where people get stuck, sort out what's underneath, and design something that feels obvious.</p>
+        <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>{word(0)}. {word(1)}. {word(2)}. {word(3)} nobody can find. The subject keeps changing, but the problem doesn't: too much information, and no clear way through it.</p>
+        <p style={{...bodyStyle,maxWidth:"none"}}>I find out where people get stuck, sort out what's underneath, and design something that feels obvious.</p>
       </div>
     </div>
   );
@@ -218,9 +219,9 @@ function App() {
         <div style={{...container,padding: mobile ? "0 28px 0 20px" : "0 80px"}}><MessyDesk /></div>
         <div data-motion-root style={{...container,padding: mobile ? "56px 20px 60px" : "88px 80px 60px"}}>
           <div data-motion-group style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 24 : 60}}>
-            <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}><span style={{float:"left",font:"var(--text-hero)",fontStyle:"italic",fontWeight:500,fontSize:"clamp(52px,41.3px + 2.85vw,84px)",lineHeight:0.72,color:"var(--coral-500)",padding:"6px 10px 0 0"}}>H</span>ello, I'm Aisha, a UX/Product Designer in the GTA. At Stantec, I design tools that help engineers and infrastructure teams make sense of huge amounts of data.</p>
+            <p style={{...bodyStyle,maxWidth:"none",marginBottom:0}}><span style={{float:"left",font:"var(--text-hero)",fontStyle:"italic",fontWeight:500,fontSize:"clamp(52px,41.3px + 2.85vw,84px)",lineHeight:0.72,color:"var(--coral-500)",padding:"6px 10px 0 0"}}>H</span>ello, I'm Aisha, a UX/Product Designer in the GTA. At Stantec, I design tools that help engineers and infrastructure teams make sense of huge amounts of data.</p>
             <div>
-              <p style={{...bodyStyle,maxWidth:"none"}}>I start with old-fashioned research, then use AI to move faster. The goal never changes: take something complicated and make it feel obvious.</p>
+              <p style={{...bodyStyle,maxWidth:"none"}}>I start with old-fashioned research, then use AI to move faster. The goal never changes: take something complicated and make it feel obvious.</p>
               <div style={{display:"flex",flexWrap:"wrap",gap:12,marginTop:24}}>
                 {["Figma","Figma Make","FigJam","Claude Design","Claude Code","Lovable","MAXQDA"].map((t,i)=><Tag key={i}>{t}</Tag>)}
               </div>
@@ -235,26 +236,26 @@ function App() {
             <div>
               <Drawing name="structure" label="Aisha pulls a thread out of a tangle and connects it to three neat boxes" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Structure First</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>If people are confused, I haven't found the structure yet. So I watch how they really work, break the job into real tasks, and find where it falls apart. Screens come after.</p>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>If people are confused, I haven't found the structure yet. So I watch how they really work, break the job into real tasks, and find where it falls apart. Screens come after.</p>
             </div>
             <div>
               <Drawing name="drafts" label="A robot hands over a stack of drafts while Aisha holds up the chosen one" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>AI Drafts. I Decide.</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>I use AI to move faster, not to think for me. It gets me through the rough versions quicker. Choosing the right one is still my job.</p>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>I use AI to move faster, not to think for me. It gets me through the rough versions quicker. Choosing the right one is still my job.</p>
             </div>
             <div>
               <Drawing name="process" label="Aisha tightens the pipes underneath a finished-looking screen" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Fix What's Behind the Screen</h3>
-              <p style={{...cardBodyStyle,maxWidth:"none"}}>A beautiful screen on a broken process is still broken. So I work on both: what people see, and what happens behind it.</p>
+              <p style={{...cardBodyStyle,maxWidth:"none"}}>A beautiful screen on a broken process is still broken. So I work on both: what people see, and what happens behind it.</p>
             </div>
           </div>
           {hr}
           <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">03</span><span>How It Started</span></h2>
           <div data-motion-group style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 20 : 60,alignItems:"start"}}>
-            <p style={{font:"var(--text-display-md)",fontSize:"clamp(30px,24px + 1.7vw,46px)",lineHeight:1.12,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>Blame it on my <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Piczo page.</span></p>
+            <p style={{font:"var(--text-display-md)",fontSize:"clamp(36px,27px + 2.6vw,60px)",textWrap:"balance",lineHeight:1.04,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>Blame it on my <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Piczo page.</span></p>
             <div>
-              <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>I was its unpaid art director, a surgeon of Tumblr themes, and did far too much "user research" in video games. I never stopped tinkering. Now it's my job.</p>
-              <p style={{...bodyStyle,maxWidth:"none"}}>These days I also think a lot about where AI belongs, and where a person should stay in charge.</p>
+              <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>I was its unpaid art director, a surgeon of Tumblr themes, and did far too much "user research" in video games. I never stopped tinkering. Now it's my job.</p>
+              <p style={{...bodyStyle,maxWidth:"none"}}>These days I also think a lot about where AI belongs, and where a person should stay in charge.</p>
             </div>
           </div>
           {hr}
