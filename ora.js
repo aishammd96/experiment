@@ -102,7 +102,7 @@ function start(from){
       const s=Math.sin(step*2),c=Math.cos(step*2),big=Math.min(1,speed/160)*26;turn(legs[0],s*big);turn(legs[3],-s*big);turn(legs[1],-s*big*.9);turn(legs[2],s*big*.9);bobs.forEach(b=>b.setAttribute("transform",`translate(0 ${(8-Math.abs(c)*3).toFixed(1)})`));tails.forEach(t=>turn(t,Math.sin(step)*9))}
     else{speed=0;if(leaving&&!lift&&!say.classList.contains("on")){box.classList.add("hiding");sink=Math.min(1,sink+dt/.7);if(sink>.45)den.classList.remove("empty");if(sink===1){bye();return}}
       const still=now-moved;if(now-checked>350&&!lift&&!stay&&!leaving&&!near()){checked=now;const n=still>(touch?1500:2200)&&pick();if(n)sitOn(n);else{const s=free(x);if(Math.abs(s-x)>2){goal=s;speed=1}}}
-      if(still>9000&&!say.classList.contains("on")){show("nap");if(now-zed>2600){zed=now;bit("z",true)}tails.forEach(t=>turn(t,0))}
+      if(still>5000&&!say.classList.contains("on")){show("nap");if(now-zed>2600){zed=now;bit("z",true)}tails.forEach(t=>turn(t,0))}
       else{show("sit");tails.forEach(t=>turn(t,Math.sin(now/620)*5));const a=mx-(x+W/2),b=my-(y+H*.3),d=Math.hypot(a,b)||1,q=Math.min(1,d/90);looks.forEach(l=>l.setAttribute("transform",`translate(${(a/d*4*q).toFixed(1)} ${(b/d*1.6*q).toFixed(1)})`))}}
     put();if(!document.hidden)run()};
   const run=()=>{if(!raf&&box.isConnected){if(performance.now()-last>120)last=performance.now();raf=requestAnimationFrame(tick)}};
