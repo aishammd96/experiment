@@ -1,0 +1,31 @@
+/* Shared by every page: the custom cursor, scroll motion, and the case study type sizes. */
+
+/* Custom cursor (the script sits next to .cursor-dot in each page) */
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--text-accent-on-light);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width 220ms cubic-bezier(0.16,1,0.3,1),height 220ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease}
+.cursor-dot.active{opacity:1}
+.cursor-ring{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-divider);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:width 280ms cubic-bezier(0.16,1,0.3,1),height 280ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease,border-color 280ms cubic-bezier(0.16,1,0.3,1)}
+.cursor-ring.active{opacity:1}
+.cursor-dot.hovering{width:6px;height:6px}
+.cursor-ring.hovering{width:44px;height:44px;border-color:var(--text-accent-on-light)}
+@media (hover:none){.cursor-dot,.cursor-ring{display:none}}
+
+/* Scroll motion: initMotion in effects.js adds .m-wait before first paint and removes it once, on entry. Without it everything is simply visible. */
+.m-rise.m-wait{opacity:0;transform:translateY(28px)}
+.m-rise:not(.m-wait){transition:opacity 700ms var(--ease-out) var(--d,0ms),transform 700ms var(--ease-out) var(--d,0ms)}
+.m-rise.num-badge.m-wait{transform:scale(.6)}
+.m-pop.m-wait>*{opacity:0;transform:scale(.4)}
+.m-pop>*{transform-box:fill-box;transform-origin:center}
+.m-pop:not(.m-wait)>*{transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out);transition-delay:calc(200ms + var(--i,0)*var(--step,40ms))}
+.m-bar.m-wait>*{transform:scaleX(0)}
+.m-bar>*{transform-origin:left}
+.m-bar:not(.m-wait)>*{transition:transform 900ms var(--ease-out) 200ms}
+.m-curve .c-line{stroke-dasharray:1}
+.m-curve.m-wait .c-line{stroke-dashoffset:1}
+.m-curve.m-wait .c-area,.m-curve.m-wait .c-stop{opacity:0}
+.m-curve:not(.m-wait) .c-line{transition:stroke-dashoffset 1600ms var(--ease-in-out) 200ms}
+.m-curve:not(.m-wait) .c-area{transition:opacity 700ms ease 1500ms}
+.m-curve:not(.m-wait) .c-stop{transition:opacity 420ms ease calc(200ms + var(--i,0)*280ms)}
+@media print{.m-wait,.m-wait>*{opacity:1!important;transform:none!important}}
+
+/* Case study type sizes, 375px → 1440px: section 34→56, sub-heading 25→34, lead 19→23, card title 20→24 (body stays 17→20) */
+:root{--type-section:clamp(34px,26.25px + 2.066vw,56px);--type-sub:clamp(25px,21.83px + .845vw,34px);--type-card:clamp(20px,18.59px + .376vw,24px);--type-lead:clamp(19px,17.59px + .376vw,23px);--space-block:clamp(56px,6vw,88px)}

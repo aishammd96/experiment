@@ -38,6 +38,7 @@ Important files:
 - `tokens/spacing.css`
 - `tokens/motion.css`
 - `styles.css`
+- `effects.css` and `effects.js` — custom cursor styling, scroll motion and case study type sizes, loaded by every page. Mark a container with `data-motion-root` and its blocks reveal once on scroll; see the notes at the top of `effects.js`. Raise `?v=` on every page when either file changes.
 - `_ds_bundle.js` for the shared React components used by the pages
 
 Visual direction:

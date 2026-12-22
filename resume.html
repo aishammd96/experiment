@@ -10,10 +10,12 @@
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=contact-5">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=1">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
 <style>}
 doc-page:not(:defined){visibility:hidden}
 body{margin:0;background:var(--surface-page)}
@@ -71,7 +73,7 @@ doc-page{display:none}
 .screen-resume .entry-role,.screen-resume .entry-org,.screen-resume .entry-meta,.screen-resume li,.screen-resume .skills-group-list,.screen-resume .edu-degree,.screen-resume .edu-school{font-size:13px}
 @media (max-width:700px){.screen-resume{padding:32px 20px 64px}.screen-resume .resume-body{grid-template-columns:1fr}.screen-resume .rule-col{display:none}.screen-resume .sidebar{order:2;margin-top:8px;padding-top:16px;border-top:1px solid var(--border-divider,#e3d9cb)}.screen-resume .name{font-size:26px}.screen-resume .resume-header{align-items:flex-start}.screen-resume .contact{text-align:left}}
 @media print{doc-page{display:block}.screen-resume{display:none}.skip-link,#site-nav,#site-footer,.cursor-dot,.cursor-ring{display:none !important}}
-}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--text-accent-on-light);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width 220ms cubic-bezier(0.16,1,0.3,1),height 220ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease}.cursor-dot.active{opacity:1}.cursor-ring{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-divider);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:width 280ms cubic-bezier(0.16,1,0.3,1),height 280ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease,border-color 280ms cubic-bezier(0.16,1,0.3,1)}.cursor-ring.active{opacity:1}.cursor-dot.hovering{width:6px;height:6px}.cursor-ring.hovering{width:44px;height:44px;border-color:var(--text-accent-on-light)}@media (hover:none){.cursor-dot,.cursor-ring{display:none}</style>
+}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}@media (hover:none){.cursor-dot,.cursor-ring{display:none}</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -79,7 +81,7 @@ doc-page{display:none}
 <div class="cursor-ring"></div>
 <script>(function(){const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');if(!dot||!ring||window.matchMedia('(hover:none)').matches)return;let rx=0,ry=0,tx=0,ty=0;window.addEventListener('mousemove',e=>{dot.classList.add('active');ring.classList.add('active');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);const hovering=!!(el&&el.closest('a,button'));dot.classList.toggle('hovering',hovering);ring.classList.toggle('hovering',hovering);});function loop(){rx+=(tx-rx)*0.18;ry+=(ty-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}loop();})();</script>
 <div id="site-nav"></div>
-<main id="main" class="screen-resume">
+<main id="main" class="screen-resume" data-motion-root>
 <div class="resume-header">
 <div style="display:flex;align-items:center;gap:14px">
 <img src="assets/logo-mark-resume.png" alt="" width="56" height="56" style="border-radius:50%;flex-shrink:0;object-fit:cover">
@@ -100,8 +102,8 @@ Greater Toronto Area, Canada<br>
 <p class="summary">UX/Product Designer turning chaotic, technical workflows into interfaces that feel obvious. Four-plus years designing enterprise engineering tools, data platforms, GIS workflows, and simulation systems — grounded in research, sharpened with AI.</p>
 </section>
 
-<div class="resume-body">
-<div class="sidebar">
+<div class="resume-body" data-motion-group>
+<div class="sidebar" data-motion-group>
 <section>
 <h2 class="section-title">Skills</h2>
 <div class="skills-group">
@@ -140,8 +142,8 @@ Greater Toronto Area, Canada<br>
 </section>
 </div>
 <div class="rule-col"></div>
-<div class="main-col">
-<section>
+<div class="main-col" data-motion-group>
+<section data-motion-group>
 <h2 class="section-title">Experience</h2>
 
 <div class="entry">
@@ -203,6 +205,7 @@ Greater Toronto Area, Canada<br>
 </div>
 </div>
 </main>
+<script>initMotion()</script>
 <doc-page margin="0.5in">
 <div class="resume-header">
 <div style="display:flex;align-items:center;gap:14px">
