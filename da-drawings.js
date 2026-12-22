@@ -27,7 +27,9 @@ const MOODS={
   smile:{brow:[[[-70,-24],[-38,-36],[-4,-30]],[[52,-36],[82,-44],[114,-36]]],lid:0,look:2,up:0,mouth:[[12,88],[32,101],[58,91]]},
   sure:{brow:[[[-72,-22],[-38,-28],[-4,-20]],[[52,-26],[82,-38],[114,-34]]],lid:1,look:4,up:0,mouth:[[16,96],[36,99],[62,88]]},
 };
-const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>pen([[x-28,y+3],[x-6,y-11],[x+28,y-5]],7,INK,.3)+`<ellipse cx="${x+m.look}" cy="${y+8+m.up*.5}" rx="11.5" ry="${m.lid?15:17}" fill="${INK}"/>`+(m.lid?`<path d="M${x-26} ${y-1}Q${x} ${y-16} ${x+28} ${y-6}V${y-26}H${x-26}Z" fill="${PAPER}"/>`+pen([[x-28,y+3],[x-6,y-10],[x+28,y-5]],7,INK,.3):"")+pen([[x-8,y+30],[x+4,y+32],[x+14,y+30]],2.6);
+/* wide awake: a lifted lash line, a taller eye with a catch of light, and nothing drawn underneath */
+const awake=(m,x,y)=>`<ellipse cx="${x+m.look}" cy="${y+9}" rx="12.5" ry="18" fill="${INK}"/><circle cx="${x+m.look+4}" cy="${y+2}" r="4.2" fill="${PAPER}"/>`+pen([[x-25,y+2],[x-14,y-10],[x+3,y-15],[x+19,y-10],[x+29,y+1]],7.5,INK,.35);
+const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>m.awake?awake(m,x,y):pen([[x-28,y+3],[x-6,y-11],[x+28,y-5]],7,INK,.3)+`<ellipse cx="${x+m.look}" cy="${y+8+m.up*.5}" rx="11.5" ry="${m.lid?15:17}" fill="${INK}"/>`+(m.lid?`<path d="M${x-26} ${y-1}Q${x} ${y-16} ${x+28} ${y-6}V${y-26}H${x-26}Z" fill="${PAPER}"/>`+pen([[x-28,y+3],[x-6,y-10],[x+28,y-5]],7,INK,.3):"")+pen([[x-8,y+30],[x+4,y+32],[x+14,y+30]],2.6);
   return eye(-34,4)+eye(84,-6)+pens(m.brow,7,INK,.3)+pen([[40,6],[48,28],[60,46],[56,56],[46,60]],6,INK,.3)+pen(m.mouth,5.5,INK,.35)};
 const ear=shape("M-98 14C-122 -8 -156 6 -154 42C-152 76 -118 96 -92 86",PAPER,6)+pen([[-110,34],[-126,28],[-137,44],[-126,56],[-122,70]],5);
 const jaw=pen([[-93,88],[-66,118],[-22,145],[20,155],[70,142],[108,102],[124,60],[124,10],[122,-44]],9,INK,.35);
@@ -99,6 +101,9 @@ window.DA_DRAWINGS={
 };
 
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
+/* Aisha's own two expressions: bright, and quietly sure of herself */
+MOODS.bright={awake:1,brow:[[[-76,-40],[-46,-55],[-12,-50]],[[54,-51],[86,-55],[114,-37]]],look:3,up:0,mouth:[[2,88],[14,100],[34,105],[56,99],[70,84]]};
+MOODS.bold={awake:1,brow:[[[-76,-38],[-46,-52],[-12,-46]],[[54,-54],[86,-60],[114,-42]]],look:4,up:0,mouth:[[6,94],[22,102],[44,100],[66,84]]};
 /* a smooth closed outline through points */
 const n1=v=>+v.toFixed(1),round=(a,b)=>{const p=a.concat(b.reverse()),m=(i,j)=>n1((p[i][0]+p[j][0])/2)+" "+n1((p[i][1]+p[j][1])/2),L=p.length;return"M"+m(L-1,0)+p.map((q,i)=>`Q${n1(q[0])} ${n1(q[1])} ${m(i,(i+1)%L)}`).join("")+"Z"};
 /* a path that swings from side to side as it falls. a swing, l length of one wave, h phase */
@@ -108,6 +113,8 @@ const sway=(path,a,l,h=0)=>{const s=[];for(let i=0;i<path.length-1;i++){const p=
 const lick=(m,w,c,grow=.5,from=0,to=1)=>{const p=m.slice(Math.round((m.length-1)*from),Math.round((m.length-1)*to)+1),N=p.length-1,e=Math.log(.5)/Math.log(grow),edge=k=>p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(N,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,r=k*w/2*Math.pow(Math.sin(Math.PI*Math.pow(i/N,e)),.62);return[q[0]-(b[1]-a[1])/d*r,q[1]+(b[0]-a[0])/d*r]});return`<path d="${round(edge(1),edge(-1))}" fill="${c}"/>`};
 /* a lock of hair, and the fine lines of light that run along it: [offset, from, to, width] */
 const tresses=list=>{const m=list.map(([p,w,a,l,h,shine=[]])=>[sway(p,a,l,h),w,shine]);return m.map(([s,w])=>lick(s,w,INK,.42)).join("")+m.map(([s,,shine])=>shine.map(([o,from,to,w=6])=>lick(s.map(([x,y])=>[x+o,y]),w,PAPER,.5,from,to)).join("")).join("")};
+/* loose strands of light that break up the dark: [path, width, swing, wave, phase] */
+const strands=l=>l.map(([p,w,a,wave,h])=>lick(sway(p,a,wave,h),w,PAPER,.45)).join("");
 /* Aisha's own hair: parted in the middle, close to the head, swept off the forehead, then loose waves that open out to wispy ends */
 HAIR.waves={back:shape("M8 -232C-66 -236 -122 -200 -146 -138C-172 -72 -178 10 -184 90C-190 150 -186 206 -160 238C-134 268 -96 262 -58 210L-34 120H44L58 210C94 264 140 270 176 240C206 206 214 150 208 90C202 10 198 -72 174 -138C150 -198 84 -234 8 -232Z",INK,3)+
     tresses([[[[-120,-150],[-160,-70],[-182,20],[-196,110],[-214,196],[-206,262]],52,10,80,.4,[[-2,.3,.58]]],
@@ -118,15 +125,27 @@ HAIR.waves={back:shape("M8 -232C-66 -236 -122 -200 -146 -138C-172 -72 -178 10 -1
       [[[150,-150],[188,-66],[206,24],[222,104],[226,180],[244,246]],52,10,84,2.8,[[0,.24,.5]]],
       [[[160,-50],[194,40],[206,134],[204,216],[214,286]],50,11,74,.2,[[-4,.4,.78]]],
       [[[150,30],[166,116],[172,196],[164,262],[176,316]],48,11,78,2.2,[[-2,.5,.88]]],
-      [[[122,60],[134,140],[132,206],[124,262],[106,300]],40,10,70,.6,[[0,.5,.84,5.5]]]]),
+      [[[122,60],[134,140],[132,206],[124,262],[106,300]],40,10,70,.6,[[0,.5,.84,5.5]]]])+
+    strands([[[[-80,122],[-92,160],[-94,206]],4.5,6,56,1],[[[-206,130],[-212,168],[-208,212]],4.5,6,60,.4],
+      [[[108,122],[120,160],[122,206]],4.5,6,56,2.2],[[[232,96],[240,140],[234,186]],4.5,6,60,3.2]]),
   front:shape("M-92 -60C-60 -118 -20 -140 16 -172C50 -138 88 -116 116 -60Z",PAPER,0)+
     /* the two curtains, each its own shape */
     shape("M18 -178C8 -148 -16 -130 -46 -106C-74 -82 -90 -48 -96 -8C-106 22 -102 48 -92 72C-88 96 -98 116 -90 140C-112 150 -140 140 -150 112C-164 40 -168 -60 -140 -140C-112 -206 -50 -236 10 -232C16 -214 20 -196 18 -178Z",INK,3)+
     shape("M14 -180C28 -150 52 -132 78 -108C102 -84 114 -50 122 -14C134 12 126 36 118 58C112 84 124 104 116 132C142 146 168 134 176 104C190 40 194 -60 168 -140C142 -204 78 -236 8 -232C6 -214 8 -196 14 -180Z",INK,3)+
     tresses([[[[-60,-110],[-104,-40],[-122,40],[-118,110],[-128,176]],40,8,86,1.2],[[[88,-112],[134,-40],[150,40],[144,112],[156,182]],40,8,84,2.2]])+
-    /* light falling away from the parting */
-    [[[6,-206],[-44,-184],[-86,-138],[-116,-76],[-128,-6],[-140,60]],[[2,-184],[-36,-140],[-74,-100],[-100,-50],[-112,4]],[[22,-208],[78,-190],[120,-146],[148,-84],[156,-14]],[[30,-178],[66,-138],[104,-104],[128,-52],[138,10],[150,74]]]
-      .map((p,i)=>lick(sway(p,[4,3,3,4.5][i],104,i),[7,5.5,5.5,6.5][i],PAPER,.4)).join("")};
+    /* curly bangs: short locks that fall from the parting, curl over the forehead and sweep out to the temples */
+    tresses([[[[10,-206],[-40,-152],[-84,-104],[-114,-54],[-128,0]],38,9,66,.3,[[-2,.12,.6,6]]],
+      [[[-14,-206],[-70,-162],[-112,-106],[-130,-44],[-126,24]],40,9,70,2.4,[[-2,.14,.72,6]]],
+      [[[-40,-212],[-102,-172],[-144,-110],[-158,-44],[-164,20]],42,10,72,.6,[[0,.16,.6,5.5]]],
+      [[[18,-206],[60,-154],[102,-106],[134,-56],[146,0]],38,9,68,3.3,[[2,.12,.58,6]]],
+      [[[42,-206],[94,-164],[134,-108],[150,-46],[148,22]],40,9,72,.9,[[2,.16,.74,6]]],
+      [[[66,-212],[126,-172],[166,-112],[182,-46],[186,14]],42,10,70,3.8,[[0,.18,.58,5.5]]]])+
+    /* the crown: strands that leave the parting and roll over the top */
+    strands([[[[4,-221],[-46,-215],[-84,-200],[-106,-184]],4.6,5,58,.6],[[[2,-209],[-24,-200],[-46,-184]],3.8,4.5,44,2.6],
+      [[[22,-221],[72,-215],[110,-200],[132,-184]],4.6,5,58,3.6],[[[24,-209],[48,-200],[70,-184]],3.8,4.5,44,.2],
+      /* beside the face */
+      [[[-124,-50],[-134,-8],[-126,36],[-120,84],[-112,128]],5.4,8,64,.5],[[[-146,-30],[-156,24],[-150,78],[-142,124]],4.8,8,60,2.8],[[[-106,34],[-104,76],[-100,116]],3.6,4,46,1.2],
+      [[[150,-50],[160,-8],[154,36],[148,84],[140,128]],5.4,8,64,3.4],[[[172,-30],[182,24],[178,78],[168,120]],4.8,8,60,.2],[[[132,34],[132,76],[128,114]],3.6,4,46,4]])};
 /* a smooth open line through points */
 const thru=p=>p.reduce((d,c,i)=>{if(!i)return`M${f(c[0])} ${f(c[1])}`;const z=p[Math.max(0,i-2)],a=p[i-1],n=p[Math.min(p.length-1,i+1)];return d+`C${f(a[0]+(c[0]-z[0])/6)} ${f(a[1]+(c[1]-z[1])/6)} ${f(c[0]-(n[0]-a[0])/6)} ${f(c[1]-(n[1]-a[1])/6)} ${f(c[0])} ${f(c[1])}`},"");
 /* an arm: rounded shoulder, soft elbow, a forearm that swells and then narrows. s, e, w: shoulder, elbow, wrist. t: their widths */
@@ -157,17 +176,17 @@ const tangle=curve([[48,130],[117,107],[148,181],[58,179],[132,175],[82,238],[99
 const spanner=shape("M-12 -18L-15 104Q0 118 15 104L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
 const pipe=d=>line(d,34)+line(d,22,PAPER);
 Object.assign(window.DA_DRAWINGS,{
-  structure:["0 0 640 420",`<g class="hw-wobble">${line(tangle,5)}</g>`+at(304,196,.54,me("smile",PULL[0]))+line("M104 330C150 392 290 392 404 336C440 318 456 290 456 210V92H492M456 210H492M456 214V328H492",5.5)+
+  structure:["0 0 640 420",`<g class="hw-wobble">${line(tangle,5)}</g>`+at(304,196,.54,me("bright",PULL[0]))+line("M104 330C150 392 290 392 404 336C440 318 456 290 456 210V92H492M456 210H492M456 214V328H492",5.5)+
     box(540,92,pens([[[-26,-10],[0,-12],[26,-10]],[[-26,10],[-8,9],[10,10]]],5.5,INK,.4),0)+box(540,210,pen([[-18,0],[-5,14],[20,-15]],9,HOT,.6),1)+box(540,328,dot(-20,0,9)+pen([[-2,0],[12,1],[28,0]],6,INK,.4),2)+
     at(304,196,.54,PULL[1])+at(40,70,1,plus)+at(606,30,.9,spark)+at(196,54,.8,spark)],
   drafts:["0 0 640 420",
     line("M112 96V62",6)+`<g class="hw-blink">${dot(112,50,13,HOT)}</g>`+rays(24,3,-2.4,-.74).replace(/<path/g,'<path transform="translate(112 50)"')+shape("M44 118Q44 98 64 98H160Q180 98 180 118V184Q180 204 160 204H64Q44 204 44 184Z",PAPER,7)+shape("M62 126Q62 116 72 116H152Q162 116 162 126V168Q162 178 152 178H72Q62 178 62 168Z",INK,4)+dot(92,142,10,BUTTER)+dot(132,142,10,BUTTER)+pen([[98,162],[112,168],[126,162]],5,BUTTER,.4)+line("M44 140H30V164H44M180 140H194V164H180",6)+line("M98 204V222M126 204V222",6)+shape("M50 242Q50 222 70 222H154Q174 222 174 242V430H50Z",PAPER,7)+line("M74 262H150M74 284H122",5)+dot(146,284,7,HOT)+
     [0,1,2,3].map(i=>`<g class="hw-pop" style="--i:${i}">${at(222+i*9,330-i*17,.8,sheet(124,92,3,{hot:false}),-9+i*5)}</g>`).join("")+line("M112 330C130 390 170 398 214 374",26)+line("M112 330C130 390 170 398 214 374",14,PAPER)+shape("M206 358Q232 352 240 368M206 386Q230 398 242 384",PAPER,8)+
-    at(436,196,.54,me("sure"))+at(436,196,.54,SHOW[0])+`<g class="hw-lift">${at(578,176,.86,sheet(108,146,5,{fill:BUTTER}),6)+at(604,124,.9,dot(0,0,25,HOT)+pen([[-12,1],[-3,11],[14,-10]],8,PAPER,.6))+at(436,196,.54,SHOW[1])}</g>`+at(270,60,1,plus)+at(236,130,.8,spark)],
+    at(436,196,.54,me("bold"))+at(436,196,.54,SHOW[0])+`<g class="hw-lift">${at(578,176,.86,sheet(108,146,5,{fill:BUTTER}),6)+at(604,124,.9,dot(0,0,25,HOT)+pen([[-12,1],[-3,11],[14,-10]],8,PAPER,.6))+at(436,196,.54,SHOW[1])}</g>`+at(270,60,1,plus)+at(236,130,.8,spark)],
   process:["0 0 640 420",pipe("M348 420V292H470V356H640")+pipe("M560 210V356")+[[348,292],[470,292],[470,356]].map(([x,y])=>shape(`M${x-23} ${y-23}H${x+23}V${y+23}H${x-23}Z`,PAPER,6)).join("")+shape("M532 330H588V382H532Z",BUTTER,6)+dot(560,356,8)+
     [0,1,2].map(i=>`<g class="hw-drip" style="--i:${i}"><path transform="translate(${450+i*22} ${[396,404,394][i]})" d="M0 -12C6 -2 8 2 8 6A8 8 0 0 1 -8 6C-8 2 -6 -2 0 -12Z" fill="${HOT}"/></g>`).join("")+
     shape("M322 44Q322 28 338 28L598 24Q614 24 614 40L616 214Q616 230 600 230L340 234Q324 234 324 218Z",PAPER,7)+line("M323 66L614 62",5)+dot(344,47,6,HOT)+dot(364,47,6)+dot(384,47,6)+shape("M346 90L450 88V208L347 210Z",BUTTER,5)+pen([[372,152],[390,172],[424,126]],11,HOT,.6)+pens([[[474,104],[530,106],[590,102]],[[474,130],[520,131],[566,129]],[[474,156],[528,157],[584,154]]],6,INK,.4)+shape("M474 178H550V206H474Z",HOT,5)+
-    at(160,196,.54,me("sure",FIX[0]))+`<g class="hw-turn">${at(322,306,.82,spanner,42)}</g>`+at(160,196,.54,FIX[1])+at(26,48,1,plus)+at(292,30,.9,spark)],
+    at(160,196,.54,me("bold",FIX[0]))+`<g class="hw-turn">${at(322,306,.82,spanner,42)}</g>`+at(160,196,.54,FIX[1])+at(26,48,1,plus)+at(292,30,.9,spark)],
 });
 
 /* ── About page, "What I Do": four small scenes that take turns. Parts with an sc- class move; see about.html ── */
@@ -192,7 +211,7 @@ const TIN="color-mix(in srgb,var(--navy-900) 14%,var(--surface-page))",arc=(x,w=
   dot(-19,-8,12.5,HOT)+shape("M-19 -17L-28 -22L-20 -23L-17 -30L-14 -23L-7 -21L-15 -17Z",INK,2)+
   `<ellipse cx="36" cy="0" rx="14" ry="42" fill="${TIN}" stroke="${INK}" stroke-width="6"/><ellipse cx="36" cy="0" rx="8.5" ry="31" fill="none" stroke="${INK}" stroke-width="3"/>`+dot(36,0,5.5);
 Object.assign(window.DA_DRAWINGS,{
-  phone:["0 0 640 420",at(160,196,.54,me("smile",CALL[0]))+at(300,250,1,can)+
+  phone:["0 0 640 420",at(160,196,.54,me("bright",CALL[0]))+at(300,250,1,can)+
     `<g class="ph-you">${shape("M574 352L612 338C634 362 660 392 676 440H602C600 408 590 376 574 352Z",INK,5)+at(568,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
     at(160,196,.54,CALL[1])+at(585,316,.62,fist(INK,PAPER),-12,true)+
     `<g class="ph-got">${at(372,84,1.2,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(34,70,1,plus)+at(566,110,1,spark)+line("M0 417H640",6)],
@@ -256,7 +275,7 @@ window.heroDrawing=function(host,label){
     pens([[[150,560],[162,500],[206,448],[262,418]],[[186,566],[196,524],[226,488],[262,466]],[[250,762],[306,794],[356,808],[402,812]],[[286,742],[322,760],[360,770],[396,773]]],7)+
     `<g data-far></g>`+`<g transform="translate(-60 0)">`+cloth("M486 764C478 800 470 832 462 862H726C720 830 712 798 704 764Z",[460,760,728,864],150)+
     shape("M540 474C512 488 482 492 466 512C470 580 494 640 494 700C494 730 488 752 484 776Q594 802 706 774C702 750 696 730 696 700C696 640 716 580 720 512C704 492 672 488 642 474Z",HOT)+pens([[[496,700],[520,716],[548,718]],[[640,748],[668,744],[690,732]],[[486,742],[520,752],[560,754]]],5)+`</g>`+
-    `<g data-near></g>`+at(532,346,.66,head({hair:"waves",mood:"smile"})+collar,0,true)+`<g data-b>${half(1)}</g><g data-f>${half(-1)}</g><g data-far-hand>${grip}</g><g data-near-hand>${grip}</g>`+dot(X,Y,8)+`</svg>`;
+    `<g data-near></g>`+at(532,346,.66,head({hair:"waves",mood:"bright"})+collar,0,true)+`<g data-b>${half(1)}</g><g data-f>${half(-1)}</g><g data-far-hand>${grip}</g><g data-near-hand>${grip}</g>`+dot(X,Y,8)+`</svg>`;
   const g=k=>host.querySelector(`[data-${k}]`);let now=0,id=0;
   /* angle: 0 is resting, negative is open, positive is shut */
   const pose=a=>{now=a;const o=7-a;[["b",1,"near",[592,700],[634,542],-1],["f",-1,"far",[446,596],[480,520],1]].forEach(([k,s,arm,e,sh,side])=>{const r=(TURN+o*s)*Math.PI/180,hx=X+104*Math.cos(r)-24*s*Math.sin(r),hy=Y+104*Math.sin(r)+24*s*Math.cos(r);
