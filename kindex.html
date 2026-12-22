@@ -17,14 +17,10 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script src="da-drawings.js?v=8"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-preview.png" data-resource-id="kindex" />
 <meta name="ext-resource-dependency" content="assets/mapping-brainstorm.png" data-resource-id="mapping" />
-<meta name="ext-resource-dependency" content="assets/kindex-wanda.webp" data-resource-id="wanda" />
-<meta name="ext-resource-dependency" content="assets/kindex-before.webp" data-resource-id="beforeEvent" />
-<meta name="ext-resource-dependency" content="assets/kindex-during.webp" data-resource-id="duringEvent" />
-<meta name="ext-resource-dependency" content="assets/kindex-results.webp" data-resource-id="resultsIllo" />
-<meta name="ext-resource-dependency" content="assets/kindex-after.webp" data-resource-id="afterEvent" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:8px !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}button{border-radius:10px !important}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 
 .toc-index-link{position:relative}
@@ -156,6 +152,12 @@ const SECTIONS = [
   ["07","Reflection","sec-07"],
 ];
 
+/* A drawing from da-drawings.js, made of code like the ones on the other pages */
+function Drawing({ name, label, style }) {
+  const [viewBox, drawing] = window.DA_DRAWINGS[name];
+  return <svg viewBox={viewBox} role="img" aria-label={label} style={{display:"block",...style}} dangerouslySetInnerHTML={{__html:drawing}} />;
+}
+
 function TableOfContents() {
   const [activeIdx, setActiveIdx] = React.useState(0);
   const [hoverIdx, setHoverIdx] = React.useState(null);
@@ -271,7 +273,7 @@ function App() {
           {hr}
           <h2 id="sec-02" style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="sec-num num-badge">02</span><span>Results &amp; Future Direction</span></h2>
           <div style={{display:"flex",gap:56,alignItems:"center",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:60}}>
-            <img src="assets/kindex-results.webp" alt="Illustration of a professional at an event, connected to icons for chat, people, location, ideas and celebration" style={{width:"min(280px,45vw)",height:"auto",display:"block",flex:"0 0 auto"}} />
+            <Drawing name="wandaResults" label="Illustration of Wanda Room at an event, connected to icons for chat, people, location, ideas and celebration" style={{width:"min(320px,78vw)",flex:"0 0 auto"}} />
             <div style={{display:"flex",flexDirection:"column",gap:32,flex:"1 1 320px",minWidth:280}}>
               {[
                 ["A","Award-Winning Concept","Kindex placed 2nd at the TechTO Hackathon, proof that we'd found a real, common networking problem."],
@@ -300,7 +302,7 @@ function App() {
           <div style={{display:"flex",gap:48,alignItems:"center",justifyContent: mobile ? "center" : "flex-start",flexWrap:"wrap",marginBottom:40}}>
             <p style={{...introStyle,flex:"1 1 380px"}}>A workshop where we sketched out likely attendee types revealed three key moments where people lose connections, brought to life in <strong>Wanda Room</strong>—a skilled but anxious professional who values networking but dreads approaching strangers. Here's how her experience unfolds across the event.</p>
             <div style={{flex:"0 0 260px",width:260,borderRadius:"var(--radius-card)",overflow:"hidden",background:"var(--surface-page)"}}>
-              <img src={(window.__resources&&window.__resources.wanda)||"assets/kindex-wanda.webp"} alt="Illustration of Wanda Room, a thoughtful professional in a navy blazer" style={{width:"100%",height:"auto",display:"block",objectFit:"contain"}} />
+              <Drawing name="wanda" label="Illustration of Wanda Room, a thoughtful professional in a navy blazer" style={{width:"100%"}} />
             </div>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:32,marginBottom:24}}>
@@ -310,9 +312,9 @@ function App() {
               ["After the Event","Connections Fade","\u201cEven if I do manage to talk to someone interesting, my brain is so fried afterwards that I forget the important details.\u201d"],
             ].map(([stage,title,quote],i)=>(
               <div key={i} style={{display:"flex",flexDirection:"column",gap:16,border:"1px solid var(--border-divider)",borderRadius:"var(--radius-card)",padding:32}}>
-                {stage==="Before the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><img src={(window.__resources&&window.__resources.beforeEvent)||"assets/kindex-before.webp"} alt="Before the event illustration" style={{maxHeight:"100%",maxWidth:"100%",objectFit:"contain"}} /></div>}
-                                {stage==="During the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><img src={(window.__resources&&window.__resources.duringEvent)||"assets/kindex-during.webp"} alt="During the event illustration" style={{maxHeight:"100%",maxWidth:"100%",objectFit:"contain"}} /></div>}
-                {stage==="After the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><img src={(window.__resources&&window.__resources.afterEvent)||"assets/kindex-after.webp"} alt="After the event illustration" style={{maxHeight:"100%",maxWidth:"100%",objectFit:"contain"}} /></div>}
+                {stage==="Before the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><Drawing name="wandaBefore" label="Wanda at her laptop, chin on her hand, unsure about the event" style={{height:"100%",maxWidth:"100%"}} /></div>}
+                                {stage==="During the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><Drawing name="wandaDuring" label="Wanda at the event, nervously holding a coffee cup with both hands" style={{height:"100%",maxWidth:"100%"}} /></div>}
+                {stage==="After the Event" && <div style={{height:290,display:"flex",alignItems:"flex-end",justifyContent:"center",marginBottom:8}}><Drawing name="wandaAfter" label="Wanda looking sadly at her phone, surrounded by crosses and melting ghosts" style={{height:"100%",maxWidth:"100%"}} /></div>}
                 <span style={labelStyle}>{stage}</span>
                 <span style={cardTitleStyle}>{title}</span>
                 <p style={cardBodyStyle}>{quote}</p>
