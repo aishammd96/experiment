@@ -57,7 +57,7 @@ function start(){
   /* the floor is the bottom of the screen, or the top edge of the footer once it scrolls into view */
   const ground=()=>{const f=base(),t=f?f.getBoundingClientRect().top:1e9;return Math.min(innerHeight,t)};
   /* seats: the page's own buttons. seat is where Ora is going, on is the one underfoot, lift runs from 0 (floor) to 1 (up on it) */
-  let seat=null,on=null,lift=0,ax=0,ay=0;const open=n=>{const q=n.getBoundingClientRect();return q.width&&q.top>H+70&&q.bottom<=ground()+2};
+  let seat=null,on=null,lift=0,ax=0,ay=0;const open=n=>{const q=n.getBoundingClientRect();return q.width&&q.top>H+70&&q.top<=ground()-16};
   const pick=()=>[...document.querySelectorAll("[data-ora-seat]")].filter(open).sort((a,b)=>Math.abs(mid(a)-x)-Math.abs(mid(b)-x))[0]||null,mid=n=>{const q=n.getBoundingClientRect();return clamp(q.left+q.width/2-W/2,4,Math.max(4,document.documentElement.clientWidth-W-4))};
   const sitOn=n=>{seat=n;goal=mid(n);ax=mx;ay=my;if(!lift)on=n};
   const home=()=>pinned||(pinned=document.querySelector("[data-ora-seat]")||base());let pinned=null;
