@@ -54,7 +54,7 @@ Visual direction:
 
 ## Ora the cat
 
-`ora.js` draws Ora in code and runs on every page. On `index.html` and `about.html` she follows the cursor along the bottom of the screen (taps and scrolling on a phone) and hops onto the nearest button marked `data-ora-seat` when things go quiet. On the other pages (`data-stay` on the script tag) she only sits on the bottom button, or on the footer’s edge if there is none. Keep about 100px clear above a seat so she covers no words. She can be petted or sent away for the visit, and with reduced motion she only sits.
+`ora.js` draws Ora in code and runs on every page. On `index.html` and `about.html` she follows the cursor along the bottom of the screen (taps and scrolling on a phone) and hops onto the nearest button marked `data-ora-seat` when things go quiet. On the other pages (`data-stay` on the script tag) she only sits on the bottom button, or on the footer’s edge if there is none. Keep about 100px clear above a seat so she covers no words. She can be petted (a “Pet me” tag shows on hover; what she says clears after two seconds) or sent away for the visit, and then a “Call Ora back” button waits on the footer’s edge. While the 2004 bar is up she stands on top of it. With reduced motion she only sits.
 
 ## Contact page
 

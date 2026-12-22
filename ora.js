@@ -2,10 +2,10 @@
    Homepage and About: she walks along the bottom of the screen after your cursor (or your taps on a phone), sits and watches it,
    and when you stop she hops up on the nearest button marked data-ora-seat and naps there.
    Other pages (data-stay on the script tag): she just sits on that button at the bottom, or on the footer if there is none.
-   She can be petted or shooed away, never settles over other links or fields, and never covers the form. Leave about 96px clear above a seat.
+   She can be petted, shooed away for the visit, and called back from the button that then sits on the footer. She never settles over other links or fields, and never covers the form. Leave about 96px clear above a seat.
    With reduced motion she only sits. */
 (function(){
-let stay=document.currentScript.dataset.stay!==undefined;
+const STAY=document.currentScript.dataset.stay!==undefined;let stay=STAY;
 const INK="var(--navy-900)",PAPER="var(--surface-page)",EYE="#8fb6ea",PINK="var(--coral-500)",SHADE="#d5d9e6",f=n=>+n.toFixed(1);
 /* a closed shape with a furry edge. t: size of the tufts */
 const fur=(p,t=5,gap=11)=>{const n=p.length,s=[];for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],d=p[(i+2)%n],k=Math.max(1,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/gap));for(let j=0;j<k;j++){const u=j/k,g=m=>.5*(2*b[m]+(c[m]-a[m])*u+(2*a[m]-5*b[m]+4*c[m]-d[m])*u*u+(3*b[m]-a[m]-3*c[m]+d[m])*u*u*u);s.push([g(0),g(1)])}}
@@ -41,21 +41,36 @@ const CSS=`.ora{position:fixed;left:0;top:0;width:0;height:0;z-index:60;visibili
 .ora-cat:focus-visible{outline:3px solid var(--coral-500);outline-offset:6px;border-radius:12px}
 .ora-say{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,calc(100vw - 24px));box-sizing:border-box;padding:10px 14px;border:2px solid var(--navy-900);border-radius:12px;background:var(--butter-100);color:var(--navy-900);font:600 14px/1.4 var(--font-body);box-shadow:3px 3px 0 var(--navy-900);visibility:hidden;opacity:0;transition:opacity .2s}.ora-say.on{visibility:visible;opacity:1}
 .ora-say button{display:block;margin:4px 0 -6px;padding:6px 0;border:0;background:none;color:var(--coral-800);font:700 13px/1.2 var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ora-say button:focus-visible{outline:2px solid var(--navy-900)}
+.ora-cat svg{transform-origin:50% 100%}@media(hover:hover){.ora-cat:hover svg{scale:1.07}}@media(prefers-reduced-motion:no-preference){.ora-cat svg{transition:scale .18s}}
+.ora-tip{position:absolute;left:0;top:0;width:max-content;padding:5px 11px;border:2px solid var(--cream-50);border-radius:999px;background:var(--navy-900);color:#fff;font:700 13px/1.3 var(--font-body);pointer-events:none;visibility:hidden}.ora-tip b{color:var(--coral-500)}
+.ora-cat:focus-visible+.ora-say:not(.on)+.ora-tip{visibility:visible}@media(hover:hover){.ora-cat:hover+.ora-say:not(.on)+.ora-tip{visibility:visible}}
 .ora-bit{position:absolute;left:0;top:0;color:var(--coral-500);font:700 20px/1 var(--font-body);pointer-events:none}.ora-bit.z{color:var(--navy-900);font-size:16px}
-@media(max-width:700px){.ora{--ora:88px}}@media print{.ora{display:none}}`;
+.ora-back{position:absolute;z-index:5;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:2px solid var(--navy-900);border-bottom:0;border-radius:14px 14px 0 0;background:var(--butter-100);color:var(--navy-900);font:700 14px/1 var(--font-body);cursor:pointer;white-space:nowrap}
+.ora-back svg{position:absolute;left:14px;bottom:100%;width:46px;height:17px;margin-bottom:-1px}.ora-back:hover{background:var(--butter-200,#f7e39a)}.ora-back:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+@media(max-width:700px){.ora{--ora:88px}.ora-back svg{left:auto;right:12px}}@media print{.ora,.ora-back{display:none}}`;
 /* the page footer, not the small ones inside quotes */
 const base=()=>[...document.querySelectorAll("footer")].filter(f=>f.offsetWidth>innerWidth*.9).pop();
-function start(){
+const keep=v=>{try{v?sessionStorage.setItem("ora","gone"):sessionStorage.removeItem("ora")}catch(e){}};
+const dress=()=>{if(document.getElementById("ora-css"))return;const s=document.createElement("style");s.id="ora-css";s.textContent=CSS;document.head.append(s)};
+/* once she is shooed: a button on the footer's edge, with her ears showing, that calls her back */
+function back(){
+  if(document.querySelector(".ora-back"))return;dress();
+  const b=document.createElement("button");b.type="button";b.className="ora-back";
+  b.innerHTML=`<svg viewBox="0 0 46 17" aria-hidden="true"><path d="M3 17L6 2L20 17ZM26 17L40 2L43 17Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 16L9 8L16 16ZM30 16L37 8L38.500 16Z" fill="${PINK}"/></svg>Call Ora back`;document.body.append(b);
+  const spot=()=>{const f=base();if(!f)return;b.style.top=f.getBoundingClientRect().top+scrollY-b.offsetHeight+"px";b.style.left=document.documentElement.clientWidth*(innerWidth<700?1:.8)-(innerWidth<700?b.offsetWidth+14:b.offsetWidth/2)+"px"},eye=new ResizeObserver(spot);eye.observe(document.body);addEventListener("resize",spot);spot();
+  b.onclick=()=>{const q=b.getBoundingClientRect();eye.disconnect();removeEventListener("resize",spot);b.remove();keep(false);stay=STAY;start(q.left+q.width/2)};
+}
+function start(from){
   let gone=false;try{gone=sessionStorage.getItem("ora")==="gone"}catch(e){}
-  if(gone||document.querySelector(".ora"))return;
-  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=matchMedia("(hover:none)").matches,style=document.createElement("style");style.textContent=CSS;document.head.append(style);
+  if(document.querySelector(".ora"))return;if(gone)return back();dress();
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=matchMedia("(hover:none)").matches;
   const box=document.createElement("aside");box.className="ora";box.setAttribute("aria-label","Ora the cat");
-  box.innerHTML=`<button type="button" class="ora-cat" aria-label="Pet Ora the cat">${Object.keys(POSES).map(k=>`<svg class="ora-${k}" viewBox="0 0 210 160" aria-hidden="true">${POSES[k]}</svg>`).join("")}</button><div class="ora-say"><span role="status"></span><button type="button">Shoo, Ora</button></div>`;document.body.append(box);
-  const cat=box.firstChild,say=box.lastChild,text=say.firstChild,shoo=say.lastChild,part=c=>[...cat.querySelectorAll(c)],legs=[1,2,3,4].map(n=>part(".ora-l"+n)[0]),tails=part(".ora-tail"),bobs=part(".ora-bob"),looks=part(".ora-look");
-  let W=cat.offsetWidth,H=W*.762,x=calm?innerWidth-W-16:-W-10,y=0,dir=1,speed=0,step=0,goal=null,mx=innerWidth/2,my=innerHeight/2,pose="",moved=performance.now(),last=0,raf=0,pets=0,timer=0,leaving=false,zed=0,checked=0;if(stay)pets=1;
+  box.innerHTML=`<button type="button" class="ora-cat" aria-label="Pet Ora the cat">${Object.keys(POSES).map(k=>`<svg class="ora-${k}" viewBox="0 0 210 160" aria-hidden="true">${POSES[k]}</svg>`).join("")}</button><div class="ora-say"><span role="status"></span><button type="button">Shoo, Ora</button></div><span class="ora-tip" aria-hidden="true">Pet me <b>♥</b></span>`;document.body.append(box);
+  const cat=box.firstChild,say=cat.nextSibling,tip=box.lastChild,text=say.firstChild,shoo=say.lastChild,part=c=>[...cat.querySelectorAll(c)],legs=[1,2,3,4].map(n=>part(".ora-l"+n)[0]),tails=part(".ora-tail"),bobs=part(".ora-bob"),looks=part(".ora-look");
+  let W=cat.offsetWidth,H=W*.762,x=from?from-W/2:calm?innerWidth-W-16:-W-10,y=0,dir=1,speed=0,step=0,goal=null,mx=innerWidth/2,my=innerHeight/2,pose="",moved=performance.now(),last=0,raf=0,pets=0,timer=0,leaving=false,zed=0,checked=0;if(stay)pets=1;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),turn=(e,a)=>{const[h,k]=e.dataset.hip.split(" ");e.setAttribute("transform",`rotate(${a.toFixed(1)} ${h} ${k})`)};
-  /* the floor is the bottom of the screen, or the top edge of the footer once it scrolls into view */
-  const ground=()=>{const f=base(),t=f?f.getBoundingClientRect().top:1e9;return Math.min(innerHeight,t)};
+  /* the floor is the bottom of the screen, the top of the 2004 bar while it is up, or the top edge of the footer once it scrolls into view */
+  const ground=()=>{const f=base(),t=f?f.getBoundingClientRect().top:1e9,b=document.querySelector(".y2k-bar");return Math.min(b?b.getBoundingClientRect().top:innerHeight,t)};
   /* seats: the page's own buttons. seat is where Ora is going, on is the one underfoot, lift runs from 0 (floor) to 1 (up on it) */
   let seat=null,on=null,lift=0,ax=0,ay=0;const open=n=>{const q=n.getBoundingClientRect();return q.width&&q.top>H+70&&q.top<=ground()-16};
   const pick=()=>[...document.querySelectorAll("[data-ora-seat]")].filter(open).sort((a,b)=>Math.abs(mid(a)-x)-Math.abs(mid(b)-x))[0]||null,mid=n=>{const q=n.getBoundingClientRect();return clamp(q.left+q.width/2-W/2,4,Math.max(4,document.documentElement.clientWidth-W-4))};
@@ -64,9 +79,11 @@ function start(){
   const floor=()=>{if(stay)return home().getBoundingClientRect().top;const g=ground();if(!on||!lift)return g;const e=lift*lift*(3-2*lift);return g+(clamp(on.getBoundingClientRect().top,-H,g)-g)*e-Math.sin(Math.PI*lift)*26};
   const show=k=>{if(pose===k)return;pose=k;cat.querySelectorAll("svg").forEach(s=>s.classList.toggle("now",s.classList.contains("ora-"+k)))};
   const put=()=>{y=floor()-H+2;box.classList.toggle("on",y<innerHeight&&y+H>0);cat.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;cat.querySelector(".ora-walk").style.transform=dir<0?"scaleX(-1)":"";
+    tip.style.transform=`translate(${clamp(x+W/2-tip.offsetWidth/2,8,Math.max(8,document.documentElement.clientWidth-tip.offsetWidth-8)).toFixed(1)}px,${(y-tip.offsetHeight-8).toFixed(1)}px)`;
     if(say.classList.contains("on")){const w=say.offsetWidth,h=say.offsetHeight;say.style.transform=`translate(${clamp(x+W/2-w/2,12,Math.max(12,document.documentElement.clientWidth-w-12)).toFixed(1)}px,${(y-h-10).toFixed(1)}px)`}};
   const bit=(ch,z)=>{if(calm)return;const e=document.createElement("span");e.className="ora-bit"+(z?" z":"");e.textContent=ch;e.setAttribute("aria-hidden","true");box.append(e);const a=x+W*(z?.72:.25+Math.random()*.5),b=y+H*.2,s=z?14:(Math.random()-.5)*40;e.animate([{transform:`translate(${a}px,${b}px) scale(.5)`,opacity:0},{opacity:1,offset:.25},{transform:`translate(${a+s}px,${b-46-Math.random()*24}px) scale(1.15)`,opacity:0}],{duration:z?2200:1100,easing:"ease-out"}).onfinish=()=>e.remove()};
-  const hush=()=>say.classList.remove("on"),talk=(t,ms=4200)=>{text.textContent=t;say.classList.add("on");put();clearTimeout(timer);timer=setTimeout(()=>say.matches(":hover,:focus-within")?talk(t,ms):hush(),ms)};
+  /* gone after two seconds. It waits while the mouse is on it, or while the keyboard is on Ora, so "Shoo, Ora" can be reached */
+  const hush=()=>say.classList.remove("on"),talk=(t,ms=2000)=>{text.textContent=t;say.classList.add("on");put();clearTimeout(timer);const end=()=>{if(!leaving&&(say.matches(touch?":focus-within":":hover,:focus-within")||cat.matches(":focus-visible")))timer=setTimeout(end,400);else hush()};timer=setTimeout(end,ms)};
   /* never settle on a small link, button or field: take the nearest free spot along the floor */
   const free=v=>{const top=ground()-H-6,end=document.documentElement.clientWidth-W-8,busy=[...document.querySelectorAll("a,button,input,textarea,select,summary")].filter(n=>!box.contains(n)&&!n.closest(".desk")&&n.offsetHeight&&n.offsetHeight<90).map(n=>{const q=n.getBoundingClientRect();return{n,left:q.left,right:q.right,top:q.top,bottom:q.bottom}}).filter(q=>q.bottom>top&&q.top<top+H+6),ok=s=>s>=8&&s<=end&&!busy.some(q=>q.right>s-6&&q.left<s+W+6);
     for(let d=0;d<innerWidth;d+=12){if(ok(v-d))return v-d;if(ok(v+d))return v+d}return v};
@@ -74,13 +91,14 @@ function start(){
   const spot=()=>{const side=x+W/2<mx?-1:1;let s=mx+side*(touch?0:W*.85)-W/2;if(s<8||s>innerWidth-W-8)s=mx-side*W*.85-W/2;return free(clamp(s,8,Math.max(8,document.documentElement.clientWidth-W-8)))};
   /* hold still while the pointer is on her */
   const near=()=>!touch&&mx>x-10&&mx<x+W+10&&my>y-10&&my<y+H+10;
+  const bye=()=>{keep(true);box.remove();back()};
   const tick=now=>{raf=0;const dt=Math.min(50,now-last)/1000;last=now;
     if(stay){const h=home();x=h===base()?document.documentElement.clientWidth*(touch?.72:.8)-W/2:mid(h);goal=x}if(seat&&!open(seat)){seat=null;goal=x}if(seat)goal=mid(seat);
     const far=goal===null?0:goal-x,up=seat&&seat===on&&Math.abs(far)<=4;lift=clamp(lift+(up?1:-1)*dt/.45,0,1);if(!lift)on=seat;
     if(!lift&&(speed===0?Math.abs(far)>(leaving?1:seat?4:36):Math.abs(far)>4)){dir=far<0?-1:1;const want=Math.min(leaving?420:360,70+Math.abs(far)*1.5);speed+=(want-speed)*Math.min(1,dt*5);const go=Math.min(Math.abs(far),speed*dt);x+=dir*go;step+=go/W*7.4;show("walk");
       const s=Math.sin(step*2),c=Math.cos(step*2),big=Math.min(1,speed/160)*26;turn(legs[0],s*big);turn(legs[3],-s*big);turn(legs[1],-s*big*.9);turn(legs[2],s*big*.9);bobs.forEach(b=>b.setAttribute("transform",`translate(0 ${(8-Math.abs(c)*3).toFixed(1)})`));tails.forEach(t=>turn(t,Math.sin(step)*9))}
-    else{speed=0;if(leaving){try{sessionStorage.setItem("ora","gone")}catch(e){}box.remove();return}
-      const still=now-moved;if(now-checked>350&&!lift&&!stay&&!near()){checked=now;const n=still>(touch?1500:2200)&&pick();if(n)sitOn(n);else{const s=free(x);if(Math.abs(s-x)>2){goal=s;speed=1}}}
+    else{speed=0;if(leaving&&!say.classList.contains("on")){bye();return}
+      const still=now-moved;if(now-checked>350&&!lift&&!stay&&!leaving&&!near()){checked=now;const n=still>(touch?1500:2200)&&pick();if(n)sitOn(n);else{const s=free(x);if(Math.abs(s-x)>2){goal=s;speed=1}}}
       if(still>9000&&!say.classList.contains("on")){show("nap");if(now-zed>2600){zed=now;bit("z",true)}tails.forEach(t=>turn(t,0))}
       else{show("sit");tails.forEach(t=>turn(t,Math.sin(now/620)*5));const a=mx-(x+W/2),b=my-(y+H*.3),d=Math.hypot(a,b)||1,q=Math.min(1,d/90);looks.forEach(l=>l.setAttribute("transform",`translate(${(a/d*4*q).toFixed(1)} ${(b/d*1.6*q).toFixed(1)})`))}}
     put();if(!document.hidden)run()};
@@ -93,20 +111,22 @@ function start(){
       /* it wins over Ora */
       if(!touch)cat.style.pointerEvents=under(e)?"none":"";
       if(near()&&!stay&&!leaving){if(!lift){seat=null;goal=x}return}
-      if(seat&&Math.hypot(mx-ax,my-ay)<150)return;
+      /* she stays put while you read what she says, and while you reach for her on her button */
+      if(say.classList.contains("on")&&!leaving)return;
+      if(seat){const far=(a,b)=>Math.hypot(a-x-W/2,b-y-H/2);if(far(mx,my)<far(ax,ay)){ax=mx;ay=my}if(Math.hypot(mx-ax,my-ay)<150)return}
       if(!stay&&!leaving&&!(mx>x-10&&mx<x+W+10&&my>y-10&&my<y+H+10)){seat=null;goal=spot()}};
     if(!touch)addEventListener("pointermove",see,{passive:true});addEventListener("pointerdown",e=>{if(!box.contains(e.target))see(e)},{passive:true});
     /* on a phone Ora also strolls across as you read */
     let from=scrollY;addEventListener("scroll",()=>{moved=performance.now();if(touch&&!stay&&!leaving&&!seat&&Math.abs(scrollY-from)>innerHeight*.6){from=scrollY;const room=document.documentElement.clientWidth-W-16,all=Math.max(1,document.documentElement.scrollHeight-innerHeight);goal=8+room*(.5-.5*Math.cos(scrollY/all*Math.PI*5));mx=goal+W/2;my=innerHeight*.4}},{passive:true});
     addEventListener("resize",()=>{W=cat.offsetWidth;H=W*.762;if(!leaving&&!seat)goal=clamp(goal===null?x:goal,8,Math.max(8,document.documentElement.clientWidth-W-8))});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)run()});
-    show(stay?"sit":"walk");const n=!stay&&pick();if(n)sitOn(n);else goal=free(clamp(innerWidth*.08,10,120));run()}
+    show(stay?"sit":"walk");const n=!stay&&pick();if(n)sitOn(n);else goal=from?x:free(clamp(innerWidth*.08,10,120));run()}
   cat.onclick=e=>{const u=e.detail&&under(e);if(u){u.focus();u.click();return}
     moved=performance.now();talk(LINES[pets++%LINES.length]);for(let i=0;i<4;i++)setTimeout(bit,i*90,"♥")};
-  shoo.onclick=()=>{if(calm){try{sessionStorage.setItem("ora","gone")}catch(e){}box.remove();return}talk("Fine. I was leaving anyway.",1600);leaving=true;seat=null;if(stay){stay=false;on=home();lift=1}shoo.hidden=true;goal=x+W/2<innerWidth/2?-W-30:innerWidth+30;run()};
-  put();
+  shoo.onclick=()=>{if(leaving)return;leaving=true;talk("Fine. I’ll be at the bottom of the page.",2600);if(calm){shoo.hidden=true;setTimeout(bye,2600);return}seat=null;if(stay){stay=false;on=home();lift=1}shoo.hidden=true;goal=x+W/2<innerWidth/2?-W-30:innerWidth+30;run()};
+  put();if(from){cat.focus({preventScroll:true});talk("I knew you’d miss me.")}
 }
 /* wait for the page, and on the homepage for the headline to be cut */
-const wait=()=>{const go=()=>base()?setTimeout(start,document.querySelector(".cut-line")?3600:1400):setTimeout(go,150);go()};
+const wait=()=>{const go=()=>base()?setTimeout(()=>start(),document.querySelector(".cut-line")?3600:1400):setTimeout(go,150);go()};
 document.readyState==="complete"?wait():addEventListener("load",wait);
 })();
