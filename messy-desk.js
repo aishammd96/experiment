@@ -4,7 +4,7 @@
 window.messyDesk=function(host){
 const M=window.Matter,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,I="var(--navy-900)",P="#fbfaf7",C="var(--coral-500)",B="var(--butter-100)";
 const svg=(w,h,m)=>`<svg viewBox="0 0 ${w} ${h}" fill="${P}" stroke="${I}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${m}</svg>`;
-const photo=(src,alt,cap)=>`<div class="desk-photo"><img src="assets/${src}.webp" alt="${alt}" draggable="false">${cap?`<span>${cap}</span>`:""}</div>`;
+const photo=(src,alt,cap)=>`<div class="desk-photo${cap?"":" bare"}"><img src="assets/${src}.webp" alt="${alt}" draggable="false">${cap?`<span>${cap}</span>`:""}</div>`;
 const ART={
   pad:svg(170,112,`<path d="M48 14C62 8 70 18 85 18S108 8 122 14C146 24 166 74 158 96C152 112 134 104 118 84H52C36 104 18 112 12 96C4 74 24 24 48 14Z"/><path d="M50 34V58M38 46H62" stroke-width="9"/><circle cx="118" cy="35" r="6.5" fill="${C}"/><circle cx="132" cy="47" r="6.5" fill="${B}"/><circle cx="104" cy="47" r="6.5" fill="${B}"/><circle cx="118" cy="59" r="6.5" fill="${C}"/><path d="M76 38H82M88 38H94M24 70C20 78 18 86 20 92M148 72C152 80 152 86 150 90" stroke-width="3"/>`),
   bell:svg(190,84,`<path d="M52 34H138V50H52Z"/><path d="M66 34V50M78 34V50M90 34V50M102 34V50M114 34V50M126 34V50" stroke-width="2.4"/><path d="M4 34H12V50H4ZM186 34H178V50H186Z"/><rect x="12" y="16" width="16" height="52" rx="5" fill="${I}"/><rect x="28" y="4" width="24" height="76" rx="7" fill="${I}"/><rect x="138" y="4" width="24" height="76" rx="7" fill="${I}"/><rect x="162" y="16" width="16" height="52" rx="5" fill="${I}"/><path d="M36 16V52M146 16V44M19 26V46M169 26V42" stroke="${P}" stroke-width="3"/>`),
@@ -17,7 +17,7 @@ const THINGS={
   me:[190,218,photo("desk-aisha","Portrait of Aisha Momand","Hi, that’s me")],
   hello:[130,112,`<div class="desk-note" style="--c:var(--coral-200)">Structure first. Then screens.</div>`],
   ora:[196,176,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora","Ora, Aisha’s cat","Ora, project manager"),"Pet Ora the cat"],
-  art1:[126,126,photo("desk-art-1","Digital artwork by Aisha Momand")],art2:[126,152,photo("desk-art-2","Digital artwork by Aisha Momand")],art3:[156,122,photo("desk-art-3","Digital artwork by Aisha Momand")],art4:[122,156,photo("desk-art-4","Digital artwork by Aisha Momand")],
+  art1:[126,126,photo("desk-art-1","Digital artwork by Aisha Momand"),"See my digital artwork 1 bigger"],art2:[126,152,photo("desk-art-2","Digital artwork by Aisha Momand"),"See my digital artwork 2 bigger"],art3:[156,122,photo("desk-art-3","Digital artwork by Aisha Momand"),"See my digital artwork 3 bigger"],art4:[122,156,photo("desk-art-4","Digital artwork by Aisha Momand"),"See my digital artwork 4 bigger"],
   pad:[142,94,ART.pad,"Game controller"],bell:[158,70,ART.bell,"Dumbbell"],mug:[94,91,ART.mug,"Mug of coffee"],book:[114,88,ART.book,"Book"],
   red:[116,116,`<div class="desk-red">Do not press</div>`,"Do not press. No really, press me"],
 };
@@ -47,7 +47,7 @@ function plan(){
 }
 function size(){
   W=desk.clientWidth;slim=W<760;const s=slim?.57:Math.min(1,Math.max(.84,W/1115));
-  items.forEach(i=>{const k=/^[tf]\d/.test(i.k)?(slim?.78:.94):i.k==="red"?Math.max(s,.74):s;i.w=i.w0*k;i.h=i.h0*k;i.e.style.width=i.w+"px";i.e.style.height=i.h+"px";i.e.style.setProperty("--cap",(i.k==="hello"?20:17)*s+"px");const g=i.e.querySelector(".desk-tag,.desk-flag,.desk-red");if(g)g.style.fontSize=(i.k==="red"?13.5*k:13*k)+"px"});
+  items.forEach(i=>{const k=/^[tf]\d/.test(i.k)?(slim?.78:.94):i.k==="red"?Math.max(s,.74):s;const tiny=W<310?.88:1;i.w=i.w0*k*tiny;i.h=i.h0*k*tiny;i.e.style.width=i.w+"px";i.e.style.height=i.h+"px";i.e.style.setProperty("--cap",(i.k==="hello"?20:17)*s+"px");const g=i.e.querySelector(".desk-tag,.desk-flag,.desk-red");if(g)g.style.fontSize=(i.k==="red"?13.5*k:13*k*tiny)+"px"});
   const need=plan();H=tidy?need:slim?Math.max(470,Math.min(580,innerHeight*.66)):Math.max(460,Math.min(600,innerHeight*.68));desk.style.height=H+"px";
   M.Composite.clear(engine.world,false);const wall=(x,y,w,h)=>M.Bodies.rectangle(x,y,w,h,{isStatic:true,friction:.8});
   walls=[wall(W/2,H+100,W+800,200),wall(-100,H/2-900,200,H+2600),wall(W+100,H/2-900,200,H+2600),wall(W/2,-1900,W+800,200)];M.Composite.add(engine.world,walls);
@@ -97,7 +97,12 @@ function tap(i){
   if(i.k==="mug"){speak(i,"Too much coffee.");if(!tidy&&!calm){jitter=performance.now()+1900;wake();run()}}
   if(i.k==="book")speak(i,"Five more pages. (It’s 2 a.m.)");
   if(i.k==="red")y2k();
+  if(i.k.startsWith("art"))enlarge(+i.k[3]);
 }
+/* artwork opens big; arrows go through all four */
+const big=document.createElement("dialog");big.className="desk-big";big.setAttribute("aria-label","My digital artwork");big.innerHTML='<img alt="Digital artwork by Aisha Momand"><div><button type="button" aria-label="Previous artwork">←</button><button type="button">Close</button><button type="button" aria-label="Next artwork">→</button></div>';host.append(big);let art=1;
+const turn=n=>{art=(n+3)%4+1;big.firstChild.src=`assets/desk-art-${art}-large.webp`;big.firstChild.alt=`Digital artwork ${art} of 4 by Aisha Momand`},enlarge=n=>{turn(n);big.showModal()};
+{const [a,b,c]=big.querySelectorAll("button");a.onclick=()=>turn(art-1);c.onclick=()=>turn(art+1);b.onclick=()=>big.close();big.onclick=v=>{if(v.target===big)big.close()};big.onkeydown=v=>{if(v.key==="ArrowLeft")turn(art-1);if(v.key==="ArrowRight")turn(art+1)}}
 /* dragging */
 items.forEach(i=>{const e=i.e;let sx,sy,far;
   e.addEventListener("dragstart",v=>v.preventDefault());
