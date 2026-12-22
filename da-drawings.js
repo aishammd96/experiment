@@ -95,10 +95,16 @@ window.DA_DRAWINGS={
 };
 
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
-HAIR.waves={back:shape(curve([[-60,-176],[-122,-150],[-150,-104],[-146,-66],[-176,-30],[-166,12],[-198,48],[-182,92],[-212,130],[-192,176],[-206,216],[-172,250],[-134,244],[-104,264],[-70,236],[-52,180],[50,180],[72,236],[106,262],[136,242],[170,246],[196,212],[182,174],[200,130],[172,90],[188,48],[158,10],[168,-34],[144,-70],[146,-112],[112,-156],[40,-184]],true),INK,5)+
-  pens([[[-140,-60],[-158,-14],[-140,30],[-166,76],[-150,122],[-178,166],[-164,220]],[[-122,20],[-140,70],[-122,116],[-146,164],[-130,226]],[[-104,96],[-112,140],[-98,180],[-110,236]],[[146,-50],[154,-10],[142,34],[166,78],[150,122],[172,168],[156,226]],[[128,70],[138,112],[124,156],[142,196],[128,236]],[[108,130],[112,168],[100,200],[108,236]]],5,PAPER,.05),
-  front:shape(curve([[-106,40],[-142,10],[-138,-34],[-156,-72],[-134,-112],[-118,-154],[-70,-172],[-30,-200],[22,-190],[70,-192],[108,-154],[140,-116],[136,-72],[150,-36],[130,2],[118,-34],[112,-66],[82,-88],[56,-116],[22,-148],[6,-112],[-34,-92],[-56,-60],[-84,-40],[-88,-6]],true),INK,5)+
-  pens([[[14,-152],[-24,-128],[-60,-92],[-96,-62],[-108,-14]],[[2,-172],[-50,-146],[-94,-108],[-122,-62],[-122,-16]],[[30,-152],[66,-122],[98,-92],[126,-58],[132,-18]],[[34,-174],[80,-154],[116,-116],[126,-84]]],5,PAPER,.05)};
+/* one ringlet: overlapping ink discs along a path, each with a paper crescent, swinging from side to side */
+const ringlet=(path,r,first=1)=>{const s=[];for(let i=0;i<path.length-1;i++){const a=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,h=j=>.5*(2*b[j]+(q[j]-a[j])*t+(2*a[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-a[j]-3*q[j]+e[j])*t*t*t);s.push([h(0),h(1)])}}
+  let d="",c="",run=0,side=first,n=0;for(let i=1;i<s.length;i++){const dx=s[i][0]-s[i-1][0],dy=s[i][1]-s[i-1][1],l=Math.hypot(dx,dy)||1;run+=l;if(i>1&&run<r*1.02)continue;run=0;const u=dx/l,v=dy/l,R=r*[1,.9,1.06][n++%3],x=s[i][0]-v*side*r*.34,y=s[i][1]+u*side*r*.34,p=(a,b)=>f(x+u*a*R-v*b*R*side)+" "+f(y+v*a*R+u*b*R*side);
+    d+=`M${f(x-R)} ${f(y)}a${f(R)} ${f(R)} 0 1 0 ${f(2*R)} 0a${f(R)} ${f(R)} 0 1 0 ${f(-2*R)} 0Z`;c+=`M${p(-.66,-.2)}Q${p(-.1,1.05)} ${p(.7,.05)}Q${p(-.05,.42)} ${p(-.66,-.2)}Z`;side=-side}
+  return `<path d="${d}" fill="${INK}"/><path d="${c}" fill="${PAPER}"/>`};
+const both=(list,r)=>list.map((p,i)=>ringlet(p,r,i%2?1:-1)+ringlet(p.map(([x,y])=>[24-x,y+4]),r,i%2?-1:1)).join("");
+HAIR.waves={back:shape("M12 -236C-120 -240 -200 -150 -206 -20C-214 90 -210 170 -176 226L-60 222L-40 160H60L84 222L200 226C234 170 238 90 230 -20C224 -150 144 -240 12 -236Z",INK,4)+
+    both([[[-20,-232],[-112,-222],[-186,-160],[-226,-72],[-240,24],[-246,116],[-226,204]],[[-10,-204],[-104,-188],[-162,-120],[-184,-30],[-196,64],[-198,156],[-182,234]],[[-120,-110],[-140,-30],[-150,60],[-152,150],[-138,232]],[[-104,70],[-108,150],[-98,216]]],35)+ringlet([[-96,-222],[-40,-248],[12,-256],[66,-248],[122,-218]],33),
+  front:shape("M-104 34C-136 -10 -142 -90 -104 -140C-64 -194 90 -196 126 -140C152 -96 150 -30 130 6C124 -40 112 -72 78 -94C52 -108 36 -122 24 -144C10 -112 -20 -96 -52 -76C-78 -56 -92 -20 -104 34Z",INK,4)+
+    both([[[0,-206],[-70,-186],[-120,-134],[-138,-62],[-140,14],[-136,70]]],28)+[ringlet([[22,-172],[-30,-138],[-74,-98],[-100,-48],[-112,10],[-116,52]],24),ringlet([[26,-172],[72,-142],[106,-100],[126,-52],[136,2]],24,-1),ringlet([[24,-150],[54,-118],[82,-92]],19)].join("")};
 BODY.turtle=()=>shape(TORSO,HOT)+sleeve(INK)+pens([[[-214,330],[-196,322],[-178,326]],[[-60,470],[-36,478],[-10,474]],[[60,400],[84,408],[108,402]]],4);
 const collar=shape("M-62 172C-30 192 30 192 58 168C64 190 72 210 80 226C40 258 -44 262 -86 228C-76 210 -68 190 -62 172Z",HOT)+pens([[[-40,192],[-44,214],[-50,234]],[[-12,198],[-13,222],[-15,246]],[[18,197],[20,220],[24,242]],[[44,188],[50,208],[58,228]]],3.6);
 const me=(mood)=>person({hair:"waves",wear:"turtle",mood})+collar;
@@ -108,17 +114,17 @@ const tangle=curve([[48,130],[117,107],[148,181],[58,179],[132,175],[82,238],[99
 const spanner=shape("M-12 -18L-15 104Q0 118 15 104L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
 const pipe=d=>line(d,34)+line(d,22,PAPER);
 Object.assign(window.DA_DRAWINGS,{
-  structure:["0 0 640 420",`<g class="hw-wobble">${line(tangle,5)}</g>`+at(300,190,.56,me("smile"))+line("M104 330C150 392 290 392 404 336C440 318 456 290 456 210V92H492M456 210H492M456 214V328H492",5.5)+
+  structure:["0 0 640 420",`<g class="hw-wobble">${line(tangle,5)}</g>`+at(304,196,.54,me("smile"))+line("M104 330C150 392 290 392 404 336C440 318 456 290 456 210V92H492M456 210H492M456 214V328H492",5.5)+
     box(540,92,pens([[[-26,-10],[0,-12],[26,-10]],[[-26,10],[-8,9],[10,10]]],5.5,INK,.4),0)+box(540,210,pen([[-18,0],[-5,14],[20,-15]],9,HOT,.6),1)+box(540,328,dot(-20,0,9)+pen([[-2,0],[12,1],[28,0]],6,INK,.4),2)+
     arm("M330 440C350 410 372 380 392 354")+at(402,332,.8,grip,38)+at(40,70,1,plus)+at(606,30,.9,spark)+at(196,54,.8,spark)],
   drafts:["0 0 640 420",
     line("M112 96V62",6)+`<g class="hw-blink">${dot(112,50,13,HOT)}</g>`+rays(24,3,-2.4,-.74).replace(/<path/g,'<path transform="translate(112 50)"')+shape("M44 118Q44 98 64 98H160Q180 98 180 118V184Q180 204 160 204H64Q44 204 44 184Z",PAPER,7)+shape("M62 126Q62 116 72 116H152Q162 116 162 126V168Q162 178 152 178H72Q62 178 62 168Z",INK,4)+dot(92,142,10,BUTTER)+dot(132,142,10,BUTTER)+pen([[98,162],[112,168],[126,162]],5,BUTTER,.4)+line("M44 140H30V164H44M180 140H194V164H180",6)+line("M98 204V222M126 204V222",6)+shape("M50 242Q50 222 70 222H154Q174 222 174 242V430H50Z",PAPER,7)+line("M74 262H150M74 284H122",5)+dot(146,284,7,HOT)+
     [0,1,2,3].map(i=>`<g class="hw-pop" style="--i:${i}">${at(222+i*9,330-i*17,.8,sheet(124,92,3,{hot:false}),-9+i*5)}</g>`).join("")+line("M112 330C130 390 170 398 214 374",26)+line("M112 330C130 390 170 398 214 374",14,PAPER)+shape("M206 358Q232 352 240 368M206 386Q230 398 242 384",PAPER,8)+
-    at(420,190,.56,me("sure"))+arm("M500 440C540 400 562 340 568 290")+`<g class="hw-lift">${at(566,150,.95,sheet(108,146,5,{fill:BUTTER}),6)+at(590,96,1,dot(0,0,25,HOT)+pen([[-12,1],[-3,11],[14,-10]],8,PAPER,.6))+at(560,238,.8,grip,6)}</g>`+at(270,60,1,plus)+at(300,130,.8,spark)],
+    at(436,196,.54,me("sure"))+arm("M512 440C548 400 570 340 576 290")+`<g class="hw-lift">${at(578,150,.86,sheet(108,146,5,{fill:BUTTER}),6)+at(604,98,.9,dot(0,0,25,HOT)+pen([[-12,1],[-3,11],[14,-10]],8,PAPER,.6))+at(570,238,.8,grip,6)}</g>`+at(270,60,1,plus)+at(236,130,.8,spark)],
   process:["0 0 640 420",pipe("M348 420V292H470V356H640")+pipe("M560 210V356")+[[348,292],[470,292],[470,356]].map(([x,y])=>shape(`M${x-23} ${y-23}H${x+23}V${y+23}H${x-23}Z`,PAPER,6)).join("")+shape("M532 330H588V382H532Z",BUTTER,6)+dot(560,356,8)+
     [0,1,2].map(i=>`<g class="hw-drip" style="--i:${i}"><path transform="translate(${450+i*22} ${[396,404,394][i]})" d="M0 -12C6 -2 8 2 8 6A8 8 0 0 1 -8 6C-8 2 -6 -2 0 -12Z" fill="${HOT}"/></g>`).join("")+
     shape("M322 44Q322 28 338 28L598 24Q614 24 614 40L616 214Q616 230 600 230L340 234Q324 234 324 218Z",PAPER,7)+line("M323 66L614 62",5)+dot(344,47,6,HOT)+dot(364,47,6)+dot(384,47,6)+shape("M346 90L450 88V208L347 210Z",BUTTER,5)+pen([[372,152],[390,172],[424,126]],11,HOT,.6)+pens([[[474,104],[530,106],[590,102]],[[474,130],[520,131],[566,129]],[[474,156],[528,157],[584,154]]],6,INK,.4)+shape("M474 178H550V206H474Z",HOT,5)+
-    at(176,190,.56,me("sure"))+arm("M206 440C236 420 262 392 286 362")+`<g class="hw-turn">${at(322,306,.82,spanner,42)}</g>`+at(294,346,.8,grip,48)+at(36,80,1,plus)+at(284,40,.9,spark)],
+    at(160,196,.54,me("sure"))+arm("M206 440C236 420 262 392 286 362")+`<g class="hw-turn">${at(322,306,.82,spanner,42)}</g>`+at(294,346,.8,grip,48)+at(26,48,1,plus)+at(292,30,.9,spark)],
 });
 
 /* ── About page, "What I Do": four small scenes that take turns. Parts with an sc- class move; see about.html ── */
@@ -143,11 +149,33 @@ const TIN="color-mix(in srgb,var(--navy-900) 14%,var(--surface-page))",arc=(x,w=
   dot(-19,-8,12.5,HOT)+shape("M-19 -17L-28 -22L-20 -23L-17 -30L-14 -23L-7 -21L-15 -17Z",INK,2)+
   `<ellipse cx="36" cy="0" rx="14" ry="42" fill="${TIN}" stroke="${INK}" stroke-width="6"/><ellipse cx="36" cy="0" rx="8.5" ry="31" fill="none" stroke="${INK}" stroke-width="3"/>`+dot(36,0,5.5);
 Object.assign(window.DA_DRAWINGS,{
-  phone:["0 0 640 420",at(162,190,.56,me("smile"))+arm("M200 440C240 412 272 374 290 342")+at(300,250,1,can)+
+  phone:["0 0 640 420",at(160,196,.54,me("smile"))+arm("M200 440C240 412 272 374 290 342")+at(300,250,1,can)+
     `<g class="ph-you">${line("M640 430C628 390 612 360 592 338",64)+at(568,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
     at(286,312,.8,grip,14)+at(586,312,.8,grip,-12,true)+
-    `<g class="ph-got">${at(330,90,1.25,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(34,70,1,plus)+at(566,110,1,spark)+line("M0 417H640",6)],
+    `<g class="ph-got">${at(372,84,1.2,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(34,70,1,plus)+at(566,110,1,spark)+line("M0 417H640",6)],
 });
+
+/* ── Homepage: the same Aisha cutting through the tangle. heroDrawing(host,label) returns {pose,open,snip(times)}.
+   cut-the-tangle.js expects the blade tips at the left edge, 84.5% of the way down. The first version, traced from
+   assets/hero-illustration.png, is kept in hero-drawing.js ── */
+window.heroDrawing=function(host,label){
+  const X=226,Y=650,TURN=-34,OPEN=-10,SHUT=6.4;
+  const half=s=>shape(`M-184 ${3*s}C-130 ${-17*s} -60 ${-21*s} 12 ${-13*s}L44 ${4*s}L20 ${13*s}Z`,PAPER,6)+line(`M22 ${2*s}L62 ${12*s}`,22)+`<ellipse cx="96" cy="${22*s}" rx="42" ry="25" fill="none" stroke="${INK}" stroke-width="24"/><ellipse cx="96" cy="${22*s}" rx="42" ry="25" fill="none" stroke="${HOT}" stroke-width="12"/>`+`<g transform="translate(112 ${24*s}) rotate(-90) scale(${s>0?-1:1} 1)">${grip}</g>`;
+  host.innerHTML=`<svg viewBox="70 155 720 710" role="img" aria-label="${label}" style="display:block;width:100%;height:100%;overflow:visible">`+
+    pens([[[150,560],[162,500],[206,448],[262,418]],[[186,566],[196,524],[226,488],[262,466]],[[250,762],[318,800],[392,816],[456,812]],[[286,742],[340,768],[396,778],[450,774]]],7)+
+    `<g data-far></g>`+cloth("M486 764C478 800 470 832 462 862H726C720 830 712 798 704 764Z",[460,760,728,864],150)+
+    shape("M540 474C506 488 472 492 454 514C444 570 470 690 478 776Q590 804 710 774C716 690 744 570 734 514C714 492 676 488 642 474Z",HOT)+pens([[[496,700],[520,716],[548,718]],[[640,748],[668,744],[690,732]],[[486,742],[520,752],[560,754]]],5)+
+    at(592,350,.63,head({hair:"waves",mood:"smile"})+collar,0,true)+`<g data-near></g><g data-b>${half(1)}</g><g data-f>${half(-1)}</g>`+dot(X,Y,8)+`</svg>`;
+  const g=k=>host.querySelector(`[data-${k}]`),limb=(e,d)=>{e.innerHTML=line(d,68)+line(d,56,HOT)};let now=0,id=0;
+  /* angle: 0 is resting, negative is open, positive is shut */
+  const pose=a=>{now=a;const o=7-a;[["b",1,"near"],["f",-1,"far"]].forEach(([k,s,arm])=>{const r=(TURN+o*s)*Math.PI/180,w=[X+158*Math.cos(r)-24*s*Math.sin(r),Y+158*Math.sin(r)+24*s*Math.cos(r)].map(f);
+    g(k).setAttribute("transform",`translate(${X} ${Y}) rotate(${(TURN+o*s).toFixed(2)})`);limb(g(arm),arm==="far"?`M500 552C470 560 430 568 ${w[0]} ${w[1]}`:`M696 556C716 660 650 704 560 682C490 664 430 640 ${w[0]} ${w[1]}`)})};
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  /* go through [angle, milliseconds] steps */
+  const play=steps=>{cancelAnimationFrame(id);let from=now,n=0,t0=null;const go=t=>{t0=t0??t;const[to,ms]=steps[n],k=Math.min(1,(t-t0)/ms);pose(from+(to-from)*ease(k));if(k===1){from=to;t0=null;if(++n>=steps.length)return}id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
+  pose(0);
+  return{pose,open(){if(!still)play([[OPEN,520]])},snip(times=1){if(still)return;const s=[];for(let i=0;i<times;i++)s.push([OPEN,i?230:now>OPEN+2?220:1],[SHUT,130],[SHUT,50]);play([...s,[0,420]])}};
+};
 
 /* The lead picture: the new hire in the middle of four piles of guidance and a hub, on the navy panel */
 window.DA_HERO=big=>{const s=big?1.12:.95,z=big?30:18,C="var(--cream-50)",text=(x,y,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--font-body)" font-size="${z}" font-weight="700" letter-spacing="1.5" fill="#fff">${w}</text>`;

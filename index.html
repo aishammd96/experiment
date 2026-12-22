@@ -16,7 +16,7 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
-<script src="hero-drawing.js?v=1"></script>
+<script src="da-drawings.js?v=7"></script>
 <script src="cut-the-tangle.js?v=2"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.png" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-preview.png" data-resource-id="kindex" />
@@ -158,7 +158,7 @@ function Hero({ mobile }) {
     tangle.current = window.cutTheTangle({root:document.getElementById("opening"),figure:figure.current,target:document.querySelector("#work .num-badge"),onCut:()=>scissors.snip(3)});
     return () => tangle.current.remove();
   }, []);
-  /* Filled by hero-drawing.js: cropped to her outline so the blades meet the tangle */
+  /* Filled by heroDrawing in da-drawings.js: cropped to her outline so the blades meet the tangle */
   const drawing = (width) => (
     <div style={{position:"absolute",right:0,bottom:`calc(50% - ${width} * .153)`,width,aspectRatio:"720/710",pointerEvents:"none"}}>
       <div ref={figure} style={{position:"absolute",inset:0,pointerEvents:"auto"}}>
