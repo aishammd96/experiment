@@ -1,9 +1,9 @@
 /* The homepage opening. A tangle runs into the scissors in the drawing; when cut() is called it snaps into straight
    rows, starting at the blades. The coral row then turns down the page and leads to Selected Works as people scroll.
    root: positioned element to draw in. figure: the cropped drawing. target: where the coral line ends.
-   With reduced motion, only the finished rows are shown. */
-window.cutTheTangle=function({root,figure,target}){
-const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.1;
+   onCut: called as the cut starts, so the scissors can snip. With reduced motion, only the finished rows are shown. */
+window.cutTheTangle=function({root,figure,target,onCut}){
+const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.3;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3);
@@ -26,14 +26,14 @@ function build(){
   lead=mk(svg,"path",{stroke:"var(--coral-500)","stroke-width":small?3.3:4.6,d:`M${turn+R} ${geo.last}Q${turn} ${geo.last} ${turn} ${geo.last+R}V${geo.end}`});
   geo.len=lead.getTotalLength();lead.style.strokeDasharray=geo.len+" "+geo.len;
   if(!still)for(let n=0;n<(small?10:22);n++){const s=(small?4:7)+rnd()*9,w=rnd(),q=rnd()>.5?1:-1;
-    bits.push({t:.1+w*1.15,x:tip-w*w*tip*.8-10,y:cy+(rnd()-.5)*amp,vx:-40-rnd()*110,vy:-120-rnd()*130,r:rnd()*360,vr:(rnd()-.5)*600,el:mk(svg,"path",{d:`M${-s} 0C${-s/2} ${-s*q} ${s/2} ${s*q} ${s} 0`,stroke:n%3?"var(--navy-900)":"var(--coral-500)","stroke-width":small?2:3})})}
+    bits.push({t:.3+w*1.15,x:tip-w*w*tip*.8-10,y:cy+(rnd()-.5)*amp,vx:-40-rnd()*110,vy:-120-rnd()*130,r:rnd()*360,vr:(rnd()-.5)*600,el:mk(svg,"path",{d:`M${-s} 0C${-s/2} ${-s*q} ${s/2} ${s*q} ${s} 0`,stroke:n%3?"var(--navy-900)":"var(--coral-500)","stroke-width":small?2:3})})}
 }
 
 function draw(now){
   const t=still||gone?99:t0===null?-1:(now-t0)/1000,w=now/1000;let busy=t<CUT+.4;
   for(const r of rows){let d="";const p=r.pluck,a=p?w-p.t:9;if(a>1.4)r.pluck=null;else busy=true;
     for(const q of r.pts){
-      const e=t-q.d*1.15,m=e<=0?0:out(clamp(e/.5));
+      const e=t-(.24+q.d*1.15),m=e<=0?0:out(clamp(e/.5));
       let y=mix(q.ty,q.Y,m)+(1-m)*3*Math.sin(w*2.4+q.X*.012+r.k);
       if(e>0&&e<1.4)y+=(geo.small?7:15)*Math.exp(-4.6*e)*Math.sin(25*e+r.k)*clamp(e*7)*clamp((geo.tip-q.X)/60);
       if(p)y+=p.a*Math.exp(-3.4*a)*Math.sin(34*a+Math.PI/2)*Math.exp(-Math.pow((q.X-p.x)/150,2))*clamp((geo.tip-q.X)/60)*(r.hot?clamp((q.X-geo.turn-geo.R)/60):1);
@@ -58,6 +58,6 @@ let py=null;
 addEventListener("pointermove",e=>{if(still||!gone||e.pointerType!=="mouse")return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   if(py!==null&&x<geo.tip&&!e.target.closest("a,button"))for(const r of rows)if((py-r.Y)*(y-r.Y)<=0&&py!==y&&(!r.hot||x>geo.turn))r.pluck={x,t:performance.now()/1000,a:clamp((y-py)*.8,-13,13)};
   py=y;wake()},{passive:true});
-return{remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},cut(){if(t0!==null||still)return;t0=performance.now();wake();
-  figure.animate([{transform:"none"},{transform:"translateX(-1.6%) rotate(-2.4deg)",offset:.12},{transform:"translateX(.4%) rotate(.8deg)",offset:.32},{transform:"translateX(-1.1%) rotate(-1.7deg)",offset:.48},{transform:"translateX(.2%) rotate(.4deg)",offset:.7},{transform:"none"}],{duration:1150,easing:"ease-in-out"})}};
+return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},cut(){if(t0!==null||still)return;t0=performance.now();wake();
+  onCut&&onCut()}};
 };
