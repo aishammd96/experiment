@@ -97,8 +97,6 @@ window.DA_DRAWINGS={
 /* ── About page, "How I Work": Aisha (long curls, coral turtleneck). Parts with a hw- class move; see about.html ── */
 /* a smooth closed outline through points */
 const n1=v=>+v.toFixed(1),round=(a,b)=>{const p=a.concat(b.reverse()),m=(i,j)=>n1((p[i][0]+p[j][0])/2)+" "+n1((p[i][1]+p[j][1])/2),L=p.length;return"M"+m(L-1,0)+p.map((q,i)=>`Q${n1(q[0])} ${n1(q[1])} ${m(i,(i+1)%L)}`).join("")+"Z"};
-/* a smooth closed outline through points */
-const n1=v=>+v.toFixed(1),round=(a,b)=>{const p=a.concat(b.reverse()),m=(i,j)=>n1((p[i][0]+p[j][0])/2)+" "+n1((p[i][1]+p[j][1])/2),L=p.length;return"M"+m(L-1,0)+p.map((q,i)=>`Q${n1(q[0])} ${n1(q[1])} ${m(i,(i+1)%L)}`).join("")+"Z"};
 /* one loose curl: a solid ink ribbon that swings as it falls, with a tapered paper highlight on each bend. w width, a swing, l length of one wave, h phase */
 const curl=(path,w,a,l,h=0,lit=.1)=>{const s=[];for(let i=0;i<path.length-1;i++){const p=path[Math.max(0,i-1)],b=path[i],q=path[i+1],e=path[Math.min(path.length-1,i+2)];for(let k=0;k<20;k++){const t=k/20,c=j=>.5*(2*b[j]+(q[j]-p[j])*t+(2*p[j]-5*b[j]+4*q[j]-e[j])*t*t+(3*b[j]-p[j]-3*q[j]+e[j])*t*t*t);s.push([c(0),c(1)])}}s.push(path[path.length-1]);
   let run=0;const N=s.length-1,at=[],nrm=(m,i)=>{const q=m[Math.min(N,i+1)],o=m[Math.max(0,i-1)],d=Math.hypot(q[0]-o[0],q[1]-o[1])||1;return[-(q[1]-o[1])/d,(q[0]-o[0])/d]};
