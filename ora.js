@@ -47,8 +47,8 @@ const CSS=`.ora{position:fixed;left:0;top:0;width:0;height:0;z-index:60;visibili
 .ora-bit{position:absolute;left:0;top:0;color:var(--coral-500);font:700 20px/1 var(--font-body);pointer-events:none}.ora-bit.z{color:var(--navy-900);font-size:16px}
 .ora-back{position:absolute;z-index:5;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:2px solid var(--navy-900);border-bottom:0;border-radius:14px 14px 0 0;background:var(--butter-100);color:var(--navy-900);font:700 14px/1 var(--font-body);cursor:pointer;white-space:nowrap}
 .ora-back.empty svg{visibility:hidden}.ora.hiding{z-index:4}
-.ora-back svg{position:absolute;left:calc(50% - 23px);bottom:100%;width:46px;height:17px;margin-bottom:-1px}.ora-back:hover{background:var(--butter-200,#f7e39a)}.ora-back:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
-@media(max-width:700px){.ora{--ora:88px}.ora-back svg{left:auto;right:12px}}@media print{.ora,.ora-back{display:none}}`;
+.ora-back svg{position:absolute;left:50%;bottom:calc(100% + 2px);width:calc(var(--ora,112px)*.448);height:calc(var(--ora,112px)*.162);transform:translateX(-50%);stroke-linejoin:round;stroke-linecap:round}.ora-back:hover{background:var(--butter-200,#f7e39a)}.ora-back:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+@media(max-width:700px){.ora,.ora-back{--ora:88px}.ora-back svg{left:calc(100% - 52px)}}@media print{.ora,.ora-back{display:none}}`;
 /* the page footer, not the small ones inside quotes */
 const base=()=>[...document.querySelectorAll("footer")].filter(f=>f.offsetWidth>innerWidth*.9).pop();
 const keep=v=>{try{v?sessionStorage.setItem("ora","gone"):sessionStorage.removeItem("ora")}catch(e){}};
@@ -57,7 +57,7 @@ const dress=()=>{if(document.getElementById("ora-css"))return;const s=document.c
 function back(empty){
   const old=document.querySelector(".ora-back");if(old)return old;dress();
   const b=document.createElement("button");b.type="button";b.className="ora-back"+(empty?" empty":"");
-  b.innerHTML=`<svg viewBox="0 0 46 17" aria-hidden="true"><path d="M3 17L6 2L20 17ZM26 17L40 2L43 17Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 16L9 8L16 16ZM30 16L37 8L38.500 16Z" fill="${PINK}"/></svg>Call Ora back`;document.body.append(b);
+  b.innerHTML=`<svg viewBox="58 0 94 34" aria-hidden="true">${POSES.sit}</svg>Call Ora back`;document.body.append(b);
   const spot=()=>{const f=base();if(!f)return;b.style.top=f.getBoundingClientRect().top+scrollY-b.offsetHeight+"px";b.style.left=document.documentElement.clientWidth*(innerWidth<700?1:.8)-(innerWidth<700?b.offsetWidth+14:b.offsetWidth/2)+"px"},eye=new ResizeObserver(spot);eye.observe(document.body);addEventListener("resize",spot);spot();
   b.onclick=()=>{const q=b.firstChild.getBoundingClientRect();document.querySelector(".ora")?.remove();eye.disconnect();removeEventListener("resize",spot);b.remove();keep(false);stay=STAY;start(q.left+q.width/2)};
   return b;
@@ -69,7 +69,7 @@ function start(from){
   const box=document.createElement("aside");box.className="ora";box.setAttribute("aria-label","Ora the cat");
   box.innerHTML=`<button type="button" class="ora-cat" aria-label="Pet Ora the cat">${Object.keys(POSES).map(k=>`<svg class="ora-${k}" viewBox="0 0 210 160" aria-hidden="true">${POSES[k]}</svg>`).join("")}</button><div class="ora-say"><span role="status"></span><button type="button">Shoo, Ora</button></div><span class="ora-tip" aria-hidden="true">Pet me <b>♥</b></span>`;document.body.append(box);
   const cat=box.firstChild,say=cat.nextSibling,tip=box.lastChild,text=say.firstChild,shoo=say.lastChild,part=c=>[...cat.querySelectorAll(c)],legs=[1,2,3,4].map(n=>part(".ora-l"+n)[0]),tails=part(".ora-tail"),bobs=part(".ora-bob"),looks=part(".ora-look");
-  let W=cat.offsetWidth,H=W*.762,x=from?from-W/2:calm?innerWidth-W-16:-W-10,y=0,dir=1,speed=0,step=0,goal=null,mx=innerWidth/2,my=innerHeight/2,pose="",moved=performance.now(),last=0,raf=0,pets=0,timer=0,leaving=false,den=null,sink=from&&!calm?1:0,zed=0,checked=0;if(stay)pets=1;
+  let W=cat.offsetWidth,H=W*.762,x=from?from-W/2:calm?innerWidth-W-16:-W-10,y=0,dir=1,speed=0,step=0,goal=null,mx=innerWidth/2,my=innerHeight/2,pose="",moved=performance.now(),last=0,raf=0,pets=0,timer=0,leaving=false,den=null,deep=44,peek=!!from,sink=from&&!calm?1:0,zed=0,checked=0;if(stay)pets=1;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),turn=(e,a)=>{const[h,k]=e.dataset.hip.split(" ");e.setAttribute("transform",`rotate(${a.toFixed(1)} ${h} ${k})`)};
   /* the floor is the bottom of the screen, the top of the 2004 bar while it is up, or the top edge of the footer once it scrolls into view */
   const ground=()=>{const f=base(),t=f?f.getBoundingClientRect().top:1e9,b=document.querySelector(".y2k-bar");return Math.min(b?b.getBoundingClientRect().top:innerHeight,t)};
@@ -80,7 +80,7 @@ function start(from){
   const home=()=>pinned||(pinned=document.querySelector("[data-ora-seat]")||base());let pinned=null;
   const floor=()=>{if(stay)return home().getBoundingClientRect().top;const g=ground();if(!on||!lift)return g;const e=lift*lift*(3-2*lift);return g+(clamp(on.getBoundingClientRect().top,-H,g)-g)*e-Math.sin(Math.PI*lift)*26};
   const show=k=>{if(pose===k)return;pose=k;cat.querySelectorAll("svg").forEach(s=>s.classList.toggle("now",s.classList.contains("ora-"+k)))};
-  const put=()=>{y=floor()-H+2;const down=sink*sink*(3-2*sink)*H;cat.style.clipPath=sink?`inset(-30px -30px ${(down+4).toFixed(1)}px -30px)`:"";y+=down;box.classList.toggle("on",y<innerHeight&&y+H>0);cat.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;cat.querySelector(".ora-walk").style.transform=dir<0?"scaleX(-1)":"";
+  const put=()=>{y=floor()-H+2;const down=sink*sink*(3-2*sink)*(peek?Math.max(4,H+2-deep-W*.162):H);cat.style.clipPath=sink||box.classList.contains("hiding")?`inset(-30px -30px ${(down+4).toFixed(1)}px -30px)`:"";y+=down;box.classList.toggle("on",y<innerHeight&&y+H>0);cat.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;cat.querySelector(".ora-walk").style.transform=dir<0?"scaleX(-1)":"";
     tip.style.transform=`translate(${clamp(x+W/2-tip.offsetWidth/2,8,Math.max(8,document.documentElement.clientWidth-tip.offsetWidth-8)).toFixed(1)}px,${(y-tip.offsetHeight-8).toFixed(1)}px)`;
     if(say.classList.contains("on")){const w=say.offsetWidth,h=say.offsetHeight;say.style.transform=`translate(${clamp(x+W/2-w/2,12,Math.max(12,document.documentElement.clientWidth-w-12)).toFixed(1)}px,${(y-h-10).toFixed(1)}px)`}};
   const bit=(ch,z)=>{if(calm)return;const e=document.createElement("span");e.className="ora-bit"+(z?" z":"");e.textContent=ch;e.setAttribute("aria-hidden","true");box.append(e);const a=x+W*(z?.72:.25+Math.random()*.5),b=y+H*.2,s=z?14:(Math.random()-.5)*40;e.animate([{transform:`translate(${a}px,${b}px) scale(.5)`,opacity:0},{opacity:1,offset:.25},{transform:`translate(${a+s}px,${b-46-Math.random()*24}px) scale(1.15)`,opacity:0}],{duration:z?2200:1100,easing:"ease-out"}).onfinish=()=>e.remove()};
@@ -95,12 +95,12 @@ function start(from){
   const near=()=>!touch&&mx>x-10&&mx<x+W+10&&my>y-10&&my<y+H+10;
   const bye=()=>{box.remove();back().classList.remove("empty")};
   const tick=now=>{raf=0;if(!box.isConnected)return;const dt=Math.min(50,now-last)/1000;last=now;
-    if(leaving){const q=den.firstChild.getBoundingClientRect();goal=q.left+q.width/2-W/2}else if(sink)sink=Math.max(0,sink-dt/.45);
+    if(leaving){const q=den.firstChild.getBoundingClientRect();goal=q.left+q.width/2-W/2;deep=den.offsetHeight;peek=ground()<innerHeight;box.classList.toggle("hiding",peek&&!lift);moved=now}else if(sink)sink=Math.max(0,sink-dt/.45);
     if(stay){const h=home();x=h===base()?document.documentElement.clientWidth*(touch?.72:.8)-W/2:mid(h);goal=x}if(seat&&!open(seat)){seat=null;goal=x}if(seat)goal=mid(seat);
     const far=goal===null?0:goal-x,up=seat&&seat===on&&Math.abs(far)<=4;lift=clamp(lift+(up?1:-1)*dt/.45,0,1);if(!lift)on=seat;
-    if(!lift&&(speed===0?Math.abs(far)>(leaving?1:seat?4:36):Math.abs(far)>4)){dir=far<0?-1:1;const want=Math.min(leaving?420:360,70+Math.abs(far)*1.5);speed+=(want-speed)*Math.min(1,dt*5);const go=Math.min(Math.abs(far),speed*dt);x+=dir*go;step+=go/W*7.4;show("walk");
+    if(!lift&&(speed===0?Math.abs(far)>(leaving?1:seat?4:36):Math.abs(far)>(leaving?1:4))){dir=far<0?-1:1;const want=Math.min(leaving?420:360,70+Math.abs(far)*1.5);speed+=(want-speed)*Math.min(1,dt*5);const go=Math.min(Math.abs(far),speed*dt);x+=dir*go;step+=go/W*7.4;show("walk");
       const s=Math.sin(step*2),c=Math.cos(step*2),big=Math.min(1,speed/160)*26;turn(legs[0],s*big);turn(legs[3],-s*big);turn(legs[1],-s*big*.9);turn(legs[2],s*big*.9);bobs.forEach(b=>b.setAttribute("transform",`translate(0 ${(8-Math.abs(c)*3).toFixed(1)})`));tails.forEach(t=>turn(t,Math.sin(step)*9))}
-    else{speed=0;if(leaving&&!lift&&!say.classList.contains("on")){box.classList.add("hiding");sink=Math.min(1,sink+dt/.7);if(sink>.45)den.classList.remove("empty");if(sink===1){bye();return}}
+    else{speed=0;if(leaving&&!lift&&!say.classList.contains("on")){sink=Math.min(1,sink+dt/(peek?.35:.6));if(sink===1){bye();return}}
       const still=now-moved;if(now-checked>350&&!lift&&!stay&&!leaving&&!near()){checked=now;const n=still>(touch?1500:2200)&&pick();if(n)sitOn(n);else{const s=free(x);if(Math.abs(s-x)>2){goal=s;speed=1}}}
       if(still>5000&&!say.classList.contains("on")){show("nap");if(now-zed>2600){zed=now;bit("z",true)}tails.forEach(t=>turn(t,0))}
       else{show("sit");tails.forEach(t=>turn(t,Math.sin(now/620)*5));const a=mx-(x+W/2),b=my-(y+H*.3),d=Math.hypot(a,b)||1,q=Math.min(1,d/90);looks.forEach(l=>l.setAttribute("transform",`translate(${(a/d*4*q).toFixed(1)} ${(b/d*1.6*q).toFixed(1)})`))}}
