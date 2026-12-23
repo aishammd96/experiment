@@ -31,7 +31,7 @@ function Logo({
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      font: "var(--text-name)",
+      font:"var(--text-display-sm)",
       color: "var(--navy-900)",
       whiteSpace: "nowrap"
     }
@@ -53,7 +53,7 @@ function Button({
   const [hovered, setHovered] = React.useState(false);
   const [active, setActive] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
-  // Sizes align with the type scale: sm/md = --text-nav-link & --text-label (14px), lg = --text-body (16px)
+  // Sizes align with the type scale: sm/md = --text-nav-link & --text-label (14px), lg = --text-body-md
   const sizes = {
     sm: {
       padding: "8px 16px",
@@ -65,7 +65,7 @@ function Button({
     },
     lg: {
       padding: "16px 32px",
-      fontSize: 16
+      fontSize: "clamp(16px,15.3px + 0.19vw,18px)"
     }
   };
   const palette = {
@@ -154,7 +154,7 @@ function MetaField({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       font: "var(--text-label)",
-      letterSpacing: "var(--text-eyebrow-letterspace)",
+      letterSpacing: "var(--track-label)",
       color: "var(--navy-900)",
       textTransform: "uppercase"
     }
@@ -183,7 +183,7 @@ function Tag({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       font: "var(--text-label)",
-      letterSpacing: "var(--text-eyebrow-letterspace)",
+      letterSpacing: "var(--track-label)",
       color: "var(--text-on-badge)",
       textTransform: "uppercase",
       whiteSpace: "nowrap"
@@ -446,13 +446,13 @@ function Footer({
   }, /*#__PURE__*/React.createElement("h2", {
     style: {
       margin: 0,
-      font: c ? "600 32px/1.15 var(--font-display)" : "var(--text-display-lg)",
+      font: "var(--text-display-lg)",
       color: "var(--text-inverse)"
     }
   }, heading), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: 0,
-      font: c ? "400 16px/1.6 var(--font-body)" : "var(--text-body-lg)",
+      font: "var(--text-body-md)",
       color: "var(--text-inverse)"
     }
   }, body), /*#__PURE__*/React.createElement("div", {
@@ -467,14 +467,14 @@ function Footer({
     target: "_blank",
     rel: "noopener",
     style: {
-      font: c ? "800 14px/1.2 var(--font-body)" : "800 17px/1.2 var(--font-body)",
+      font: "var(--text-label)",
       color: "var(--text-accent-on-dark)",
       display: "inline-flex",
       alignItems: "center",
       gap: 10,
       width: "max-content",
       textTransform: "uppercase",
-      letterSpacing: "1.4px",
+      letterSpacing: "var(--track-label)",
       textDecoration: "none"
     }
   }, /*#__PURE__*/React.createElement(LinkedInIcon, null), "LinkedIn"))), showForm && /*#__PURE__*/React.createElement(__ds_scope.ContactForm, {
@@ -491,8 +491,8 @@ function Footer({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      font: "400 14px/1.14 var(--font-body)",
-      letterSpacing: "0.6px",
+      font: "var(--text-small)",
+      letterSpacing: "var(--track-label)",
       color: "var(--text-inverse)",
       textTransform: "uppercase",
       display: "inline-flex",
@@ -502,7 +502,7 @@ function Footer({
     }
   }, /*#__PURE__*/React.createElement(CopyrightIcon, null), " " + new Date().getFullYear() + " AISHA MOMAND"), /*#__PURE__*/React.createElement("span", {
     style: {
-      font: "400 14px/1.14 var(--font-body)",
+      font: "var(--text-small)",
       color: "var(--text-inverse)",
       textAlign: "left"
     }
@@ -525,7 +525,7 @@ function Link({
     href: href,
     "aria-current": active ? "page" : undefined,
     style: {
-      font: "var(--text-nav-link)",
+      font: "var(--text-small)",
       fontWeight: active ? 700 : 400,
       color: "var(--navy-900)",
       textDecoration: underline ? "underline" : "none",

@@ -36,4 +36,4 @@
 @media print{.m-wait,.m-wait>*{opacity:1!important;transform:none!important}}
 
 /* Case study type sizes, 375px → 1440px: section 34→56, sub-heading 25→34, lead 19→23, card title 20→24 (body stays 17→20) */
-:root{--type-section:clamp(34px,26.25px + 2.066vw,56px);--type-sub:clamp(25px,21.83px + .845vw,34px);--type-card:clamp(20px,18.59px + .376vw,24px);--type-lead:clamp(19px,17.59px + .376vw,23px);--space-block:clamp(56px,6vw,88px)}
+:root{--space-block:clamp(56px,6vw,88px)}

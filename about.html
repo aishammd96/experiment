@@ -8,16 +8,16 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css?v=lean-2">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=contact-5">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=3">
-<link rel="stylesheet" href="messy-desk.css?v=4">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=4">
+<link rel="stylesheet" href="messy-desk.css?v=lean-2">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-6"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-2"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
 <script src="da-drawings.js?v=28"></script>
 <script src="matter.min.js"></script>
@@ -53,14 +53,14 @@ main p{text-wrap:pretty}
 @keyframes hw-wobble{25%{transform:rotate(-7deg) scale(1.03)}75%{transform:rotate(7deg) scale(.98)}}
 @keyframes hw-blink{50%{opacity:.25}}@keyframes hw-lift{from{transform:translateY(calc(15px*var(--k,1)))}to{transform:none}}
 @keyframes hw-drip{from{opacity:0;transform:translateY(-6px)}30%{opacity:1}to{opacity:0;transform:translateY(16px)}}
-.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}
+.scroll-cue-text{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}
 a:hover .scroll-cue-text{color:var(--text-accent-on-light)}
 .scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}
 .scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}
 .scroll-line{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}
 .scroll-line::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-right:1.5px solid var(--text-accent-on-light);border-top:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}
 .scroll-link:hover .scroll-line-left,.scroll-link:hover .scroll-line{width:48px}
-a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}button{border-radius:var(--radius-button,10px) !important}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}.cta-chip{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--navy-900);background:var(--butter-100);border-radius:999px;padding:12px 22px;font:700 13px/1.2 Inter,sans-serif;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;color:var(--navy-900);box-shadow:4px 4px 0 var(--navy-900);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1),border-color 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-500);border-color:var(--coral-500);color:var(--navy-900)}.cta-chip:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}.cta-chip .arrow{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.num-badge{display:inline-flex;align-items:center;justify-content:center;font-size:var(--size-num-badge);min-width:1.5em;padding:0.08em 0.5em;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;box-shadow:3px 3px 0 var(--coral-500);flex-shrink:0}.cta-chip:hover .arrow{transform:translateX(4px)}.cta-chip .arrow-back{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover .arrow-back{transform:translateX(-4px)}.accent-hl{position:relative;display:inline-block}.accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}</style>
+a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:var(--text-body-md);font-weight:700}.skip-link:focus{left:16px;top:16px}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}button{border-radius:var(--radius-button,10px) !important}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}.cta-chip{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--navy-900);background:var(--butter-100);border-radius:999px;padding:12px 22px;font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;text-decoration:none;color:var(--navy-900);box-shadow:4px 4px 0 var(--navy-900);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1),border-color 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-500);border-color:var(--coral-500);color:var(--navy-900)}.cta-chip:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--navy-900)}.cta-chip .arrow{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.num-badge{letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--size-num-badge);min-width:1.5em;padding:0.08em 0.5em;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;box-shadow:3px 3px 0 var(--coral-500);flex-shrink:0}.cta-chip:hover .arrow{transform:translateX(4px)}.cta-chip .arrow-back{display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.cta-chip:hover .arrow-back{transform:translateX(-4px)}.accent-hl{position:relative;display:inline-block}.accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -75,7 +75,7 @@ function SiteLogo({ size = 40 }) {
   return (
     <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
       <span className="logo-mark" style={{ height: size }}><span className="logo-ears"></span><img src="assets/logo-mark.svg" alt="" /></span>
-      <span style={{ font: "var(--text-name)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
+      <span style={{ font:"var(--text-display-sm)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
     </div>
   );
 }
@@ -141,12 +141,12 @@ function Navbar() {
 
 const container = {maxWidth:"var(--container-max)",margin:"0 auto",padding:"0 80px 60px"};
 const hr = <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"88px 0"}} />;
-const h2Style = {font:"var(--text-display-md)",fontSize:"var(--size-h2)",letterSpacing:"-0.02em",color:"var(--navy-900)",margin:"0 0 40px"};
-const bodyStyle = {margin:0,font:"var(--text-body-lg)",color:"var(--text-body)",maxWidth:"70ch"};
+const h2Style = {font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 40px"};
+const bodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:"70ch"};
 const cardTitleStyle = {font:"var(--text-display-sm)",color:"var(--navy-900)"};
-const cardBodyStyle = {margin:0,font:"400 var(--size-body-sm)/1.6 Inter,sans-serif",color:"var(--text-muted,#62748e)"};
-const labelStyle = {font:"700 12px/1.3 Inter,sans-serif",letterSpacing:1,textTransform:"uppercase",color:"var(--text-accent-on-light)"};
-const captionStyle = {textAlign:"center",font:"italic 400 var(--size-body-sm)/1.8 Inter,sans-serif",color:"var(--text-muted,#62748e)",margin:"16px 0 0"};
+const cardBodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-muted,#62748e)"};
+const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)"};
+const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:"16px 0 0"};
 
 /* A drawing from da-drawings.js. It moves once when it scrolls into view, and again on hover or tap. */
 function Drawing({ name, label }) {
@@ -184,7 +184,7 @@ function LostIn({ mobile }) {
   return (
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 24 : 60,alignItems:"center"}}>
       <div ref={ref}>
-        <p style={{font:"var(--text-display-md)",fontSize:"clamp(36px,27px + 2.6vw,60px)",textWrap:"balance",lineHeight:1.04,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>I work on the stuff people <span style={{color:"var(--coral-600)",fontStyle:"italic",whiteSpace:"nowrap"}}>get lost in.</span></p>
+        <p style={{font:"var(--text-display-md)",textWrap:"balance",color:"var(--navy-900)",margin:0}}>I work on the stuff people <span style={{color:"var(--coral-600)",fontStyle:"italic",whiteSpace:"nowrap"}}>get lost in.</span></p>
         <svg key={plays} className="lost-scene" viewBox={viewBox} role="img" aria-label={SUBJECTS[i][2]} dangerouslySetInnerHTML={{__html: drawing}} />
       </div>
       <div>
@@ -212,8 +212,8 @@ function App() {
         <div data-motion-root style={{...container,padding: mobile ? "32px 20px 0" : "60px 80px 0"}}>
           <div data-motion-group style={{maxWidth:960,marginBottom: mobile ? 8 : 16}}>
             <span style={{...labelStyle,display:"block",marginBottom:20}}>About Me</span>
-              <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",lineHeight:1.05,color:"var(--navy-900)",margin:"0 0 24px"}}>I design <span className="accent-hl" style={{color:"var(--coral-600)",fontStyle:"italic"}}>order</span> in places most people find overwhelming.</h1>
-              <div style={{display:"flex",flexWrap:"wrap",gap:20,marginBottom:32,font:"600 15px/1.4 Inter,sans-serif"}}>
+              <h1 style={{font:"var(--text-hero)",letterSpacing:"var(--track-hero)",color:"var(--navy-900)",margin:"0 0 24px"}}>I design <span className="accent-hl" style={{color:"var(--coral-600)",fontStyle:"italic"}}>order</span> in places most people find overwhelming.</h1>
+              <div style={{display:"flex",flexWrap:"wrap",gap:20,marginBottom:32,font:"var(--text-body-md)",fontWeight:700}}>
                 <a href="mailto:aisha.momand1@gmail.com" style={{textDecoration:"none"}}>aisha.momand1@gmail.com</a>
                 <a href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener" style={{textDecoration:"none"}}>linkedin.com/in/aisha-momand</a>
               </div>
@@ -255,7 +255,7 @@ function App() {
           {hr}
           <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">03</span><span>How It Started</span></h2>
           <div data-motion-group style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,380px),1fr))",gap: mobile ? 20 : 60,alignItems:"start"}}>
-            <p style={{font:"var(--text-display-md)",fontSize:"clamp(36px,27px + 2.6vw,60px)",textWrap:"balance",lineHeight:1.04,letterSpacing:"-0.02em",color:"var(--navy-900)",margin:0}}>Blame it on my <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Piczo page.</span></p>
+            <p style={{font:"var(--text-display-md)",textWrap:"balance",color:"var(--navy-900)",margin:0}}>Blame it on my <span style={{color:"var(--coral-600)",fontStyle:"italic"}}>Piczo page.</span></p>
             <div>
               <p style={{...bodyStyle,maxWidth:"none",marginBottom:20}}>I was its unpaid art director, a surgeon of Tumblr themes, and did far too much "user research" in video games. I never stopped tinkering. Now it's my job.</p>
               <p style={{...bodyStyle,maxWidth:"none"}}>These days I also think a lot about where AI belongs, and where a person should stay in charge.</p>
