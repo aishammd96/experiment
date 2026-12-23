@@ -516,7 +516,7 @@ function RealOra() {
   return (
     <div style={{border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",overflow:"hidden",background:"var(--white)"}}>
       <div style={{aspectRatio:"4/5",background:"var(--butter-100)",borderBottom:`2px solid ${NAVY}`,display:"flex",alignItems:"flex-end",justifyContent:"center"}} className="pose">
-        {v===0 ? <img src="assets/case-ora.webp" width="1120" height="1400" alt="Ora, a fluffy brown and white cat with blue eyes, slouched on a navy sofa beside a yellow cushion like a person watching TV" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} /> : <svg viewBox="40 0 130 160" role="img" aria-label="Ora drawn in navy and white" style={{width:"82%",height:"auto"}} dangerouslySetInnerHTML={{__html:POSES.sit}} />}
+        {v===0 ? <img src="assets/case-ora.webp" width="1120" height="1400" alt="Ora, a fluffy brown and white cat with blue eyes, slouched on a navy sofa beside a yellow cushion like a person watching TV" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} /> : <svg viewBox="42 0 168 160" role="img" aria-label="Ora drawn in navy and white" style={{width:"90%",height:"auto"}} dangerouslySetInnerHTML={{__html:POSES.sit}} />}
       </div>
       <div style={{padding:"clamp(20px,3vw,32px)"}}><Seg label="Compare the real Ora with the drawing" options={["The real Ora","Ora in code"]} value={v} onChange={setV} /></div>
     </div>
