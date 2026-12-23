@@ -538,11 +538,11 @@ function App() {
           </div>
           <h3 style={{...h3Style,marginBottom:28}}>What this means for the business</h3>
           <div style={{...grid(260,32),marginBottom:28}}>
-            {[["Done","The right order was agreed","The endorsed direction fixes the guidance before anyone spends money on an AI tool that could give wrong answers."],["Done","Everyone can see the whole problem","Each team knew its own part. This was the first study across teams and locations, so decisions can be based on the full picture."],["Expected","Less duplicate work","Once each answer has an owner, teams can link to it and stop maintaining their own copies. This hasn’t been measured yet."]].map(([l,h,x])=>(
+            {[["Done","The right order was agreed","The endorsed direction fixes the guidance before anyone spends money on an AI tool that could give wrong answers."],["Done","Everyone can see the whole problem","Each team knew its own part. This was the first study across teams and locations, so decisions can be based on the full picture."],["Expected","Less duplicate work","Once each answer has an owner, teams can link to it and stop maintaining their own copies."]].map(([l,h,x])=>(
               <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>To show the value in numbers, I’d measure how often people pick the right source, how long it takes them to find an answer, and how many duplicate pages are left.</p>
+          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>{strong("What success looks like:")} more people pick the right source the first time, they spend less time checking with colleagues, and teams have fewer duplicate pages to keep up to date.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
             <p style={bodyStyle}>I went in thinking people couldn’t find things. That was part of it. The bigger problem was that they found two answers and didn’t know which to trust. A better search box wouldn’t have fixed that. Someone has to own the answer.</p>
