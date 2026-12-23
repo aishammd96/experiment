@@ -229,7 +229,6 @@ const IMAGES = {
   stepOne: "",
   stepTwo: "",
   stepThree: "",
-  guideWriter: "",
   results: "",
 };
 const IMAGE_ALT = {
@@ -238,7 +237,6 @@ const IMAGE_ALT = {
   stepOne: "The new hire turning to a teammate",
   stepTwo: "Two pages giving different answers",
   stepThree: "The new hire asking instead of reading a long page",
-  guideWriter: "Someone publishing a guidance page",
   results: "One owned answer connected to ownership, links, findability and, later, AI",
 };
 
@@ -450,13 +448,8 @@ function App() {
           </div>
           <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
           <p style={{...captionStyle,marginBottom:"var(--space-block)"}}>Most people asked a colleague before they searched for anything.</p>
-          <div style={{display:"flex",gap:mobile?24:48,alignItems:"center",flexWrap:"wrap"}}>
-            <div style={{flex:"0 0 220px",height:190,margin: mobile ? "0 auto" : 0}}><Art name="guideWriter" /></div>
-            <div style={{flex:"1 1 300px"}}>
-              <h3 style={{...cardTitleStyle,margin:"0 0 8px"}}>What this study can’t tell you</h3>
-              <p style={{...bodyStyle,font:"var(--text-body-md)"}}>Most of the people I spoke with write or look after guidance, so I heard less from people who only use it. And 18 interviews can show what goes wrong, but they can’t show how often it happens across the company.</p>
-            </div>
-          </div>
+          <h3 style={h3Style}>What this study can’t tell you</h3>
+          <p style={bodyStyle}>Most of the people I spoke with write or look after guidance, so I heard less from people who only use it. And 18 interviews can show what goes wrong, but they can’t show how often it happens across the company.</p>
           {hr}
 
           <SectionHeading n="03" id="sec-03">What I Found</SectionHeading>
