@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="How I designed my portfolio, built it with Claude Code, and where Figma fits next.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Vibe Coded This Site — Aisha Momand</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css?v=lean-2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=7">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-2"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script defer src="ora.js?v=7" data-stay></script>
+<meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
+<style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:var(--text-body-md);font-weight:700}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:var(--radius-button,10px) !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.toc-index-link{position:relative}
+.toc-index-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.toc-index-link:hover::after{transform:scaleX(1)}
+.toc-bar-trigger{display:inline-flex;align-items:center;gap:12px;background:none;border:none;padding:4px 0;cursor:pointer;font:inherit;color:inherit;min-height:32px}
+.toc-bar-num{font:var(--text-label);color:var(--text-accent-on-light)}
+.toc-bar-label{font:var(--text-small);font-weight:700;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-bar-chev{width:8px;height:8px;border-right:1.5px solid var(--text-muted,#62748e);border-bottom:1.5px solid var(--text-muted,#62748e);transform:rotate(45deg) translateY(-2px);transition:transform 240ms cubic-bezier(0.16,1,0.3,1)}
+.toc-bar-trigger[aria-expanded="true"] .toc-bar-chev{transform:rotate(-135deg) translateY(-2px)}
+.toc-bar-trigger:hover .toc-bar-label{color:var(--coral-700)}
+.toc-bar-count{font:var(--text-small);color:var(--text-muted,#62748e);flex-shrink:0}
+.toc-bar-track{height:2px;background:var(--border-divider)}
+.toc-bar-fill{height:100%;background:var(--text-accent-on-light);transition:width 120ms linear}
+.toc-menu{position:absolute;top:calc(100% + 6px);left:80px;min-width:280px;background:var(--surface-page);border:1px solid var(--border-divider);border-radius:14px;box-shadow:0 18px 44px rgba(20,30,50,0.14);padding:8px;display:flex;flex-direction:column;z-index:20}
+.toc-menu-item{display:flex;align-items:baseline;gap:14px;padding:10px 14px;border-radius:9px;text-decoration:none;font:var(--text-small);font-weight:700;color:var(--navy-900);transition:background 200ms ease,color 200ms ease}
+.toc-menu-num{font:var(--text-label);color:var(--coral-500);flex-shrink:0}
+.toc-menu-item:hover{background:color-mix(in oklch, var(--text-accent-on-light) 8%, transparent)}
+.toc-menu-item.active{color:var(--text-accent-on-light)}
+.toc-bar-inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:8px 80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (max-width:1100px){.toc-bar-inner{padding:8px 20px}.toc-menu{left:20px;right:20px;min-width:0}}
+/* the title can wrap, so the highlight follows each line of words */
+h1 .accent-hl{display:inline;background:linear-gradient(var(--butter-100),var(--butter-100)) 0 92%/100% .16em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}h1 .accent-hl::after{display:none}
+@media (max-width:480px){.toc-bar-inner{gap:8px}.toc-bar-inner>button{min-width:0;flex:0 1 auto}.toc-bar-label{min-width:0;text-align:left}}
+@media (max-width:768px){.s04-grid{grid-template-columns:1fr !important}.s04-col{padding:32px 24px !important}.s04-grid .media-noise{padding:32px 24px !important}
+.sec-num{font-size:var(--size-num-badge) !important}
+
+}.num-badge{letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--size-num-badge);min-width:1.5em;padding:0.08em 0.5em;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;box-shadow:3px 3px 0 var(--coral-500);flex-shrink:0}.num-badge-sm{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;padding:0.15em 0.5em;border:1.5px solid var(--navy-900);border-radius:6px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;font-size:14px !important;box-shadow:2px 2px 0 var(--coral-500);flex-shrink:0;transition:box-shadow 200ms cubic-bezier(0.16,1,0.3,1),transform 200ms cubic-bezier(0.16,1,0.3,1)}.toc-menu-item:hover .num-badge-sm,.toc-bar-trigger:hover .num-badge-sm{box-shadow:3px 3px 0 var(--coral-500);transform:translate(-1px,-1px)}.accent-hl{position:relative;display:inline-block}.accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}</style>
+<style>.toc-bar{position:relative !important;top:auto !important;z-index:auto !important;background:transparent !important;border-bottom:none;box-shadow:none}</style>
+<style>
+h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
+.hero-panel{position:relative;overflow:hidden;border-radius:var(--radius-card);background:radial-gradient(70% 80% at 100% 100%,#355bb2 0%,transparent 100%),radial-gradient(65% 75% at 0% 0%,#0f1f4c 0%,transparent 100%),var(--navy-900)}
+.hero-panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.short-version{border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--white);box-shadow:8px 8px 0 var(--coral-500);padding:clamp(24px,3vw,40px)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.answer-option{display:flex;flex-direction:column;gap:16px;text-align:left;cursor:pointer;padding:24px;border-radius:var(--radius-card);background:var(--white);border:2px solid var(--gray-200);transition:border-color 200ms ease,box-shadow 200ms ease}
+.answer-option:hover{border-color:var(--navy-900)}
+.answer-option[aria-pressed="true"]{border-color:var(--navy-900);box-shadow:4px 4px 0 var(--coral-500)}
+.answer-vs{align-self:center;justify-self:center;font:var(--text-label);letter-spacing:var(--track-label);color:var(--navy-900);background:var(--butter-100);border:2px solid var(--navy-900);border-radius:8px;padding:12px;box-shadow:3px 3px 0 var(--coral-500)}
+.plan{list-style:none;margin:0;padding:0;max-width:820px}
+.plan li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;padding-bottom:40px}
+.plan li:last-child{padding-bottom:0}
+.plan li:not(:last-child)::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--gray-300)}
+.plan .num-badge{position:relative;align-self:start;justify-self:center;line-height:1.5}
+.plan-gate{display:inline-block;margin:0 0 20px;font:var(--text-small);font-weight:700;color:var(--text-accent-on-light);border:2px dashed var(--coral-600);border-radius:8px;padding:10px 14px;background:var(--white)}
+@media (max-width:768px){.answer-grid{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:40px minmax(0,1fr);gap:16px}.plan li:not(:last-child)::before{left:19px}}
+/* this page */
+.seg{display:inline-flex;align-self:flex-start;max-width:100%;box-sizing:border-box;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);overflow:hidden;background:var(--white)}
+.seg button{min-height:44px;padding:10px 18px;border:0;border-radius:0 !important;background:none;font:var(--text-small);font-weight:700;color:var(--navy-900);cursor:pointer}
+.seg button+button{border-left:2px solid var(--navy-900)}
+.seg button:hover{background:var(--butter-100)}.seg button[aria-pressed="true"]{background:var(--navy-900);color:var(--cream-50)}
+.seg button:focus-visible,.cut input:focus-visible+.cut-line b{outline:3px solid var(--coral-500);outline-offset:-5px}.cut input:focus-visible+.cut-line b{outline-offset:3px}
+.cut{position:relative;overflow:hidden;border-radius:var(--radius-card);height:clamp(340px,42vw,540px);background:var(--navy-900)}
+.cut-code{position:absolute;inset:0;margin:0;padding:24px;overflow:hidden;font:var(--text-small);line-height:1.7;color:#a9bbe6;word-break:break-all}
+.cut-art{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:var(--butter-100)}
+.cut-art svg{height:82%;max-width:92%;overflow:visible;stroke-linejoin:round;stroke-linecap:round;margin-bottom:-1%}
+.cut input{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cut-line{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--coral-500);pointer-events:none;z-index:2}
+.cut-line b{position:absolute;top:50%;left:50%;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-body-md);font-weight:700}
+.said{margin:0;padding:24px 28px;background:var(--butter-100);border-radius:var(--radius-badge);font:var(--text-display-md);color:var(--navy-900)}
+.pose svg{height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.loop li{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
+.loop li:not(:last-child)::after{content:"→";position:absolute;right:-32px;top:50%;margin-top:-14px;font:var(--text-body-md);font-weight:700;color:var(--text-accent-on-light)}
+.spec{margin:0;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px 24px;font:var(--text-body-md)}.spec dt{font-weight:700;color:var(--navy-900)}.spec dd{margin:0;color:var(--text-body)}
+@media(max-width:1000px){.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
+@media(max-width:600px){.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="root"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<script>(function(){const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');if(!dot||!ring||window.matchMedia('(hover:none)').matches)return;let rx=0,ry=0,tx=0,ty=0;window.addEventListener('mousemove',e=>{dot.classList.add('active');ring.classList.add('active');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);const hovering=!!(el&&el.closest('a,button'));dot.classList.toggle('hovering',hovering);ring.classList.toggle('hovering',hovering);});function loop(){rx+=(tx-rx)*0.18;ry+=(ty-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}loop();})();</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#FDF8F2"><rect width="100" height="100" fill="#FDF8F2"></rect><text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="600" fill="#F0634C">D</text></svg></template>
+<script type="text/babel" data-presets="react">
+const { Link, Tag, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
+function SiteLogo({ size = 40 }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
+      <span className="logo-mark" style={{ height: size }}><span className="logo-ears"></span><img src="assets/logo-mark.svg" alt="" /></span>
+      <span style={{ font:"var(--text-display-sm)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
+    </div>
+  );
+}
+
+
+function useIsMobile() {
+  const [mobile, setMobile] = React.useState(window.innerWidth < 1000);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1000px)");
+    const onChange = () => setMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return mobile;
+}
+
+function MenuIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-900)" strokeWidth="2" strokeLinecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+  );
+}
+
+function Navbar() {
+  const mobile = useIsMobile();
+  const [open, setOpen] = React.useState(false);
+  if (mobile) {
+    return (
+      <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 20px"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={36} /></a>
+          <button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)} style={{background:"none",border:"none",padding:10,cursor:"pointer",minHeight:44,minWidth:44,display:"inline-flex",alignItems:"center",justifyContent:"center"}}><MenuIcon /></button>
+        </div>
+        {open && (
+          <nav style={{display:"flex",flexDirection:"column",padding:"0 20px 16px",gap:4}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <div style={{paddingTop:8}}><Button variant="primary" size="sm" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button></div>
+          </nav>
+        )}
+        <TableOfContents />
+      </div>
+    );
+  }
+  return (
+    <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+      <div style={{display:"flex",justifyContent:"center",padding:"20px 80px"}}>
+        <div style={{maxWidth:"var(--container-max)",width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={46} /></a>
+          <nav style={{display:"flex",gap:40,alignItems:"center"}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <Button variant="primary" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button>
+          </nav>
+        </div>
+      </div>
+      <TableOfContents />
+    </div>
+  );
+}
+
+const container = {maxWidth:"var(--container-max)",margin:"0 auto",padding:"0 80px 60px"};
+const hr = <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"clamp(80px,8vw,120px) 0"}} />;
+const h2Style = {font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 36px"};
+const h3Style = {font:"var(--text-display-md)",color:"var(--navy-900)",margin:"0 0 16px"};
+const bodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:"70ch"};
+const introStyle = {margin:0,font:"var(--text-body-md)",color:"var(--navy-900)",maxWidth:"62ch"};
+const cardTitleStyle = {font:"var(--text-display-sm)",color:"var(--navy-900)"};
+const cardBodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-muted,#62748e)"};
+const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)"};
+const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
+const SECTIONS = [
+  ["01","Design First, Then Prompt","sec-01"],
+  ["02","Who Did What","sec-02"],
+  ["03","The Practices I Followed","sec-03"],
+  ["04","UX Decisions","sec-04"],
+  ["05","Ora and the About Page","sec-05"],
+  ["06","Is Figma Still Relevant?","sec-06"],
+];
+
+function TableOfContents() {
+  const [activeIdx, setActiveIdx] = React.useState(0);
+  const [hoverIdx, setHoverIdx] = React.useState(null);
+  const [progress, setProgress] = React.useState(0);
+  const [segFill, setSegFill] = React.useState(0);
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(()=>{const onDoc=e=>{if(!e.target.closest(".toc-bar-inner"))setOpen(false);};document.addEventListener("click",onDoc);return()=>document.removeEventListener("click",onDoc);},[]);
+  React.useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      setProgress(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
+      const positions = SECTIONS.map(([,,id]) => {
+        const el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top : Infinity;
+      });
+      let idx = 0;
+      positions.forEach((top, i) => { if (top - 220 <= 0) idx = i; });
+      setActiveIdx(idx);
+      const start = positions[idx];
+      const next = positions[idx+1];
+      if (next !== undefined && isFinite(next)) {
+        const span = next - start;
+        setSegFill(span > 0 ? Math.min(1, Math.max(0, (220 - start) / span)) : 1);
+      } else { setSegFill(1); }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="toc-bar">
+      <div className="toc-bar-inner">
+        <button className="toc-bar-trigger" aria-expanded={open} aria-haspopup="true" onClick={()=>setOpen(o=>!o)}>
+          <span className="toc-bar-num num-badge-sm">{SECTIONS[activeIdx][0]}</span>
+          <span className="toc-bar-label">{SECTIONS[activeIdx][1]}</span>
+          <span className="toc-bar-chev" aria-hidden="true"></span>
+        </button>
+        <span className="toc-bar-count">{activeIdx+1}/{SECTIONS.length}</span>
+        {open && (
+          <div className="toc-menu" role="menu">
+            {SECTIONS.map(([num,label,id],i)=>(
+              <a key={id} href={`#${id}`} role="menuitem" className={`toc-menu-item${i===activeIdx?" active":""}`} onClick={()=>setOpen(false)}>
+                <span className="toc-menu-num num-badge-sm">{num}</span><span>{label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="toc-bar-track" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(progress*100)} aria-valuemin={0} aria-valuemax={100}><div className="toc-bar-fill" style={{width:`${progress*100}%`}}></div></div>
+    </div>
+  );
+}
+
+
+const NAVY = "var(--navy-900)";
+const cardStyle = {display:"flex",flexDirection:"column",gap:16,border:"1px solid var(--border-divider)",borderRadius:"var(--radius-card)",padding:"clamp(22px,2.4vw,32px)"};
+const grid = (min, gap=32) => ({display:"grid",gridTemplateColumns:`repeat(auto-fit,minmax(min(100%,${min}px),1fr))`,gap});
+const stack = {display:"flex",flexDirection:"column",gap:20};
+const strong = (t) => <strong style={{color:NAVY}}>{t}</strong>;
+const SectionHeading = ({ n, id, children }) => (
+  <h2 id={id} style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="sec-num num-badge">{n}</span><span>{children}</span></h2>
+);
+const Seg = ({ label, options, value, onChange, wide }) => (
+  <div className={"seg"+(wide?" wide":"")} role="group" aria-label={label}>
+    {options.map((o,i)=><button key={o} type="button" aria-pressed={i===value} onClick={()=>onChange(i)}>{o}</button>)}
+  </div>
+);
+
+/* Ora comes from ora.js, so these are always the same drawings the site uses */
+const POSES = window.ORA_POSES;
+const Ora = ({ pose }) => <svg viewBox="0 0 210 160" aria-hidden="true" dangerouslySetInnerHTML={{__html:POSES[pose]}} />;
+
+function CodeCut() {
+  const [x, setX] = React.useState(50);
+  return (
+    <div className="cut">
+      <p className="cut-code" aria-hidden="true">{POSES.sit.replace(/\s+/g," ").slice(0,6000)}</p>
+      <div className="cut-art" style={{clipPath:`inset(0 0 0 ${x}%)`}}><Ora pose="sit" /></div>
+      <input type="range" min="4" max="96" value={x} onChange={e=>setX(+e.target.value)} aria-label="Slide between Ora’s code and her drawing" />
+      <div className="cut-line" style={{left:x+"%"}}><b>↔</b></div>
+    </div>
+  );
+}
+
+function FrameCompare() {
+  const [v, setV] = React.useState(0);
+  const pics = [["assets/case-frames.webp","My first frames for the Kindex page, at desktop, tablet and phone sizes"],["assets/case-live.webp","The live Kindex page at the same three sizes"]];
+  return (
+    <figure style={{margin:0}}>
+      <div style={{marginBottom:20}}><Seg label="Compare the frames with the live page" options={["My first frames","The live page"]} value={v} onChange={setV} /></div>
+      <div style={{borderRadius:"var(--radius-card)",overflow:"hidden",background:"#e2e2e2",maxWidth:700}}>
+        {pics.map(([src,alt],i)=><img key={src} src={src} alt={alt} hidden={i!==v} width="1128" height="1584" style={{width:"100%",height:"auto",display:i===v?"block":"none"}} />)}
+      </div>
+      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>The same case study, before and after building it.</figcaption>
+    </figure>
+  );
+}
+
+const CALLS = [
+  ["The cat","She should be behind when they open the menu.","I opened the site on my own phone and saw Ora sitting on top of the menu.","Moved her underneath, made the open menu more solid, and checked the menu on all six pages."],
+  ["The fonts","We should have only two typography styles.","Claude’s tidier version still had more text styles than I wanted, so I set the limit myself.","Replaced every text style with two fonts and one short set of sizes, then checked each page for text that no longer fit."],
+  ["The resume link","It’s secondary though, right?","Claude suggested putting “View my resume” beside the main button. I agreed, but it shouldn’t compete with it.","Turned it into a plain text link on every page that has it."],
+  ["My curls","The curls are too big now and should look like my actual curls.","I sent a photo of my hair, then kept rejecting versions until the drawing looked like me.","Redrew the hair in code, several times."],
+];
+function Calls({ mobile }) {
+  const [i, setI] = React.useState(0);
+  const [, said, me, ai] = CALLS[i];
+  return (
+    <div>
+      <div style={{marginBottom:24}}><Seg wide label="Pick a decision" options={CALLS.map(c=>c[0])} value={i} onChange={setI} /></div>
+      <div aria-live="polite" style={{minHeight: mobile ? 470 : 300}}>
+        <blockquote className="said">“{said}”</blockquote>
+        <div style={{...grid(260,28),marginTop:28}}>
+          {[["My part",me],["Claude’s part",ai]].map(([l,x])=>(
+            <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={labelStyle}>{l}</span><p style={bodyStyle}>{x}</p></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const PRACTICES = [
+  ["Write the context down","An AI agent starts each session knowing nothing about your project. A CLAUDE.md file fixes that: Claude Code reads it first, every time.","Mine covers my writing voice, my visual rules, the steps before a release, and a few things it should never do."],
+  ["Be specific","“Make it better” gets you a guess. A good prompt names the place, the problem, and what right looks like.","I sent screenshots from my phone and said exactly what bothered me, like an elbow that bent twice."],
+  ["Work in small steps","Version control keeps a history of the project. Each saved change is called a commit, and any of them can be undone.","This site has 150 commits. Most of them change one thing."],
+  ["Give the AI a check it can run","AI will happily say something works. Asking it to test the result is safer than taking its word for it.","Claude opened the pages in a real browser at phone and desktop sizes, looking for errors, text running off the screen and broken buttons."],
+  ["Preview before release","New work stays on a branch, which is a separate copy of the project, until someone approves it.","I looked at a preview of each change, and it went live when I said so."],
+  ["Build from a system","Without shared parts, AI invents a slightly different button every time you ask for one.","My colours, text styles and buttons live in a design system, so new pages start from the same parts."],
+];
+
+function BarReadout() {
+  const [p, setP] = React.useState(0);
+  React.useEffect(()=>{const f=()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;setP(h>0?Math.round(Math.min(1,scrollY/h)*100):0)};f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
+  return (
+    <div style={{background:"var(--butter-100)",borderRadius:"var(--radius-badge)",padding:"clamp(22px,3vw,36px)"}}>
+      <p style={{margin:"0 0 20px",font:"var(--text-display-md)",color:NAVY}}>You’re <span style={{fontVariantNumeric:"lining-nums tabular-nums",color:"var(--coral-700)"}}>{p}%</span> of the way through this page.</p>
+      <div aria-hidden="true" style={{height:10,border:`2px solid ${NAVY}`,borderRadius:6,background:"var(--white)",overflow:"hidden"}}><div style={{height:"100%",width:p+"%",background:"var(--coral-500)"}}></div></div>
+    </div>
+  );
+}
+
+function ButtonLevels() {
+  const [v, setV] = React.useState(1);
+  const chip = {pointerEvents:"none"};
+  return (
+    <div>
+      <div style={{marginBottom:28}}><Seg label="Compare button styles" options={["Same weight","Main and secondary"]} value={v} onChange={setV} /></div>
+      <div aria-hidden="true" style={{display:"flex",flexWrap:"wrap",gap:20,marginBottom:20}}>
+        <span className="cta-chip" style={chip}><span className="arrow-back">&larr;</span>See more work</span>
+        <span className={"cta-chip"+(v?" cta-quiet":"")} style={chip}>View my resume<span className="arrow">&rarr;</span></span>
+      </div>
+      <p aria-live="polite" style={{...bodyStyle}}>{v?"One clear next step, and a quieter option beside it.":"Two buttons asking for the same attention, so you have to stop and choose."}</p>
+    </div>
+  );
+}
+
+const MOODS = [["Walk","walk","On the homepage and About page she follows your cursor, or your taps on a phone."],["Sit","sit","When you stop, she hops onto the nearest button. On case studies she only sits, so she doesn’t distract from the reading."],["Nap","nap","Leave her alone and she falls asleep. On the Contact page she naps on the Send button."],["Deliver","mail","Send me a message and she turns up beside the thank-you with a letter in her mouth."]];
+function OraMoods({ mobile }) {
+  const [i, setI] = React.useState(0);
+  return (
+    <div style={{border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",overflow:"hidden",background:"var(--white)"}}>
+      <div className="pose" style={{height: mobile ? 220 : 280,padding:"28px 20px 0",boxSizing:"border-box",display:"flex",justifyContent:"center",background:"var(--butter-100)",borderBottom:`2px solid ${NAVY}`}}><Ora pose={MOODS[i][1]} /></div>
+      <div style={{padding:"clamp(20px,3vw,32px)"}}>
+        <Seg wide label="Pick what Ora is doing" options={MOODS.map(m=>m[0])} value={i} onChange={setI} />
+        <p aria-live="polite" style={{...bodyStyle,marginTop:20,minHeight:mobile?112:56}}>{MOODS[i][2]}</p>
+      </div>
+    </div>
+  );
+}
+
+const SEES = [
+  [["Colour","A red, roughly"],["Corners","Rounded, maybe 8 or 12 pixels"],["Text","A bold sans serif"],["Part","Something that looks like a button"]],
+  [["Colour","action-primary"],["Corners","radius-button, 10 pixels"],["Text","Body/small, bold"],["Part","Button, primary, medium"]],
+];
+function WhatAiSees() {
+  const [v, setV] = React.useState(0);
+  return (
+    <div style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)",gap:28}}>
+      <Seg label="What the AI has to work with" options={["From a screenshot","Through Figma MCP"]} value={v} onChange={setV} />
+      <div style={{display:"flex",flexWrap:"wrap",gap:"28px 56px",alignItems:"center"}}>
+        <span aria-hidden="true" style={{pointerEvents:"none"}}><Button variant="primary" tabIndex={-1}>Let’s Connect →</Button></span>
+        <dl className="spec" aria-live="polite" style={{flex:"1 1 260px"}}>{SEES[v].map(([a,b])=><React.Fragment key={a}><dt>{a}</dt><dd>{b}</dd></React.Fragment>)}</dl>
+      </div>
+    </div>
+  );
+}
+
+const LOOP = [["Explore","Compare layouts side by side in Figma, where moving things around is quick."],["Connect","Claude Code reads the chosen frame through Figma MCP, with its real variables and components."],["Build","Claude Code writes the page. I test it with real content, movement and screen sizes."],["Bring it back","The live page goes back to Figma as editable layers, ready for the next round."]];
+const link = (href, t) => <a href={href} target="_blank" rel="noopener">{t}</a>;
+
+function App() {
+  const mobile = useIsMobile();
+  React.useLayoutEffect(() => { window.initMotion(); }, []);
+  const gap = {marginBottom:"var(--space-block)"};
+  return (
+    <React.Fragment>
+      <Navbar />
+      <main id="main" style={{paddingBottom:56}}>
+        <div data-motion-root style={{...container,padding: mobile ? "0 20px 60px" : "0 80px 60px",paddingTop: mobile ? 32 : 60}}>
+          <nav aria-label="Breadcrumb" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10,marginBottom:24,font:"var(--text-small)"}}>
+            <a href="index.html" style={{color:"var(--text-muted,#62748e)",textDecoration:"none"}}>Work</a>
+            <span aria-hidden="true" style={{color:"var(--text-muted,#62748e)"}}>/</span>
+            <span aria-current="page" style={{color:NAVY,fontWeight:700}}>How I Vibe Coded This Site</span>
+          </nav>
+          <div style={{display:"flex",gap:16,flexWrap:"wrap",marginBottom:40}}>
+            {["case study","Vibe Coding","Design Systems","Interaction Design","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
+          </div>
+          <h1 style={{font:"var(--text-hero)",letterSpacing:"var(--track-hero)",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>How I Vibe Coded This Site</span></h1>
+          <p style={{font:"var(--text-display-md)",textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>I designed it, Claude Code wrote the code, and I decided what stayed. Yes, that includes the cat.</p>
+          <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
+            <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>Vibe coding means building software by describing what you want to an AI, looking at the result, and steering it from there. I used Claude Code, an AI coding agent: it reads the project’s files, makes the change, and runs it to see if it works. It can write a page in minutes. It can’t tell you whether the page is any good, and that was my job.</p>
+            <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:24}}>
+              {[["my role","Design, art direction, UX and content"],["ai’s role","Code, code-drawn illustrations and testing"],["tools","Claude Code, GitHub"],["next","The design system, in Figma"]].map(([l,v])=>(
+                <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
+                  <span style={{...labelStyle,color:NAVY}}>{l}</span>
+                  <span style={{margin:0,font:"var(--text-body-md)",color:"var(--text-body)"}}>{v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <figure style={{margin:0}}><CodeCut /><figcaption style={{...captionStyle,marginTop:24}}>Drag the line. On the left is the code Claude wrote. On the right is what it draws: my cat, Ora.</figcaption></figure>
+          {hr}
+
+          <SectionHeading n="01" id="sec-01">Design First, Then Prompt</SectionHeading>
+          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,5fr) minmax(0,6fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
+            <div style={stack}>
+              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames for desktop, tablet and phone.</p>
+              <p style={bodyStyle}>That helped more than any prompt. Because I’d already worked out the layout and hierarchy, I had something to judge the AI’s work against. Without it, I’d have been reacting to whatever it came up with.</p>
+              <p style={bodyStyle}>The serif headlines, navy ink and coral accents carried over. The numbered sections, coloured drawings and motion came later, once I could try the page in a browser.</p>
+              <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button. Change a token once and it updates everywhere.</p>
+            </div>
+            <FrameCompare />
+          </div>
+          {hr}
+
+          <SectionHeading n="02" id="sec-02">Who Did What</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:40}}>I treated Claude like a fast developer who’d never met me. It needed direction, and it needed someone to say no.</p>
+          <div style={{...grid(300,32),...gap}}>
+            {[["Me",["Chose the look, layout and what each page is for","Decided what people see first","Set the tone and edited the words","Rejected what looked wrong, sometimes many times","Approved what went live"]],["Claude Code",["Wrote the HTML, CSS and JavaScript","Drew the illustrations in code, from my direction","Suggested options and first drafts","Tested pages in a browser","Kept every page in line with the design system"]]].map(([h,items])=>(
+              <div key={h} style={cardStyle}><h3 style={{...h3Style,margin:0}}>{h}</h3><ul style={{margin:0,paddingLeft:20,display:"flex",flexDirection:"column",gap:10,font:"var(--text-body-md)",color:"var(--text-body)"}}>{items.map(x=><li key={x}>{x}</li>)}</ul></div>
+            ))}
+          </div>
+          <h3 style={h3Style}>Four real decisions</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>These are things I typed while building this site.</p>
+          <Calls mobile={mobile} />
+          {hr}
+
+          <SectionHeading n="03" id="sec-03">The Practices I Followed</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:48}}>Vibe coding gets a bad name when people accept whatever comes out. These habits kept me in control. Several of them also match {link("https://code.claude.com/docs/en/best-practices","Anthropic’s own advice for Claude Code")}.</p>
+          <ol className="plan">
+            {PRACTICES.map(([h,why,here],i)=>(
+              <li key={h}>
+                <span className="num-badge" style={{fontSize:"var(--size-num-badge)"}}>{i+1}</span>
+                <div>
+                  <h3 style={h3Style}>{h}</h3>
+                  <p style={bodyStyle}>{why}</p>
+                  <p style={{...bodyStyle,marginTop:14}}>{strong("Here:")} {here}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {hr}
+
+          <SectionHeading n="04" id="sec-04">UX Decisions</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:48}}>AI will build whatever you ask for. Knowing what to ask for, and why, is the UX part.</p>
+          <div style={{...grid(360,mobile?56:64),...gap}}>
+            <div>
+              <h3 style={h3Style}>A progress bar that tells you where you are</h3>
+              <p style={{...bodyStyle,marginBottom:28}}>My case studies are long, and people skim. The bar at the top names the section you’re in, fills as you read, and opens a menu so you can jump. It answers three questions: where am I, how much is left, and can I skip ahead?</p>
+              <BarReadout />
+            </div>
+            <div>
+              <h3 style={h3Style}>One main action at a time</h3>
+              <p style={{...bodyStyle,marginBottom:28}}>Visual hierarchy means the most important thing looks the most important. At the end of a case study, that’s seeing more work. My resume is there too, but quieter.</p>
+              <ButtonLevels />
+            </div>
+          </div>
+          <div style={grid(260,32)}>
+            {[["The form comes to you","Every page has a contact form in the footer, so you never have to go looking for it."],["Mistakes are easy to fix","If a message doesn’t send, it stays in the form and my email address appears, so nothing gets lost."],["Movement is optional","If your device is set to reduce motion, the animations switch off. The site has to work without them."]].map(([h,x])=>(
+              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          {hr}
+
+          <SectionHeading n="05" id="sec-05">Ora and the About Page</SectionHeading>
+          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 40 : 64,alignItems:"start",...gap}}>
+            <div style={stack}>
+              <p style={bodyStyle}>Case studies need to be clear and calm. The About page is about me, so it was the right place to experiment. I wanted to see how far vibe coding could go past a normal page layout, and I wanted it to be fun.</p>
+              <p style={bodyStyle}>So the About page has a messy desk you can drag, throw and tidy up, and a red button you probably shouldn’t press. I used to build Piczo pages and Tumblr themes, and this is the grown-up version.</p>
+              <p style={bodyStyle}>Ora is my real cat. She started on the desk as a photo, and then I wanted her to follow people around the site, which is what she does at home.</p>
+              <div><a href="about.html" className="cta-chip">Play with the desk<span className="arrow">&rarr;</span></a></div>
+            </div>
+            <OraMoods mobile={mobile} />
+          </div>
+          <h3 style={h3Style}>Fun still needs rules</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>A cat that gets in the way is a usability problem, so she has some limits.</p>
+          <div style={grid(260,32)}>
+            {[["She stays off the words","Every button she sits on has space above it, so she never covers text."],["You can send her away","Tap her and choose “Shoo, Ora”. She hides for the rest of your visit, unless you call her back."],["She’s calmer where you read","She roams on the homepage and About page. Everywhere else, she sits still."]].map(([h,x])=>(
+              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          {hr}
+
+          <SectionHeading n="06" id="sec-06">Is Figma Still Relevant?</SectionHeading>
+          <p style={{...h3Style,marginBottom:28}}>Yes, but its job is changing.</p>
+          <div style={{...stack,...gap}}>
+            <p style={bodyStyle}>Designers are moving closer to code. In {link("https://www.figma.com/blog/2026-ai-report/","Figma’s 2026 AI report")}, 41% of designers said they take part in development, up from 21% the year before. In the same report, 76% of people still do at least half their work on the canvas. That’s Figma’s own survey, so I read it with some caution, but it matches what I found here.</p>
+            <p style={bodyStyle}>{strong("Figma is better for")} comparing ideas side by side, agreeing on a direction with other people, and keeping a design system everyone can see. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
+          </div>
+          <h3 style={h3Style}>How they work together</h3>
+          <p style={{...bodyStyle,marginBottom:36}}>The link between them is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software. Figma’s version lets Claude Code read a design file directly, and write back to it.</p>
+          <ol className="loop" style={gap}>
+            {LOOP.map(([h,x],i)=><li key={h}><span className="num-badge-sm" style={{alignSelf:"flex-start"}}>{i+1}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={{...cardBodyStyle}}>{x}</p></li>)}
+          </ol>
+          <h3 style={h3Style}>Why the design system goes in first</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>MCP can only pass on what’s in the file. {link("https://github.com/figma/mcp-server-guide","Figma’s own guide")} recommends using components, variables and clear layer names. If those match my code, the AI can use my real button. If all it has is a picture, it has to guess.</p>
+          <WhatAiSees />
+          <p style={{...bodyStyle,marginTop:28,...gap}}>That should mean fewer corrections, less drift between the design and the live site, and a system that other designers and developers could pick up too.</p>
+          <div className="short-version">
+            <h3 style={{...h3Style,margin:"0 0 16px"}}>What’s next</h3>
+            <div style={stack}>
+              <p style={bodyStyle}>My design system lives in code today. I’ve prepared a Figma version with the same names for its colours, text styles and components, but I haven’t run it in Figma yet. That’s the next step. Then I’ll design a new page there, build it through MCP, and see whether it really needs fewer fixes.</p>
+              <p style={bodyStyle}>{strong("What I learned:")} AI made the building faster, so more of my time went into deciding. Having a point of view mattered more, not less.</p>
+            </div>
+          </div>
+          {hr}
+          <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent: mobile ? "center" : "flex-start"}}>
+            <a href="index.html#work" data-ora-seat className="cta-chip">
+              <span className="arrow-back">&larr;</span>See more work
+            </a>
+            <a href="resume.html" className="cta-chip cta-quiet">
+              View my resume<span className="arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+</html>
