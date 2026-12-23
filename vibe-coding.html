@@ -99,7 +99,8 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .run-nav{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:12px}
 .run-nav button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;cursor:pointer}
 .run-nav button:disabled{opacity:.35;cursor:default}.run-nav button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
-.board:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+.fig-ask{align-items:center!important;justify-content:flex-start!important;padding:clamp(24px,3vw,40px)!important}
+@media(max-width:1000px){.run .fig-ask{height:auto;min-height:190px}}
 .red-btn{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border:4px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:0 10px 0 #b3564f,0 10px 0 4px var(--navy-900);font:700 16px/1.15 var(--font-body);text-transform:uppercase;text-align:center;color:var(--navy-900);padding:12px;box-sizing:border-box}
 .tok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;align-items:center;margin:0;padding:0;list-style:none}.tok li{position:relative;padding:16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);font:var(--text-small);color:var(--text-body);height:100%;box-sizing:border-box}.tok b{display:block;font:var(--text-body-md);font-weight:700;color:var(--navy-900);overflow-wrap:anywhere}.tok li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;margin-top:-11px;font-weight:700;color:var(--navy-900)}
 .type-row{margin:0;padding:10px 0;border-bottom:1px solid rgba(27,51,116,.2);color:var(--navy-900);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -302,9 +303,9 @@ function FrameCompare({ mobile }) {
     <figure style={{margin:0,minWidth:0}}>
       <div style={{marginBottom:20}}><Seg label="Compare my first round with the live site" options={["My first round","The live site"]} value={v} onChange={setV} /></div>
       {v===0
-        ? <div className="board" tabIndex={0} role="region" aria-label="My first round of designs, scrollable" style={{...box,height: mobile ? 420 : 560,overflowY:"auto",boxSizing:"border-box"}}><img src="assets/case-first-round.webp" alt="Two early page designs side by side on a cream background. On the left, a homepage with the headline I cut the complexity, a line drawing of me with scissors, and empty boxes where project pictures would go. On the right, a long project page with the same serif headings, navy drawings and footer" width="1016" height="4000" style={{width:"100%",height:"auto",display:"block"}} /></div>
+        ? <div style={{...box,overflow:"hidden"}}><img src="assets/case-first-round.webp" alt="My first homepage design on a cream background. The headline says I cut the complexity, beside a line drawing of me with scissors. Below it, the project pictures are still empty boxes" width="1454" height="1280" style={{width:"100%",height:"auto",display:"block"}} /></div>
         : <div style={{...box,overflow:"hidden"}}><img src="assets/case-home-live.webp" alt="The live homepage. The headline says I build clarity, and in the drawing I cut through a set of tangled lines" width="1600" height="889" style={{width:"100%",height:"auto",display:"block"}} /></div>}
-      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>{v===0 ? "My first round, designed before any code. Scroll inside the picture to see all of it." : "The homepage today, built and moving."}</figcaption>
+      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>{v===0 ? "The top of my first homepage, designed before any code." : "The homepage today, built and moving."}</figcaption>
     </figure>
   );
 }
@@ -495,7 +496,31 @@ function WhatAiSees() {
   );
 }
 
-const LOOP = [["Explore","Compare layouts side by side in Figma, where moving things around is quick."],["Connect","Claude Code reads the chosen frame through Figma MCP, with its real variables and components."],["Build","Claude Code writes the page. I test it with real content, movement and screen sizes."],["Bring it back","The live page goes back to Figma as editable layers, ready for the next round."]];
+const FIG = [
+  ["Set up the system","Put my colours, spacing, text styles and buttons into this Figma file. Use the same names as my code.","Use components for anything you reuse, variables for colour and spacing, and layer names a person would understand.","It’s the step everything else depends on. If the names match my code, Claude can use my real button instead of making a new one."],
+  ["Bring the live page in","Rebuild my live homepage in Figma, using the parts from my design system.","Claude Code can send a running page to Figma. A quick capture gives you loose layers, while building it from your components keeps it connected to the system.","My site has changed a lot since my first designs, so today I have no up-to-date file to work from. This fixes that."],
+  ["Compare on the canvas","(Nothing to ask. This part is me, moving things around.)","Duplicate a frame, rearrange it, and put versions side by side before changing any code.","So far I’ve seen my options one batch at a time, in a chat. I choose better when I can see them all together."],
+  ["Hand over one piece","Build this section from this Figma link. Use my existing components and tokens.","Send a link to one section, not a whole page. Add notes for anything a still picture can’t show, like movement.","Ora has a lot of rules that you can’t see in a picture. A note on the frame keeps them with the design."],
+  ["Check it against the design","Compare what you built with the frame, on phone and desktop. List what’s different.","Have the AI check its result against the Figma frame before calling it done.","I already ask Claude to test for broken things. This lets it check for things that only look wrong, which I currently find by eye."],
+];
+function FigmaSteps({ mobile }) {
+  const [i, setI] = React.useState(0);
+  const [step, ask, guide, me] = FIG[i];
+  return (
+    <div className="run">
+      <div className="run-art fig-ask"><div><span style={{...labelStyle,display:"block",marginBottom:12}}>What I’d ask Claude</span><p style={{margin:0,font:"var(--text-display-sm)",color:NAVY}}>{ask[0]==="("?ask.slice(1,-1):`“${ask}”`}</p></div></div>
+      <div className="run-text">
+        <div aria-live="polite" style={{display:"flex",flexDirection:"column",gap:16,minHeight: mobile ? 400 : 270}}>
+          <span style={labelStyle}>Step {i+1} of {FIG.length}</span>
+          <h4 style={{margin:0,font:"var(--text-display-md)",color:NAVY}}>{step}</h4>
+          <p style={bodyStyle}>{strong("The advice:")} {guide}</p>
+          <p style={bodyStyle}>{strong("Why I want it:")} {me}</p>
+        </div>
+        <div className="run-nav"><button type="button" disabled={i===0} onClick={()=>setI(i-1)}>← Back</button><button type="button" disabled={i===FIG.length-1} onClick={()=>setI(i+1)}>Next step →</button></div>
+      </div>
+    </div>
+  );
+}
 const link = (href, t) => <a href={href} target="_blank" rel="noopener">{t}</a>;
 
 function App() {
@@ -534,7 +559,7 @@ function App() {
           <SectionHeading n="01" id="sec-01">Design First, Then Prompt</SectionHeading>
           <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,5fr) minmax(0,6fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
             <div style={stack}>
-              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames. A frame is a picture of a screen: nothing in it works yet. Some of the pictures were still empty boxes, and that was fine.</p>
+              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames. A frame is a picture of a screen: nothing in it works yet. The project pictures were still empty boxes, and that was fine.</p>
               <p style={bodyStyle}>That helped more than any prompt. Because I’d already worked out the layout and hierarchy, I had something to judge the AI’s work against. Without it, I’d have been reacting to whatever it came up with.</p>
               <p style={bodyStyle}>The layout, serif headline, navy and coral all carried over. Other things only happened because I could try them. “I cut the complexity” became “I build clarity”, and the scissors now cut through real lines on the page.</p>
               <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button. Change a token once and it updates everywhere.</p>
@@ -625,27 +650,27 @@ function App() {
             <p style={bodyStyle}>Designers are moving closer to code. In {link("https://www.figma.com/blog/2026-ai-report/","Figma’s 2026 AI report")}, 41% of designers said they take part in development, up from 21% the year before. In the same report, 76% of people still do at least half their work on the canvas. That’s Figma’s own survey, so I read it with some caution, but it matches what I found here.</p>
             <p style={bodyStyle}>{strong("Figma is better for")} comparing ideas side by side, agreeing on a direction with other people, and keeping a design system everyone can see. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
           </div>
-          <h3 style={h3Style}>Why I want my design system in Figma</h3>
-          <div style={{...stack,marginBottom:36}}>
-            <p style={bodyStyle}>My design system already works in code, so why build it twice? Because code is a slow place to think. To compare five layouts today, I have to ask for five pages.</p>
-            <p style={bodyStyle}>What makes a Figma version worth having is the {strong("design tokens")}. A token gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. Parts use the job, not the colour, so one change reaches all of them. Try it:</p>
-          </div>
-          <TokenDemo />
-          <div style={{...grid(400,32),marginTop:40}}>
-            {[["I can explore with real parts","I could try ten ideas in Figma with my actual colours and buttons, and only build the best one."],["Both sides use the same names","“Use action-primary” means the same thing in my design file, in my code and in a prompt."],["AI reads the reason, not just the colour","A hex code tells AI what colour something is. A token tells it what the colour is for, so it can choose correctly on a page it’s never seen."],["Other people can join in","A designer who doesn’t write code could open the file, understand the rules and add to it."]].map(([h,x])=>(
-              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+          <h3 style={h3Style}>Why I want it for this site</h3>
+          <p style={{...bodyStyle,marginBottom:36}}>I looked into how people use Figma and Claude Code together. The link between them is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software, so Claude can read a Figma file and write back to it. Three uses solve problems I have now.</p>
+          <div style={{...grid(280,24),...gap}}>
+            {[["See my options side by side","In code, every idea has to be built before I can look at it. In Figma I can copy a page, move things around and compare."],["Get my designs up to date","The live site has moved on from my first frames. I can bring the real pages back into Figma and start the next idea from there."],["Give Claude facts, not a picture","From a screenshot, AI has to guess my colours and sizes. From Figma, it can read their exact names and values."]].map(([h,x])=>(
+              <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <p style={{...bodyStyle,marginTop:36,...gap}}>{strong("The catch:")} two copies can drift apart. So the code stays the {strong("source of truth")}, the one version that’s always right, and the Figma variables are generated from it. If a token changes, I regenerate them instead of editing both by hand.</p>
-          <h3 style={h3Style}>How they work together</h3>
-          <p style={{...bodyStyle,marginBottom:36}}>The link between them is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software. Figma’s version lets Claude Code read a design file directly, and write back to it.</p>
-          <ol className="loop" style={gap}>
-            {LOOP.map(([h,x],i)=><li key={h}><span className="num-badge-sm" style={{alignSelf:"flex-start"}}>{i+1}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={{...cardBodyStyle}}>{x}</p></li>)}
-          </ol>
-          <h3 style={h3Style}>What the AI gets to work with</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>MCP can only pass on what’s in the file. {link("https://github.com/figma/mcp-server-guide","Figma’s own guide")} recommends using components, variables and clear layer names. That’s why the tokens go in first. Here’s the same button, seen two ways.</p>
+          <h3 style={h3Style}>How I plan to use it</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>The advice comes from {link("https://github.com/figma/mcp-server-guide","Figma’s guide for AI coding tools")} and from its {link("https://www.figma.com/blog/introducing-claude-code-to-figma/","introduction to Claude Code and Figma")}. The reasons are mine.</p>
+          <FigmaSteps mobile={mobile} />
+          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>Why the tokens go in first</h3>
+          <p style={{...bodyStyle,marginBottom:36}}>A {strong("design token")} gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. A hex code only tells AI what the colour is. The token also says what it’s for. And because parts use the job, one change reaches all of them. Try it:</p>
+          <TokenDemo />
+          <p style={{...bodyStyle,margin:"40px 0 28px"}}>Here’s what that changes for Claude. It’s the same button, seen two ways.</p>
           <WhatAiSees />
-          <p style={{...bodyStyle,marginTop:28,...gap}}>That should mean fewer corrections, less drift between the design and the live site, and a system that other designers and developers could pick up too.</p>
+          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What it won’t fix</h3>
+          <div style={{...stack,...gap}}>
+            <p style={bodyStyle}>{strong("Two copies can drift apart.")} Neither side updates itself when the other changes. So my code stays the {strong("source of truth")}, the one version that’s always right, and the Figma variables are generated from it.</p>
+            <p style={bodyStyle}>{strong("Some of it costs money.")} Code Connect, which links a Figma component to its exact code, needs one of Figma’s larger company plans. I’ll rely on matching names and written rules instead.</p>
+            <p style={bodyStyle}>{strong("Most of this advice is from Figma,")} and Figma would obviously like me to use Figma. So I’m treating it as something to test.</p>
+          </div>
           <div className="short-version">
             <h3 style={{...h3Style,margin:"0 0 16px"}}>What’s next</h3>
             <div style={stack}>
