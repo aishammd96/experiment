@@ -79,12 +79,21 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .cut-line{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--coral-500);pointer-events:none;z-index:2}
 .cut-line b{position:absolute;top:50%;left:50%;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-body-md);font-weight:700}
 .said{margin:0;padding:24px 28px;background:var(--butter-100);border-radius:var(--radius-badge);font:var(--text-display-md);color:var(--navy-900)}
+.decision{border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);overflow:hidden}
+.decision+.decision{margin-top:clamp(40px,5vw,64px)}
+.decision-top{padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px) clamp(24px,3vw,36px)}
+.decision-demo{padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);background:var(--butter-100);border-top:2px solid var(--navy-900);border-bottom:2px solid var(--navy-900)}
+.steps{list-style:none;margin:0;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.steps li{display:flex;flex-direction:column;gap:10px}
+.mini{box-sizing:border-box;width:100%;max-width:440px;min-height:308px;display:flex;flex-direction:column;gap:14px;padding:22px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);font:var(--text-small);color:var(--navy-900)}
+.mini .field{display:flex;flex-direction:column;gap:6px;font-weight:700}.mini .field i{height:34px;border:2px solid var(--gray-300);border-radius:8px}
+.mini .bub{max-width:82%;padding:10px 14px;border-radius:12px;background:var(--gray-100,#eef0f4)}.mini .me{align-self:flex-end;background:var(--navy-900);color:var(--cream-50)}
 .pose svg{height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
 .loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .loop li{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
 .loop li:not(:last-child)::after{content:"→";position:absolute;right:-32px;top:50%;margin-top:-14px;font:var(--text-body-md);font-weight:700;color:var(--text-accent-on-light)}
 .spec{margin:0;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px 24px;font:var(--text-body-md)}.spec dt{font-weight:700;color:var(--navy-900)}.spec dd{margin:0;color:var(--text-body)}
-@media(max-width:1000px){.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
 @media(max-width:600px){.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
 </style>
 </head>
@@ -178,9 +187,9 @@ const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",
 const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
 const SECTIONS = [
   ["01","Design First, Then Prompt","sec-01"],
-  ["02","Who Did What","sec-02"],
-  ["03","The Practices I Followed","sec-03"],
-  ["04","UX Decisions","sec-04"],
+  ["02","My UX Process","sec-02"],
+  ["03","Who Did What","sec-03"],
+  ["04","The Practices I Followed","sec-04"],
   ["05","Ora and the About Page","sec-05"],
   ["06","Is Figma Still Relevant?","sec-06"],
 ];
@@ -284,34 +293,64 @@ function FrameCompare() {
   );
 }
 
-const CALLS = [
-  ["The cat","She should be behind when they open the menu.","I opened the site on my own phone and saw Ora sitting on top of the menu.","Moved her underneath, made the open menu more solid, and checked the menu on all six pages."],
-  ["The fonts","We should have only two typography styles.","Claude’s tidier version still had more text styles than I wanted, so I set the limit myself.","Replaced every text style with two fonts and one short set of sizes, then checked each page for text that no longer fit."],
-  ["The resume link","It’s secondary though, right?","Claude suggested putting “View my resume” beside the main button. I agreed, but it shouldn’t compete with it.","Turned it into a plain text link on every page that has it."],
-  ["My curls","The curls are too big now and should look like my actual curls.","I sent a photo of my hair, then kept rejecting versions until the drawing looked like me.","Redrew the hair in code, several times."],
-];
-function Calls({ mobile }) {
-  const [i, setI] = React.useState(0);
-  const [, said, me, ai] = CALLS[i];
+function ContactDemo() {
+  const [v, setV] = React.useState(0);
   return (
     <div>
-      <div style={{marginBottom:24}}><Seg wide label="Pick a decision" options={CALLS.map(c=>c[0])} value={i} onChange={setI} /></div>
-      <div aria-live="polite" style={{minHeight: mobile ? 470 : 300}}>
-        <blockquote className="said">“{said}”</blockquote>
-        <div style={{...grid(260,28),marginTop:28}}>
-          {[["My part",me],["Claude’s part",ai]].map(([l,x])=>(
-            <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={labelStyle}>{l}</span><p style={bodyStyle}>{x}</p></div>
-          ))}
-        </div>
+      <div style={{marginBottom:24}}><Seg label="Compare the contact page before and after" options={["Before: AI chat","Now: a form"]} value={v} onChange={setV} /></div>
+      <div className="mini" aria-hidden="true">
+        {v===0 ? <React.Fragment>
+          <span className="bub">Hi! I’m AI-sha. Ask me about Aisha’s work.</span>
+          <span className="bub me">Can I just email her?</span>
+          <span className="bub">Sure! What’s it about?</span>
+          <span className="bub me">A job.</span>
+          <span className="bub">Great. What’s your name?</span>
+        </React.Fragment> : <React.Fragment>
+          <span className="field">Your name<i></i></span><span className="field">Your email<i></i></span><span className="field">Message<i style={{height:58}}></i></span>
+          <span className="cta-chip" style={{alignSelf:"flex-start",pointerEvents:"none"}}>Send message</span>
+        </React.Fragment>}
+      </div>
+      <p aria-live="polite" style={{...bodyStyle,marginTop:20}}>{v?"Three fields, and you’re done.":"Fun to talk to, but slow if you already know what you want. (A simplified version of the chat.)"}</p>
+    </div>
+  );
+}
+
+const CARD_LINES = [
+  ["First","Research into what to fix first, so an AI tool could give people the right answer","Accurate, but it starts with my method. You can’t tell what the problem was."],
+  ["Longer","I studied how a new company site and its team sites could work together. They gave different answers, and staff wanted AI to search them. I recommended agreeing who owns each answer first.","Everything is in there, which makes it too much to read on a card."],
+  ["Final","Staff wanted AI to answer their questions. First, someone had to agree on the answers.","The tension comes first, in two short sentences. The details can wait for the page."],
+];
+function StoryDemo({ mobile }) {
+  const [v, setV] = React.useState(0);
+  return (
+    <div>
+      <div style={{marginBottom:24}}><Seg label="Compare versions of the project card" options={CARD_LINES.map(c=>c[0])} value={v} onChange={setV} /></div>
+      <div aria-live="polite" style={{minHeight: mobile ? 330 : 210}}>
+        <p style={{margin:"0 0 20px",font:"var(--text-display-md)",color:NAVY,maxWidth:"34ch",...(mobile?{}:{maxWidth:"48ch"})}}>{CARD_LINES[v][1]}{v<2&&"."}</p>
+        <p style={bodyStyle}>{CARD_LINES[v][2]}</p>
       </div>
     </div>
   );
 }
 
+const Decision = ({ n, title, problem, options, choice, check, children }) => (
+  <article className="decision">
+    <div className="decision-top">
+      <span style={{...labelStyle,display:"block",marginBottom:12}}>Decision {n}</span>
+      <h3 style={{...h3Style,font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",margin:"0 0 20px"}}>{title}</h3>
+      <p style={bodyStyle}>{strong("The problem:")} {problem}</p>
+    </div>
+    <div className="decision-demo">{children}</div>
+    <ol className="steps">
+      {[["What I considered",options],["What I chose, and why",choice],["How I checked it",check]].map(([l,x])=><li key={l}><h4 style={{...labelStyle,margin:0}}>{l}</h4><p style={bodyStyle}>{x}</p></li>)}
+    </ol>
+  </article>
+);
+
 const PRACTICES = [
   ["Write the context down","An AI agent starts each session knowing nothing about your project. A CLAUDE.md file fixes that: Claude Code reads it first, every time.","Mine covers my writing voice, my visual rules, the steps before a release, and a few things it should never do."],
   ["Be specific","“Make it better” gets you a guess. A good prompt names the place, the problem, and what right looks like.","I sent screenshots from my phone and said exactly what bothered me, like an elbow that bent twice."],
-  ["Work in small steps","Version control keeps a history of the project. Each saved change is called a commit, and any of them can be undone.","This site has 150 commits. Most of them change one thing."],
+  ["Work in small steps","Version control keeps a history of the project. Each saved change is called a commit, and any of them can be undone.","This site has about 150 commits, and most of them change one thing."],
   ["Give the AI a check it can run","AI will happily say something works. Asking it to test the result is safer than taking its word for it.","Claude opened the pages in a real browser at phone and desktop sizes, looking for errors, text running off the screen and broken buttons."],
   ["Preview before release","New work stays on a branch, which is a separate copy of the project, until someone approves it.","I looked at a preview of each change, and it went live when I said so."],
   ["Build from a system","Without shared parts, AI invents a slightly different button every time you ask for one.","My colours, text styles and buttons live in a design system, so new pages start from the same parts."],
@@ -321,7 +360,7 @@ function BarReadout() {
   const [p, setP] = React.useState(0);
   React.useEffect(()=>{const f=()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;setP(h>0?Math.round(Math.min(1,scrollY/h)*100):0)};f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
   return (
-    <div style={{background:"var(--butter-100)",borderRadius:"var(--radius-badge)",padding:"clamp(22px,3vw,36px)"}}>
+    <div style={{maxWidth:620}}>
       <p style={{margin:"0 0 20px",font:"var(--text-display-md)",color:NAVY}}>You’re <span style={{fontVariantNumeric:"lining-nums tabular-nums",color:"var(--coral-700)"}}>{p}%</span> of the way through this page.</p>
       <div aria-hidden="true" style={{height:10,border:`2px solid ${NAVY}`,borderRadius:6,background:"var(--white)",overflow:"hidden"}}><div style={{height:"100%",width:p+"%",background:"var(--coral-500)"}}></div></div>
     </div>
@@ -422,19 +461,44 @@ function App() {
           </div>
           {hr}
 
-          <SectionHeading n="02" id="sec-02">Who Did What</SectionHeading>
+          <SectionHeading n="02" id="sec-02">My UX Process</SectionHeading>
+          <div style={{...stack,marginBottom:40}}>
+            <p style={bodyStyle}>AI will build whatever you ask for. Working out what to ask for, and why, is the UX part.</p>
+            <p style={bodyStyle}>I designed for two people. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. For each big decision I worked out what was getting in their way, compared options, chose one, and checked it.</p>
+          </div>
+          <Decision n="1" title="Replace my AI chatbot with a form"
+            problem="I’d built AI-sha, an AI version of me that you could chat with. It was also how you got in touch, so a recruiter with one quick question had to get through a conversation first."
+            options="Keep the chat, show only an email address, or use a short form."
+            choice="A form with three fields, in the footer of every page. An email address alone can open an app people don’t use. I saved the chat, because it may still have a place, but contacting me shouldn’t depend on it."
+            check="I had Claude test empty fields, a wrong email address and a failed send. If sending fails, your message stays put and my email address appears."><ContactDemo /></Decision>
+          <Decision n="2" title="Show people where they are"
+            problem="My case studies are long. If you’re skimming, it’s hard to tell what’s coming, how much is left, or how to get back to something."
+            options="A list of sections at the top, a side menu, or a bar that stays with you."
+            choice="A progress bar that names the section you’re in, fills as you read, and opens a menu to jump around. A list scrolls away, and a side menu doesn’t fit on a phone."
+            check="I had Claude test it down to the smallest phones, where long section names ran out of room. They now shorten to fit."><BarReadout /></Decision>
+          <Decision n="3" title="Write for someone with no context"
+            problem="I knew my AI readiness project too well. My first version explained my method before it explained the problem, so a new reader would have been lost."
+            options="Add more explanation, cut it down, or change what comes first."
+            choice="I changed what comes first. The card opens with the tension, the page starts with a short version, and every term is explained in plain words. Someone skimming gets the point, and someone curious can keep going."
+            check="I reread the whole page as a recruiter who’d never heard of the project, and rewrote whatever I had to read twice."><StoryDemo mobile={mobile} /></Decision>
+          <Decision n="4" title="Give every page one main action"
+            problem="Buttons had drifted apart as the site grew, with different shapes and shadows. Some looked like tags, and links of different importance looked the same."
+            options="Restyle each page on its own, or set one hierarchy for the whole site."
+            choice="One hierarchy. Yellow means the next step, and plain text means a quieter second choice. At the end of a case study, more work comes first and my resume sits beside it."
+            check="I compared the old and new buttons on phone and desktop, then added the rule to my design system so new pages follow it."><ButtonLevels /></Decision>
+          <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("What’s missing:")} so far the tester has been me. Next I’d watch a few recruiters and designers use the site, and see whether they can find a project, explain it back to me, and get in touch without help.</p>
+          {hr}
+
+          <SectionHeading n="03" id="sec-03">Who Did What</SectionHeading>
           <p style={{...bodyStyle,marginBottom:40}}>I treated Claude like a fast developer who’d never met me. It needed direction, and it needed someone to say no.</p>
-          <div style={{...grid(300,32),...gap}}>
+          <div style={grid(300,32)}>
             {[["Me",["Chose the look, layout and what each page is for","Decided what people see first","Set the tone and edited the words","Rejected what looked wrong, sometimes many times","Approved what went live"]],["Claude Code",["Wrote the HTML, CSS and JavaScript","Drew the illustrations in code, from my direction","Suggested options and first drafts","Tested pages in a browser","Kept every page in line with the design system"]]].map(([h,items])=>(
               <div key={h} style={cardStyle}><h3 style={{...h3Style,margin:0}}>{h}</h3><ul style={{margin:0,paddingLeft:20,display:"flex",flexDirection:"column",gap:10,font:"var(--text-body-md)",color:"var(--text-body)"}}>{items.map(x=><li key={x}>{x}</li>)}</ul></div>
             ))}
           </div>
-          <h3 style={h3Style}>Four real decisions</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>These are things I typed while building this site.</p>
-          <Calls mobile={mobile} />
           {hr}
 
-          <SectionHeading n="03" id="sec-03">The Practices I Followed</SectionHeading>
+          <SectionHeading n="04" id="sec-04">The Practices I Followed</SectionHeading>
           <p style={{...bodyStyle,marginBottom:48}}>Vibe coding gets a bad name when people accept whatever comes out. These habits kept me in control. Several of them also match {link("https://code.claude.com/docs/en/best-practices","Anthropic’s own advice for Claude Code")}.</p>
           <ol className="plan">
             {PRACTICES.map(([h,why,here],i)=>(
@@ -448,27 +512,6 @@ function App() {
               </li>
             ))}
           </ol>
-          {hr}
-
-          <SectionHeading n="04" id="sec-04">UX Decisions</SectionHeading>
-          <p style={{...bodyStyle,marginBottom:48}}>AI will build whatever you ask for. Knowing what to ask for, and why, is the UX part.</p>
-          <div style={{...grid(360,mobile?56:64),...gap}}>
-            <div>
-              <h3 style={h3Style}>A progress bar that tells you where you are</h3>
-              <p style={{...bodyStyle,marginBottom:28}}>My case studies are long, and people skim. The bar at the top names the section you’re in, fills as you read, and opens a menu so you can jump. It answers three questions: where am I, how much is left, and can I skip ahead?</p>
-              <BarReadout />
-            </div>
-            <div>
-              <h3 style={h3Style}>One main action at a time</h3>
-              <p style={{...bodyStyle,marginBottom:28}}>Visual hierarchy means the most important thing looks the most important. At the end of a case study, that’s seeing more work. My resume is there too, but quieter.</p>
-              <ButtonLevels />
-            </div>
-          </div>
-          <div style={grid(260,32)}>
-            {[["The form comes to you","Every page has a contact form in the footer, so you never have to go looking for it."],["Mistakes are easy to fix","If a message doesn’t send, it stays in the form and my email address appears, so nothing gets lost."],["Movement is optional","If your device is set to reduce motion, the animations switch off. The site has to work without them."]].map(([h,x])=>(
-              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
-            ))}
-          </div>
           {hr}
 
           <SectionHeading n="05" id="sec-05">Ora and the About Page</SectionHeading>
