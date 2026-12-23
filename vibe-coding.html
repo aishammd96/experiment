@@ -907,17 +907,17 @@ function App() {
           <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What if the site gets big?</h3>
           <p style={{...bodyStyle,marginBottom:32}}>A small site is easy to manage. I can keep most of this one in my head. Now imagine a big product, with hundreds of screens and a whole team working on them. Which button is the right one? Why does this page work that way? Nobody should have to ask around, or dig through code, to find out. My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. So this is what I want to keep together in Figma:</p>
           <div style={{...grid(260,24),marginBottom:32}}>
-            {[["The tokens","Every colour, text size and space, with its name and its job. Claude can read the exact values instead of guessing them from a screenshot."],["The documentation","What each part is for, when to use it, and when not to."],["Every page, with notes","The real pages side by side, with notes on why they work the way they do. A picture can’t tell you when Ora should sit still. A note can."]].map(([h,x])=>(
+            {[["The tokens","The same colours, text sizes and spacing as my code, with the same names. Anyone can design a new screen with them, and it already matches what’s built."],["The documentation","What each part is for, when to use it, and when not to."],["Every page, with notes","The real pages side by side, with notes on why they work the way they do. A picture can’t tell you when Ora should sit still. A note can."]].map(([h,x])=>(
               <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <p style={{...bodyStyle,marginBottom:40}}>People and Claude would then work from the same place. Today it all lives in code. I’ve prepared the design system for Figma, but I haven’t moved it over yet.</p>
+          <p style={{...bodyStyle,marginBottom:40}}>Claude doesn’t need Figma for the design system. It already reads it in my code. Figma is for the people, who’d rather look at a page than a file full of code. I’ve prepared the design system for Figma, but I haven’t moved it over yet.</p>
           <details className="deep">
             <summary><span>My plan for Figma and Claude Code</span><small>What Figma MCP is, the five steps, why design tokens go in first, and what it won’t fix.</small></summary>
             <div className="deep-in">
               <p style={{...bodyStyle,marginBottom:36}}>The link between the two is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software, so Claude can read a Figma file and write back to it. Three uses solve problems I have now.</p>
           <div style={{...grid(280,24),...gap}}>
-            {[["See my options side by side","In code, every idea has to be built before I can look at it. In Figma I can copy a page, move things around and compare."],["Get my designs up to date","The live site has moved on from my first frames. I can bring the real pages back into Figma and start the next idea from there."],["Give Claude facts, not a picture","From a screenshot, AI has to guess my colours and sizes. From Figma, it can read their exact names and values."]].map(([h,x])=>(
+            {[["See my options side by side","In code, every idea has to be built before I can look at it. In Figma I can copy a page, move things around and compare."],["Get my designs up to date","The live site has moved on from my first frames. I can bring the real pages back into Figma and start the next idea from there."],["Hand over new designs clearly","If I send Claude a screenshot of a new idea, it has to guess which colour I meant. From Figma, it can read the name, which is the same one it knows from my code."]].map(([h,x])=>(
               <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
@@ -926,7 +926,7 @@ function App() {
           <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>Why the tokens go in first</h3>
           <p style={{...bodyStyle,marginBottom:36}}>A {strong("design token")} gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. A hex code only tells AI what the colour is. The token also says what it’s for. And because parts use the job, one change reaches all of them. Try it:</p>
           <TokenDemo />
-          <p style={{...bodyStyle,margin:"40px 0 28px"}}>Here’s what that changes for Claude. This is the red “Let’s Connect” button from the top of the site, seen two ways.</p>
+          <p style={{...bodyStyle,margin:"40px 0 28px"}}>Here’s what that changes when I hand Claude a new design. This is the red “Let’s Connect” button from the top of the site, seen two ways.</p>
           <WhatAiSees />
           <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What it won’t fix</h3>
           <div style={{...stack,...gap}}>
