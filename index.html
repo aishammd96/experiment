@@ -87,7 +87,7 @@ function MenuIcon() {
 
 // Newest first.
 const PROJECTS = [
-  { title: "AI Readiness for Company Guidance — we set out to line up a new site with the team sites, and found out staff wanted an AI tool to search them", tags: ["case study","UX RESEARCH","SERVICE DESIGN","INFORMATION ARCHITECTURE","2026"], href: "company-guidance.html", img: "assets/guidance-cover-7.webp" },
+  { title: "AI Readiness for Company Guidance — staff wanted an AI tool to find answers for them. I found that their sites gave different answers, and made a plan to fix that first.", tags: ["case study","UX RESEARCH","SERVICE DESIGN","INFORMATION ARCHITECTURE","2026"], href: "company-guidance.html", img: "assets/guidance-cover-7.webp" },
   { title: "Kindex — a 2nd-place AI networking assistant, built at TechTO's hackathon", tags: ["case study","AI CONCEPT","HACKATHON","2025"], href: "kindex.html", img: "assets/kindex-preview.png" },
 ];
 
@@ -211,7 +211,7 @@ function WorkCard({ p, i, mobile }) {
   const [name, line] = p.title.split(" — ");
   return (
     <a href={p.href || "#"} className="work-card" style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : i%2 ? "4fr 8fr" : "8fr 4fr",gap: mobile ? 16 : 56,alignItems:"center",textDecoration:"none"}}>
-      <div className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",order: !mobile && i%2 ? 2 : 0,background: p.img ? `url(${p.img}) center/cover` : "var(--surface-media-placeholder)",border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
+      <div className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",order: !mobile && i%2 ? 2 : 0,background: p.img ? `url(${p.img}) center/cover no-repeat border-box` : "var(--surface-media-placeholder)",border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
       <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap: mobile ? 12 : 20}}>
         <h3 className="work-title" style={{font:"var(--text-display-md)",fontSize: mobile ? 30 : 44,lineHeight:1.1,letterSpacing:"-0.02em",margin:0}}>{name}</h3>
         <span style={{font:"var(--text-display-sm)",fontSize: mobile ? 20 : 24,color:"var(--text-body)"}}>{line.charAt(0).toUpperCase()+line.slice(1)}</span>
