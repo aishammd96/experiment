@@ -106,7 +106,7 @@ function start(from){
   const near=()=>!touch&&mx>x-10&&mx<x+W+10&&my>y-10&&my<y+H+10;
   const bye=()=>{box.remove();document.documentElement.classList.remove("ora-mail");back().classList.remove("empty")};
   /* she says one thing when the message goes */
-  const post=()=>{const s=sent();if(s===posted)return;posted=s;hush();if(s){talk("Got it. I’ll deliver this one myself.",3200);for(let i=0;i<4;i++)setTimeout(bit,i*90,"♥")}};
+  const post=()=>{const s=sent();if(s===posted)return;posted=s;hush();if(s){talk("Got it. Special delivery.",3200);for(let i=0;i<4;i++)setTimeout(bit,i*90,"♥")}};
   const tick=now=>{raf=0;if(!box.isConnected)return;const dt=Math.min(50,now-last)/1000;last=now;
     if(leaving){const q=den.firstChild.getBoundingClientRect();goal=q.left+q.width/2-W/2;deep=den.offsetHeight;peek=ground()<innerHeight;box.classList.toggle("hiding",peek&&!lift);moved=now}else if(sink)sink=Math.max(0,sink-dt/.45);
     if(stay){x=rest();goal=x;post()}if(seat&&!open(seat)){seat=null;goal=x}if(seat)goal=mid(seat);
