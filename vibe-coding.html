@@ -901,17 +901,11 @@ function App() {
             <p style={bodyStyle}>{strong("Human in the loop")} means a person checks the AI’s work along the way and can change its direction. On this site, that was me. Claude’s tests could tell me that a button worked. They couldn’t tell me that my arm bent in two places in a drawing, or that a logo wasn’t me. Nothing went live until I’d looked at it and said yes.</p>
           </div>
           <h3 style={h3Style}>Do I still need Figma?</h3>
-          <div style={stack}>
-            <p style={bodyStyle}>I think so, just for different things. {strong("Figma is better for")} comparing ideas side by side and agreeing on a direction with other people. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
+          <div style={{...stack,marginBottom:40}}>
+            <p style={bodyStyle}>Yes, because {strong("it’s easier to change a design than a finished page")}. In Figma I can put ideas side by side, move things around and pick one before anything gets built.</p>
+            <p style={bodyStyle}>My design system should be there too: the tokens, the documentation, and every page with notes. Then each new idea starts with my real colours, text and buttons, and Claude can build it without guessing.</p>
+            <p style={bodyStyle}>My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. On a big product, a whole team would need to work from the same designs. Mine still lives only in code, so moving it into Figma is next.</p>
           </div>
-          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What if the site gets big?</h3>
-          <p style={{...bodyStyle,marginBottom:32}}>A small site is easy to manage. A big product has hundreds of screens and a whole team asking which button is the right one. My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. So three things are going into Figma:</p>
-          <div style={{...grid(260,24),marginBottom:32}}>
-            {[["The tokens","The same colours, sizes and names as my code, so new designs already match."],["The documentation","What each part is for, and when to use it."],["Every page, with notes","Why each page works the way it does, like when Ora should sit still."]].map(([h,x])=>(
-              <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
-            ))}
-          </div>
-          <p style={{...bodyStyle,marginBottom:40}}>Claude already has my design system in code. Figma is where I’ll try {strong("new designs")}, and on a bigger product it would help {strong("the whole team")} too. I haven’t moved it over yet.</p>
           <details className="deep">
             <summary><span>My plan for Figma and Claude Code</span><small>What Figma MCP is, the five steps, why design tokens go in first, and what it won’t fix.</small></summary>
             <div className="deep-in">
