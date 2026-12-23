@@ -419,7 +419,7 @@ function App() {
             {["case study","UX Research","Service Design","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
           </div>
           <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>AI Readiness for Company Guidance</span></h1>
-          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>Staff at a global firm wanted an AI tool that could answer their questions. My research found what had to be fixed first.</p>
+          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>Staff at a global firm wanted an AI tool to answer their questions. My research showed what had to come first: deciding who owns each answer.</p>
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
             <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>By “guidance” I mean the pages staff check to do their jobs: which software they can use, who has to approve something, which standard to follow. At this engineering and design firm, those pages are spread over many internal sites, and some of them disagree.</p>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
@@ -465,22 +465,20 @@ function App() {
           {hr}
 
           <SectionHeading n="02" id="sec-02">How I Looked Into It</SectionHeading>
-          <p style={{...leadStyle,marginBottom:"var(--space-block)"}}>This was the company’s first study of guidance across teams and locations, so I started with interviews.</p>
-          <h3 style={{...h3Style,marginBottom:28}}>What I wanted to learn</h3>
+          <p style={{...leadStyle,marginBottom:"var(--space-block)"}}>This was the company’s first study of guidance across teams and locations, so I started by listening.</p>
+          <h3 style={{...h3Style,marginBottom:28}}>I split the big question into three</h3>
           <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
             {["Where does guidance live, and who owns it?","When two sources disagree, which one do people follow?","What would make the right page easy to find and trust?"].map((q,i)=><div key={q} style={cardStyle}><span style={labelStyle}>Question {i+1}</span><span style={cardTitleStyle}>{q}</span></div>)}
           </div>
           <h3 style={h3Style}>What I did in each interview</h3>
-          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
-            <p style={bodyStyle}>I spoke with {strong("18 people")} from different teams and locations. Most of them showed me, live, how they look things up. Watching mattered, because what people do is often different from what they say they do.</p>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:"var(--space-block)"}}>
+            <p style={bodyStyle}>I spoke with {strong("18 people")} from different teams and locations. Most of them showed me, live, how they look things up, so I could see what they do as well as hear about it.</p>
             <p style={bodyStyle}>They also rated things like trust and ownership from 1 to 5, so I had something to compare the conversations against.</p>
           </div>
-          <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
-          <p style={{...captionStyle,marginBottom:"var(--space-block)"}}>Most people asked a colleague before they searched for anything.</p>
           <h3 style={h3Style}>How I made sense of it</h3>
-          <p style={{...bodyStyle,marginBottom:40}}>I broke the interviews into single observations and coded each one in {strong("MAXQDA")}, a tool for analysing interviews. Coding means tagging every observation with what it’s about, so the patterns come from everyone and not just the most memorable conversation.</p>
+          <p style={{...bodyStyle,marginBottom:40}}>I broke the interviews into single observations and coded each one in {strong("MAXQDA")}, a tool for analyzing interviews. Coding means tagging every observation with what it’s about, so the patterns come from everyone and not just the most memorable conversation.</p>
           <div style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "32px 20px" : 32,marginBottom:"var(--space-block)"}}>
-            {[["18","Interviews","most with a live walkthrough"],["353","Observations","coded in MAXQDA"],["8","Themes","grouped by what they were about"],["3","Findings","the patterns that held up"]].map(([n,l,x],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{x}</span></div>)}
+            {[["18","Interviews","most with a live walkthrough"],["353","Observations","each tagged by topic"],["8","Themes","grouped by what they were about"],["3","Findings","the patterns that held up"]].map(([n,l,x],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{x}</span></div>)}
           </div>
           <h4 style={{...cardTitleStyle,margin:"0 0 32px"}}>The 8 themes</h4>
           <ThemesFigure mobile={mobile} />
@@ -490,12 +488,16 @@ function App() {
           {hr}
 
           <SectionHeading n="03" id="sec-03">What I Found</SectionHeading>
-          <p style={{...introStyle,marginBottom:40}}>Here’s how the three findings look from the new hire’s side.</p>
+          <p style={{...introStyle,marginBottom:40}}>When people need an answer, most of them ask a person first.</p>
+          <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
+          <p style={{...captionStyle,marginBottom:"var(--space-block)"}}>Only 5 of the 18 started by searching.</p>
+          <h3 style={{...h3Style,marginBottom:12}}>The three findings</h3>
+          <p style={{...bodyStyle,marginBottom:32}}>Here’s how they look from the new hire’s side.</p>
           <div style={{...grid(280,32),marginBottom:"var(--space-block)"}}>
             {[
               ["stepOne","Finding 1","People start close to their work","The new hire asks a teammate or checks their team’s site. That makes sense, because local advice usually fits the job better than a page written for everyone."],
-              ["stepTwo","Finding 2","The right source depends on the question","The company site says the software is approved. The team site says to use something else. Which one to follow depends on what you’re asking, and neither page explains that."],
-              ["stepThree","Finding 3","Finding the page isn’t always enough","The new hire reads the whole page and still can’t tell if it covers their role or location. At that point people tend to ask someone, or ask an AI chatbot."],
+              ["stepTwo","Finding 2","The right source depends on the question","Like the software question, two pages can disagree and both be right. Which one to follow depends on what you’re asking, and neither page explains that."],
+              ["stepThree","Finding 3","Finding the page isn’t always enough","The new hire reads the whole page and still can’t tell if it covers their role or location. At that point it’s easier to just ask, which is a big part of why people wanted an AI tool."],
             ].map(([art,stage,title,text])=>(
               <div key={art} style={cardStyle}>
                 <CardArt name={art} />
@@ -508,7 +510,7 @@ function App() {
           <h3 style={h3Style}>Where the search goes wrong</h3>
           <p style={{...bodyStyle,marginBottom:32}}>I mapped the new hire’s search step by step, including the parts they never see.</p>
           <div className="media-noise" style={{...panelStyle,marginBottom:32}}><div style={{position:"relative",zIndex:1}}><Blueprint mobile={mobile} /></div></div>
-          <p style={bodyStyle}>The ratings pointed the same way. People mostly knew who looked after a page. They were less sure whether to trust it over a different one. Every page can have an owner and the {strong("answer")} still doesn’t, because two teams have each written their own.</p>
+          <p style={bodyStyle}>The ratings pointed the same way. People mostly knew who looked after a page. They were less sure whether to trust it over a different one. So every page can have an owner while the {strong("answer")} has none, because two teams have each written their own version.</p>
           {hr}
 
           <SectionHeading n="04" id="sec-04">Why AI Comes Last</SectionHeading>
@@ -523,14 +525,13 @@ function App() {
               <Chat label="If the guidance were sorted out first" question="Can I use this software on my project?" answer="It’s approved across the company, but your team uses a different tool for project work. Use that one." source="your team’s standard" verdict="✓ Right for this team" />
             </div>
           </div>
-          <p style={{...captionStyle,marginBottom:48}}>I made up these examples. Nobody has built the tool or decided to.</p>
+          <p style={{...captionStyle,marginBottom:48}}>These are made-up examples. The tool hasn’t been built.</p>
           <p style={{...leadStyle,maxWidth:"26em"}}>Put AI on top of guidance that disagrees with itself and you get a more confident way to be wrong.</p>
           {hr}
 
           <SectionHeading n="05" id="sec-05">The Plan</SectionHeading>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
-            <p style={bodyStyle}>An AI tool answers from the pages it’s given. If two of those pages disagree, or don’t say who they’re for, the tool has the same problem as the new hire. It just won’t look confused.</p>
-            <p style={bodyStyle}>So the plan gets the pages ready first. The first two steps also help people straight away, even if an AI tool never gets built.</p>
+            <p style={bodyStyle}>The plan gets the pages ready first and leaves the AI tool until last. The first two steps help people straight away, even if the tool never gets built.</p>
           </div>
           <ol className="plan">
             {[
@@ -559,7 +560,7 @@ function App() {
           </ol>
           <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>How we’d know it worked</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
-            <p style={bodyStyle}>The interviews were discovery research. They didn’t surface every usability issue, but they gave us enough to redesign around. The next round would be a moderated usability test on the redesigned pages, to catch what still doesn’t work before rollout.</p>
+            <p style={bodyStyle}>The interviews were discovery research. They didn’t surface every usability issue, but they gave us enough to redesign around. Once the pages are redesigned, I’d run a moderated usability test on them, to catch what still doesn’t work before rollout.</p>
             <p style={bodyStyle}>I’d recruit people who use guidance day to day, since I heard less from them in the interviews, and give them real tasks like the new hire’s software question. I’d look at whether they pick the right source, know what to do next, and finish without help. Then I’d iterate on the design and test again.</p>
           </div>
           {hr}
@@ -575,7 +576,7 @@ function App() {
           </div>
           <h3 style={{...h3Style,marginBottom:28}}>What this means for the business</h3>
           <div style={{...grid(260,32),marginBottom:28}}>
-            {[["Done","The right order was agreed","The endorsed direction fixes the guidance before anyone spends money on an AI tool that could give wrong answers."],["Done","Everyone can see the whole problem","Each team knew its own part. This was the first study across teams and locations, so decisions can be based on the full picture."],["Expected","Less duplicate work","Once each answer has an owner, teams can link to it and stop maintaining their own copies."]].map(([l,h,x])=>(
+            {[["Done","The right order was agreed","The guidance gets fixed before anyone spends money on an AI tool that could give wrong answers."],["Done","Everyone can see the whole problem","Each team knew its own part. This was the first study across teams and locations, so decisions can be based on the full picture."],["Expected","Less duplicate work","Once each answer has an owner, teams can link to it and stop maintaining their own copies."]].map(([l,h,x])=>(
               <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
