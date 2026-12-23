@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="My AI Readiness for Company Guidance case study: research into what to fix first, so an AI tool could give people the right answer.">
+<meta name="description" content="My AI Readiness for Company Guidance case study: a digital governance project where staff turned out to want an AI tool, and what had to be fixed first.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Readiness for Company Guidance — Aisha Momand</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -419,9 +419,9 @@ function App() {
             {["case study","UX Research","Service Design","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
           </div>
           <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>AI Readiness for Company Guidance</span></h1>
-          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>Staff at a global firm wanted an AI tool to answer their questions. My research showed what had to come first: deciding who owns each answer.</p>
+          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>A global firm wanted its teams to agree on how digital guidance reaches staff. It turned out staff didn’t want a site for it. They wanted an AI tool.</p>
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
-            <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>By “guidance” I mean the pages staff check to do their jobs: which software they can use, who has to approve something, which standard to follow. At this engineering and design firm, those pages are spread over many internal sites, and some of them disagree.</p>
+            <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>This project started with digital governance: the rules for using technology at work, and how they reach the people who need them. In practice, that’s the guidance staff check to see which software they can use, who has to approve something, or which standard to follow. At this engineering and design firm it’s spread over many internal sites, and some of them disagree.</p>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
               {[["role","UX Researcher, research lead"],["team","Digital team"],["year","2026"],["methods","Interviews, live walkthroughs, ratings, thematic coding in MAXQDA"],["note","This is internal work, so you’ll see drawings instead of screenshots"]].map(([l,v])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
@@ -435,8 +435,8 @@ function App() {
           <p style={captionStyle}>A new hire asks one question and gets two official answers. Which one should they follow?</p>
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
-            <div style={grid(240,mobile?28:40)}>
-              {[["The problem","The same question could get two different official answers, depending on which site you opened."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
+            <div style={grid(mobile?240:400,mobile?28:36)}>
+              {[["The goal","Agree on how digital guidance should be delivered, when the company site and the team sites could each give a different official answer."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["The surprise","Staff didn’t want a better company site or team site. They wanted to ask an AI tool."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{x}</p></div>
               ))}
             </div>
@@ -461,7 +461,7 @@ function App() {
             <p style={bodyStyle}>There’s a company site that’s meant to bring the main guidance together. Teams have their own sites too, so some topics are covered twice.</p>
           </div>
           <div style={{marginBottom:48}}><WhichAnswer /></div>
-          <p style={bodyStyle}>People had asked for an AI tool they could put questions like this to. Before getting to that, I needed to answer a more basic one: {strong("how should the company site and the team sites work together, so people know which answer to follow?")}</p>
+          <p style={bodyStyle}>Multiply that by every topic and every team, and nobody agrees on how guidance should be delivered. So the project started with this question: {strong("how should the company site and the team sites work together, so people know which answer to follow?")}</p>
           {hr}
 
           <SectionHeading n="02" id="sec-02">How I Looked Into It</SectionHeading>
@@ -497,7 +497,7 @@ function App() {
             {[
               ["stepOne","Finding 1","People start close to their work","The new hire asks a teammate or checks their team’s site. That makes sense, because local advice usually fits the job better than a page written for everyone."],
               ["stepTwo","Finding 2","The right source depends on the question","Like the software question, two pages can disagree and both be right. Which one to follow depends on what you’re asking, and neither page explains that."],
-              ["stepThree","Finding 3","Finding the page isn’t always enough","The new hire reads the whole page and still can’t tell if it covers their role or location. At that point it’s easier to just ask, which is a big part of why people wanted an AI tool."],
+              ["stepThree","Finding 3","Finding the page isn’t always enough","The new hire reads the whole page and still can’t tell if it covers their role or location. At that point it’s easier to just ask someone."],
             ].map(([art,stage,title,text])=>(
               <div key={art} style={cardStyle}>
                 <CardArt name={art} />
@@ -515,8 +515,9 @@ function App() {
 
           <SectionHeading n="04" id="sec-04">Why AI Comes Last</SectionHeading>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
-            <p style={bodyStyle}>An AI tool was the most requested fix, and I understand why. Asking a question is easier than reading through several sites.</p>
-            <p style={bodyStyle}>But if you open two pages yourself, you can see that they disagree. An AI tool reads both and gives you one answer. If nobody has decided who owns that answer, it can pick the wrong page and you’d never see the other.</p>
+            <p style={bodyStyle}>I’d asked how the company site and the team sites should work together. What I heard was that people didn’t want to look through either one. {strong("The most requested fix was an AI tool")} they could ask and get an answer from.</p>
+            <p style={bodyStyle}>I understand why. Most of them already ask a person first, and an AI tool is always around to ask.</p>
+            <p style={bodyStyle}>It doesn’t make the governance question go away, though. If you open two pages yourself, you can see that they disagree. An AI tool reads both and gives you one answer. If nobody has decided who owns that answer, it can pick the wrong page and you’d never see the other.</p>
           </div>
           <h3 style={{...h3Style,marginBottom:28}}>The new hire asks the AI tool</h3>
           <div className="media-noise" style={{...panelStyle,marginBottom:24}}>
@@ -583,7 +584,7 @@ function App() {
           <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>{strong("What success looks like:")} more people pick the right source the first time, they spend less time checking with colleagues, and teams have fewer duplicate pages to keep up to date.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
-            <p style={bodyStyle}>I went in thinking people couldn’t find things. That was part of it. The bigger problem was that they found two answers and didn’t know which to trust. A better search box wouldn’t have fixed that. Someone has to own the answer.</p>
+            <p style={bodyStyle}>I went in thinking about sites and how people find things on them. Staff mostly wanted to skip the sites and ask. But a site and an AI tool have the same problem underneath: when there are two answers, someone has to own the right one.</p>
             <p style={bodyStyle}>It also changed how I think about designing for AI. A lot of the work happens before there’s a screen to design, like deciding what the tool should read and who keeps it right.</p>
           </div>
           {hr}
