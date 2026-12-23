@@ -16,7 +16,7 @@ This file is the working context for future Claude sessions. Read it before chan
 ## Main pages
 
 - `index.html` — homepage and selected work
-- `kindex.html` — Kindex case study
+- `kindex.html` — Kindex case study. Its lead picture and homepage card are `assets/kindex-cover.webp`: three real app screens, kept in Kindex’s own green and purple because that is its brand, with Wanda from `da-drawings.js` on the site’s coral. Do not recolour the screens. The original green picture is `assets/kindex-preview.png`.
 - `vibe-coding.html` — How I Vibe Coded This Site case study, with a 3D hero (`vibe-hero.js`, `vibe-world.js`) and a view-only design system window (`design-window.js`, `design-window.css`). Its homepage card picture is `assets/vibe-cover.webp`, taken from the 3D hero.
 - `company-guidance.html` — AI Readiness for Company Guidance case study (renamed so it does not use a workplace term; the old address only forwards here), built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/guidance-cover-9.webp`, made from the page’s lead drawing: remake it when that drawing changes. Keep labels and wording generic on this page: no real site names, team types or company structure.
 - `about.html` — about Aisha and Ora
