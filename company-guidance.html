@@ -472,7 +472,7 @@ function App() {
           <h3 style={h3Style}>What I did in each interview</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:"var(--space-block)"}}>
             <p style={bodyStyle}>I spoke with {strong("18 people")} from different teams and locations. Most of them showed me, live, how they look things up, so I could see what they do as well as hear about it.</p>
-            <p style={bodyStyle}>They also rated things like trust and ownership from 1 to 5, so I had something to compare the conversations against.</p>
+            <p style={bodyStyle}>They also rated things like trust and ownership from 1 to 5, which I used to check what I was hearing in the interviews.</p>
           </div>
           <h3 style={h3Style}>How I made sense of it</h3>
           <p style={{...bodyStyle,marginBottom:40}}>I broke the interviews into single observations and coded each one in {strong("MAXQDA")}, a tool for analyzing interviews. Coding means tagging every observation with what it’s about, so the patterns come from everyone and not just the most memorable conversation.</p>
@@ -509,7 +509,6 @@ function App() {
           <h3 style={h3Style}>Where the search goes wrong</h3>
           <p style={{...bodyStyle,marginBottom:32}}>I mapped the new hire’s search step by step, including the parts they never see.</p>
           <div className="media-noise" style={{...panelStyle,marginBottom:32}}><div style={{position:"relative",zIndex:1}}><Blueprint mobile={mobile} /></div></div>
-          <p style={{...bodyStyle,marginBottom:20}}>{strong("The ratings backed this up.")} Most people knew who looked after a page. They were less sure they could trust what it said when another page said something else. With only 18 people, that’s a hint and not proof, but it matched what I heard in the interviews.</p>
           <p style={bodyStyle}>So the real problem is that {strong("nothing tells people which page to follow for their question.")} The teams haven’t agreed whose job that is, so people guess or ask someone.</p>
           {hr}
 
