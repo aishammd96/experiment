@@ -88,13 +88,25 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .mini{box-sizing:border-box;width:100%;max-width:440px;min-height:308px;display:flex;flex-direction:column;gap:14px;padding:22px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);font:var(--text-small);color:var(--navy-900)}
 .mini .field{display:flex;flex-direction:column;gap:6px;font-weight:700}.mini .field i{height:34px;border:2px solid var(--gray-300);border-radius:8px}
 .mini .bub{max-width:82%;padding:10px 14px;border-radius:12px;background:var(--gray-100,#eef0f4)}.mini .me{align-self:flex-end;background:var(--navy-900);color:var(--cream-50)}
+.six{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.six li{display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
+.six .who{display:flex;align-items:center;justify-content:space-between;gap:12px;font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase}
+.six .who b{padding:6px 10px;border-radius:6px;background:var(--navy-900);color:var(--cream-50)}.six .ai .who b{background:var(--butter-100);color:var(--navy-900)}
+.run{border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.run-art{display:flex;align-items:flex-end;justify-content:center;padding:28px 20px 0;height:100%;min-height:360px;box-sizing:border-box;background:var(--butter-100);border-right:2px solid var(--navy-900)}
+.run-art svg{width:min(100%,360px);height:auto}
+.run-text{display:flex;flex-direction:column;gap:20px;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px)}
+.run-nav{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:12px}
+.run-nav button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;cursor:pointer}
+.run-nav button:disabled{opacity:.35;cursor:default}.run-nav button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+.type-row{margin:0;padding:10px 0;border-bottom:1px solid rgba(27,51,116,.2);color:var(--navy-900);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pose svg{height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
 .loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .loop li{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
 .loop li:not(:last-child)::after{content:"→";position:absolute;right:-32px;top:50%;margin-top:-14px;font:var(--text-body-md);font-weight:700;color:var(--text-accent-on-light)}
 .spec{margin:0;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px 24px;font:var(--text-body-md)}.spec dt{font-weight:700;color:var(--navy-900)}.spec dd{margin:0;color:var(--text-body)}
-@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
-@media(max-width:600px){.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
+@media(max-width:1000px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.run{grid-template-columns:minmax(0,1fr)}.run-art{min-height:0;height:220px;border-right:0;border-bottom:2px solid var(--navy-900)}.run-art svg{height:100%;width:auto}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
+@media(max-width:600px){.six{grid-template-columns:minmax(0,1fr);gap:16px}.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
 </style>
 </head>
 <body>
@@ -187,8 +199,8 @@ const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",
 const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
 const SECTIONS = [
   ["01","Design First, Then Prompt","sec-01"],
-  ["02","My UX Process","sec-02"],
-  ["03","Who Did What","sec-03"],
+  ["02","My Vibe Coding Process","sec-02"],
+  ["03","The UX Decisions","sec-03"],
   ["04","The Practices I Followed","sec-04"],
   ["05","Ora and the About Page","sec-05"],
   ["06","Is Figma Still Relevant?","sec-06"],
@@ -281,14 +293,14 @@ function CodeCut() {
 
 function FrameCompare() {
   const [v, setV] = React.useState(0);
-  const pics = [["assets/case-frames.webp","My first frames for the Kindex page, at desktop, tablet and phone sizes"],["assets/case-live.webp","The live Kindex page at the same three sizes"]];
+  const pics = [["assets/case-home-frame.webp","My early homepage frame. The headline says I cut the complexity, beside a small line drawing of me with scissors"],["assets/case-home-live.webp","The live homepage. The headline says I build clarity, and in the drawing I cut through a set of tangled lines"]];
   return (
     <figure style={{margin:0}}>
-      <div style={{marginBottom:20}}><Seg label="Compare the frames with the live page" options={["My first frames","The live page"]} value={v} onChange={setV} /></div>
-      <div style={{borderRadius:"var(--radius-card)",overflow:"hidden",background:"#e2e2e2",maxWidth:700}}>
-        {pics.map(([src,alt],i)=><img key={src} src={src} alt={alt} hidden={i!==v} width="1128" height="1584" style={{width:"100%",height:"auto",display:i===v?"block":"none"}} />)}
+      <div style={{marginBottom:20}}><Seg label="Compare the frames with the live page" options={["My early frame","The live site"]} value={v} onChange={setV} /></div>
+      <div style={{borderRadius:"var(--radius-card)",overflow:"hidden",border:`2px solid ${NAVY}`}}>
+        {pics.map(([src,alt],i)=><img key={src} src={src} alt={alt} hidden={i!==v} width="1080" height="600" style={{width:"100%",height:"auto",display:i===v?"block":"none"}} />)}
       </div>
-      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>The same case study, before and after building it.</figcaption>
+      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>My homepage, as a frame and as a real page.</figcaption>
     </figure>
   );
 }
@@ -315,20 +327,62 @@ function ContactDemo() {
   );
 }
 
-const CARD_LINES = [
-  ["First","Research into what to fix first, so an AI tool could give people the right answer","Accurate, but it starts with my method. You can’t tell what the problem was."],
-  ["Longer","I studied how a new company site and its team sites could work together. They gave different answers, and staff wanted AI to search them. I recommended agreeing who owns each answer first.","Everything is in there, which makes it too much to read on a card."],
-  ["Final","Staff wanted AI to answer their questions. First, someone had to agree on the answers.","The tension comes first, in two short sentences. The details can wait for the page."],
-];
-function StoryDemo({ mobile }) {
+const OLD_TYPE = [["Hero","italic 600 40px/1.1 var(--font-display)"],["Display XL","700 32px/1.1 var(--font-display)"],["Display large","600 28px/1.1 var(--font-display)"],["Name","700 24px/1.2 var(--font-display)"],["Display medium","600 24px/1.2 var(--font-display)"],["Display small","600 20px/1.2 var(--font-display)"],["Body large","400 17px/1.4 var(--font-body)"],["Body","400 16px/1.4 var(--font-body)"],["Body italic","italic 400 16px/1.4 var(--font-body)"],["Navigation","400 14px/1.4 var(--font-body)"],["Label","700 14px/1.4 var(--font-body)"]];
+const NEW_TYPE = [["Hero","var(--text-hero)",40],["Large heading","var(--text-display-lg)",30],["Medium heading","var(--text-display-md)",25],["Small heading","var(--text-display-sm)",20],["Body","var(--text-body-md)",16],["Small","var(--text-small)",14],["Label","var(--text-label)",14]];
+function TypeDemo() {
   const [v, setV] = React.useState(0);
   return (
     <div>
-      <div style={{marginBottom:24}}><Seg label="Compare versions of the project card" options={CARD_LINES.map(c=>c[0])} value={v} onChange={setV} /></div>
-      <div aria-live="polite" style={{minHeight: mobile ? 330 : 210}}>
-        <p style={{margin:"0 0 20px",font:"var(--text-display-md)",color:NAVY,maxWidth:"34ch",...(mobile?{}:{maxWidth:"48ch"})}}>{CARD_LINES[v][1]}{v<2&&"."}</p>
-        <p style={bodyStyle}>{CARD_LINES[v][2]}</p>
+      <div style={{marginBottom:20}}><Seg label="Compare text styles before and after" options={["Before: 11 styles","After: 7 styles"]} value={v} onChange={setV} /></div>
+      <div style={{maxWidth:620}}>{(v?NEW_TYPE:OLD_TYPE).map(([n,f,s])=><p key={n} className="type-row" style={{font:f,...(s?{fontSize:s}:{})}}>{n}</p>)}</div>
+      <p aria-live="polite" style={{...bodyStyle,marginTop:20}}>{v?"Each step looks clearly different from the next, so you can tell what matters.":"Look at the middle. Several of these are so close that nobody could say which one to use."}</p>
+    </div>
+  );
+}
+
+const LOOP_ME = [
+  ["Me","Frame the problem","I work out who it’s for and what should happen, before I ask for anything."],
+  ["Me","Write the prompt","I describe the result I want, where it goes, and what to avoid. Often I add a screenshot."],
+  ["Claude","Build it","Claude reads the project, writes the code, and follows my design system."],
+  ["Claude","Test it","It opens the page at phone and desktop sizes and fixes what it finds."],
+  ["Me","Judge it","I use it like a visitor would, on my own phone. I say what’s off, and we go again."],
+  ["Me","Release it","When it’s right, I say so, and it goes live."],
+];
+
+/* one real idea, start to finish. The quotes are lightly tidied. */
+const RUN = [
+  ["The idea","walk","I want a cat to follow you around, based on Ora.","I wanted something playful that was also really me. Claude drew her in code from my description and photos of the real one."],
+  ["First look","sit","Can we make Ora sit on the button?","Following people everywhere was fun for a minute, then distracting. Now she settles down when you stop."],
+  ["A usability gap","walk","How do we bring her back if we shoo her?","I’d asked for a way to send her off, then realized there was no way to undo it. So she got a “Call Ora back” button."],
+  ["Fine-tuning","nap","She should sleep a bit more quickly.","Timing is hard to judge from a description. I had to sit there and watch a cat not fall asleep."],
+  ["On a real phone","sit","On the phone version she glitches when she’s shooed.","It looked fine on a computer. I found this one by using my phone, and Claude fixed the flicker and tested it again."],
+];
+function OneIdea({ mobile }) {
+  const [i, setI] = React.useState(0);
+  const [step, pose, said, why] = RUN[i];
+  return (
+    <div className="run">
+      <div className="run-art pose"><Ora pose={pose} /></div>
+      <div className="run-text">
+        <div aria-live="polite" style={{display:"flex",flexDirection:"column",gap:16,minHeight: mobile ? 330 : 250}}>
+          <span style={labelStyle}>Round {i+1} of {RUN.length}: {step}</span>
+          <blockquote style={{margin:0,font:"var(--text-display-md)",color:NAVY}}>“{said}”</blockquote>
+          <p style={bodyStyle}>{why}</p>
+        </div>
+        <div className="run-nav"><button type="button" disabled={i===0} onClick={()=>setI(i-1)}>← Back</button><button type="button" disabled={i===RUN.length-1} onClick={()=>setI(i+1)}>Next round →</button></div>
       </div>
+    </div>
+  );
+}
+
+function RealOra() {
+  const [v, setV] = React.useState(0);
+  return (
+    <div style={{border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",overflow:"hidden",background:"var(--white)"}}>
+      <div style={{aspectRatio:"420/317",background:"var(--butter-100)",borderBottom:`2px solid ${NAVY}`,display:"flex",alignItems:"flex-end",justifyContent:"center"}} className="pose">
+        {v===0 ? <img src="assets/desk-ora.webp" alt="Ora, a fluffy brown and white cat with blue eyes, lying on a chair" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} /> : <svg viewBox="0 0 210 160" role="img" aria-label="Ora drawn in navy and white" style={{height:"76%"}} dangerouslySetInnerHTML={{__html:POSES.nap}} />}
+      </div>
+      <div style={{padding:"clamp(20px,3vw,32px)"}}><Seg label="Compare the real Ora with the drawing" options={["The real Ora","Ora in code"]} value={v} onChange={setV} /></div>
     </div>
   );
 }
@@ -378,20 +432,6 @@ function ButtonLevels() {
         <span className={"cta-chip"+(v?" cta-quiet":"")} style={chip}>View my resume<span className="arrow">&rarr;</span></span>
       </div>
       <p aria-live="polite" style={{...bodyStyle}}>{v?"One clear next step, and a quieter option beside it.":"Two buttons asking for the same attention, so you have to stop and choose."}</p>
-    </div>
-  );
-}
-
-const MOODS = [["Walk","walk","On the homepage and About page she follows your cursor, or your taps on a phone."],["Sit","sit","When you stop, she hops onto the nearest button. On case studies she only sits, so she doesn’t distract from the reading."],["Nap","nap","Leave her alone and she falls asleep. On the Contact page she naps on the Send button."],["Deliver","mail","Send me a message and she turns up beside the thank-you with a letter in her mouth."]];
-function OraMoods({ mobile }) {
-  const [i, setI] = React.useState(0);
-  return (
-    <div style={{border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",overflow:"hidden",background:"var(--white)"}}>
-      <div className="pose" style={{height: mobile ? 220 : 280,padding:"28px 20px 0",boxSizing:"border-box",display:"flex",justifyContent:"center",background:"var(--butter-100)",borderBottom:`2px solid ${NAVY}`}}><Ora pose={MOODS[i][1]} /></div>
-      <div style={{padding:"clamp(20px,3vw,32px)"}}>
-        <Seg wide label="Pick what Ora is doing" options={MOODS.map(m=>m[0])} value={i} onChange={setI} />
-        <p aria-live="polite" style={{...bodyStyle,marginTop:20,minHeight:mobile?112:56}}>{MOODS[i][2]}</p>
-      </div>
     </div>
   );
 }
@@ -452,16 +492,26 @@ function App() {
           <SectionHeading n="01" id="sec-01">Design First, Then Prompt</SectionHeading>
           <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,5fr) minmax(0,6fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
             <div style={stack}>
-              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames for desktop, tablet and phone.</p>
+              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames for desktop, tablet and phone. A frame is a picture of a screen: nothing in it works yet.</p>
               <p style={bodyStyle}>That helped more than any prompt. Because I’d already worked out the layout and hierarchy, I had something to judge the AI’s work against. Without it, I’d have been reacting to whatever it came up with.</p>
-              <p style={bodyStyle}>The serif headlines, navy ink and coral accents carried over. The numbered sections, coloured drawings and motion came later, once I could try the page in a browser.</p>
+              <p style={bodyStyle}>The layout, serif headline, navy and coral all carried over. Other things only happened because I could try them. “I cut the complexity” became “I build clarity”, and the scissors now cut through real lines on the page.</p>
               <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button. Change a token once and it updates everywhere.</p>
             </div>
             <FrameCompare />
           </div>
           {hr}
 
-          <SectionHeading n="02" id="sec-02">My UX Process</SectionHeading>
+          <SectionHeading n="02" id="sec-02">My Vibe Coding Process</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:40}}>I don’t type one prompt and hope. Everything on this site went through the same loop, usually more than once. I own the start and the end, and Claude does the middle.</p>
+          <ol className="six" style={gap}>
+            {LOOP_ME.map(([who,h,x],i)=><li key={h} className={who==="Me"?"":"ai"}><span className="who"><span style={{color:"var(--text-accent-on-light)"}}>Step {i+1}</span><b>{who}</b></span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></li>)}
+          </ol>
+          <h3 style={h3Style}>One idea, five rounds</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>Here’s the loop on a real idea: my cat, Ora. The quotes are what I really asked for, lightly tidied.</p>
+          <OneIdea mobile={mobile} />
+          {hr}
+
+          <SectionHeading n="03" id="sec-03">The UX Decisions</SectionHeading>
           <div style={{...stack,marginBottom:40}}>
             <p style={bodyStyle}>AI will build whatever you ask for. Working out what to ask for, and why, is the UX part.</p>
             <p style={bodyStyle}>I designed for two people. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. For each big decision I worked out what was getting in their way, compared options, chose one, and checked it.</p>
@@ -472,30 +522,21 @@ function App() {
             choice="A form with three fields, in the footer of every page. An email address alone can open an app people don’t use. I saved the chat, because it may still have a place, but contacting me shouldn’t depend on it."
             check="I had Claude test empty fields, a wrong email address and a failed send. If sending fails, your message stays put and my email address appears."><ContactDemo /></Decision>
           <Decision n="2" title="Show people where they are"
-            problem="My case studies are long. If you’re skimming, it’s hard to tell what’s coming, how much is left, or how to get back to something."
+            problem="Some of my pages are long, like this one. If you’re skimming, it’s hard to tell what’s coming, how much is left, or how to get back to something."
             options="A list of sections at the top, a side menu, or a bar that stays with you."
             choice="A progress bar that names the section you’re in, fills as you read, and opens a menu to jump around. A list scrolls away, and a side menu doesn’t fit on a phone."
             check="I had Claude test it down to the smallest phones, where long section names ran out of room. They now shorten to fit."><BarReadout /></Decision>
-          <Decision n="3" title="Write for someone with no context"
-            problem="I knew my AI readiness project too well. My first version explained my method before it explained the problem, so a new reader would have been lost."
-            options="Add more explanation, cut it down, or change what comes first."
-            choice="I changed what comes first. The card opens with the tension, the page starts with a short version, and every term is explained in plain words. Someone skimming gets the point, and someone curious can keep going."
-            check="I reread the whole page as a recruiter who’d never heard of the project, and rewrote whatever I had to read twice."><StoryDemo mobile={mobile} /></Decision>
+          <Decision n="3" title="Cut the type down to two fonts"
+            problem="By the time the site had six pages, it also had eleven text styles, and a third font had crept in. When everything looks slightly different, nothing looks important."
+            options="Tidy the styles page by page, or set a strict limit and make every page fit it."
+            choice="A strict limit: one serif for headings, one sans serif for everything else, and a short set of sizes. It’s easier to scan, and it leaves AI less room to invent a new size."
+            check="I had Claude measure every page at six screen widths. Some labels no longer fit on small phones, so those layouts changed too."><TypeDemo /></Decision>
           <Decision n="4" title="Give every page one main action"
             problem="Buttons had drifted apart as the site grew, with different shapes and shadows. Some looked like tags, and links of different importance looked the same."
             options="Restyle each page on its own, or set one hierarchy for the whole site."
-            choice="One hierarchy. Yellow means the next step, and plain text means a quieter second choice. At the end of a case study, more work comes first and my resume sits beside it."
+            choice="One hierarchy. Yellow means the next step, and plain text means a quieter second choice. At the end of a page, seeing more work comes first and my resume sits beside it."
             check="I compared the old and new buttons on phone and desktop, then added the rule to my design system so new pages follow it."><ButtonLevels /></Decision>
           <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("What’s missing:")} so far the tester has been me. Next I’d watch a few recruiters and designers use the site, and see whether they can find a project, explain it back to me, and get in touch without help.</p>
-          {hr}
-
-          <SectionHeading n="03" id="sec-03">Who Did What</SectionHeading>
-          <p style={{...bodyStyle,marginBottom:40}}>I treated Claude like a fast developer who’d never met me. It needed direction, and it needed someone to say no.</p>
-          <div style={grid(300,32)}>
-            {[["Me",["Chose the look, layout and what each page is for","Decided what people see first","Set the tone and edited the words","Rejected what looked wrong, sometimes many times","Approved what went live"]],["Claude Code",["Wrote the HTML, CSS and JavaScript","Drew the illustrations in code, from my direction","Suggested options and first drafts","Tested pages in a browser","Kept every page in line with the design system"]]].map(([h,items])=>(
-              <div key={h} style={cardStyle}><h3 style={{...h3Style,margin:0}}>{h}</h3><ul style={{margin:0,paddingLeft:20,display:"flex",flexDirection:"column",gap:10,font:"var(--text-body-md)",color:"var(--text-body)"}}>{items.map(x=><li key={x}>{x}</li>)}</ul></div>
-            ))}
-          </div>
           {hr}
 
           <SectionHeading n="04" id="sec-04">The Practices I Followed</SectionHeading>
@@ -517,12 +558,12 @@ function App() {
           <SectionHeading n="05" id="sec-05">Ora and the About Page</SectionHeading>
           <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 40 : 64,alignItems:"start",...gap}}>
             <div style={stack}>
-              <p style={bodyStyle}>Case studies need to be clear and calm. The About page is about me, so it was the right place to experiment. I wanted to see how far vibe coding could go past a normal page layout, and I wanted it to be fun.</p>
-              <p style={bodyStyle}>So the About page has a messy desk you can drag, throw and tidy up, and a red button you probably shouldn’t press. I used to build Piczo pages and Tumblr themes, and this is the grown-up version.</p>
+              <p style={bodyStyle}>Most of a portfolio needs to be clear and calm. The About page is about me, so it was the right place to experiment. I wanted to see how far vibe coding could go past a normal page layout, and I wanted it to be fun.</p>
+              <p style={bodyStyle}>So it has a messy desk you can drag, throw and tidy up, and a red button you probably shouldn’t press. I used to build Piczo pages and Tumblr themes, and this is the grown-up version.</p>
               <p style={bodyStyle}>Ora is my real cat. She started on the desk as a photo, and then I wanted her to follow people around the site, which is what she does at home.</p>
               <div><a href="about.html" className="cta-chip">Play with the desk<span className="arrow">&rarr;</span></a></div>
             </div>
-            <OraMoods mobile={mobile} />
+            <RealOra />
           </div>
           <h3 style={h3Style}>Fun still needs rules</h3>
           <p style={{...bodyStyle,marginBottom:28}}>A cat that gets in the way is a usability problem, so she has some limits.</p>
