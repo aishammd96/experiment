@@ -227,8 +227,8 @@ const TIN="color-mix(in srgb,var(--navy-900) 14%,var(--surface-page))",arc=(x,w=
   `<ellipse cx="36" cy="0" rx="14" ry="42" fill="${TIN}" stroke="${INK}" stroke-width="6"/><ellipse cx="36" cy="0" rx="8.5" ry="31" fill="none" stroke="${INK}" stroke-width="3"/>`+dot(36,0,5.5);
 Object.assign(window.DA_DRAWINGS,{
   phone:["0 0 640 420",at(160,196,.54,me("bright",CALL[0]))+at(300,250,1,can)+
-    `<g class="ph-you">${shape("M574 352L612 338C634 362 660 392 676 440H602C600 408 590 376 574 352Z",INK,5)+at(568,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
-    at(160,196,.54,CALL[1])+at(585,316,.62,fist(INK,PAPER),-12,true)+
+    `<g class="ph-you">${shape("M576 362C579 382 580 400 579 420H633C630 398 623 374 612 354Z",INK,5)+at(568,250,1,can,0,true)}</g><path class="ph-string" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ph-word" r="9" fill="${HOT}" stroke="${INK}" stroke-width="3" opacity="0"/>`+
+    at(160,196,.54,CALL[1])+at(585,316,.62,fist(PAPER,INK,6),-12,true)+
     `<g class="ph-got">${at(372,84,1.2,bubble(120,66,`<text x="0" y="8" text-anchor="middle" font-family="var(--font-body)" font-size="24" font-weight="700" fill="${INK}">Got it!</text>`))}</g>`+at(34,70,1,plus)+at(566,110,1,spark)+line("M0 417H640",6)],
 });
 
