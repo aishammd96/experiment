@@ -120,7 +120,7 @@ function Button({
       background: bg,
       color: fg,
       border: `2px solid ${disabled ? "var(--action-disabled-bg)" : palette.border}`,
-      borderRadius: "var(--radius-badge)",
+      borderRadius: "var(--radius-button,10px)",
       cursor: disabled ? "not-allowed" : "pointer",
       opacity: disabled ? 0.6 : 1,
       transition: "transform 220ms cubic-bezier(0.16,1,0.3,1), box-shadow 220ms cubic-bezier(0.16,1,0.3,1), background 220ms ease, border-color 220ms ease",
