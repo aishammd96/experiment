@@ -185,14 +185,14 @@ const hinge=(s,e,w,[a,b,c],k=7,tuck)=>{const unit=(p,q)=>{const l=Math.hypot(q[0
 const knit=(s,e,w,t=[80,66,50],k=7,bow=1)=>{const b=bent(s,e,w,t,bow);return`<path d="${b.fill}" fill="${HOT}"/>`+line(b.outer,k)+line(b.inner,k)};
 /* a whole arm: the sleeve ends in the hand's cuff, and the hand always lines up with the forearm. h: the hand. z: 1 or -1, which way it faces */
 const reach=(s,e,h,z=1,k=1.15,sleeve=knit,hand=grip,t)=>{const d=Math.hypot(e[0]-h[0],e[1]-h[1]),x=(e[0]-h[0])/d,y=(e[1]-h[1])/d;return[sleeve(s,e,[h[0]+x*70*k,h[1]+y*70*k],t),`<g transform="translate(${f(h[0])} ${f(h[1])}) rotate(${f(Math.atan2(-x,y)*180/Math.PI)}) scale(${k*z} ${k})">${hand}</g>`]};
-const folded=(s,e,w)=>hinge(s,e,w,[80,66,50],7,true),FIND=reach([146,284],[198,446],[266,250],1,1.15,folded),SHOW=reach([146,284],[256,396],[250,130]),FIX=reach([146,284],[190,446],[241,285],1,1.15,folded),CALL=reach([146,284],[222,436],[236,226]);
+const folded=(s,e,w)=>hinge(s,e,w,[80,66,50],7,true),FIND=reach([146,284],[246,424],[322,214],1,1.15,(s,e,w)=>hinge(s,e,w,[80,66,50])),SHOW=reach([146,284],[256,396],[250,130]),FIX=reach([146,284],[190,446],[241,285],1,1.15,folded),CALL=reach([146,284],[222,436],[236,226]);
 BODY.turtle=()=>shape("M-78 206C-112 222 -150 226 -172 250C-166 330 -142 400 -142 460C-142 500 -148 530 -150 560H146C144 530 138 500 138 460C138 400 160 330 168 248C146 224 108 220 70 208C40 250 -40 250 -78 206Z",HOT,7)+knit([-150,282],[-186,440],[-166,600])+pens([[[-70,470],[-44,478],[-16,474]],[[50,420],[78,430],[108,424]]],5);
 const collar=shape("M-62 172C-30 192 30 192 58 168C64 190 72 210 80 226C40 258 -44 262 -86 228C-76 210 -68 190 -62 172Z",HOT)+pens([[[-40,192],[-44,214],[-50,234]],[[-12,198],[-13,222],[-15,246]],[[18,197],[20,220],[24,242]],[[44,188],[50,208],[58,228]]],3.6);
 /* arm: the raised arm, tucked under the hair */
 const me=(mood,arm="")=>BODY.turtle()+arm+head({hair:"waves",mood})+collar;
 /* one step of a job. r tilts it, ok marks it as working */
 const task=(x,y,i,ok,r=0)=>`<g class="hw-pop" style="--i:${i}">${at(x,y,1,shape("M-44 -37L43 -39L46 36L-43 39Z",ok?BUTTER:PAPER,6)+(ok?pen([[-19,1],[-5,16],[21,-15]],9.5,INK,.6):pens([[[-25,-10],[0,-12],[25,-10]],[[-25,10],[-8,9],[9,10]]],6,INK,.4)),r)}</g>`;
-const spanner=shape("M-12 -18L-14 58Q0 68 14 58L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
+const spanner=shape("M-12 -18L-16 134Q0 150 16 134L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
 const pipe=d=>line(d,34)+line(d,22,PAPER);
 /* the wrench arm at any angle: hand and elbow swing around the bolt, the shoulder stays put */
 const fixSleeve=deg=>{const a=deg*Math.PI/180,X=361.1,Y=137,go=([x,y])=>[X+(x-X)*Math.cos(a)-(y-Y)*Math.sin(a),Y+(x-X)*Math.sin(a)+(y-Y)*Math.cos(a)];return reach([146,284],go([190,446]),go([241,285]),1,1.15,folded)[0]};
@@ -202,7 +202,7 @@ window.DA_TURN=svg=>{const s=svg.querySelector(".hw-sleeve"),h=svg.querySelector
 Object.assign(window.DA_DRAWINGS,{
   /* a job laid out as four steps. She has found the spot where the second one never reaches the third */
   structure:["0 0 640 420",line("M352 58H476V130M476 270V346H590",6)+task(352,58,0,true)+task(476,58,1,true)+task(476,350,3,false,-7)+task(590,350,4,false,5)+
-    at(160,196,.54,me("bright",FIND[0]))+line("M424 238L300 329",24)+line("M424 238L300 329",11,HOT)+dot(476,200,66,PAPER)+
+    at(160,196,.54,me("bright",FIND[0]))+line("M340 300L284 341",34,PAPER)+line("M424 238L284 341",24)+line("M424 238L284 341",11,HOT)+dot(476,200,66,PAPER)+
     line("M476 138V162M476 262V240M467 224V213M485 224V213",7)+shape("M458 160H494V174Q494 186 482 186H470Q458 186 458 174Z",INK,3)+shape("M458 224H494V232Q494 244 482 244H470Q458 244 458 232Z",INK,3)+`<g class="hw-blink">${pens([[[429,180],[438,185],[446,190]],[[425,202],[435,202],[446,202]],[[429,224],[438,219],[446,214]],[[506,190],[514,185],[523,180]],[[506,202],[517,202],[527,202]],[[506,214],[514,219],[523,224]]],8,HOT,.55)}</g>`+
     `<circle cx="476" cy="200" r="66" fill="none" stroke="${INK}" stroke-width="11"/>`+at(160,196,.54,FIND[1])+at(26,48,1,plus)+at(262,44,.8,spark)+at(598,150,.9,spark)+at(584,232,1,plus)],
   drafts:["0 0 640 420",
