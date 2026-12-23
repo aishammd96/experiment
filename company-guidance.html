@@ -436,7 +436,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(mobile?240:400,mobile?28:36)}>
-              {[["The goal","Get a new company site for digital guidance and the existing team sites to work together, so people don’t get two different official answers."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["The surprise","The most requested fix was an AI tool that could look through the sites and find the answer."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
+              {[["What I studied","How a new company site for digital guidance and the existing team sites could work together. I interviewed 18 people from different teams and locations."],["What I found","The sites could give two different official answers to the same question. Staff also wanted an AI tool to find answers for them, but it would be reading those same sites."],["What I recommended","Agree who owns each answer first. Then link and label the pages. Leave the AI tool until last."],["What happened","The direction was endorsed, and a table of who owns each answer has been drafted."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{x}</p></div>
               ))}
             </div>
