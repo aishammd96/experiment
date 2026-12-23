@@ -17,7 +17,7 @@ This file is the working context for future Claude sessions. Read it before chan
 
 - `index.html` — homepage and selected work
 - `kindex.html` — Kindex case study
-- `company-guidance.html` — AI Readiness for Company Guidance case study (renamed so it does not use a workplace term; the old address only forwards here), built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/guidance-cover-5.webp`, made from the page’s lead drawing: remake it when that drawing changes. Keep labels and wording generic on this page: no real site names, team types or company structure.
+- `company-guidance.html` — AI Readiness for Company Guidance case study (renamed so it does not use a workplace term; the old address only forwards here), built to match Kindex. Its drawings are stand-ins: to use a real image, add it to `assets/` and set its path in `IMAGES` near the top of the page script. The homepage card uses `assets/guidance-cover-6.webp`, made from the page’s lead drawing: remake it when that drawing changes. Keep labels and wording generic on this page: no real site names, team types or company structure.
 - `about.html` — about Aisha and Ora
 - `resume.html` — resume
 - `contact.html` — contact form that emails Aisha

@@ -107,7 +107,7 @@ window.DA_DRAWINGS={
     at(82,436,1,shape("M-34 -8A32 32 0 1 1 30 -8A32 32 0 1 1 -34 -8Z",PAPER,7)+pen([[-18,-14],[-10,-26],[4,-28]],5)+pen([[20,18],[34,32],[48,48]],13,HOT,.7))+
     at(520,432,1.05,bubble(96,72,`<path fill="${HOT}" transform="scale(1.3)" d="M0 -16C2 -5 5 -2 16 0C5 2 2 5 0 16C-2 5 -5 2 -16 0C-5 -2 -2 -5 0 -16Z"/>`))+at(206,40,.9,spark)+at(556,40,.8,plus)+at(36,40,.8,plus)],
   fixLabel:["0 0 640 300",at(320,150,1,shape("M-190 -124L158 -128L188 -98L186 122L-188 126Z",PAPER,6)+line("M158 -128L159 -97L188 -98",5)+shape("M-160 -98C-60 -102 60 -101 146 -98V-12C40 -9 -80 -8 -160 -11Z",BUTTER,5)+pens([[[-158,24],[-20,27],[150,23]],[[-158,56],[-40,54],[92,57]],[[-158,88],[-10,91],[126,87]]],6,INK,.4)+words(-142,-64,[["For: ","project teams"],["Next: ","request access"]]))+at(70,80,1,spark)+at(574,220,1,plus)+at(566,70,.9,loop)],
-  fixWins:["0 0 640 300",at(216,170,1,sheet(170,200,6,{hot:false}),-8)+at(356,146,1,shape("M-150 -112L122 -116L150 -88L147 104L-148 108Z",PAPER,7)+line("M122 -116L123 -87L150 -88",5)+words(-124,-62,[["Takes precedence",""]])+pens([[[-124,-26],[-10,-23],[108,-27]],[[-124,8],[-30,6],[70,9]],[[-124,42],[-40,44],[36,41]]],6,INK,.4))+at(476,226,1,shape("M-18 20L-34 66L-10 56L2 72L10 24Z",HOT,5)+shape("M14 22L38 62L14 58L0 70L-6 24Z",HOT,5)+shape(curve(Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,q=i%2?32:41;return[q*Math.cos(a),q*Math.sin(a)]}),true),HOT,5)+pen([[-14,1],[-3,13],[18,-13]],9,PAPER,.6))+at(560,70,1,spark)+at(64,64,1,plus)],
+  fixWins:["0 0 640 300",at(216,170,1,sheet(170,200,6,{hot:false}),-8)+at(356,146,1,shape("M-150 -112L122 -116L150 -88L147 104L-148 108Z",PAPER,7)+line("M122 -116L123 -87L150 -88",5)+words(-124,-62,[["Follow this one",""]])+pens([[[-124,-26],[-10,-23],[108,-27]],[[-124,8],[-30,6],[70,9]],[[-124,42],[-40,44],[36,41]]],6,INK,.4))+at(476,226,1,shape("M-18 20L-34 66L-10 56L2 72L10 24Z",HOT,5)+shape("M14 22L38 62L14 58L0 70L-6 24Z",HOT,5)+shape(curve(Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,q=i%2?32:41;return[q*Math.cos(a),q*Math.sin(a)]}),true),HOT,5)+pen([[-14,1],[-3,13],[18,-13]],9,PAPER,.6))+at(560,70,1,spark)+at(64,64,1,plus)],
   fixLink:["0 0 640 300",[[132,"Team site"],[508,"Company site"]].map(([x,w],i)=>at(x,150,1,shape("M-106 -84C-40 -88 50 -87 104 -84L106 82C40 86 -50 85 -104 82Z",i?BUTTER:PAPER,6)+line("M-104 -52H105",5)+dot(-86,-68,5,HOT)+dot(-68,-68,5)+dot(-50,-68,5)+words(0,2,[[w,""]],"middle")+pens([[[-56,34],[0,36],[56,33]]],6,INK,.4))).join("")+pen([[258,122],[300,96],[348,98],[380,122]],8,HOT,.5)+pen([[356,120],[382,124],[384,98]],8,HOT,.5)+pen([[382,178],[340,204],[292,202],[260,178]],8,HOT,.5)+pen([[284,180],[258,176],[256,202]],8,HOT,.5)+at(320,150,.9,spark)+at(320,40,.9,plus)],
 };
 
@@ -306,13 +306,17 @@ window.heroDrawing=function(host,label){
   return{pose,open(){if(!still)play([[OPEN,520]])},snip(times=1){if(still)return;const s=[];for(let i=0;i<times;i++)s.push([OPEN,i?230:now>OPEN+2?220:1],[SHUT,130],[SHUT,50]);play([...s,[0,420]])}};
 };
 
-/* The lead picture: the new hire in the middle of four piles of guidance and a company site, on the navy panel */
-window.DA_HERO=big=>{const s=big?1.12:.95,z=big?30:18,C="var(--cream-50)",text=(x,y,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--font-body)" font-size="${z}" font-weight="700" letter-spacing="1.5" fill="#fff">${w}</text>`;
-  const strand=(p,c,w)=>pen(p,w,c,.5),pile=(x,y,w)=>at(x-38,y+6,s,sheet(62,82,5),-10)+at(x+38,y+8,s,sheet(62,82,5),10)+at(x,y-6,s,sheet(62,82,5,{fill:BUTTER}),2)+text(x,y+(big?90:78),w);
-  const side=(m,c)=>strand([[300,176],[350,214],[404,196],[398,160],[366,170],[384,222],[450,262],[492,282]].map(([x,y])=>[m(x),y]),c,4)+strand([[300,504],[352,470],[398,494],[380,526],[354,500],[396,446],[450,408],[494,386]].map(([x,y])=>[m(x),y]),c===HOT?C:HOT,4);
-  return side(x=>x,C)+side(x=>1200-x,HOT)+strand([[600,big?200:184],[592,200],[606,212],[600,224]],C,4)+
-    pile(230,150,"POLICIES")+pile(970,150,"HOW-TO GUIDES")+pile(230,520,"STANDARDS")+pile(970,520,"TEAM NOTES")+at(600,100,s,sheet(62,82,5),-2)+text(600,big?190:172,"COMPANY SITE")+
-    `<clipPath id="da-disc"><circle cx="600" cy="340" r="112"/></clipPath><circle cx="600" cy="340" r="124" fill="${HOT}"/><circle cx="600" cy="340" r="114" fill="${PAPER}"/><g clip-path="url(#da-disc)">${at(592,362,.41,person({...NEW,mood:"think"}))}</g>`+
-    at(706,262,big?1.15:1,bubble(66,60,at(0,1,.66,ask())))+
-    `<text x="600" y="${big?518:506}" text-anchor="middle" font-family="var(--font-display)" font-size="${big?50:34}" font-style="italic" font-weight="600" fill="${BUTTER}">Which do I follow?</text>`};
+/* The lead picture: the new hire asks one question, and two sure-looking coworkers hold up opposite answers. big = larger words for phones */
+window.DA_HERO=big=>{const id="da-cut"+(++uid),C="var(--cream-50)",
+  tick=pen([[-34,2],[-10,30],[40,-32]],20,PAPER,.6),cross=pen([[-28,-28],[28,28]],20,PAPER,.7)+pen([[28,-28],[-28,28]],20,PAPER,.7),
+  /* someone holding up a page. Same pose as provenPathOwner, with one big mark on the page */
+  holder=(o,fill,ink,mark)=>at(236,196,.6,person(o))+shape("M362 410V376C414 394 452 380 466 352L498 368C494 392 484 404 474 410Z",INK,5)+
+    at(398,312,.98,shape("M-76 -96L62 -102L72 88L-66 96Z",fill,6)+dot(-1,-10,52,ink)+at(-1,-10,.86,mark)+pens([[[-40,66],[0,64],[44,65]]],6,INK,.5)+at(-70,44,.68,palm,-4)+at(80,30,.68,palm,4,true)),
+  cut=m=>`<g filter="url(#${id})">${m}</g>`;
+  return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="a"/><feFlood style="flood-color:${C}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
+    cut(at(-70,110,1.11,holder({...STEW,mood:"smile"},PAPER,INK,tick)))+cut(at(1270,110,1.11,holder({...MATE,mood:"sure"},BUTTER,HOT,cross),0,true))+
+    cut(at(600,334,.56,person({...NEW,mood:"worry"})))+
+    `<path d="M-200 548C200 543 900 552 1400 546V1000H-200Z" fill="${BUTTER}" stroke="${INK}" stroke-width="7"/>`+cut(at(600,542,.6,laptop))+
+    shape("M330 22C480 17 720 17 870 22C884 22 890 30 890 42V104C890 116 884 124 870 124C780 127 700 128 640 127L606 154L590 127C500 128 420 127 330 124C316 124 310 116 310 104V42C310 30 316 22 330 22Z",PAPER,7)+
+    `<text x="600" y="${big?92:89}" text-anchor="middle" font-family="var(--font-display)" font-size="${big?56:50}" font-weight="700" fill="${INK}">Can I use this software?</text>`};
 })();

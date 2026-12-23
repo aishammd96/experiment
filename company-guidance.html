@@ -19,7 +19,7 @@
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
 <script defer src="ora.js?v=7" data-stay></script>
-<script src="da-drawings.js?v=19"></script>
+<script src="da-drawings.js?v=20"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:8px !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}button{border-radius:10px !important}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 .toc-index-link{position:relative}
@@ -232,7 +232,7 @@ const IMAGES = {
   results: "",
 };
 const IMAGE_ALT = {
-  hero: "The new hire, surrounded by piles of policies, how-to guides, standards and team notes, plus a company site. All of them tangle back to one question: which do I follow?",
+  hero: "A new hire at a laptop asks: can I use this software? One coworker holds up a page with a tick, and another holds up a page with a cross.",
   newHire: "The new hire, with a question",
   stepOne: "The new hire turning to a teammate",
   stepTwo: "Two pages giving different answers",
@@ -272,7 +272,7 @@ const CardArt = ({ name }) => <div style={{height:210,marginBottom:8}}><Art name
 
 function HeroFigure({ mobile }) {
   if (IMAGES.hero) return <img src={IMAGES.hero} alt={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",borderRadius:"var(--radius-card)"}} />;
-  return <svg viewBox={mobile ? "70 30 1060 620" : "0 36 1200 600"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",position:"relative",zIndex:1}} dangerouslySetInnerHTML={{__html:window.DA_HERO(mobile)}} />;
+  return <svg viewBox={mobile ? "30 0 1140 620" : "0 0 1200 620"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",position:"relative",zIndex:1}} dangerouslySetInnerHTML={{__html:window.DA_HERO(mobile)}} />;
 }
 
 function PeopleFigure() {
@@ -318,7 +318,7 @@ function WhichAnswer() {
   );
 }
 
-const BLUEPRINT_STEPS = ["Where do I go?","Which do I follow?","Does this apply to me?"];
+const BLUEPRINT_STEPS = ["Where do I go?","Which one do I follow?","Does this apply to me?"];
 const BLUEPRINT = [
   ["What they do","seen",["Asks a teammate","Finds two pages that disagree","Reads a page and still isn’t sure"]],
   ["What they see","seen",["Colleagues and the team site","The company site and the team site","A long page with no clear audience"]],
@@ -408,8 +408,8 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="hero-panel" style={{marginBottom:24,padding: IMAGES.hero ? 0 : mobile ? 12 : 24}}><HeroFigure mobile={mobile} /></div>
-          <p style={captionStyle}>A new hire with one question and too many places to look.</p>
+          <div className="hero-panel" style={{marginBottom:24,padding:0}}><HeroFigure mobile={mobile} /></div>
+          <p style={captionStyle}>A new hire asks one question and gets two official answers. Which one should they follow?</p>
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(240,mobile?28:40)}>
@@ -491,9 +491,16 @@ function App() {
           {hr}
 
           <SectionHeading n="05" id="sec-05">The Plan</SectionHeading>
-          <p style={{...introStyle,marginBottom:48}}>The order matters, because each step depends on the one before it.</p>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
+            <p style={bodyStyle}>An AI tool answers from the pages it’s given. If two of those pages disagree, or don’t say who they’re for, the tool has the same problem as the new hire. It just won’t look confused.</p>
+            <p style={bodyStyle}>So the plan gets the pages ready first. The first two steps also help people straight away, even if an AI tool never gets built.</p>
+          </div>
           <ol className="plan">
-            {[["Agree which source to follow","For each topic, write down which source to follow and who keeps it up to date. Then check that list with the people who own the content."],["Connect and label the pages","Link the company site and the team sites to each other. At the top of every page, say who it’s for and what to do next."],["Then look at the AI tool","If one gets built, it should only use guidance that has been through steps 1 and 2. Check how often it gets the answer right before giving it more to read."]].map(([title,text],i)=>(
+            {[
+              ["Agree which source to follow","For each topic, write down which source to follow and who keeps it up to date. Then check that list with the people who own the content. This comes first because you can’t point people to the right page until someone has decided which one it is.","An AI tool can’t settle a disagreement between two teams. This list gives it a rule to use when two pages say different things."],
+              ["Connect and label the pages","Link the company site and the team sites to each other. At the top of every page, say who it’s for and what to do next. This comes second because the list from step 1 tells you which pages to link and which to leave alone.","Labels tell the tool who each page is for, so it can give someone the answer for their team instead of the general one."],
+              ["Then look at the AI tool","If one gets built, start small and only let it use guidance that has been through steps 1 and 2. This comes last because the tool can only be as good as the pages behind it.","Once a source has been agreed for each topic, there’s something to check the tool’s answers against. You can measure how often it’s right before giving it more to read."],
+            ].map(([title,text,ai],i)=>(
               <li key={title}>
                 <span className="num-badge" aria-hidden="true">{i+1}</span>
                 <div>
@@ -504,6 +511,10 @@ function App() {
                       <p style={{...bodyStyle,font:"var(--text-body-md)"}}>{text}</p>
                     </div>
                     {PLAN_ART[i] && <div style={{flex:"0 0 210px",height:150}}><Art name={PLAN_ART[i]} /></div>}
+                  </div>
+                  <div style={{marginTop:20,padding:"16px 20px",background:"var(--butter-100)",borderRadius:"var(--radius-badge)"}}>
+                    <span style={{...labelStyle,display:"block",marginBottom:6}}>Why this helps an AI tool</span>
+                    <p style={{...bodyStyle,font:"var(--text-body-md)"}}>{ai}</p>
                   </div>
                 </div>
               </li>
