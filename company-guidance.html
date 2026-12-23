@@ -419,7 +419,7 @@ function App() {
             {["case study","UX Research","Service Design","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
           </div>
           <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>AI Readiness for Company Guidance</span></h1>
-          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>A global firm wanted its teams to agree on how digital guidance reaches staff. It turned out staff didn’t want a site for it. They wanted an AI tool.</p>
+          <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>A global firm had a new site for digital guidance and wanted it to line up with its team sites. It turned out staff didn’t want a site at all. They wanted an AI tool.</p>
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
             <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>This project started with digital governance: the rules for using technology at work, and how they reach the people who need them. In practice, that’s the guidance staff check to see which software they can use, who has to approve something, or which standard to follow. At this engineering and design firm it’s spread over many internal sites, and some of them disagree.</p>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
@@ -436,7 +436,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(mobile?240:400,mobile?28:36)}>
-              {[["The goal","Agree on how digital guidance should be delivered, when the company site and the team sites could each give a different official answer."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["The surprise","Staff didn’t want a better company site or team site. They wanted to ask an AI tool."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
+              {[["The goal","Get a new company site for digital guidance and the existing team sites to work together, so people don’t get two different official answers."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["The surprise","Staff didn’t want a better company site or team site. They wanted to ask an AI tool."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{x}</p></div>
               ))}
             </div>
@@ -458,10 +458,10 @@ function App() {
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
             <p style={bodyStyle}>Picture someone in their first month on a project team. They want to know if they can use a certain piece of software.</p>
             <p style={bodyStyle}>The answer could be in a policy, a how-to guide, a set of standards, or their own team’s notes. Different people wrote these at different times, and it isn’t clear which to check first.</p>
-            <p style={bodyStyle}>There’s a company site that’s meant to bring the main guidance together. Teams have their own sites too, so some topics are covered twice.</p>
+            <p style={bodyStyle}>The company had a new site meant to bring its digital guidance together. Teams already had their own sites, so some topics were covered twice.</p>
           </div>
           <div style={{marginBottom:48}}><WhichAnswer /></div>
-          <p style={bodyStyle}>Multiply that by every topic and every team, and nobody agrees on how guidance should be delivered. So the project started with this question: {strong("how should the company site and the team sites work together, so people know which answer to follow?")}</p>
+          <p style={bodyStyle}>That was one question about one piece of software. The same thing could happen with any topic both sites cover, so the project started here: {strong("how should the new company site and the team sites work together, so people know which answer to follow?")}</p>
           {hr}
 
           <SectionHeading n="02" id="sec-02">How I Looked Into It</SectionHeading>
