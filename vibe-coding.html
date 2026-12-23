@@ -101,6 +101,14 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .run-nav button:disabled{opacity:.35;cursor:default}.run-nav button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
 .fig-ask{align-items:center!important;justify-content:flex-start!important;padding:clamp(24px,3vw,40px)!important}
 @media(max-width:1000px){.run .fig-ask{height:auto;min-height:190px}}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.ring{position:absolute;box-sizing:border-box;border:3px solid var(--coral-600);border-radius:8px;transition:left .3s,top .3s,width .3s,height .3s}
+.ba-pick{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
+.ba-pick button{min-height:44px;padding:0 18px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-small);font-weight:700;cursor:pointer}
+.ba-pick button[aria-pressed=true]{background:var(--navy-900);color:var(--cream-50)}.ba-pick button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+.ba-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+@media(max-width:800px){.ba,.ba-text{grid-template-columns:minmax(0,1fr);gap:24px}.ba-text{gap:16px;min-height:220px;align-content:start}.ring{border-width:2px;border-radius:5px}.ba-pick button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.ring{transition:none}}
 .red-btn{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border:4px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:0 10px 0 #b3564f,0 10px 0 4px var(--navy-900);font:700 16px/1.15 var(--font-body);text-transform:uppercase;text-align:center;color:var(--navy-900);padding:12px;box-sizing:border-box}
 .tok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;align-items:center;margin:0;padding:0;list-style:none}.tok li{position:relative;padding:16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);font:var(--text-small);color:var(--text-body);height:100%;box-sizing:border-box}.tok b{display:block;font:var(--text-body-md);font-weight:700;color:var(--navy-900);overflow-wrap:anywhere}.tok li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;margin-top:-11px;font-weight:700;color:var(--navy-900)}
 .type-row{margin:0;padding:10px 0;border-bottom:1px solid rgba(27,51,116,.2);color:var(--navy-900);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -296,17 +304,61 @@ function CodeCut() {
   );
 }
 
-function FrameCompare({ mobile }) {
-  const [v, setV] = React.useState(0);
-  const box = {borderRadius:"var(--radius-card)",border:`2px solid ${NAVY}`,background:"var(--white)"};
+/* My first homepage, rebuilt from its Figma export. Sizes are the original pixels on a 1440 wide page, scaled to fit. */
+const u = (n) => `${n/14.4}cqw`;
+const at = (x, y, w, h) => ({position:"absolute",left:u(x),top:u(y),...(w?{width:u(w)}:{}),...(h?{height:u(h)}:{})});
+const OLD_NAVY = "#1E3A8A", OLD_CORAL = "#FF6F61", OLD_INK = "#3A4C65";
+const OLD_TAGS = [["Product/UX Design",80,604,"#FFF9CE"],["Master’s in UXD",80,645,"#FFF9CE"],["Systems Design",80,686,"#FFEEED"],["Enterprise + Data",481.5,604,"#EBF0FF"],["Stantec",481.5,645,"#EBF0FF"]];
+function FirstHomepage() {
+  const serif = (s, w=600) => ({fontFamily:"var(--font-display)",fontWeight:w,fontSize:u(s),whiteSpace:"nowrap",color:OLD_NAVY});
+  const sans = (s, w=400) => ({fontFamily:"var(--font-body)",fontWeight:w,fontSize:u(s),whiteSpace:"nowrap"});
   return (
-    <figure style={{margin:0,minWidth:0}}>
-      <div style={{marginBottom:20}}><Seg label="Compare my first round with the live site" options={["My first round","The live site"]} value={v} onChange={setV} /></div>
-      {v===0
-        ? <div style={{...box,overflow:"hidden"}}><img src="assets/case-first-round.webp" alt="My first homepage design on a cream background. The headline says I cut the complexity, beside a line drawing of me with scissors. Below it, the project pictures are still empty boxes" width="1454" height="1280" style={{width:"100%",height:"auto",display:"block"}} /></div>
-        : <div style={{...box,overflow:"hidden"}}><img src="assets/case-home-live.webp" alt="The live homepage. The headline says I build clarity, and in the drawing I cut through a set of tangled lines" width="1600" height="889" style={{width:"100%",height:"auto",display:"block"}} /></div>}
-      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>{v===0 ? "The top of my first homepage, designed before any code." : "The homepage today, built and moving."}</figcaption>
-    </figure>
+    <div role="img" aria-label="My first homepage design. The headline says I cut the complexity, beside a navy line drawing of me with scissors. Below are the lines Tangled systems? High-stakes ambiguity?, an introduction and five small tags." style={{position:"absolute",inset:0,background:"#FFFDEE"}}>
+      <div aria-hidden="true">
+        <div style={{...at(0,0,1440,100),boxShadow:`0 ${u(4)} ${u(4)} rgba(0,0,0,.03)`}}></div>
+        <img src="assets/case-first-logo.webp" alt="" style={at(80,20,60,60)} />
+        <span style={{...at(150,34),...serif(24,700),lineHeight:u(32)}}>Aisha Momand</span>
+        {[["Work",925,700],["About",1000,500],["Resume",1079,500],["LinkedIn",1172,500]].map(([n,x,w])=><span key={n} style={{...at(x,40),...sans(14,w),lineHeight:u(20),color:OLD_NAVY,textDecoration:n==="Work"?"underline":"none"}}>{n}</span>)}
+        <span style={{...at(1268,32,92,36),...sans(14,700),display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",background:OLD_CORAL,borderRadius:u(6)}}>Contact</span>
+        <span style={{...at(80,180),...serif(120),lineHeight:u(145),letterSpacing:u(-8)}}>I cut the <em style={{color:OLD_CORAL,fontWeight:500}}>complexity</em>.</span>
+        <span style={{...at(80,385),...serif(36),lineHeight:u(44)}}>Tangled systems? <span style={{color:OLD_INK,opacity:.8,fontWeight:500}}>High-stakes ambiguity?</span></span>
+        <span style={{...at(80,469),...sans(20),lineHeight:u(37.5),color:OLD_INK}}>I work where people, data, and complexity meet by designing systems people<br/>can rely on in high-stakes environments.</span>
+        {OLD_TAGS.map(([n,x,y,c])=><span key={n} style={{...at(x,y),...sans(14,700),height:u(25),lineHeight:u(25),padding:`0 ${u(8)}`,letterSpacing:u(1),textTransform:"uppercase",color:OLD_INK,background:c,borderRadius:u(4)}}>{n}</span>)}
+        <img src="assets/case-first-drawing.webp" alt="" style={at(962,258,367)} />
+        <div style={{...at(80,771,1280),borderTop:`${u(1)} solid ${OLD_NAVY}`,opacity:.5}}></div>
+      </div>
+    </div>
+  );
+}
+
+/* name, box on the first design, box on the live page (x, y, width, height), what changed, why */
+const DIFFS = [
+  ["Headline",[62,186,800,154],[70,200,436,112],"“I cut the complexity” became “I build clarity”.","The first one says what I do to a problem. The new one says what people get at the end."],
+  ["Drawing",[940,238,410,410],[814,152,486,506],"A one-colour sketch became a coloured drawing, and the scissors now cut through real lines on the page.","It shows the idea instead of sitting beside it. It’s also drawn in code, so it can move."],
+  ["Intro",[66,374,790,182],[66,138,640,284],"A pair of questions and a small paragraph became one large sentence, with my role above it.","Someone skimming can see what I do before they read anything else."],
+  ["Tags",[66,592,612,130],[66,424,678,50],"Five tags in three colours became four in one colour. “Research” went in, and my degree and employer came out.","Three colours looked like a code to work out, but they didn’t mean anything."],
+  ["Main button",null,[66,672,240,92],"There wasn’t a button here. Now there’s one: “See the work”.","A first screen should make the next step obvious."],
+  ["Logo",[66,10,232,82],[66,8,240,74],"A detailed portrait became a single curl that’s also an “a”.","The fine lines were hard to make out at this size."],
+];
+const Ring = ({ box }) => box ? <span aria-hidden="true" className="ring" style={{left:`${box[0]/14.4}%`,top:`${box[1]/8}%`,width:`${box[2]/14.4}%`,height:`${box[3]/8}%`}}></span> : null;
+function FrameCompare() {
+  const [i, setI] = React.useState(0);
+  const [name, a, b, what, why] = DIFFS[i];
+  const shot = {position:"relative",aspectRatio:"1440/800",containerType:"inline-size",overflow:"hidden",border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",background:"var(--white)"};
+  return (
+    <div>
+      <div className="ba">
+        <figure style={{margin:0,minWidth:0}}><figcaption style={{...labelStyle,marginBottom:12}}>Before: my first design, in Figma</figcaption><div className="ba-shot" style={shot}><FirstHomepage /><Ring box={a} /></div></figure>
+        <figure style={{margin:0,minWidth:0}}><figcaption style={{...labelStyle,marginBottom:12}}>After: the live site</figcaption><div className="ba-shot" style={shot}><img src="assets/case-home-live.webp" alt="The live homepage. The headline says I build clarity, and in a coloured drawing I cut through a set of straight lines with scissors. Below is a yellow button that says See the work." width="1800" height="1000" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} /><Ring box={b} /></div></figure>
+      </div>
+      <div className="ba-pick" role="group" aria-label="Pick a difference">
+        {DIFFS.map((d,k)=><button key={d[0]} type="button" aria-pressed={k===i} onClick={()=>setI(k)}>{d[0]}</button>)}
+      </div>
+      <div aria-live="polite" className="ba-text">
+        <p style={bodyStyle}>{strong("What changed:")} {what}</p>
+        <p style={bodyStyle}>{strong("Why:")} {why}</p>
+      </div>
+    </div>
   );
 }
 
@@ -498,7 +550,7 @@ function WhatAiSees() {
 
 const FIG = [
   ["Set up the system","Put my colours, spacing, text styles and buttons into this Figma file. Use the same names as my code.","Use components for anything you reuse, variables for colour and spacing, and layer names a person would understand.","It’s the step everything else depends on. If the names match my code, Claude can use my real button instead of making a new one."],
-  ["Bring the live page in","Rebuild my live homepage in Figma, using the parts from my design system.","Claude Code can send a running page to Figma. A quick capture gives you loose layers, while building it from your components keeps it connected to the system.","My site has changed a lot since my first designs, so today I have no up-to-date file to work from. This fixes that."],
+  ["Bring the live page in","Rebuild my live homepage in Figma, using the parts from my design system.","Claude Code can send a running page to Figma. A quick capture gives you loose layers, while building it from your components keeps it connected to the system.","My site has changed a lot since my first designs, so my Figma file is out of date. This fixes that."],
   ["Compare on the canvas","(Nothing to ask. This part is me, moving things around.)","Duplicate a frame, rearrange it, and put versions side by side before changing any code.","So far I’ve seen my options one batch at a time, in a chat. I choose better when I can see them all together."],
   ["Hand over one piece","Build this section from this Figma link. Use my existing components and tokens.","Send a link to one section, not a whole page. Add notes for anything a still picture can’t show, like movement.","Ora has a lot of rules that you can’t see in a picture. A note on the frame keeps them with the design."],
   ["Check it against the design","Compare what you built with the frame, on phone and desktop. List what’s different.","Have the AI check its result against the Figma frame before calling it done.","I already ask Claude to test for broken things. This lets it check for things that only look wrong, which I currently find by eye."],
@@ -557,15 +609,19 @@ function App() {
           {hr}
 
           <SectionHeading n="01" id="sec-01">Design First, Then Prompt</SectionHeading>
-          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,5fr) minmax(0,6fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
+          <div style={{...grid(400,64),rowGap:20,marginBottom:48}}>
             <div style={stack}>
-              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames. A frame is a picture of a screen: nothing in it works yet. The project pictures were still empty boxes, and that was fine.</p>
+              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version in Figma as static frames. A frame is a picture of a screen: nothing in it works yet.</p>
               <p style={bodyStyle}>That helped more than any prompt. Because I’d already worked out the layout and hierarchy, I had something to judge the AI’s work against. Without it, I’d have been reacting to whatever it came up with.</p>
-              <p style={bodyStyle}>The layout, serif headline, navy and coral all carried over. Other things only happened because I could try them. “I cut the complexity” became “I build clarity”, and the scissors now cut through real lines on the page.</p>
-              <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button. Change a token once and it updates everywhere.</p>
             </div>
-            <FrameCompare mobile={mobile} />
+            <div style={stack}>
+              <p style={bodyStyle}>The layout, the serif headline, and the navy and coral all carried over. Most of the changes below came later, once I could try the page in a browser.</p>
+              <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button.</p>
+            </div>
           </div>
+          <h3 style={h3Style}>Then and now</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>Pick a difference to see it on both.</p>
+          <FrameCompare />
           {hr}
 
           <SectionHeading n="02" id="sec-02">My Vibe Coding Process</SectionHeading>
