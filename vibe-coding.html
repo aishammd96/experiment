@@ -82,7 +82,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .vh-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}.vh-tags>*{background:var(--white)!important}
 .vh-stage{position:relative;aspect-ratio:3/2}.vh-stage img,.vh-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.vh-stage img{object-fit:contain}
 .vh-stage canvas{opacity:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.vh-stage canvas.on{opacity:1}
-.vh-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.vh-controls{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}
 .vh-controls button{min-height:48px;padding:0 18px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-small);font-weight:700;cursor:pointer}
 .vh-controls button:hover{background:var(--navy-900);color:#fff}.vh-controls button:focus-visible{outline:3px solid var(--coral-700);outline-offset:3px}
 .vh-controls p{flex:1 1 220px;margin:0;font:var(--text-small);font-weight:700;color:var(--navy-900)}
@@ -770,7 +770,7 @@ function ToolSwap({ mobile }) {
 const link = (href, t) => <a href={href} target="_blank" rel="noopener">{t}</a>;
 
 function Hero() {
-  const canvas = React.useRef(null), game = React.useRef(null);
+  const canvas = React.useRef(null), game = React.useRef(null), oraBtn = React.useRef(null), fixBtn = React.useRef(null), had = React.useRef(null);
   const [ready, setReady] = React.useState(false), [line, setLine] = React.useState(""), [down, setDown] = React.useState(0);
   React.useEffect(() => {
     let gone = false;
@@ -781,15 +781,20 @@ function Hero() {
     window.loadHero().then((m) => gone || !canvas.current ? null : m.start(canvas.current, { calm: calm.matches, say: setLine, count: setDown })).then((g) => { if (g && !gone) { game.current = g; setReady(true); } }).catch(() => {});
     return () => { gone = true; calm.removeEventListener("change", change); };
   }, []);
+  /* each button is only there when it has something to do, so hand the focus over when one goes away */
+  React.useLayoutEffect(() => {
+    if (had.current && !had.current.isConnected && document.activeElement === document.body) (oraBtn.current || fixBtn.current)?.focus({ preventScroll: true });
+    had.current = [oraBtn.current, fixBtn.current].find((b) => b && b === document.activeElement) || null;
+  }, [down]);
   return (
-    <div className="vh-play">
+    <div className="vh-play" onFocus={(e) => { had.current = e.target; }} onBlur={(e) => { if (e.relatedTarget) had.current = null; }}>
       <div className="vh-stage">
         <img src="assets/case-hero.webp" alt="A robot puts my homepage together out of parts: a logo, a menu, a headline, tags, a button and a drawing of me. Ora the cat sits on top." width="1200" height="800" fetchpriority="high" />
         <canvas ref={canvas} aria-hidden="true" className={ready ? "on" : ""} />
       </div>
       {ready ? <div className="vh-controls">
-        <button type="button" onClick={() => game.current.knock()}>Let Ora help</button>
-        <button type="button" onClick={() => game.current.fix()}>Ask the robot to fix it</button>
+        {down < 7 ? <button type="button" ref={oraBtn} onClick={() => game.current.knock()}>Let Ora help</button> : null}
+        {down > 0 ? <button type="button" ref={fixBtn} onClick={() => game.current.fix()}>Ask the robot to fix it</button> : null}
         <p role="status">{line || "The robot builds. Ora has notes."}</p>
       </div> : null}
     </div>
