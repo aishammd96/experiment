@@ -16,14 +16,14 @@ const ART={
 const THINGS={
   me:[190,218,photo("desk-aisha","Portrait of Aisha Momand","Hi, that’s me")],
   hello:[130,112,`<div class="desk-note" style="--c:var(--coral-200)">Structure first. Then screens.</div>`],
-  ora:[196,176,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora","Ora, Aisha’s cat","Ora, project manager"),"Pet Ora the cat"],
+  ora:[172,234,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora-sofa","Ora, Aisha’s cat, slouched on a navy sofa like a person","Ora, project manager"),"Pet Ora the cat"],
   art1:[126,126,photo("desk-art-1","Digital artwork by Aisha Momand"),"See my digital artwork 1 bigger"],art2:[126,152,photo("desk-art-2","Digital artwork by Aisha Momand"),"See my digital artwork 2 bigger"],art3:[156,122,photo("desk-art-3","Digital artwork by Aisha Momand"),"See my digital artwork 3 bigger"],art4:[122,156,photo("desk-art-4","Digital artwork by Aisha Momand"),"See my digital artwork 4 bigger"],
   pad:[142,94,ART.pad,"Game controller"],bell:[158,70,ART.bell,"Dumbbell"],mug:[94,91,ART.mug,"Mug of coffee"],book:[114,88,ART.book,"Book"],
   red:[116,116,`<div class="desk-red">Do not press</div>`,"Do not press. No really, press me"],
 };
 ["Figma","Figma Make","FigJam","Claude Design","Claude Code","Lovable","MAXQDA"].forEach((t,i)=>THINGS["t"+i]=[34+t.length*10.4,36,`<div class="desk-tag">${t}</div>`]);
 [["🇨🇦","Canada"],["🇩🇪","Germany"],["🇩🇰","Denmark"],["🇳🇴","Norway"],["🇪🇸","Spain"],["🇮🇹","Italy"]].forEach(([f,t],i)=>THINGS["f"+i]=[56+t.length*8,36,`<div class="desk-flag"><span aria-hidden="true">${f}</span>${t}</div>`]);
-const T=["t0","t1","t2","t3","t4","t5","t6"],F=["f0","f1","f2","f3","f4","f5"],A=["art1","art2","art3","art4"],O=["ora","red","pad","bell","mug","book"];
+const T=["t0","t1","t2","t3","t4","t5","t6"],F=["f0","f1","f2","f3","f4","f5"],A=["art1","art2","art3","art4"],O=["ora","red","pad","mug","bell","book"];
 /* tidy layout: rows of [label, things, share of the width] */
 const WIDE=[[["Me",["me","hello"],.19],["My tools",T,.18],["Made for fun",A,.31],["Off the clock",O,.32]],[["Places I’ve been",F,1]]],SLIM=[[["Me",["me","hello"],.46],["My tools",T,.54]],[["Made for fun",A,1]],[["Off the clock",O,1]],[["Places I’ve been",F,1]]];
 
@@ -37,7 +37,7 @@ const by=k=>items.find(i=>i.k===k),put=i=>{i.e.style.transform=`translate(${(i.x
 /* where everything goes when tidy; returns the height it needs */
 function plan(){
   labels.forEach(l=>l.remove());labels=[];const pad=slim?16:32,gap=slim?9:12;let y=pad;
-  for(const row of slim?SLIM:WIDE){let x=pad,deep=0;const full=W-pad*2-(row.length-1)*(slim?12:28);
+  for(const row of W<960?SLIM:WIDE){let x=pad,deep=0;const full=W-pad*2-(row.length-1)*(slim?12:28);
     for(const [label,ks,share] of row){const cw=full*share,l=document.createElement("div");l.className="desk-label";l.textContent=label;l.style.transform=`translate(${x}px,${y}px)`;desk.append(l);labels.push(l);
       let cy=y+(label==="Off the clock"?46:30),line=[],lw=0;const flush=()=>{const hh=Math.max(...line.map(i=>i.h));let cx=x;for(const i of line){i.tx=cx+i.w/2;i.ty=cy+hh/2;cx+=i.w+gap}cy+=hh+gap;line=[];lw=0};
       for(const k of ks){const i=by(k);if(line.length&&lw+i.w>cw+1)flush();line.push(i);lw+=i.w+gap}if(line.length)flush();
