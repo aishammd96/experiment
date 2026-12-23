@@ -107,36 +107,33 @@ function lum(c) { var a = [c[0], c[1], c[2]].map(function (v) { v /= 255; return
 function ratio(a, b) { var x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 function hexOf(css) { var c = rgb(css); return "#" + [c[0], c[1], c[2]].map(function (v) { return v.toString(16).padStart(2, "0"); }).join(""); }
 
-function Chips(p) { return h("div", { className: "dsw-chips", role: "group", "aria-label": p.label }, p.options.map(function (o, i) { return h("button", { key: i, type: "button", "aria-pressed": p.value === i, onClick: function () { p.onChange(i); } }, o); })); }
 function Head(p) { return h("header", { className: "dsw-head" }, h("h4", { tabIndex: -1 }, p.title), h("p", null, p.children)); }
 
 /* ── start ── */
 var RULES = [["One page colour", "Everything sits on the same warm off-white. Navy gives structure, butter marks things, and coral is for what you press."], ["Hard shadows mean “press me”", "Buttons get one, and so do a few framed things. Nothing else does."], ["Two fonts", "Cormorant Garamond for headings. Inter for everything you read or use."], ["One coral word a page", "In the headline. If everything is special, nothing is."], ["Readable first", "Text has to pass a contrast check, and anything you tap is at least 44 pixels tall."]];
 function Start(p) {
   var live = Object.keys(A).length, n = DATA.color.length + DATA.space.length + DATA.radius.length + DATA.shadow.length + DATA.type.length + MOTION.length;
-  return h(F, null, h(Head, { title: "The whole system" }, "These are the real parts this site is made from: " + n + " tokens and " + live + " components. Open anything. You can’t break it, and if you do there’s a button for that."),
+  return h(F, null, h(Head, { title: "The whole system" }, "These are the real parts this site is made from: " + n + " tokens and " + live + " components. Have a wander. Ora already has."),
     h("div", { className: "dsw-tiles" }, NAV.slice(1).map(function (x) { return h("button", { key: x[0], type: "button", onClick: function () { p.go(x[0]); } }, h("span", { className: "dsw-tile-art", "aria-hidden": true }, x[4]()), h("b", null, x[1]), h("span", null, x[3])); })),
     h("h5", null, "The five rules"), h("ol", { className: "dsw-rules" }, RULES.map(function (r, i) { return h("li", { key: i }, h(A.NumBadge, { size: "sm" }, String(i + 1)), h("div", null, h("b", null, r[0]), h("p", null, r[1]))); })));
 }
 
 /* ── colours ── */
-function Colours(p) {
-  var s = useState("coral-700"), pick = s[0], set = s[1], c = byName[pick], to = points(c), box = R.useRef(null), v = useState({ hex: "", page: 0 }), info = v[0], setInfo = v[1];
-  R.useEffect(function () { var st = getComputedStyle(box.current), val = st.backgroundColor, a = rgb(val)[3]; setInfo({ hex: a < 255 ? c[1] : hexOf(val), page: a < 255 ? 0 : ratio(val, getComputedStyle(box.current.closest(".dsw")).getPropertyValue("--gray-25")) }); }, [pick, p.mix]);
+function Colours() {
+  var s = useState(null), pick = s[0], set = s[1], c = pick && byName[pick], to = c && points(c), box = R.useRef(null), last = R.useRef(null), v = useState({ hex: "", page: 0 }), info = v[0], setInfo = v[1];
+  R.useEffect(function () { if (!pick) return; var val = getComputedStyle(box.current).backgroundColor, a = rgb(val)[3]; setInfo({ hex: a < 255 ? c[1] : hexOf(val), page: a < 255 ? 0 : ratio(val, getComputedStyle(box.current.closest(".dsw")).getPropertyValue("--gray-25")) }); }, [pick]);
+  var close = function () { set(null); if (last.current) last.current.focus({ preventScroll: true }); };
   var users = DATA.color.filter(function (x) { return points(x) === pick; }).map(function (x) { return x[0]; });
-  return h(F, null, h(Head, { title: "Colours" }, "Every colour has a name. Most of the names are jobs, like “the main thing to press”. If I change the paint, every job that uses it changes too."),
-    GROUPS.map(function (g) { return h("section", { key: g[0] }, h("h5", null, g[0]), h("p", { className: "dsw-sub" }, g[1]), h("div", { className: "dsw-swatches" }, DATA.color.filter(function (x) { return g[2](x[0]); }).map(function (x) { return h("button", { key: x[0], type: "button", "aria-pressed": pick === x[0], onClick: function () { set(x[0]); } }, h("i", { style: { background: "var(--" + x[0] + ")" } }), h("span", null, x[0])); }))); }),
-    h("div", { className: "dsw-detail", role: "status" }, h("i", { ref: box, style: { background: "var(--" + pick + ")" } }), h("div", null, h("b", null, pick), h("span", null, info.hex), to ? h("button", { type: "button", onClick: function () { set(to); } }, "Its paint is " + to) : null, h("p", null, c[2]), users.length ? h("p", null, h("strong", null, "Jobs it does: "), users.join(", ")) : null, info.page ? h("p", null, h("strong", null, "Against the page: "), info.page.toFixed(1) + " to 1. ", info.page >= 4.5 ? "Fine for any text." : info.page >= 3 ? "Large text only." : "Not for text.") : null)));
+  return h("div", { onKeyDown: function (e) { if (e.key === "Escape" && pick) { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); close(); } } }, h(Head, { title: "Colours" }, "Every colour has a name. Most of the names are jobs, like “the main thing to press”. If I change the paint, every job that uses it changes too. Press one to see what it’s for."),
+    GROUPS.map(function (g) { return h("section", { key: g[0] }, h("h5", null, g[0]), h("p", { className: "dsw-sub" }, g[1]), h("div", { className: "dsw-swatches" }, DATA.color.filter(function (x) { return g[2](x[0]); }).map(function (x) { return h("button", { key: x[0], type: "button", "aria-pressed": pick === x[0], onClick: function (e) { last.current = e.currentTarget; set(pick === x[0] ? null : x[0]); } }, h("i", { style: { background: "var(--" + x[0] + ")" } }), h("span", null, x[0])); }))); }),
+    pick ? h("div", { className: "dsw-detail", role: "status" }, h("button", { type: "button", className: "dsw-x", "aria-label": "Close", onClick: close }, "×"), h("i", { ref: box, style: { background: "var(--" + pick + ")" } }), h("div", null, h("b", null, pick), h("span", null, info.hex), to ? h("button", { type: "button", onClick: function () { set(to); } }, "Its paint is " + to) : null, h("p", null, c[2]), users.length ? h("p", null, h("strong", null, "Jobs it does: "), users.join(", ")) : null, info.page ? h("p", null, h("strong", null, "Against the page: "), info.page.toFixed(1) + " to 1. ", info.page >= 4.5 ? "Fine for any text." : info.page >= 3 ? "Large text only." : "Not for text.") : null)) : null);
 }
 
 /* ── type ── */
+var SIZES = { hero: "40 on a phone, 88 on a big screen", "display-lg": "30 on a phone, 48 on a big screen", "display-md": "25 on a phone, 34 on a big screen", "display-sm": "20 on a phone, 24 on a big screen", "body-md": "16 on a phone, 18 on a big screen", "body-strong": "16 on a phone, 18 on a big screen", numeral: "15 on a phone, 24 on a big screen" };
 function Type() {
-  var w = useState(1280), px = w[0], setPx = w[1], q = useState(""), own = q[0], setOwn = q[1];
-  var FL = { hero: [23.1, 4.51, 40, 88], "display-lg": [23.7, 1.69, 30, 48], "display-md": [21.83, 0.845, 25, 34], "display-sm": [18.59, 0.376, 20, 24], "body-md": [15.3, 0.19, 16, 18], "body-strong": [15.3, 0.19, 16, 18], numeral: [11.8, 0.85, 15, 24] };
-  var size = function (t) { var f = FL[t[0]]; return f ? Math.max(f[2], Math.min(f[3], f[0] + (f[1] * px) / 100)) : parseFloat(t[2]); };
   return h(F, null, h(Head, { title: "Type" }, "Two fonts. Garamond is for headings and has some drama. Inter is for everything else and stays out of the way. The sizes grow with the screen."),
-    h("div", { className: "dsw-tools" }, h("label", null, "Try your own words", h("input", { type: "text", value: own, maxLength: 40, placeholder: "I build clarity", onChange: function (e) { setOwn(e.target.value); } })), h("label", null, "Screen width: " + px + " pixels", h("input", { type: "range", min: 320, max: 1600, step: 20, value: px, onChange: function (e) { setPx(+e.target.value); } }))),
-    h("ul", { className: "dsw-type" }, DATA.type.map(function (t) { var g = t[1] === "Garamond"; return h("li", { key: t[0] }, h("div", { className: "dsw-type-meta" }, h("b", null, t[0]), h("span", null, (g ? "Garamond" : "Inter") + ", " + Math.round(size(t)) + " pixels")), h("p", { style: { fontFamily: g ? "var(--font-display)" : "var(--font-body)", fontSize: size(t), lineHeight: t[3], fontWeight: t[4], letterSpacing: t[5] || 0, textTransform: t[0] === "label" ? "uppercase" : "none", color: g || t[0] === "numeral" || t[0] === "label" ? "var(--text-heading)" : "var(--text-body)" } }, own || t[7] || "I look for the structure first."), h("span", { className: "dsw-sub" }, t[6])); })));
+    h("ul", { className: "dsw-type" }, DATA.type.map(function (t) { var g = t[1] === "Garamond"; return h("li", { key: t[0] }, h("div", { className: "dsw-type-meta" }, h("b", null, t[0]), h("span", null, (g ? "Garamond, " : "Inter, ") + (SIZES[t[0]] || parseFloat(t[2]) + " everywhere"))), h("p", { style: { fontFamily: g ? "var(--font-display)" : "var(--font-body)", fontSize: t[2], lineHeight: t[3], fontWeight: t[4], letterSpacing: t[5] || 0, textTransform: t[0] === "label" ? "uppercase" : "none", color: g || t[0] === "numeral" || t[0] === "label" ? "var(--text-heading)" : "var(--text-body)" } }, t[7] || "I look for the structure first."), h("span", { className: "dsw-sub" }, t[6])); })));
 }
 
 /* ── spacing, corners, shadows, motion ── */
@@ -194,22 +191,21 @@ var PARTS = [
   ["ResumeEntry", "The resume", "One job: role, place, dates and what I did there.", {}, function () { return h(A.ResumeEntry, { role: "Creative director", org: "The sofa", dates: "Mornings", points: ["Set the direction by lying on it."] }); }, 1],
 ];
 function LightboxDemo() { var s = useState(false); R.useEffect(function () { if (!s[0]) return; var el = document.querySelector(".am-lightbox"); /* above the window, even in full screen */ el.setAttribute("popover", "manual"); if (el.showPopover) el.showPopover(); el.querySelector("button").focus(); }, [s[0]]); return h(F, null, h(A.Button, { variant: "secondary", onClick: function () { s[1](true); } }, "Open the picture"), h(A.Lightbox, { open: s[0], onClose: function () { s[1](false); }, src: "assets/case-ora.webp", alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", label: "Ora, larger" })); }
+/* the usual version first, then every other one */
+function versions(d) { var keys = Object.keys(d[3]), usual = {}, out = []; keys.forEach(function (k) { usual[k] = d[3][k][k === "Size" && d[3][k].length === 3 ? 1 : 0]; }); if (!keys.length) return [["", {}]]; keys.forEach(function (k, n) { d[3][k].forEach(function (v) { if (n && v === usual[k]) return; var o = Object.assign({}, usual); o[k] = v; out.push([k === "Size" ? ({ sm: "small", md: "medium", lg: "large" }[v] || v + " pixels") : v, o]); }); }); return out; }
 function Part(p) {
-  var i = PARTS.findIndex(function (x) { return x[0] === p.name; }), d = PARTS[i], keys = Object.keys(d[3]), first = {}; keys.forEach(function (k) { first[k] = d[3][k][k === "Size" && d[3][k].length === 3 ? 1 : 0]; });
-  var s = useState(first), o = s[0], set = s[1], a = useState(0);
-  var prev = PARTS[(i + PARTS.length - 1) % PARTS.length][0], next = PARTS[(i + 1) % PARTS.length][0];
-  return h(F, null, h("button", { type: "button", className: "dsw-link", onClick: function () { p.open(null); } }, "← All components"), h(Head, { title: d[0] }, d[2]),
-    keys.length || d[6] ? h("div", { className: "dsw-opts" }, keys.map(function (k) { return h("div", { key: k }, h("span", null, k), h(Chips, { label: k, options: d[3][k], value: d[3][k].indexOf(o[k]), onChange: function (n) { var x = Object.assign({}, o); x[k] = d[3][k][n]; set(x); } })); }), d[6] ? h(A.Button, { variant: "secondary", size: "sm", onClick: function () { a[1](a[0] + 1); } }, d[6]) : null) : null,
-    h("div", { className: "dsw-stage" + (d[5] ? " wide" : ""), onClickCapture: function (e) { var l = e.target.closest("a"); if (l) e.preventDefault(); } }, d[4](o, a[0])),
-    h("div", { className: "dsw-pager" }, h("button", { type: "button", className: "dsw-link", onClick: function () { p.open(prev); } }, "← " + prev), h("span", null, i + 1 + " of " + PARTS.length), h("button", { type: "button", className: "dsw-link", onClick: function () { p.open(next); } }, next + " →")));
+  var d = p.d, a = useState(0), list = versions(d);
+  return h("article", { className: "dsw-part" }, h("h6", null, d[0]), h("p", null, d[2]),
+    h("div", { className: "dsw-stage" + (d[5] ? " wide" : ""), onClickCapture: function (e) { var l = e.target.closest("a"); if (l) e.preventDefault(); } }, list.map(function (v, i) { return h("div", { key: i, className: "dsw-version" }, h("div", { className: "dsw-show" }, d[4](v[1], a[0])), v[0] ? h("span", { className: "dsw-sub" }, v[0]) : null); })),
+    d[6] ? h("button", { type: "button", className: "dsw-link", onClick: function () { a[1](a[0] + 1); } }, d[6]) : null);
 }
-function Parts(p) {
-  var q = useState(""), f = q[0].trim().toLowerCase(), list = PARTS.filter(function (x) { return !f || (x[0] + " " + x[1] + " " + x[2]).toLowerCase().indexOf(f) >= 0; }), groups = []; list.forEach(function (x) { if (groups.indexOf(x[1]) < 0) groups.push(x[1]); });
-  if (p.part) return h(Part, { key: p.part, name: p.part, open: p.open });
-  return h(F, null, h(Head, { title: "Components" }, "A component is a part I reuse. When Claude builds a page, it takes these off the shelf instead of inventing a new button. These are the working ones, so press them."),
+function Parts() {
+  var q = useState(""), f = q[0].trim().toLowerCase(), list = PARTS.filter(function (x) { return !f || (x[0] + " " + x[1] + " " + x[2]).toLowerCase().indexOf(f) >= 0; }), groups = [], box = R.useRef(null); list.forEach(function (x) { if (groups.indexOf(x[1]) < 0) groups.push(x[1]); });
+  return h("div", { ref: box }, h(Head, { title: "Components" }, "A component is a part I reuse. When Claude builds a page, it takes these off the shelf instead of inventing a new button. Here are all " + PARTS.length + ", in every version. They’re the working ones, so go ahead and press them."),
     h("div", { className: "dsw-tools one" }, h("label", null, "Find a component", h("input", { type: "search", value: q[0], placeholder: "Try “press” or “picture”", onChange: function (e) { q[1](e.target.value); } }))),
     h("p", { className: "dsw-sr", role: "status" }, f ? list.length + " found" : ""),
-    list.length ? groups.map(function (g) { return h("section", { key: g }, h("h5", null, g), h("div", { className: "dsw-index" }, list.filter(function (x) { return x[1] === g; }).map(function (x) { return h("button", { key: x[0], type: "button", onClick: function () { p.open(x[0]); } }, h("b", null, x[0]), h("span", null, x[2].split(". ")[0].replace(/\.$/, "") + ".")); }))); }) : h("p", null, "Nothing by that name. Try “card”, “menu” or “label”."));
+    f ? null : h("div", { className: "dsw-chips", role: "group", "aria-label": "Jump to" }, groups.map(function (g, i) { return h("button", { key: g, type: "button", onClick: function () { var el = box.current.querySelectorAll("h5")[i], b = el.closest(".dsw-body"); b.scrollTop += el.getBoundingClientRect().top - b.getBoundingClientRect().top - 16; el.focus({ preventScroll: true }); } }, g); })),
+    list.length ? groups.map(function (g) { return h("section", { key: g }, h("h5", { tabIndex: -1 }, g), list.filter(function (x) { return x[1] === g; }).map(function (x) { return h(Part, { key: x[0], d: x }); })); }) : h("p", null, "Nothing by that name. Try “card”, “menu” or “label”."));
 }
 
 /* ── drawings and words ── */
@@ -228,27 +224,18 @@ var NAV = [["start", "Start here", "", "", null, Start],
   ["motion", "Motion", "", "3 curves", function () { return h("svg", { viewBox: "0 0 60 40", width: 60 }, h("path", { d: "M4 36C10 4 20 4 56 4", fill: "none", stroke: "var(--coral-500)", strokeWidth: 4, strokeLinecap: "round" })); }, Motion],
   ["parts", "Components", "", PARTS.length + " parts", function () { return h("span", { className: "am-button am-button-primary am-button-sm" }, "Press"); }, Parts],
   ["drawings", "Drawings", "", ART.length + " of them", function () { return h("img", { src: "assets/ds/ora-sit.webp", alt: "" }); }, Drawings],
-  ["words", "Words", "", "Press to fix", function () { return h("span", { className: "dsw-aa" }, "“ ”"); }, Words]];
-
-/* ── remix: change the paint and everything that uses it changes ── */
-var MINE = { navy: "#1b3374", coral: "#c14538", butter: "#fbeec3", round: 1 };
-var RANDOM = [{ navy: "#123c32", coral: "#a8431f", butter: "#e6f0c9", round: 0 }, { navy: "#3b1a5a", coral: "#b0216e", butter: "#ffe1ef", round: 2.4 }, { navy: "#222222", coral: "#2456d6", butter: "#e9ecf2", round: 0.4 }, { navy: "#5a2a12", coral: "#d98a1f", butter: "#fff0d6", round: 1.8 }, { navy: "#0f3d57", coral: "#0c7c74", butter: "#d8f1ee", round: 3 }];
-function paint(m) { if (m === MINE) return {}; var c = m.coral, mix = function (n, w) { return "color-mix(in srgb, " + c + " " + n + "%, " + w + ")"; }; return { "--navy-900": m.navy, "--coral-800": mix(85, "black"), "--coral-700": c, "--coral-600": mix(88, "white"), "--coral-500": mix(76, "white"), "--coral-300": mix(48, "white"), "--coral-200": mix(30, "white"), "--butter-100": m.butter, "--surface-selected": "color-mix(in srgb, " + m.navy + " 6%, transparent)", "--round": m.round }; }
+  ["words", "Words", "", "The voice", function () { return h("span", { className: "dsw-aa" }, "“ ”"); }, Words]];
 
 function Window() {
-  var a = useState("start"), at = a[0], b = useState(null), part = b[0], c = useState(MINE), mix = c[0], setMix = c[1], d = useState(false), open = d[0], setOpen = d[1], e = useState(false), big = e[0], setBig = e[1], n = useState(0), root = R.useRef(null), body = R.useRef(null), moved = R.useRef(false);
-  var go = function (id, name) { moved.current = true; a[1](id); b[1](name || null); }, page = NAV.find(function (x) { return x[0] === at; });
-  R.useEffect(function () { if (!moved.current) return; body.current.scrollTop = 0; var t = body.current.querySelector("h4"); if (t) t.focus({ preventScroll: true }); }, [at, part]);
+  var a = useState("start"), at = a[0], e = useState(false), big = e[0], setBig = e[1], root = R.useRef(null), body = R.useRef(null), moved = R.useRef(false);
+  var go = function (id) { moved.current = true; a[1](id); }, page = NAV.find(function (x) { return x[0] === at; });
+  R.useEffect(function () { if (!moved.current) return; body.current.scrollTop = 0; var t = body.current.querySelector("h4"); if (t) t.focus({ preventScroll: true }); }, [at]);
   R.useEffect(function () { var el = root.current; if (!big) return; var key = function (ev) { if (document.querySelector(".am-lightbox")) return; if (ev.key === "Escape") setBig(false); if (ev.key === "Tab") { var f = [].filter.call(el.querySelectorAll("button:not(:disabled),a[href],input,select,textarea,[tabindex='0']"), function (x) { return x.offsetParent; }), a = document.activeElement, end = ev.shiftKey ? f[0] : f[f.length - 1]; if (a === end || !el.contains(a)) { ev.preventDefault(); (ev.shiftKey ? f[f.length - 1] : f[0]).focus(); } } }; el.setAttribute("popover", "manual"); if (el.showPopover) el.showPopover(); document.documentElement.style.overflow = "hidden"; document.addEventListener("keydown", key); return function () { document.removeEventListener("keydown", key); document.documentElement.style.overflow = ""; if (el.hidePopover) try { el.hidePopover(); } catch (x) {} el.removeAttribute("popover"); }; }, [big]);
-  var set = function (k, v) { var x = Object.assign({}, mix); x[k] = v; setMix(x); }, label = ratio("#fbfaf7", mix.coral), text = ratio(mix.navy, mix.butter), changed = mix !== MINE;
-  var verdict = label < 4.5 ? "Your button label is " + label.toFixed(1) + " to 1. It needs 4.5, so some people couldn’t read it." : text < 4.5 ? "Your tags are " + text.toFixed(1) + " to 1. They need 4.5, so some people couldn’t read them." : "Your buttons and tags pass the contrast check.";
-  var colour = function (k, l) { return h("label", { className: "dsw-colour" }, h("input", { type: "color", value: mix[k], onChange: function (ev) { set(k, ev.target.value); } }), l); };
-  return h("section", { ref: root, className: "dsw" + (big ? " big" : ""), style: paint(mix), "aria-label": "My design system, a window you can explore" },
-    h("div", { className: "dsw-bar" }, h("span", { className: "dsw-dots", "aria-hidden": true }, h("i"), h("i"), h("i")), h("b", null, "Aisha’s design system"), h("button", { type: "button", "aria-expanded": open, onClick: function () { setOpen(!open); } }, "Remix it"), h("button", { type: "button", "aria-pressed": big, onClick: function () { setBig(!big); } }, big ? "Make it small" : "Full screen")),
-    open ? h("div", { className: "dsw-remix" }, h("p", null, "Change my colours and corners. Everything in the window changes with them, because it’s all built from the same tokens."), h("div", null, colour("navy", "Ink"), colour("coral", "Accent"), colour("butter", "Highlighter"), h("label", { className: "dsw-round" }, "Corners", h("input", { type: "range", min: 0, max: 3, step: 0.2, value: mix.round, onChange: function (ev) { set("round", +ev.target.value); } })), h("button", { type: "button", onClick: function () { setMix(RANDOM[n[0] % RANDOM.length]); n[1](n[0] + 1); } }, "Surprise me"), h("button", { type: "button", disabled: !changed, onClick: function () { setMix(MINE); } }, "Put it back")), h("p", { role: "status" }, changed ? verdict : "These are my colours. They pass.")) : null,
+  return h("section", { ref: root, className: "dsw" + (big ? " big" : ""), "aria-label": "My design system, a window you can explore" },
+    h("div", { className: "dsw-bar" }, h("span", { className: "dsw-dots", "aria-hidden": true }, h("i"), h("i"), h("i")), h("b", null, "Aisha’s design system"), h("button", { type: "button", "aria-pressed": big, onClick: function () { setBig(!big); } }, big ? "Make it small" : "Full screen")),
     h("div", { className: "dsw-main" },
       h("nav", { "aria-label": "Design system" }, h("label", { className: "dsw-jump" }, h("span", null, "Go to"), h("select", { value: at, onChange: function (ev) { go(ev.target.value); } }, NAV.map(function (x) { return h("option", { key: x[0], value: x[0] }, x[1]); }))), h("ul", null, NAV.map(function (x) { return h("li", { key: x[0] }, h("button", { type: "button", "aria-current": at === x[0] ? "true" : undefined, onClick: function () { go(x[0]); } }, x[1])); }))),
-      h("div", { className: "dsw-body", ref: body, tabIndex: 0, role: "region", "aria-label": page[1] }, h(page[5], { key: at, go: go, part: part, open: function (name) { go("parts", name); }, mix: mix }))));
+      h("div", { className: "dsw-body", ref: body, tabIndex: 0, role: "region", "aria-label": page[1] }, h(page[5], { key: at, go: go }))));
 }
 window.DesignWindow = Window;
 })();

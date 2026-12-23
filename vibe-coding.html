@@ -5,7 +5,7 @@
 <meta name="description" content="How I designed my portfolio, built it with Claude Code, and where Figma fits next.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I Vibe Coded This Site — Aisha Momand</title>
-<link rel="stylesheet" href="design-window.css?v=1">
+<link rel="stylesheet" href="design-window.css?v=2">
 <script defer src="design-window.js?v=1"></script>
 <script>window.loadHero = () => import("./vibe-hero.js?v=1");</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -68,6 +68,11 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .plan .num-badge{position:relative;align-self:start;justify-self:center;line-height:1.5}
 .plan-gate{display:inline-block;margin:0 0 20px;font:var(--text-small);font-weight:700;color:var(--text-accent-on-light);border:2px dashed var(--coral-600);border-radius:8px;padding:10px 14px;background:var(--white)}
 @media (max-width:768px){.answer-grid{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:40px minmax(0,1fr);gap:16px}.plan li:not(:last-child)::before{left:19px}}
+.quick{margin-bottom:48px}.quick p{margin:0 0 16px;font:var(--text-body-md);color:var(--gray-700)}.quick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.quick a{display:inline-flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:8px 18px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-small);font-weight:700;text-decoration:none}
+.quick a:hover{background:var(--butter-100);color:var(--navy-900)}.quick a:focus-visible,.deep summary:focus-visible{outline:3px solid var(--coral-700);outline-offset:3px}
+.deep{margin:var(--space-block) 0}.deep>summary{position:relative;list-style:none;cursor:pointer;padding:20px 64px 20px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);color:var(--navy-900)}.deep>summary::-webkit-details-marker{display:none}.deep>summary:hover{background:var(--butter-100)}
+.deep summary span{display:block;font:var(--text-display-sm)}.deep summary small{display:block;margin-top:4px;font:var(--text-small);color:var(--gray-700)}.deep>summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font:var(--text-display-md)}.deep[open]>summary::after{content:"–"}
 .vh{background:var(--butter-100);border-bottom:2px solid var(--navy-900)}
 .vh-in{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:40px 40px 40px 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
 .vh h1{font:var(--text-hero);letter-spacing:var(--track-hero);color:var(--navy-900);margin:0 0 24px;text-wrap:balance}
@@ -146,7 +151,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .aside p{position:relative;margin:0 0 34px;padding:14px 20px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
 .vote{padding:0 clamp(20px,3.4vw,44px) clamp(24px,3.4vw,44px)}.vote .ba-pick{margin:0}.vote-reply{margin:0;padding:clamp(20px,3vw,32px) clamp(20px,3.4vw,44px);border-top:2px solid var(--navy-900);font:var(--text-display-md);color:var(--navy-900)}
 .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}.rules li{display:flex;flex-direction:column;gap:14px}
-@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast div:nth-child(3){border-left:0}.cast div:nth-child(n+3){border-top:2px solid var(--navy-900)}.aud-row{grid-template-columns:repeat(3,minmax(0,1fr))}.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kit .chip{height:68px}.kit .x{padding:16px}.rules{grid-template-columns:minmax(0,1fr)}.run .aud{height:auto}}
+@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast div:nth-child(3){border-left:0}.cast div:nth-child(n+3){border-top:2px solid var(--navy-900)}.aud-row{grid-template-columns:repeat(3,minmax(0,1fr))}.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kit .chip{height:68px}.kit .x{padding:16px}.rules{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cast div{padding:18px 16px}.aside svg{height:76px}.aside p{padding:12px 16px;margin-bottom:26px}.vote .ba-pick{flex-direction:column}.vote .ba-pick button{padding:10px 14px;text-align:left}}
 @media(prefers-reduced-motion:reduce){.aud-ears,.brk{transition:none}}
 .red-btn{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border:4px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:0 10px 0 #b3564f,0 10px 0 4px var(--navy-900);font:700 16px/1.15 var(--font-body);text-transform:uppercase;text-align:center;color:var(--navy-900);padding:12px;box-sizing:border-box}
@@ -158,7 +163,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .loop li:not(:last-child)::after{content:"→";position:absolute;right:-32px;top:50%;margin-top:-14px;font:var(--text-body-md);font-weight:700;color:var(--text-accent-on-light)}
 .spec{margin:0;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px 24px;font:var(--text-body-md)}.spec dt{font-weight:700;color:var(--navy-900)}.spec dd{margin:0;color:var(--text-body)}
 @media(max-width:700px){.tok{grid-template-columns:minmax(0,1fr);gap:32px}.tok li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-28px;margin:0}}
-@media(max-width:1000px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.run{grid-template-columns:minmax(0,1fr)}.run-art{min-height:0;height:220px;border-right:0;border-bottom:2px solid var(--navy-900)}.run-art svg{height:100%;width:auto}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
+@media(max-width:1000px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.run{grid-template-columns:minmax(0,1fr)}.run-art{min-height:0;height:220px;border-right:0;border-bottom:2px solid var(--navy-900)}.run .aud{height:auto}.run-art svg{height:100%;width:auto}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
 @media(max-width:600px){.six{grid-template-columns:minmax(0,1fr);gap:16px}.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
 </style>
 </head>
@@ -822,6 +827,10 @@ function App() {
             <p style={{...introStyle,maxWidth:"none"}}>I wanted a portfolio that felt like me. I can design one. I couldn’t build the one in my head on my own, not with a desk you can throw things off.</p>
             <p style={{...introStyle,maxWidth:"none"}}>So I tried {strong("vibe coding")}: you describe what you want to an AI, look at what it makes, and steer from there. This is how that went, including the parts that went wrong.</p>
           </div>
+          <nav className="quick" aria-label="Shortcuts">
+            <p>{strong("Only got two minutes?")} I designed it, Claude Code built it, and I decided when it was good enough. These are the best bits:</p>
+            <ul>{[["How I make decisions","#sec-05"],["Look around my design system","#design-system"],["How the cat got in","#sec-04"]].map(([t,h])=><li key={h}><a href={h}>{t} <span aria-hidden="true">↓</span></a></li>)}</ul>
+          </nav>
           <dl className="cast" aria-label="The cast" style={{marginBottom:60}}>
             {[["Me","The designer. Design, branding, words, and the final say on everything."],["Claude Code","The builder. An AI coding agent that writes the code, draws in code, and tests it."],["Ora","The cat. She wasn’t in the plan. She’s now on every page."],["Figma","Where it began. Also the sequel."]].map(([a,b])=><div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
           </dl>
@@ -863,6 +872,7 @@ function App() {
           </div>
           <LogoAuditions mobile={mobile} />
           <p style={{...bodyStyle,margin:"32px 0 var(--space-block)"}}>Claude could make six more options in a few minutes. It couldn’t tell me which one felt like mine, and for a while I couldn’t either. I had to say no to a lot of logos first.</p>
+          <Aside pose="walk">The cat one was better.</Aside>
 
           <h3 style={h3Style}>The rest of the family</h3>
           <p style={{...bodyStyle,marginBottom:28}}>A logo is one part of a brand. The rest is colours, fonts and shapes, used the same way on every page. I gave each one a job. I also cut the site down to two fonts, because I’d ended up with far too many text styles.</p>
@@ -873,9 +883,8 @@ function App() {
           <p style={{...bodyStyle,marginBottom:28}}>Same words, different styles. I seem to change careers each time.</p>
           <BreakBrand />
           <p style={{...bodyStyle,marginTop:28}}>To keep it from drifting, I put these choices in a {strong("design system")}: the shared rules and parts a product is built from. It holds {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button.</p>
-          <Aside pose="walk">The cat one was better.</Aside>
           <h3 id="design-system" style={{font:"var(--text-display-md)",color:NAVY,margin:"64px 0 12px",scrollMarginTop:150}}>Have a look around</h3>
-          <p style={{...bodyStyle,marginBottom:32}}>This is my design system, the real one. Open a part, press things, or change my colours and see what happens.</p>
+          <p style={{...bodyStyle,marginBottom:32}}>This is the real one, not a picture of it: every colour, text style, drawing and button on this site, in one place. Press things. They work.</p>
           <window.DesignWindow />
           {hr}
 
@@ -970,7 +979,9 @@ function App() {
           <h3 style={h3Style}>How I plan to use it</h3>
           <p style={{...bodyStyle,marginBottom:28}}>The advice comes from {link("https://github.com/figma/mcp-server-guide","Figma’s guide for AI coding tools")} and from its {link("https://www.figma.com/blog/introducing-claude-code-to-figma/","introduction to Claude Code and Figma")}. The reasons are mine.</p>
           <FigmaSteps mobile={mobile} />
-          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>Why the tokens go in first</h3>
+          <details className="deep">
+            <summary><span>For the design system people</span><small>Why the tokens go in first, what Claude sees, and what Figma won’t fix.</small></summary>
+          <h3 style={{...h3Style,marginTop:40}}>Why the tokens go in first</h3>
           <p style={{...bodyStyle,marginBottom:36}}>A {strong("design token")} gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. A hex code only tells AI what the colour is. The token also says what it’s for. And because parts use the job, one change reaches all of them. Try it:</p>
           <TokenDemo />
           <p style={{...bodyStyle,margin:"40px 0 28px"}}>Here’s what that changes for Claude. It’s the same button, seen two ways.</p>
@@ -980,6 +991,7 @@ function App() {
             <p style={bodyStyle}>{strong("Two copies can drift apart.")} Neither side updates itself when the other changes. So my code stays the {strong("source of truth")}, the one version that’s always right, and the Figma variables are generated from it.</p>
             <p style={bodyStyle}>{strong("Some of it costs money.")} Code Connect, which links a Figma component to its exact code, needs one of Figma’s larger company plans. I’ll rely on matching names and written rules instead.</p>
           </div>
+          </details>
           <div className="short-version">
             <h3 style={{...h3Style,margin:"0 0 16px"}}>To be continued</h3>
             <div style={stack}>
