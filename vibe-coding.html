@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I Vibe Coded This Site — Aisha Momand</title>
 <link rel="stylesheet" href="design-window.css?v=3">
-<script defer src="design-window.js?v=1"></script>
+<script defer src="design-window.js?v=3"></script>
 <script>window.loadHero = () => import("./vibe-hero.js?v=1");</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -75,6 +75,9 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .desk-shot:hover,.desk-shot:focus-visible{transform:translateY(-6px)}.desk-shot:hover .desk-go,.desk-shot:focus-visible .desk-go{background:var(--coral-700);color:#fff;border-color:#fff;box-shadow:none}.desk-shot:hover .desk-go i,.desk-shot:focus-visible .desk-go i{transform:translateX(5px)}
 .desk-shot:active{transform:none}.desk-shot:focus-visible{outline:3px solid var(--coral-700);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.desk-shot,.desk-go,.desk-go i{transition:none}.desk-shot:hover,.desk-shot:focus-visible,.desk-shot:hover .desk-go i,.desk-shot:focus-visible .desk-go i{transform:none}}
+.gist:has(+h3){margin-bottom:56px !important}
+.gist{margin:0 0 32px;max-width:30em;font:var(--text-display-md);color:var(--navy-900);text-wrap:balance}
+.deep-in{padding-top:40px}.deep-in .decision:first-child{margin-top:0}
 .quick{margin-bottom:48px}.quick p{margin:0 0 16px;font:var(--text-body-md);color:var(--gray-700)}.quick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .quick a{display:inline-flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:8px 18px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);color:var(--navy-900);font:var(--text-small);font-weight:700;text-decoration:none}
 .quick a:hover{background:var(--butter-100);color:var(--navy-900)}.quick a:focus-visible,.deep summary:focus-visible{outline:3px solid var(--coral-700);outline-offset:3px}
@@ -263,13 +266,11 @@ const cardBodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-mut
 const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)"};
 const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
 const SECTIONS = [
- ["01","It Started With a Drawing","sec-01"],
+  ["01","It Started With a Drawing","sec-01"],
   ["02","Then I Hired a Robot","sec-02"],
-  ["03","The Logo Auditions","sec-03"],
-  ["04","The Cat Got In","sec-04"],
-  ["05","Five Arguments With Myself","sec-05"],
-  ["06","How I Stayed in Charge","sec-06"],
-  ["07","Where Figma Fits Next","sec-07"],
+  ["03","Arguments With Myself","sec-03"],
+  ["04","The Brand and the Cat","sec-04"],
+  ["05","What’s Next","sec-05"],
 ];
 
 function TableOfContents() {
@@ -418,7 +419,7 @@ function FirstKindex() {
 const KIN_DIFFS = [
   ["Title",[66,226,336,140],[66,310,254,96],"The title went from navy to coral, with a butter line under it.","It repeats the highlight in my homepage headline, so the two pages look like they belong together."],
   ["First line",[66,386,612,60],[66,422,752,92],"“AI Event Networking” became one sentence about what Kindex does and who it’s for.","The first one was a label. You had to read on to find out what it meant."],
-  ["Progress bar",null,[66,92,1308,42],"There’s now a bar that names each section and opens a menu.","It’s a long page. This way you can see how long before you start."],
+  ["Progress bar",null,[66,92,1308,42],"There’s now a bar that names each section and opens a menu.","It’s a long page. This way you can see how far there is to go."],
   ["Tags",[66,150,612,44],[66,234,588,48],"One pink tag among the yellow ones became five that match.","The pink one looked special. It wasn’t."],
   ["Intro",[66,482,592,236],[66,556,600,130],"The same facts, in fewer words. The “About” label went too.","Some of the first version was just me clearing my throat."],
 ];
@@ -839,125 +840,36 @@ function App() {
             <p style={{...introStyle,maxWidth:"none"}}>You’re on my portfolio right now. It has my case studies, and an About page with a messy desk where you can pick up my things and throw them around. I can design all of that. I couldn’t have written the code for it on my own.</p>
             <p style={{...introStyle,maxWidth:"none"}}>So I tried {strong("vibe coding")}: you describe what you want to an AI, look at what it makes, and steer from there. This page is how that went, from the first drawing to the finished site, including the parts that went wrong.</p>
           </div>
-          <nav className="quick" aria-label="Shortcuts">
-            <p>{strong("Only got two minutes?")} I designed this site, an AI called Claude Code built it, and I decided when it was good enough. These are the best bits:</p>
-            <ul>{[["How I make decisions","#sec-05"],["Look around my design system","#design-system"],["See how my cat ended up on the site","#sec-04"]].map(([t,h])=><li key={h}><a href={h}>{t} <span aria-hidden="true">↓</span></a></li>)}</ul>
-          </nav>
+          <div className="quick">
+            <p>{strong("Only got two minutes?")} I designed this site, an AI called Claude Code built it, and I decided when it was good enough. Read the big line at the start of each chapter and you’ll have the whole story.</p>
+          </div>
           <dl className="cast" aria-label="The cast" style={{marginBottom:60}}>
             {[["Me","The designer. Design, branding, words, and the final say on everything."],["Claude Code","The builder. An AI coding agent that writes the code, draws in code, and tests it."],["Ora","My cat. A drawn version of her walks around this site and sits on the buttons. That wasn’t in the plan."],["Figma","The design tool where I drew the first version. My design system goes in there next, so Claude can build from it."]].map(([a,b])=><div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
           </dl>
-          <figure style={{margin:0}}><CodeCut /><figcaption style={{...captionStyle,marginTop:24}}>Drag the line. On the left is the code Claude wrote. On the right is what that code draws: my cat, Ora.</figcaption></figure>
           {hr}
 
           <SectionHeading n="01" id="sec-01" about="design before you prompt">It Started With a Drawing</SectionHeading>
-          <div style={{...grid(400,64),rowGap:20,marginBottom:48}}>
-            <div style={stack}>
-              <p style={bodyStyle}>Before there was any code, I had a design I loved as a reference and an empty file in Figma, a tool for designing screens. I made my own version as static frames, which are pictures of a screen. Nothing in them works yet.</p>
-              <p style={bodyStyle}>The homepage headline was “I cut the complexity”. Next to it was a drawing of me with a very large pair of scissors.</p>
-            </div>
-            <div style={stack}>
-              <p style={bodyStyle}>I’m glad I drew it first. Claude can make ten versions of a page while I make tea, and I’d have had no idea which one to pick. I’d already worked out the layout and the hierarchy, so I had something to compare them with.</p>
-              <p style={bodyStyle}>Once I could click around a real page, I started changing things.</p>
-            </div>
+          <p className="gist">I designed it before I asked an AI to build anything, so I’d know a good version when I saw one.</p>
+          <div style={{...stack,marginBottom:48}}>
+            <p style={bodyStyle}>I had a design I loved as a reference and an empty file in Figma, a tool for designing screens. I drew my own version as static frames, which are pictures of a screen. Nothing in them works yet.</p>
+            <p style={bodyStyle}>Claude can make ten versions of a page while I make tea. I’d already worked out the layout and the hierarchy, so I had something to compare them with.</p>
           </div>
           <h3 style={h3Style}>Then and now</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>This is what I drew first, next to the site today. There are two pages to compare: my homepage, and the case study for Kindex, an AI assistant I designed for events. Pick a page, then pick a difference.</p>
+          <p style={{...bodyStyle,marginBottom:28}}>This is what I drew first, next to the site today. Pick my homepage or the case study for Kindex, an AI assistant I designed for events. Then pick a difference.</p>
           <FrameCompare />
           <Aside pose="sit">I’m not in any of the first designs. I noticed.</Aside>
           {hr}
 
           <SectionHeading n="02" id="sec-02" about="the vibe coding process">Then I Hired a Robot</SectionHeading>
-          <div style={{...stack,marginBottom:40}}>
-            <p style={bodyStyle}>Claude Code is an AI coding agent. It reads the project’s files, makes a change, and runs it to see if it works. It’s very fast. It also has no idea who’s going to visit my site unless I tell it.</p>
-            <p style={bodyStyle}>So I do the start and the end, and Claude does the middle. Everything on this site went around this loop, usually more than once.</p>
-          </div>
+          <p className="gist">I decide what to make and whether it’s right. Claude builds and tests the part in between.</p>
+          <p style={{...bodyStyle,marginBottom:40}}>Claude Code is an AI coding agent. It reads the project’s files, makes a change, and runs it to see if it works. It’s very fast. It also has no idea who’s going to visit my site unless I tell it. Everything here went around this loop, usually more than once.</p>
           <ol className="six" style={gap}>
             {LOOP_ME.map(([who,h,x],i)=><li key={h} className={who==="Me"?"":"ai"}><span className="who"><span style={{color:"var(--text-accent-on-light)"}}>Step {i+1}</span><b>{who}</b></span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></li>)}
           </ol>
-          <p style={bodyStyle}>Next is what happened when I asked it for a logo.</p>
-          {hr}
-
-          <SectionHeading n="03" id="sec-03" about="branding">The Logo Auditions</SectionHeading>
-          <div style={{...grid(400,64),rowGap:20,marginBottom:40}}>
-            <p style={bodyStyle}>My first logo was a detailed portrait of my hair. I liked it, but it had one job in the menu bar and it couldn’t do it: at that size you couldn’t tell what it was. A good logo needs {strong("scalability")}, which means it still works when it’s tiny.</p>
-            <p style={bodyStyle}>So I held auditions. There were a lot of them, and these six tell the story. The quotes are what I really typed, lightly tidied. My briefs got better as we went.</p>
-          </div>
-          <LogoAuditions mobile={mobile} />
-          <p style={{...bodyStyle,margin:"32px 0 var(--space-block)"}}>Claude could make six more options in a few minutes. It couldn’t tell me which one felt like mine, and for a while I couldn’t either. I had to say no to a lot of logos first.</p>
-          <Aside pose="walk">The cat one was better.</Aside>
-
-          <h3 style={h3Style}>The rest of the family</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>A logo is one part of a brand. The rest is colours, fonts and shapes, used the same way on every page. I gave each one a job. I also cut the site down to two fonts, because I’d ended up with far too many text styles.</p>
-          <ul className="kit" style={gap}>
-            {KIT.map(([st,inner,h,x])=><li key={h}><div className="chip" aria-hidden="true" style={st}>{inner}</div><div className="x"><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div></li>)}
-          </ul>
-          <h3 style={h3Style}>Try to break it</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>This is a small piece of my homepage. The words stay the same and only the style changes, but I seem to change careers each time.</p>
-          <BreakBrand />
-          <p style={{...bodyStyle,marginTop:28}}>To keep it from drifting, I put these choices in a {strong("design system")}: the shared rules and parts a product is built from. It holds {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button.</p>
-          <h3 id="design-system" style={{font:"var(--text-display-md)",color:NAVY,margin:"64px 0 12px",scrollMarginTop:150}}>Have a look around</h3>
-          <p style={{...bodyStyle,marginBottom:32}}>This is the real one, not a picture of it: every colour, text style, drawing and button on this site, in one place. Press things. They work.</p>
-          <window.DesignWindow />
-          {hr}
-
-          <SectionHeading n="04" id="sec-04" about="experimenting on the About page">The Cat Got In</SectionHeading>
-          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 40 : 64,alignItems:"start",...gap}}>
-            <div style={stack}>
-              <p style={bodyStyle}>Most of a portfolio should be clear and calm. The About page is about me, so I let it misbehave. I used to build my own pages on Piczo and Tumblr, where half the fun was decorating them, and I wanted that feeling back. I also wanted to see how far vibe coding could go past a normal page layout.</p>
-              <p style={bodyStyle}>So instead of a list of facts about me, it opens with my desk. My photo, my tools, my art and my coffee are all on it. You can drag them, throw them and tidy them up. There’s also a red button that turns the whole page into a website from 2004.</p>
-              <p style={bodyStyle}>One of the things on the desk is a photo of my cat, Ora. Looking at it, I had a thought I should probably have kept to myself: what if she could walk around the site?</p>
-              <div><a href="about.html" className="cta-chip">Play with the desk<span className="arrow">&rarr;</span></a></div>
-            </div>
-            <RealOra />
-          </div>
-          <figure style={{margin:"0 0 var(--space-block)"}}><a href="about.html" className="desk-shot"><img src="assets/case-desk.webp" alt="The desk on my About page, covered in things to move: a photo of me, a sticky note, my tools, four pieces of my art, a photo of Ora, a big red button, a game controller and a coffee cup." width="1600" height="875" loading="lazy" /><span className="desk-go">Open the desk <i aria-hidden="true">→</i></span></a><figcaption style={{...captionStyle,marginTop:16}}>The desk on my About page. Everything on it moves.</figcaption></figure>
-          <h3 style={h3Style}>How a cat takes over a website</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>It took five rounds of the loop from chapter 2: I ask, Claude builds, I try it, and we go again. These are my real requests.</p>
-          <OneIdea mobile={mobile} />
-          {hr}
-
-          <SectionHeading n="05" id="sec-05" about="UX decisions">Five Arguments With Myself</SectionHeading>
-          <div style={{...stack,marginBottom:40}}>
-            <p style={bodyStyle}>Claude will build pretty much whatever I ask for, so I had to be sure I was asking for the right thing. Mostly that meant arguing with myself.</p>
-            <p style={bodyStyle}>I had two people in mind. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. They want different things, so I usually had to give something up. Pick a side and I’ll tell you mine.</p>
-            <div><button type="button" className="cta-chip" style={{cursor:"pointer"}} aria-pressed={all} onClick={()=>setAll(!all)}>{all?"Hide my answers":"Just show me all five"}</button></div>
-          </div>
-          <Decision n="1" all={all} options={["Keep the chat","Use a form"]} replies={["I was with you for a while. Then I used a form.","Same. It just took me longer to get there."]} title="Should an AI stand between me and a recruiter?"
-            stake="I’d built AI-sha, an AI version of me you could chat with. It was also how you’d contact me. It showed off my AI skills, but it put them in the way of the one thing I most want people to do."
-            weighing="People would have remembered the chat. But if you’ve opened a contact page, you already want to write to me, and a chatbot makes you talk to it first."
-            principle={<React.Fragment>{strong("Cognitive load")}, the mental effort a task takes. In a chat you can’t see how many questions are coming, so you have to keep going to find out. A form shows the whole job at once.</React.Fragment>}
-            choice="A three-field form in the footer of every page. I gave up the most obvious bit of AI on the site, and it was a bit painful."
-            mind="If people kept writing to ask things the site doesn’t answer, I’d bring the chat back. I kept a copy."><ContactDemo /></Decision>
-          <Decision n="2" all={all} options={["Cut the page down","Keep it and add a map"]} replies={["Tempting, but I kept it and added a map.","Same. That’s the bar at the top of this page."]} title="How do you stop someone getting lost in a long page?"
-            stake="Some of my pages are long, like this one. If you can’t tell how much is left, it’s easy to give up."
-            weighing="If I cut the page, a designer wouldn’t see how I got there. If I left it alone, a recruiter would have to scroll forever. I didn’t want to make two versions."
-            principle={<React.Fragment>{strong("Recognition over recall")}: it’s easier to see something than to remember it. People shouldn’t have to hold the page’s structure in their head while they read.</React.Fragment>}
-            choice="A bar that names your section, fills as you go, and opens a menu to jump. It costs a strip of screen on every phone, so I kept it thin and let long names shorten."
-            mind="If people scrolled straight past it and never opened the menu, I’d cut it back to a plain line, or shorten the page."><BarReadout /></Decision>
-          <Decision n="3" all={all} options={["Give both equal weight","Put the work first"]} replies={["That’s how it was. Then I picked a side.","Same. The work goes first."]} title="Which matters more at the end: my work or my resume?"
-            stake="Every case study ends with two choices: see more of my work, or open my resume. At first both buttons looked equally important, so I wasn’t helping anyone choose."
-            weighing="A recruiter may well want the resume. But I’d rather they saw another project first, and the resume is already in the menu on every page."
-            principle={<React.Fragment>{strong("Hick’s law")}: the more choices you give someone, the longer they take to pick. {strong("Visual hierarchy")} helps by making one choice look like the obvious one.</React.Fragment>}
-            choice="One yellow button for more work, and a plain text link for the resume. That probably costs me some resume clicks, and I’m fine with that if people keep looking at the work."
-            mind="If recruiters told me they had to hunt for the resume, I’d swap the two."><ButtonLevels /></Decision>
-          <Decision n="4" all={all} options={["Explain what it does","Keep the mystery"]} replies={["Then it’s not a joke anymore. I let the button do the convincing.","I tried that. Then I worried that polite people would never press it."]} title="If a button says “Do not press”, will anyone press it?"
-            stake="This is the red button on my About page, the one that turns it into a website from 2004. It’s my favourite part. It used to say only “Do not press”, and I realized I was telling people to skip it."
-            weighing="If I explained it, it wouldn’t be funny. If I didn’t, people who follow instructions would never see it. I’d only been thinking about people like me, who press things."
-            principle={<React.Fragment>A {strong("signifier")} is a cue that tells you what you can do. A big red button says “press me” and the words said the opposite, so people had to guess which one I meant.</React.Fragment>}
-            choice="The label argues with itself: “Do not press”, then “No really, press me”. The joke was cleaner before, but now careful people get to see 2004 too."
-            mind="If people pressed it and then left, I’d take it off."><PressDemo mobile={mobile} /></Decision>
-          <Decision n="5" all={all} options={["Let her roam everywhere","Take her out"]} replies={["Ora agrees with you. I gave her some limits.","Ora has noted your answer. She stayed, with some limits."]} title="How much attention is a cat allowed to take?"
-            stake="My cat Ora walks around this site as a drawing. She makes it feel like mine. She’s also a moving thing on a page where I’m asking people to read."
-            weighing="A cat walking past is lovely when you’re browsing and annoying when you’re halfway through a sentence. So I looked at what people are doing on each page before deciding what she does there."
-            principle={<React.Fragment>{strong("Attention is limited")}, and movement grabs it whether you want it to or not. So the more someone has to concentrate, the less she should move.</React.Fragment>}
-            choice="She does less as the task gets more serious, and you can send her away or call her back. She also stays still if your device is set to reduce motion. I gave up having her roam every page."
-            mind="If people shooed her a lot, she’d start out asleep and wait to be woken up."><AttentionDemo mobile={mobile} /></Decision>
-          <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("What I still don’t know:")} so far the tester has been me, so these are reasoned bets, not proof. Next I’d watch a few recruiters and designers use the site, and see whether they can find a project, explain it back to me, and get in touch without help.</p>
-          <Aside pose="sit">I’ve been called many things. “Trade-off” is new.</Aside>
-          {hr}
-
-          <SectionHeading n="06" id="sec-06" about="vibe coding best practices">How I Stayed in Charge</SectionHeading>
-          <p style={{...bodyStyle,marginBottom:48}}>It’s easy to accept whatever the AI gives you. These six habits helped me not to. Several also match {link("https://code.claude.com/docs/en/best-practices","Anthropic’s own advice for Claude Code")}.</p>
+          <details className="deep">
+            <summary><span>Six habits that kept me in charge</span><small>The vibe coding best practices I used, with an example of each.</small></summary>
+            <div className="deep-in">
+              <p style={{...bodyStyle,marginBottom:40}}>It’s easy to accept whatever the AI gives you. These habits helped me not to. Several also match {link("https://code.claude.com/docs/en/best-practices","Anthropic’s own advice for Claude Code")}.</p>
           <ol className="rules">
             {PRACTICES.map(([h,why,here],i)=>(
               <li key={h}>
@@ -967,34 +879,119 @@ function App() {
               </li>
             ))}
           </ol>
+            </div>
+          </details>
           {hr}
 
-          <SectionHeading n="07" id="sec-07" about="is Figma still relevant?">Where Figma Fits Next</SectionHeading>
-          <p style={{...h3Style,marginBottom:28}}>If AI can build the page, do I still need Figma, the tool I drew the first version in? I think so, just for different things.</p>
+          <SectionHeading n="03" id="sec-03" about="UX decisions">Arguments With Myself</SectionHeading>
+          <p className="gist">Claude will build pretty much whatever I ask for, so the real work was deciding what to ask for.</p>
+          <div style={{...stack,marginBottom:40}}>
+            <p style={bodyStyle}>I had two people in mind. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. They want different things, so I usually had to give something up. Pick a side and I’ll tell you mine.</p>
+            <div><button type="button" className="cta-chip" style={{cursor:"pointer"}} aria-pressed={all} onClick={()=>setAll(!all)}>{all?"Hide my answers":"Just show me your answers"}</button></div>
+          </div>
+          <Decision n="1" all={all} options={["Keep the chat","Use a form"]} replies={["I was with you for a while. Then I used a form.","Same. It just took me longer to get there."]} title="Should an AI stand between me and a recruiter?"
+            stake="I’d built AI-sha, an AI version of me you could chat with. It was also how you’d contact me. It showed off my AI skills, but it put them in the way of the one thing I most want people to do."
+            weighing="People would have remembered the chat. But if you’ve opened a contact page, you already want to write to me, and a chatbot makes you talk to it first."
+            principle={<React.Fragment>{strong("Cognitive load")}, the mental effort a task takes. In a chat you can’t see how many questions are coming, so you have to keep going to find out. A form shows the whole job at once.</React.Fragment>}
+            choice="A three-field form in the footer of every page. I gave up the most obvious bit of AI on the site, and it was a bit painful."
+            mind="If people kept writing to ask things the site doesn’t answer, I’d bring the chat back. I kept a copy."><ContactDemo /></Decision>
+          <Decision n="2" all={all} options={["Cut the page down","Keep it and add a map"]} replies={["I got there in the end. I added a map first, then cut it anyway.","That was my first answer too. Then I cut it as well."]} title="How do you stop someone getting lost in a long page?"
+            stake="Some of my pages are long. This one was nearly twice as long at first. If you can’t tell how much is left, it’s easy to give up."
+            weighing="If I cut the detail, a designer wouldn’t see how I got there. If I left it all out in the open, a recruiter would have to scroll forever. I didn’t want to make two versions."
+            principle={<React.Fragment>{strong("Recognition over recall")}: it’s easier to see something than to remember it. And {strong("progressive disclosure")}: show the main point first, and keep the detail one tap away.</React.Fragment>}
+            choice="I added a bar that names your section, fills as you go, and opens a menu to jump. It wasn’t enough on its own here, so I also cut the page to the main story and folded the rest into boxes you can open."
+            mind="If nobody opened the menu, I’d cut the bar back to a plain line. If nobody opened the boxes, I’d ask whether they need to be there."><BarReadout /></Decision>
+          <Decision n="3" all={all} options={["Let her roam everywhere","Take her out"]} replies={["Ora agrees with you. I gave her some limits.","Ora has noted your answer. She stayed, with some limits."]} title="How much attention is a cat allowed to take?"
+            stake="My cat Ora walks around this site as a drawing. She makes it feel like mine. She’s also a moving thing on a page where I’m asking people to read."
+            weighing="A cat walking past is lovely when you’re browsing and annoying when you’re halfway through a sentence. So I looked at what people are doing on each page before deciding what she does there."
+            principle={<React.Fragment>{strong("Attention is limited")}, and movement grabs it whether you want it to or not. So the more someone has to concentrate, the less she should move.</React.Fragment>}
+            choice="She does less as the task gets more serious, and you can send her away or call her back. She also stays still if your device is set to reduce motion. I gave up having her roam every page."
+            mind="If people shooed her a lot, she’d start out asleep and wait to be woken up."><AttentionDemo mobile={mobile} /></Decision>
+          <details className="deep">
+            <summary><span>Two more arguments</span><small>Which button should win at the end of a page, and whether anyone presses “Do not press”.</small></summary>
+            <div className="deep-in">
+          <Decision n="4" all={all} options={["Give both equal weight","Put the work first"]} replies={["That’s how it was. Then I picked a side.","Same. The work goes first."]} title="Which matters more at the end: my work or my resume?"
+            stake="Every case study ends with two choices: see more of my work, or open my resume. At first both buttons looked equally important, so I wasn’t helping anyone choose."
+            weighing="A recruiter may well want the resume. But I’d rather they saw another project first, and the resume is already in the menu on every page."
+            principle={<React.Fragment>{strong("Hick’s law")}: the more choices you give someone, the longer they take to pick. {strong("Visual hierarchy")} helps by making one choice look like the obvious one.</React.Fragment>}
+            choice="One yellow button for more work, and a plain text link for the resume. That probably costs me some resume clicks, and I’m fine with that if people keep looking at the work."
+            mind="If recruiters told me they had to hunt for the resume, I’d swap the two."><ButtonLevels /></Decision>
+          <Decision n="5" all={all} options={["Explain what it does","Keep the mystery"]} replies={["Then it’s not a joke anymore. I let the button do the convincing.","I tried that. Then I worried that polite people would never press it."]} title="If a button says “Do not press”, will anyone press it?"
+            stake="This is the red button on my About page, the one that turns it into a website from 2004. It’s my favourite part. It used to say only “Do not press”, and I realized I was telling people to skip it."
+            weighing="If I explained it, it wouldn’t be funny. If I didn’t, people who follow instructions would never see it. I’d only been thinking about people like me, who press things."
+            principle={<React.Fragment>A {strong("signifier")} is a cue that tells you what you can do. A big red button says “press me” and the words said the opposite, so people had to guess which one I meant.</React.Fragment>}
+            choice="The label argues with itself: “Do not press”, then “No really, press me”. The joke was cleaner before, but now careful people get to see 2004 too."
+            mind="If people pressed it and then left, I’d take it off."><PressDemo mobile={mobile} /></Decision>
+            </div>
+          </details>
+          <p style={bodyStyle}>{strong("What I still don’t know:")} so far the tester has been me, so these are reasoned bets, not proof. Next I’d watch a few recruiters and designers use the site and see where they get stuck.</p>
+          <Aside pose="sit">I’ve been called many things. “Trade-off” is new.</Aside>
+          {hr}
+
+          <SectionHeading n="04" id="sec-04" about="branding and experiments">The Brand and the Cat</SectionHeading>
+          <p className="gist">The logo took a lot of saying no. The cat took one silly idea and five rounds of fixing it.</p>
+          <h3 style={h3Style}>The logo auditions</h3>
+          <p style={{...bodyStyle,marginBottom:40}}>My first logo was a detailed portrait of my hair. In the menu bar it was so small you couldn’t tell what it was. A good logo needs {strong("scalability")}, which means it still works when it’s tiny. So I held auditions. These are six of many, with what I really typed, lightly tidied.</p>
+          <LogoAuditions mobile={mobile} />
+          <p style={{...bodyStyle,margin:"32px 0 0"}}>Claude could make six more options in a few minutes. It couldn’t tell me which one felt like mine.</p>
+          <details className="deep">
+            <summary><span>Try my brand in the wrong style</span><small>Same words, different colours and fonts. Suddenly I run a meditation app.</small></summary>
+            <div className="deep-in">
+              <p style={{...bodyStyle,marginBottom:28}}>This is a small piece of my homepage. The words stay the same and only the style changes, but I seem to change careers each time.</p>
+              <BreakBrand />
+            </div>
+          </details>
+          <h3 id="design-system" style={{...h3Style,scrollMarginTop:150}}>My design system</h3>
+          <p style={{...bodyStyle,marginBottom:32}}>To keep everything matching, I put my choices in a {strong("design system")}: the shared colours, text styles and parts the whole site is built from. This is the real one, not a picture of it. Press things. They work.</p>
+          <window.DesignWindow />
+          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>How the cat got in</h3>
+          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 32 : 64,alignItems:"start",marginBottom:40}}>
+            <div style={stack}>
+              <p style={bodyStyle}>Most of a portfolio should be clear and calm. The About page is about me, so I let it misbehave. I used to build my own pages on Piczo and Tumblr, where half the fun was decorating them, and I wanted that feeling back.</p>
+              <p style={bodyStyle}>So it opens with my desk, and you can drag my things, throw them and tidy them up. A red button turns the whole page into a website from 2004.</p>
+              <p style={bodyStyle}>One of the things on the desk is a photo of my cat, Ora. Looking at it, I had a thought I should probably have kept to myself: what if she could walk around the site?</p>
+            </div>
+            <RealOra />
+          </div>
+          <figure style={{margin:0}}><a href="about.html" className="desk-shot"><img src="assets/case-desk.webp" alt="The desk on my About page, covered in things to move: a photo of me, a sticky note, my tools, four pieces of my art, a photo of Ora, a big red button, a game controller and a coffee cup." width="1600" height="875" loading="lazy" /><span className="desk-go">Open the desk <i aria-hidden="true">→</i></span></a><figcaption style={{...captionStyle,marginTop:16}}>The desk on my About page. Everything on it moves.</figcaption></figure>
+          <details className="deep">
+            <summary><span>How a cat takes over a website</span><small>Five rounds with Claude, with my real requests, and the code that draws her.</small></summary>
+            <div className="deep-in">
+              <p style={{...bodyStyle,marginBottom:28}}>It took five rounds of the loop from chapter 2: I ask, Claude builds, I try it, and we go again.</p>
+              <OneIdea mobile={mobile} />
+          <figure style={{margin:"48px 0 0"}}><CodeCut /><figcaption style={{...captionStyle,marginTop:24}}>Drag the line. On the left is the code Claude wrote. On the right is what that code draws: my cat, Ora.</figcaption></figure>
+            </div>
+          </details>
+          {hr}
+
+          <SectionHeading n="05" id="sec-05" about="is Figma still relevant?">What’s Next</SectionHeading>
+          <p className="gist">The tools keep changing. What I ask before I design anything hasn’t.</p>
           <h3 style={h3Style}>Where designers are moving</h3>
           <div style={{...stack,...gap}}>
             <p style={bodyStyle}>Designers are moving closer to code. In {link("https://www.figma.com/blog/2026-ai-report/","Figma’s 2026 AI report")}, 41% of designers said they take part in development, up from 21% the year before. But 76% of people still do at least half their work on the canvas. So a lot of designers now work in both.</p>
-            <p style={bodyStyle}>That’s how this site was made. {strong("Figma is better for")} comparing ideas side by side, agreeing on a direction with other people, and keeping a design system everyone can see. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
-            <p style={bodyStyle}>It changes how the day goes, too. I used to spend most of my time making the screen. Now I can have one in a few minutes, and I spend the time working out whether it’s the right screen.</p>
+            <p style={bodyStyle}>I used to spend most of my time making the screen. Now I can have one in a few minutes, and I spend the time working out whether it’s the right screen.</p>
           </div>
           <h3 style={h3Style}>The human in the loop</h3>
           <div style={{...stack,...gap}}>
-            <p style={bodyStyle}>{strong("Human in the loop")} means a person checks the AI’s work along the way and can change its direction, instead of only seeing the end result. On this site, that was me. Nothing went live until I’d looked at it and said yes.</p>
-            <p style={bodyStyle}>Claude’s tests could tell me that a button worked. They couldn’t tell me that my arm bent in two places in a drawing, that one of Ora’s jokes stayed on screen too long, or that a logo wasn’t me. I found those by looking at them. With Figma I could catch more of them earlier, before anything gets built.</p>
+            <p style={bodyStyle}>{strong("Human in the loop")} means a person checks the AI’s work along the way and can change its direction. On this site, that was me. Claude’s tests could tell me that a button worked. They couldn’t tell me that my arm bent in two places in a drawing, or that a logo wasn’t me. Nothing went live until I’d looked at it and said yes.</p>
           </div>
-          <h3 style={h3Style}>Why I want it for this site</h3>
-          <p style={{...bodyStyle,marginBottom:36}}>I looked into how people use Figma and Claude Code together. The link between them is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software, so Claude can read a Figma file and write back to it. Three uses solve problems I have now.</p>
+          <h3 style={h3Style}>Do I still need Figma?</h3>
+          <div style={stack}>
+            <p style={bodyStyle}>I think so, just for different things. {strong("Figma is better for")} comparing ideas side by side and agreeing on a direction with other people. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
+            <p style={bodyStyle}>My design system lives in code today. Next it goes into Figma, so Claude can read my exact colours and sizes instead of guessing them from a screenshot. I’ve prepared the Figma version, but I haven’t run it yet.</p>
+          </div>
+          <details className="deep">
+            <summary><span>My plan for Figma and Claude Code</span><small>What Figma MCP is, the five steps, why design tokens go in first, and what it won’t fix.</small></summary>
+            <div className="deep-in">
+              <p style={{...bodyStyle,marginBottom:36}}>The link between the two is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software, so Claude can read a Figma file and write back to it. Three uses solve problems I have now.</p>
           <div style={{...grid(280,24),...gap}}>
             {[["See my options side by side","In code, every idea has to be built before I can look at it. In Figma I can copy a page, move things around and compare."],["Get my designs up to date","The live site has moved on from my first frames. I can bring the real pages back into Figma and start the next idea from there."],["Give Claude facts, not a picture","From a screenshot, AI has to guess my colours and sizes. From Figma, it can read their exact names and values."]].map(([h,x])=>(
               <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <h3 style={h3Style}>How I plan to use it</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>The advice comes from {link("https://github.com/figma/mcp-server-guide","Figma’s guide for AI coding tools")} and from its {link("https://www.figma.com/blog/introducing-claude-code-to-figma/","introduction to Claude Code and Figma")}. The reasons are mine.</p>
-          <FigmaSteps mobile={mobile} />
-          <details className="deep">
-            <summary><span>For the design system people</span><small>Why the tokens go in first, what Claude sees, and what Figma won’t fix.</small></summary>
-          <h3 style={{...h3Style,marginTop:40}}>Why the tokens go in first</h3>
+              <p style={{...bodyStyle,marginBottom:28}}>These are the steps I plan to take. The advice comes from {link("https://github.com/figma/mcp-server-guide","Figma’s guide for AI coding tools")} and from its {link("https://www.figma.com/blog/introducing-claude-code-to-figma/","introduction to Claude Code and Figma")}. The reasons are mine.</p>
+              <FigmaSteps mobile={mobile} />
+          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>Why the tokens go in first</h3>
           <p style={{...bodyStyle,marginBottom:36}}>A {strong("design token")} gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. A hex code only tells AI what the colour is. The token also says what it’s for. And because parts use the job, one change reaches all of them. Try it:</p>
           <TokenDemo />
           <p style={{...bodyStyle,margin:"40px 0 28px"}}>Here’s what that changes for Claude. This is the red “Let’s Connect” button from the top of the site, seen two ways.</p>
@@ -1004,18 +1001,13 @@ function App() {
             <p style={bodyStyle}>{strong("Two copies can drift apart.")} Neither side updates itself when the other changes. So my code stays the {strong("source of truth")}, the one version that’s always right, and the Figma variables are generated from it.</p>
             <p style={bodyStyle}>{strong("Some of it costs money.")} Code Connect, which links a Figma component to its exact code, needs one of Figma’s larger company plans. I’ll rely on matching names and written rules instead.</p>
           </div>
-          </details>
-          <div className="short-version">
-            <h3 style={{...h3Style,margin:"0 0 16px"}}>Where I am now</h3>
-            <div style={stack}>
-              <p style={bodyStyle}>My design system lives in code today. I’ve prepared a Figma version with the same names for its colours, text styles and components, but I haven’t run it in Figma yet. That’s the next step. Then I’ll design a new page there, build it through MCP, and see whether it really needs fewer fixes.</p>
             </div>
-          </div>
-          <h3 style={{...h3Style,font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",marginTop:"var(--space-block)"}}>Design was never about the tool</h3>
+          </details>
+          <h3 style={{...h3Style,font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",marginTop:0}}>Design was never about the tool</h3>
           <p style={{...bodyStyle,marginBottom:28}}>I started on Piczo, moved to Figma, and now I have an AI that draws my cat. Pick a tool to see what it changes, and what it doesn’t.</p>
           <ToolSwap mobile={mobile} />
           <p style={{...bodyStyle,marginTop:32}}>I asked those same four questions in Figma and again with Claude Code. Claude was much faster at building an answer, but it never asked me the questions. I had to bring those.</p>
-          <Aside pose="nap">You read all that? Fine. You can pet me at the bottom.</Aside>
+                    <Aside pose="nap">You read all that? Fine. You can pet me at the bottom.</Aside>
           {hr}
           <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent: mobile ? "center" : "flex-start"}}>
             <a href="index.html#work" data-ora-seat className="cta-chip">

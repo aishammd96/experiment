@@ -158,7 +158,7 @@ function Motion() {
 }
 
 /* ── every component, live ── */
-var SECTIONS = [["01", "It Started With a Drawing"], ["02", "Then I Hired a Robot"], ["03", "The Logo Auditions"], ["04", "The Cat Got In"]].map(function (x) { return { number: x[0], label: x[1], href: "#" }; });
+var SECTIONS = [["01", "It Started With a Drawing"], ["02", "Then I Hired a Robot"], ["03", "Arguments With Myself"], ["04", "The Brand and the Cat"], ["05", "What’s Next"]].map(function (x) { return { number: x[0], label: x[1], href: "#" }; });
 var LINKS = ["Work", "About", "Resume", "LinkedIn"].map(function (l) { return { label: l, href: "#" }; });
 var fake = function () { return new Promise(function (ok) { setTimeout(ok, 700); }); };
 /* name, group, what it's for, choices, how to draw it, wide? */
@@ -170,7 +170,7 @@ var PARTS = [
   ["Tag", "Labels", "Facts about a project, four or five at most. They all look the same, because none of them matters more.", {}, function () { return h(F, null, ["Case study", "Design systems", "2026"].map(function (t) { return h(A.Tag, { key: t }, t); })); }],
   ["NumBadge", "Labels", "The section number. Only for sections that run in order.", { Size: ["md", "sm"] }, function (o) { return h(F, null, ["01", "02", "03"].map(function (t) { return h(A.NumBadge, { key: t, size: o.Size }, t); })); }],
   ["MetaField", "Labels", "One fact about a project: a small label over its value.", {}, function () { return h("div", { className: "dsw-three" }, [["role", "Designer"], ["team", "Me, Claude Code, Ora"], ["timeline", "Ongoing. She’s still on it."]].map(function (x) { return h(A.MetaField, { key: x[0], label: x[0], value: x[1] }); })); }, 1],
-  ["SectionHeading", "Words", "A number and a title, so you always know which chapter you’re in.", {}, function () { return h(A.SectionHeading, { number: "03", as: "h5" }, "The Logo Auditions"); }],
+  ["SectionHeading", "Words", "A number and a title, so you always know which chapter you’re in.", {}, function () { return h(A.SectionHeading, { number: "03", as: "h5" }, "Arguments With Myself"); }],
   ["LetteredRow", "Words", "Findings, marked A, B and C, because numbers already mean sections.", {}, function () { return h("div", null, h(A.LetteredRow, { letter: "A", title: "Portraits don’t shrink" }, "At the size of a browser tab, my hair was a scribble."), h(A.LetteredRow, { letter: "B", title: "One line can do two jobs" }, "A curl can also be the letter “a”.")); }, 1],
   ["Quote", "Words", "Someone else’s words. A coral line shows where they start and stop.", {}, function () { return h(A.Quote, { name: "Ora", role: "Cat" }, "I’m not in any of the first designs. I noticed."); }, 1],
   ["Reveal", "Words", "Content rises into place once as you reach it, and never hides again.", {}, function (o, k) { return h(A.Reveal, { key: k }, h("p", { className: "dsw-big" }, "Hello again.")); }, 0, "Play it again"],
@@ -183,7 +183,7 @@ var PARTS = [
   ["NavyPanel", "Panels", "The dark, lit ground behind one lead picture. It’s the only place a gradient is allowed.", {}, function () { return h(A.NavyPanel, null, h("p", { className: "dsw-onnavy" }, "One question, one answer")); }, 1],
   ["Navbar", "Finding your way", "The same on every page: logo, four links and one button.", { Screen: ["computer", "phone"] }, function (o) { return h(A.Navbar, { key: o.Screen, logoSrc: "assets/logo-mark.svg", logoEarsSrc: "assets/logo-ears.svg", links: LINKS, current: "Work", compact: o.Screen === "phone" }, h(A.Button, { href: "#" }, "Let’s Connect →")); }, 1],
   ["Breadcrumb", "Finding your way", "Where this page lives, and the way back.", {}, function () { return h(A.Breadcrumb, { items: [{ label: "Work", href: "#" }, { label: "How I Vibe Coded This Site" }] }); }],
-  ["ReadingBar", "Finding your way", "Names your section, shows how much is left, and opens a menu to jump. It’s the bar at the top of this page.", { Progress: ["start", "halfway", "nearly done"] }, function (o) { var i = ["start", "halfway", "nearly done"].indexOf(o.Progress); return h(A.ReadingBar, { sections: SECTIONS, active: [0, 1, 3][i], progress: [0.06, 0.5, 0.92][i] }); }, 1],
+  ["ReadingBar", "Finding your way", "Names your section, shows how much is left, and opens a menu to jump. It’s the bar at the top of this page.", { Progress: ["start", "halfway", "nearly done"] }, function (o) { var i = ["start", "halfway", "nearly done"].indexOf(o.Progress); return h(A.ReadingBar, { sections: SECTIONS, active: [0, 2, 4][i], progress: [0.06, 0.5, 0.92][i] }); }, 1],
   ["ContentsIndex", "Finding your way", "Every chapter in one list, for long pages.", {}, function () { return h(A.ContentsIndex, { sections: SECTIONS }); }, 1],
   ["ContactForm", "Forms and the footer", "Three questions, all visible at once. Press Send with it empty to see how errors work. This is a demo, so nothing gets sent.", {}, function () { return h(A.ContactForm, { onSend: fake, sentHeading: "h3" }); }, 1],
   ["Footer", "Forms and the footer", "How every page ends: an invitation and a way to reach me. This is a demo, so nothing gets sent.", {}, function () { return h(A.Footer, { onSend: fake }); }, 1],
