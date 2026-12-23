@@ -146,7 +146,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 @media(prefers-reduced-motion:reduce){.ring{transition:none}}
 .cast{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);overflow:hidden}
 .cast div{padding:24px;display:flex;flex-direction:column;gap:8px}.cast div+div{border-left:2px solid var(--navy-900)}.cast dt{font:var(--text-display-sm);color:var(--navy-900)}.cast dd{margin:0;font:var(--text-small);color:var(--text-body)}
-.aud-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.aud-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .aud-row button{height:clamp(72px,9vw,112px);padding:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);cursor:pointer}
 .aud-row button:hover{background:var(--butter-100)}.aud-row button[aria-pressed=true]{background:var(--butter-100);box-shadow:4px 4px 0 var(--navy-900)}.aud-row button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
 .aud-row img{display:block;max-width:100%;max-height:100%}
@@ -162,7 +162,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .aside p{position:relative;margin:0 0 34px;padding:14px 20px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
 .vote{padding:0 clamp(20px,3.4vw,44px) clamp(24px,3.4vw,44px)}.vote .ba-pick{margin:0}.vote-reply{margin:0;padding:clamp(20px,3vw,32px) clamp(20px,3.4vw,44px);border-top:2px solid var(--navy-900);font:var(--text-display-md);color:var(--navy-900)}
 .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}.rules li{display:flex;flex-direction:column;gap:14px}
-@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast div:nth-child(3){border-left:0}.cast div:nth-child(n+3){border-top:2px solid var(--navy-900)}.aud-row{grid-template-columns:repeat(3,minmax(0,1fr))}.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kit .chip{height:68px}.kit .x{padding:16px}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast div:nth-child(3){border-left:0}.cast div:nth-child(n+3){border-top:2px solid var(--navy-900)}.aud-row{gap:10px}.aud-row button{padding:8px}.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kit .chip{height:68px}.kit .x{padding:16px}.rules{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cast div{padding:18px 16px}.aside svg{height:76px}.aside p{padding:12px 16px;margin-bottom:26px}.vote .ba-pick{flex-direction:column}.vote .ba-pick button{padding:10px 14px;text-align:left}}
 @media(prefers-reduced-motion:reduce){.aud-ears,.brk{transition:none}}
 .red-btn{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border:4px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:0 10px 0 #b3564f,0 10px 0 4px var(--navy-900);font:700 16px/1.15 var(--font-body);text-transform:uppercase;text-align:center;color:var(--navy-900);padding:12px;box-sizing:border-box}
@@ -535,11 +535,9 @@ function RealOra() {
 /* name, file, what I asked for (lightly tidied), what happened, verdict */
 const AUD = [
   ["The Portrait","case-logo-portrait.webp","Fix the logo. How?","This was my first logo, and I still think it’s pretty. Now drag the slider. By the time it’s the size of a browser tab, it’s a scribble.","Lost the part"],
-  ["The Silhouette","case-logo-wavy.svg","That one, but clean it up more.","Solid shapes held up much better when they were small. But it could be anyone with good hair.","Not specific enough"],
   ["The Cool One","case-logo-smirk.svg","More edgy?","I asked for edgy and got sunglasses and a smirk. Fun on a website. Less fun at the top of a resume.","Too much personality"],
   ["The Cat","case-logo-cat.svg","More options.","It’s Ora in shades, and it’s excellent. It’s also a logo for a cat’s portfolio.","Hired, for another job"],
-  ["The Curl","case-logo-curl.svg","Is this one cool?","One line that’s a curl, like my hair, and also the letter “a”. It was the first one about me that wasn’t a picture of me. It just needed a stronger shape.","Call back"],
-  ["The Keeper","logo-mark.svg","Formal too, for a resume. Chunky?","It’s still one of my curls, and still an “a” for Aisha, so it’s my hair and my name in one shape. This one is heavier, with a cut top and a flick at the end. It’s calm enough for a resume, and it has a surprise for anyone who hovers.","Got the part"],
+  ["The Keeper","logo-mark.svg","Formal too, for a resume. Chunky?","It’s one of my curls and also an “a” for Aisha, so it’s my hair and my name in one shape. It’s thick enough to read when it’s tiny, calm enough for a resume, and it has a surprise for anyone who hovers.","Got the part"],
 ];
 function LogoAuditions({ mobile }) {
   const [i, setI] = React.useState(0);
@@ -865,9 +863,9 @@ function App() {
           <p style={{...bodyStyle,marginBottom:32}}>I wanted the site to feel organized, but not shy. That’s how I’d like to come across at work, too. Each part of the brand has a job in that.</p>
           <BrandMeaning />
           <h3 style={h3Style}>The logo auditions</h3>
-          <p style={{...bodyStyle,marginBottom:40}}>My first logo was a detailed portrait of my hair. In the menu bar it was so small you couldn’t tell what it was. A good logo needs {strong("scalability")}, which means it still works when it’s tiny. So I held auditions. These are six of many, with what I really typed, lightly tidied.</p>
+          <p style={{...bodyStyle,marginBottom:40}}>My first logo was a detailed portrait of my hair. In the menu bar it was so small you couldn’t tell what it was. A good logo needs {strong("scalability")}, which means it still works when it’s tiny. So I held auditions. These are four of many, with what I really typed, lightly tidied.</p>
           <LogoAuditions mobile={mobile} />
-          <p style={{...bodyStyle,margin:"32px 0 0"}}>Claude could make six more options in a few minutes. It couldn’t tell me which one felt like mine.</p>
+          <p style={{...bodyStyle,margin:"32px 0 0"}}>Claude could make ten more options in a few minutes. It couldn’t tell me which one felt like mine.</p>
           <h3 id="design-system" style={{...h3Style,marginTop:"var(--space-block)",scrollMarginTop:150}}>My design system</h3>
           <p style={{...bodyStyle,marginBottom:32}}>To keep everything matching, I put my choices in a {strong("design system")}: the shared colours, text styles and parts the whole site is built from. This is the real one, not a picture of it. Press things. They work.</p>
           <window.DesignWindow />
