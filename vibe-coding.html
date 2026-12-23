@@ -903,8 +903,15 @@ function App() {
           <h3 style={h3Style}>Do I still need Figma?</h3>
           <div style={stack}>
             <p style={bodyStyle}>I think so, just for different things. {strong("Figma is better for")} comparing ideas side by side and agreeing on a direction with other people. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
-            <p style={bodyStyle}>My design system lives in code today. Next it goes into Figma, so Claude can read my exact colours and sizes instead of guessing them from a screenshot. I’ve prepared the Figma version, but I haven’t run it yet.</p>
           </div>
+          <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What if the site gets big?</h3>
+          <p style={{...bodyStyle,marginBottom:32}}>A small site is easy to manage. I can keep most of this one in my head. Now imagine fifty pages and a few more people working on them. Which button is the right one? Why does this page work that way? Nobody should have to ask me, or dig through code to find out. So this is what I want to keep together in Figma:</p>
+          <div style={{...grid(260,24),marginBottom:32}}>
+            {[["The tokens","Every colour, text size and space, with its name and its job. Claude can read the exact values instead of guessing them from a screenshot."],["The documentation","What each part is for, when to use it, and when not to."],["Every page, with notes","The real pages side by side, with notes on why they work the way they do. A picture can’t tell you when Ora should sit still. A note can."]].map(([h,x])=>(
+              <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          <p style={{...bodyStyle,marginBottom:40}}>People and Claude would then work from the same place. Today it all lives in code. I’ve prepared the design system for Figma, but I haven’t moved it over yet.</p>
           <details className="deep">
             <summary><span>My plan for Figma and Claude Code</span><small>What Figma MCP is, the five steps, why design tokens go in first, and what it won’t fix.</small></summary>
             <div className="deep-in">
