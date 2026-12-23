@@ -312,11 +312,14 @@ window.DA_HERO=big=>{const id="da-cut"+(++uid),C="var(--cream-50)",
   /* someone holding up a page. Same pose as provenPathOwner, with one big mark on the page */
   holder=(o,fill,ink,mark)=>at(236,196,.6,person(o))+shape("M362 410V376C414 394 452 380 466 352L498 368C494 392 484 404 474 410Z",INK,5)+
     at(398,312,.98,shape("M-76 -96L62 -102L72 88L-66 96Z",fill,6)+dot(-1,-10,52,ink)+at(-1,-10,.86,mark)+pens([[[-40,66],[0,64],[44,65]]],6,INK,.5)+at(-70,44,.68,palm,-4)+at(80,30,.68,palm,4,true)),
+  /* seen from behind: the lid leans back a little, the base is a thin slab lying flat on the desk */
+  back=shape("M-128 0L-121 -146Q-120 -160 -106 -160H106Q120 -160 121 -146L128 0Z",PAPER,7)+at(0,-20,.92,pen([[0,-52],[14,-64],[26,-46],[4,-24],[-22,-44],[-12,-62],[0,-52]],8,HOT,.6))+line("M-60 -4H60",5)+
+    shape("M-140 0H140Q148 0 147 7Q145 17 134 17H-134Q-145 17 -147 7Q-148 0 -140 0Z",PAPER,7),
   cut=m=>`<g filter="url(#${id})">${m}</g>`;
   return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="a"/><feFlood style="flood-color:${C}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
     cut(at(-70,110,1.11,holder({...STEW,mood:"smile"},PAPER,INK,tick)))+cut(at(1270,110,1.11,holder({...MATE,mood:"sure"},BUTTER,HOT,cross),0,true))+
     cut(at(600,334,.56,person({...NEW,mood:"worry"})))+
-    `<path d="M-200 548C200 543 900 552 1400 546V1000H-200Z" fill="${BUTTER}" stroke="${INK}" stroke-width="7"/>`+cut(at(600,542,.6,laptop))+
+    `<path d="M-200 548C200 543 900 552 1400 546V1000H-200Z" fill="${BUTTER}" stroke="${INK}" stroke-width="7"/>`+at(600,551,.66,back)+
     shape("M330 22C480 17 720 17 870 22C884 22 890 30 890 42V104C890 116 884 124 870 124C780 127 700 128 640 127L606 154L590 127C500 128 420 127 330 124C316 124 310 116 310 104V42C310 30 316 22 330 22Z",PAPER,7)+
     `<text x="600" y="${big?92:89}" text-anchor="middle" font-family="var(--font-display)" font-size="${big?56:50}" font-weight="700" fill="${INK}">Can I use this software?</text>`};
 })();

@@ -19,7 +19,7 @@
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
 <script defer src="ora.js?v=7" data-stay></script>
-<script src="da-drawings.js?v=20"></script>
+<script src="da-drawings.js?v=21"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:700 16px var(--font-body)}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:8px !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}button{border-radius:10px !important}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 .toc-index-link{position:relative}
@@ -275,6 +275,29 @@ function HeroFigure({ mobile }) {
   return <svg viewBox={mobile ? "30 0 1140 620" : "0 0 1200 620"} role="img" aria-label={IMAGE_ALT.hero} style={{width:"100%",height:"auto",display:"block",position:"relative",zIndex:1}} dangerouslySetInnerHTML={{__html:window.DA_HERO(mobile)}} />;
 }
 
+const statStyle = {font:"700 clamp(44px,4.8vw,68px)/1 var(--font-display)",fontVariantNumeric:"lining-nums",letterSpacing:"-0.02em",color:NAVY};
+const SCATTER = "48,24 73,29 21,53 157,91 132,35 96,41 38,24 44,103 143,91 138,33 60,74 127,96 151,22 107,78 91,31 86,23 160,97 98,43 155,69 151,95 91,54 106,55 36,43 140,18 17,74 55,65 85,47 170,33 76,33 111,41 67,86 61,68 155,24 20,36 132,73 48,46 38,58 17,81 153,106 128,106 13,42 165,88 76,105 109,93 57,32 81,27 71,106 63,15 17,30 135,49 56,23 167,55 43,20 19,30 118,28 17,61 50,110 30,65 134,53 168,60 49,53 16,54 50,99 143,62 15,38 49,34 47,97 33,19 158,68 168,53 154,77 137,85 89,23 44,98 154,103 64,77 138,76 140,65 115,80 53,103 163,21 165,106 117,18 154,26 165,78 20,30 112,69 129,103 45,14 158,15 150,25 140,89 150,67 151,33 117,46 153,88".split(" ").map(p=>p.split(",").map(Number));
+const THEMES = [["Where it lives","Which sites hold guidance"],["Finding it","How people search and who they ask"],["Upkeep","Who maintains a page, and how often"],["Authority","Who says what’s official"],["Company vs. team","Where the two sites disagree"],["Trust","Which source people believe"],["Priorities","What people want fixed first"],["Shared issues","What showed up everywhere"]];
+function ThemesFigure({ mobile }) {
+  return (
+    <div style={{display:"flex",flexDirection: mobile ? "column" : "row",alignItems:"center",gap: mobile ? 28 : 40}}>
+      <svg viewBox="0 0 184 124" aria-hidden="true" data-motion="pop" style={{"--step":"9ms",width: mobile ? "min(240px,70%)" : 210,flexShrink:0,display:"block"}}>
+        {SCATTER.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="2.6" fill={NAVY} fillOpacity=".6" />)}
+      </svg>
+      <span aria-hidden="true" style={{font:`600 32px/1 var(--font-display)`,color:"var(--text-accent-on-light)",transform: mobile ? "rotate(90deg)" : "none"}}>&rarr;</span>
+      <ul style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "24px 16px" : "28px 24px",listStyle:"none",margin:0,padding:0,flex:1,width:"100%"}}>
+        {THEMES.map(([name,blurb])=>{ return (
+          <li key={name} style={{display:"flex",flexDirection:"column",gap:4}}>
+            <svg viewBox="0 0 66 64" aria-hidden="true" style={{width:46,marginBottom:4}}><path d="M2 2H24L30 10H64V62H2Z" fill={BUTTER} stroke={NAVY} strokeWidth={2} strokeLinejoin="round" /><g fill={NAVY}><circle cx="19" cy="38" r="3.4" /><circle cx="33" cy="38" r="3.4" /><circle cx="47" cy="38" r="3.4" /></g></svg>
+            <span style={{font:`600 20px/1.2 var(--font-display)`,color:NAVY}}>{name}</span>
+            <span style={{font:`400 14px/1.45 ${BODY}`,color:MUTED}}>{blurb}</span>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  );
+}
+
 function PeopleFigure() {
   const groups = [[11,"asked a person",CORAL],[5,"searched",NAVY],[2,"browsed a site","var(--gray-300)"]];
   const people = groups.flatMap(([n,,c])=>Array(n).fill(c));
@@ -400,7 +423,7 @@ function App() {
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
             <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>By “guidance” I mean the pages staff check to do their jobs: which software they can use, who has to approve something, which standard to follow. At this engineering and design firm, those pages are spread over many internal sites, and some of them disagree.</p>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
-              {[["role","UX Researcher, research lead"],["team","Digital team"],["year","2026"],["methods","Interviews, live walkthroughs, ratings"],["note","This is internal work, so you’ll see drawings instead of screenshots"]].map(([l,v])=>(
+              {[["role","UX Researcher, research lead"],["team","Digital team"],["year","2026"],["methods","Interviews, live walkthroughs, ratings, thematic coding in MAXQDA"],["note","This is internal work, so you’ll see drawings instead of screenshots"]].map(([l,v])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
                   <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
                   <span style={{margin:0,font:"400 clamp(16px,1.25vw,18px)/1.6 Inter,sans-serif",color:"var(--text-body)"}}>{v}</span>
@@ -442,12 +465,26 @@ function App() {
           {hr}
 
           <SectionHeading n="02" id="sec-02">How I Looked Into It</SectionHeading>
+          <p style={{...leadStyle,marginBottom:"var(--space-block)"}}>This was the company’s first study of guidance across teams and locations, so I started with interviews.</p>
+          <h3 style={{...h3Style,marginBottom:28}}>What I wanted to learn</h3>
+          <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
+            {["Where does guidance live, and who owns it?","When two sources disagree, which one do people follow?","What would make the right page easy to find and trust?"].map((q,i)=><div key={q} style={cardStyle}><span style={labelStyle}>Question {i+1}</span><span style={cardTitleStyle}>{q}</span></div>)}
+          </div>
+          <h3 style={h3Style}>What I did in each interview</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
-            <p style={bodyStyle}>I interviewed {strong("18 people")} from different teams and locations. Most of them showed me, live, how they look things up. They also rated things like trust and ownership from 1 to 5.</p>
-            <p style={bodyStyle}>It was the company’s first study of this across teams and locations. I ended up with 353 observations, which I sorted into 8 themes and then into the three findings below.</p>
+            <p style={bodyStyle}>I spoke with {strong("18 people")} from different teams and locations. Most of them showed me, live, how they look things up. Watching mattered, because what people do is often different from what they say they do.</p>
+            <p style={bodyStyle}>They also rated things like trust and ownership from 1 to 5, so I had something to compare the conversations against.</p>
           </div>
           <div className="media-noise" style={{...panelStyle,marginBottom:24}}><div style={{position:"relative",zIndex:1}}><FigLabel>Where 18 people went first</FigLabel><PeopleFigure /></div></div>
           <p style={{...captionStyle,marginBottom:"var(--space-block)"}}>Most people asked a colleague before they searched for anything.</p>
+          <h3 style={h3Style}>How I made sense of it</h3>
+          <p style={{...bodyStyle,marginBottom:40}}>I broke the interviews into single observations and coded each one in {strong("MAXQDA")}, a tool for analysing interviews. Coding means tagging every observation with what it’s about, so the patterns come from everyone and not just the most memorable conversation.</p>
+          <div style={{display:"grid",gridTemplateColumns:`repeat(${mobile?2:4},minmax(0,1fr))`,gap: mobile ? "32px 20px" : 32,marginBottom:"var(--space-block)"}}>
+            {[["18","Interviews","most with a live walkthrough"],["353","Observations","coded in MAXQDA"],["8","Themes","grouped by what they were about"],["3","Findings","the patterns that held up"]].map(([n,l,x],i)=><div key={l} style={{display:"flex",flexDirection:"column",gap:10}}><span style={{...statStyle,color:i===3?"var(--coral-600)":NAVY}}>{n}</span><span style={{...labelStyle,color:NAVY}}>{l}</span><span style={cardBodyStyle}>{x}</span></div>)}
+          </div>
+          <h4 style={{...cardTitleStyle,margin:"0 0 32px"}}>The 8 themes</h4>
+          <ThemesFigure mobile={mobile} />
+          <p style={{...bodyStyle,margin:"40px 0 var(--space-block)"}}>Then I looked across the themes for what kept repeating. Three patterns held up, and they’re the findings in the next section.</p>
           <h3 style={h3Style}>What this study can’t tell you</h3>
           <p style={bodyStyle}>Most of the people I spoke with write or look after guidance, so I heard less from people who only use it. And 18 interviews can show what goes wrong, but they can’t show how often it happens across the company.</p>
           {hr}
