@@ -306,20 +306,14 @@ window.heroDrawing=function(host,label){
   return{pose,open(){if(!still)play([[OPEN,520]])},snip(times=1){if(still)return;const s=[];for(let i=0;i<times;i++)s.push([OPEN,i?230:now>OPEN+2?220:1],[SHUT,130],[SHUT,50]);play([...s,[0,420]])}};
 };
 
-/* The lead picture: the new hire asks one question, and two sure-looking coworkers hold up opposite answers. big = larger words for phones */
+/* The lead picture: the new hire asks one question and gets a yes and a no. Keep it to these four things. big = larger words for phones */
 window.DA_HERO=big=>{const id="da-cut"+(++uid),C="var(--cream-50)",
-  tick=pen([[-34,2],[-10,30],[40,-32]],20,PAPER,.6),cross=pen([[-28,-28],[28,28]],20,PAPER,.7)+pen([[28,-28],[-28,28]],20,PAPER,.7),
-  /* someone holding up a page. Same pose as provenPathOwner, with one big mark on the page */
-  holder=(o,fill,ink,mark)=>at(236,196,.6,person(o))+shape("M362 410V376C414 394 452 380 466 352L498 368C494 392 484 404 474 410Z",INK,5)+
-    at(398,312,.98,shape("M-76 -96L62 -102L72 88L-66 96Z",fill,6)+dot(-1,-10,52,ink)+at(-1,-10,.86,mark)+pens([[[-40,66],[0,64],[44,65]]],6,INK,.5)+at(-70,44,.68,palm,-4)+at(80,30,.68,palm,4,true)),
-  /* seen from behind: the lid leans back a little, the base is a thin slab lying flat on the desk */
-  back=shape("M-128 0L-121 -146Q-120 -160 -106 -160H106Q120 -160 121 -146L128 0Z",PAPER,7)+at(0,-20,.92,pen([[0,-52],[14,-64],[26,-46],[4,-24],[-22,-44],[-12,-62],[0,-52]],8,HOT,.6))+line("M-60 -4H60",5)+
-    shape("M-140 0H140Q148 0 147 7Q145 17 134 17H-134Q-145 17 -147 7Q-148 0 -140 0Z",PAPER,7),
-  cut=m=>`<g filter="url(#${id})">${m}</g>`;
+  cut=m=>`<g filter="url(#${id})">${m}</g>`,
+  word=(x,y,size,s,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="var(--font-display)" font-size="${size}" font-weight="700" fill="${c}">${s}</text>`,
+  answer=(x,r,s,fill,c)=>at(x,392,1,shape("M-122 -112L120 -114Q130 -114 130 -104L132 102Q132 112 122 112L-120 114Q-130 114 -130 104L-132 -102Q-132 -112 -122 -112Z",fill,7)+word(0,38,big?128:120,s,c),r);
   return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="a"/><feFlood style="flood-color:${C}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
-    cut(at(-70,110,1.11,holder({...STEW,mood:"smile"},PAPER,INK,tick)))+cut(at(1270,110,1.11,holder({...MATE,mood:"sure"},BUTTER,HOT,cross),0,true))+
-    cut(at(600,334,.56,person({...NEW,mood:"worry"})))+
-    `<path d="M-200 548C200 543 900 552 1400 546V1000H-200Z" fill="${BUTTER}" stroke="${INK}" stroke-width="7"/>`+at(600,551,.66,back)+
+    cut(at(600,398,.76,person({...NEW,badge:false,mood:"worry"})))+dot(606.6,307,6,PAPER)+
+    answer(226,-5,"Yes",PAPER,INK)+answer(974,5,"No",BUTTER,"var(--coral-600)")+
     shape("M330 22C480 17 720 17 870 22C884 22 890 30 890 42V104C890 116 884 124 870 124C780 127 700 128 640 127L606 154L590 127C500 128 420 127 330 124C316 124 310 116 310 104V42C310 30 316 22 330 22Z",PAPER,7)+
-    `<text x="600" y="${big?92:89}" text-anchor="middle" font-family="var(--font-display)" font-size="${big?56:50}" font-weight="700" fill="${INK}">Can I use this software?</text>`};
+    word(600,big?92:89,big?56:50,"Can I use this software?",INK)};
 })();
