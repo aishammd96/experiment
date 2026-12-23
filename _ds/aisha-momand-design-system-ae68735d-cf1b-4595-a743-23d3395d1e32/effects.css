@@ -37,3 +37,7 @@
 
 /* Case study type sizes, 375px → 1440px: section 34→56, sub-heading 25→34, lead 19→23, card title 20→24 (body stays 17→20) */
 :root{--space-block:clamp(56px,6vw,88px)}
+
+/* Phone menu open: a more solid panel, with Ora behind it */
+.navbar-noise:has(button[aria-label="Menu"][aria-expanded="true"]){background:color-mix(in oklch,var(--surface-page) 95%,transparent)!important}
+body:has(button[aria-label="Menu"][aria-expanded="true"]) .ora:not(.still){z-index:9}
