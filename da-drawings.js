@@ -171,6 +171,12 @@ const bent=(s,e,w,[a,b,c],bow=1)=>{const L1=Math.hypot(e[0]-s[0],e[1]-s[1]),L2=M
     fold=inn.reduce((m,p)=>Math.hypot(p[0]-e[0],p[1]-e[1])<Math.hypot(m[0]-e[0],m[1]-e[1])?p:m),soft=inn.filter(p=>Math.hypot(p[0]-fold[0],p[1]-fold[1])>b*.13);
   return{fill:thru([...cap,...out,...soft.slice().reverse(),...cap2])+"Z",outer:thru([...cap,...out]),edge:thru(out.slice(1)),inner:thru(soft.slice(Math.min(3,soft.length-3))),
     box:[Math.min(s[0],e[0],w[0])-a/2,Math.min(s[1],e[1],w[1])-a/2,Math.max(s[0],e[0],w[0])+a/2,Math.max(s[1],e[1],w[1])+a/2]}};
+/* the same arm for drawings that move: each edge is two straight lines joined by one curve, worked out from the pose alone, so the elbow never jumps between frames */
+const hinge=(s,e,w,[a,b,c],k=7)=>{const unit=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/l,(q[1]-p[1])/l]},u=unit(s,e),v=unit(e,w),z=u[0]*v[1]-u[1]*v[0]>0?-1:1,off=(p,d,h)=>[p[0]-d[1]*h,p[1]+d[0]*h],go=(p,d,l)=>[p[0]+d[0]*l,p[1]+d[1]*l],P=p=>f(p[0])+" "+f(p[1]);
+  /* one edge. m: 1 outside, -1 inside. soft: how far from the corner the curve starts */
+  const edge=(m,soft)=>{const A=off(s,u,a/2*z*m),B=off(w,v,c/2*z*m),d=unit(A,off(e,u,b/2*z*m)),g=unit(off(e,v,b/2*z*m),B),n=((B[0]-A[0])*g[1]-(B[1]-A[1])*g[0])/(d[0]*g[1]-d[1]*g[0]),O=go(A,d,n);return{A,B,d,g,n,p:go(O,d,-soft),q:go(O,g,soft),c1:go(O,d,-soft*.42),c2:go(O,g,soft*.42)}},
+    o=edge(1,b*.95),i=edge(-1,b*.26),x=go(s,u,-a*.46),bend=h=>`L${P(h.p)}C${P(h.c1)} ${P(h.c2)} ${P(h.q)}`,top=`Q${P(off(x,u,a*.44*z))} ${P(o.A)}`;
+  return`<path d="M${P(i.A)}Q${P(off(x,u,-a*.44*z))} ${P(x)}${top}${bend(o)}L${P(o.B)}L${P(i.B)}L${P(i.q)}C${P(i.c2)} ${P(i.c1)} ${P(i.p)}Z" fill="${HOT}"/>`+line(`M${P(x)}${top}${bend(o)}L${P(o.B)}`,k)+line(`M${P(go(i.A,i.d,i.n*.45))}${bend(i)}L${P(i.B)}`,k)};
 /* a coral sweater sleeve */
 const knit=(s,e,w,t=[80,66,50],k=7,bow=1)=>{const b=bent(s,e,w,t,bow);return`<path d="${b.fill}" fill="${HOT}"/>`+line(b.outer,k)+line(b.inner,k)};
 /* a whole arm: the sleeve ends in the hand's cuff, and the hand always lines up with the forearm. h: the hand. z: 1 or -1, which way it faces */
@@ -290,7 +296,7 @@ window.heroDrawing=function(host,label){
   const pose=a=>{now=a;const o=7-a;[["b",1,"near",[560,700],[628,542],-1],["f",-1,"far",[446,596],[480,520],1]].forEach(([k,s,arm,e,sh,side])=>{const r=(TURN+o*s)*Math.PI/180,hx=X+104*Math.cos(r)-24*s*Math.sin(r),hy=Y+104*Math.sin(r)+24*s*Math.cos(r);
     g(k).setAttribute("transform",`translate(${X} ${Y}) rotate(${(TURN+o*s).toFixed(2)})`);
     /* the hand closes around the handle */
-    [g(arm).innerHTML,g(arm+"-hand").innerHTML]=reach(sh,e,[hx,hy],side,.86,(...p)=>knit(p[0],p[1],p[2],[66,54,40],6,0))})};
+    [g(arm).innerHTML,g(arm+"-hand").innerHTML]=reach(sh,e,[hx,hy],side,.86,(...p)=>hinge(p[0],p[1],p[2],[66,54,40],6))})};
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   /* go through [angle, milliseconds] steps */
   const play=steps=>{cancelAnimationFrame(id);let from=now,n=0,t0=null;const go=t=>{t0=t0??t;const[to,ms]=steps[n],k=Math.min(1,(t-t0)/ms);pose(from+(to-from)*ease(k));if(k===1){from=to;t0=null;if(++n>=steps.length)return}id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};

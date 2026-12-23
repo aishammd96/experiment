@@ -1,5 +1,6 @@
 /* The messy desk on the About page (messy-desk.js) */
-.desk{position:relative;scroll-margin-top:112px;overflow:hidden;border:2.5px solid var(--navy-900);border-radius:16px;box-shadow:8px 8px 0 var(--coral-500);background:radial-gradient(120% 130% at 100% 100%,#3a5fb8,transparent 62%),linear-gradient(160deg,#152a62,var(--navy-900) 60%);transition:height 700ms cubic-bezier(.16,1,.3,1);user-select:none;-webkit-user-select:none}
+/* isolate: a card you pick up comes to the front of the desk, never over the page menu */
+.desk{position:relative;isolation:isolate;scroll-margin-top:112px;overflow:hidden;border:2.5px solid var(--navy-900);border-radius:16px;box-shadow:8px 8px 0 var(--coral-500);background:radial-gradient(120% 130% at 100% 100%,#3a5fb8,transparent 62%),linear-gradient(160deg,#152a62,var(--navy-900) 60%);transition:height 700ms cubic-bezier(.16,1,.3,1);user-select:none;-webkit-user-select:none}
 .desk::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .desk-item{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:none;color:var(--navy-900);touch-action:none;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .desk-item.held{cursor:grabbing;filter:drop-shadow(0 14px 14px rgba(8,16,44,.45))}
@@ -23,7 +24,7 @@
 .desk.tidy .desk-label{opacity:1;transition-delay:500ms}
 .desk-say{position:absolute;left:0;top:0;z-index:50;max-width:230px;width:max-content;padding:10px 14px;background:#fff;border:2px solid var(--navy-900);border-radius:12px;color:var(--navy-900);font:600 15px/1.3 Inter,sans-serif;pointer-events:none;opacity:0;transition:opacity 160ms}
 .desk-say.on{opacity:1}
-.desk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.desk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:108px}/* room for Ora on the button */@media(max-width:700px){.desk-bar{margin-top:88px}}
 .desk-bar p{margin:0;font:500 15px/1.45 Inter,sans-serif;color:var(--text-body)}
 .desk-heart{position:absolute;left:0;top:0;z-index:49;pointer-events:none;color:var(--coral-500);font-size:24px;line-height:1}
 /* a visit to 2004 */
