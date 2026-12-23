@@ -83,7 +83,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .decision+.decision{margin-top:clamp(40px,5vw,64px)}
 .decision-top{padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px) clamp(24px,3vw,36px)}
 .decision-demo{padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);background:var(--butter-100);border-top:2px solid var(--navy-900);border-bottom:2px solid var(--navy-900)}
-.steps{list-style:none;margin:0;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.steps{list-style:none;margin:0;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
 .steps li{display:flex;flex-direction:column;gap:10px}
 .mini{box-sizing:border-box;width:100%;max-width:440px;min-height:308px;display:flex;flex-direction:column;gap:14px;padding:22px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);font:var(--text-small);color:var(--navy-900)}
 .mini .field{display:flex;flex-direction:column;gap:6px;font-weight:700}.mini .field i{height:34px;border:2px solid var(--gray-300);border-radius:8px}
@@ -99,12 +99,16 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .run-nav{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:12px}
 .run-nav button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;cursor:pointer}
 .run-nav button:disabled{opacity:.35;cursor:default}.run-nav button:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+.board:focus-visible{outline:3px solid var(--coral-500);outline-offset:3px}
+.red-btn{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border:4px solid var(--navy-900);border-radius:50%;background:var(--coral-500);box-shadow:0 10px 0 #b3564f,0 10px 0 4px var(--navy-900);font:700 16px/1.15 var(--font-body);text-transform:uppercase;text-align:center;color:var(--navy-900);padding:12px;box-sizing:border-box}
+.tok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;align-items:center;margin:0;padding:0;list-style:none}.tok li{position:relative;padding:16px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--white);font:var(--text-small);color:var(--text-body);height:100%;box-sizing:border-box}.tok b{display:block;font:var(--text-body-md);font-weight:700;color:var(--navy-900);overflow-wrap:anywhere}.tok li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;margin-top:-11px;font-weight:700;color:var(--navy-900)}
 .type-row{margin:0;padding:10px 0;border-bottom:1px solid rgba(27,51,116,.2);color:var(--navy-900);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pose svg{height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
 .loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .loop li{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
 .loop li:not(:last-child)::after{content:"→";position:absolute;right:-32px;top:50%;margin-top:-14px;font:var(--text-body-md);font-weight:700;color:var(--text-accent-on-light)}
 .spec{margin:0;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px 24px;font:var(--text-body-md)}.spec dt{font-weight:700;color:var(--navy-900)}.spec dd{margin:0;color:var(--text-body)}
+@media(max-width:700px){.tok{grid-template-columns:minmax(0,1fr);gap:32px}.tok li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-28px;margin:0}}
 @media(max-width:1000px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.run{grid-template-columns:minmax(0,1fr)}.run-art{min-height:0;height:220px;border-right:0;border-bottom:2px solid var(--navy-900)}.run-art svg{height:100%;width:auto}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;margin:0}}
 @media(max-width:600px){.six{grid-template-columns:minmax(0,1fr);gap:16px}.seg button{padding:10px 14px}.seg.wide{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg.wide button{border:0;box-shadow:0 0 0 1px var(--navy-900)}.cut-code{padding:16px}.said{padding:20px}}
 </style>
@@ -291,16 +295,16 @@ function CodeCut() {
   );
 }
 
-function FrameCompare() {
+function FrameCompare({ mobile }) {
   const [v, setV] = React.useState(0);
-  const pics = [["assets/case-home-frame.webp","My early homepage frame. The headline says I cut the complexity, beside a small line drawing of me with scissors"],["assets/case-home-live.webp","The live homepage. The headline says I build clarity, and in the drawing I cut through a set of tangled lines"]];
+  const box = {borderRadius:"var(--radius-card)",border:`2px solid ${NAVY}`,background:"var(--white)"};
   return (
-    <figure style={{margin:0}}>
-      <div style={{marginBottom:20}}><Seg label="Compare the frames with the live page" options={["My early frame","The live site"]} value={v} onChange={setV} /></div>
-      <div style={{borderRadius:"var(--radius-card)",overflow:"hidden",border:`2px solid ${NAVY}`}}>
-        {pics.map(([src,alt],i)=><img key={src} src={src} alt={alt} hidden={i!==v} width="1080" height="600" style={{width:"100%",height:"auto",display:i===v?"block":"none"}} />)}
-      </div>
-      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>My homepage, as a frame and as a real page.</figcaption>
+    <figure style={{margin:0,minWidth:0}}>
+      <div style={{marginBottom:20}}><Seg label="Compare my first round with the live site" options={["My first round","The live site"]} value={v} onChange={setV} /></div>
+      {v===0
+        ? <div className="board" tabIndex={0} role="region" aria-label="My first round of designs, scrollable" style={{...box,height: mobile ? 420 : 560,overflowY:"auto",boxSizing:"border-box"}}><img src="assets/case-first-round.webp" alt="Two early page designs side by side on a cream background. On the left, a homepage with the headline I cut the complexity, a line drawing of me with scissors, and empty boxes where project pictures would go. On the right, a long project page with the same serif headings, navy drawings and footer" width="1016" height="4000" style={{width:"100%",height:"auto",display:"block"}} /></div>
+        : <div style={{...box,overflow:"hidden"}}><img src="assets/case-home-live.webp" alt="The live homepage. The headline says I build clarity, and in the drawing I cut through a set of tangled lines" width="1600" height="889" style={{width:"100%",height:"auto",display:"block"}} /></div>}
+      <figcaption style={{...captionStyle,textAlign:"left",marginTop:16}}>{v===0 ? "My first round, designed before any code. Scroll inside the picture to see all of it." : "The homepage today, built and moving."}</figcaption>
     </figure>
   );
 }
@@ -323,19 +327,6 @@ function ContactDemo() {
         </React.Fragment>}
       </div>
       <p aria-live="polite" style={{...bodyStyle,marginTop:20}}>{v?"Three fields, and you’re done.":"Fun to talk to, but slow if you already know what you want. (A simplified version of the chat.)"}</p>
-    </div>
-  );
-}
-
-const OLD_TYPE = [["Hero","italic 600 40px/1.1 var(--font-display)"],["Display XL","700 32px/1.1 var(--font-display)"],["Display large","600 28px/1.1 var(--font-display)"],["Name","700 24px/1.2 var(--font-display)"],["Display medium","600 24px/1.2 var(--font-display)"],["Display small","600 20px/1.2 var(--font-display)"],["Body large","400 17px/1.4 var(--font-body)"],["Body","400 16px/1.4 var(--font-body)"],["Body italic","italic 400 16px/1.4 var(--font-body)"],["Navigation","400 14px/1.4 var(--font-body)"],["Label","700 14px/1.4 var(--font-body)"]];
-const NEW_TYPE = [["Hero","var(--text-hero)",40],["Large heading","var(--text-display-lg)",30],["Medium heading","var(--text-display-md)",25],["Small heading","var(--text-display-sm)",20],["Body","var(--text-body-md)",16],["Small","var(--text-small)",14],["Label","var(--text-label)",14]];
-function TypeDemo() {
-  const [v, setV] = React.useState(0);
-  return (
-    <div>
-      <div style={{marginBottom:20}}><Seg label="Compare text styles before and after" options={["Before: 11 styles","After: 7 styles"]} value={v} onChange={setV} /></div>
-      <div style={{maxWidth:620}}>{(v?NEW_TYPE:OLD_TYPE).map(([n,f,s])=><p key={n} className="type-row" style={{font:f,...(s?{fontSize:s}:{})}}>{n}</p>)}</div>
-      <p aria-live="polite" style={{...bodyStyle,marginTop:20}}>{v?"Each step looks clearly different from the next, so you can tell what matters.":"Look at the middle. Several of these are so close that nobody could say which one to use."}</p>
     </div>
   );
 }
@@ -387,16 +378,67 @@ function RealOra() {
   );
 }
 
-const Decision = ({ n, title, problem, options, choice, check, children }) => (
+const PRESS = [
+  ["Do not press","First idea","A good joke, but it’s also an instruction. Careful people would do as they’re told and miss the best part of the page."],
+  ["No really, press me","What I shipped","The label changes its mind, so you get the joke and the permission."],
+  ["Back to 2026","After you press","The page says what happened and shows a way back, so the surprise never feels like something broke."],
+];
+function PressDemo({ mobile }) {
+  const [v, setV] = React.useState(0);
+  return (
+    <div>
+      <div style={{marginBottom:28}}><Seg label="Compare versions of the red button" options={PRESS.map(x=>x[1])} value={v} onChange={setV} /></div>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"28px 40px",minHeight: mobile ? 290 : 160}} aria-live="polite">
+        {v<2 ? <span className="red-btn">{PRESS[v][0]}</span> : <span className="cta-chip" style={{pointerEvents:"none"}}>{"Back to "+new Date().getFullYear()}</span>}
+        <p style={{...bodyStyle,flex:"1 1 260px"}}>{PRESS[v][2]}</p>
+      </div>
+    </div>
+  );
+}
+
+const PLACES = [["Exploring","walk","On the homepage and About page, you’re browsing. Ora can walk around and follow you."],["Reading","sit","On a long page like this one, you’re concentrating. She sits still at the end and waits."],["Writing","nap","On the Contact page, you’re trying to finish something. She’s asleep on the Send button, and never on the fields."]];
+function AttentionDemo({ mobile }) {
+  const [v, setV] = React.useState(0);
+  return (
+    <div>
+      <div style={{marginBottom:20}}><Seg label="Pick what the visitor is doing" options={PLACES.map(x=>x[0])} value={v} onChange={setV} /></div>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"20px 40px",minHeight: mobile ? 300 : 190}}>
+        <div className="pose" style={{height:170,flexShrink:0}}><Ora pose={PLACES[v][1]} /></div>
+        <p aria-live="polite" style={{...bodyStyle,flex:"1 1 260px"}}>{PLACES[v][2]}</p>
+      </div>
+    </div>
+  );
+}
+
+const TOKEN_PICKS = [["Coral","coral-700"],["Navy","navy-900"],["Grey","gray-700"]];
+function TokenDemo() {
+  const [v, setV] = React.useState(0);
+  const name = TOKEN_PICKS[v][1], c = `var(--${name})`;
+  return (
+    <div style={{border:`2px solid ${NAVY}`,borderRadius:"var(--radius-card)",background:"var(--butter-100)",padding:"clamp(20px,3.4vw,44px)"}}>
+      <div style={{marginBottom:28}}><Seg label="Change what the action-primary token points to" options={TOKEN_PICKS.map(x=>x[0])} value={v} onChange={setV} /></div>
+      <ul className="tok" aria-live="polite" style={{marginBottom:32}}>
+        <li><b>{name}</b>The raw colour</li><li><b>action-primary</b>Its job: the main thing to press</li><li><b>Anything with that job</b>Like the three examples below</li>
+      </ul>
+      <div aria-hidden="true" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"24px 40px","--action-primary":c}}>
+        <span style={{pointerEvents:"none"}}><Button variant="primary" tabIndex={-1}>Let’s Connect →</Button></span>
+        <span style={{flex:"1 1 160px",maxWidth:260,height:10,border:`2px solid ${NAVY}`,borderRadius:6,background:"var(--white)",overflow:"hidden"}}><span style={{display:"block",height:"100%",width:"64%",background:"var(--action-primary)"}}></span></span>
+        <span style={{font:"var(--text-body-md)",fontWeight:700,color:"var(--action-primary)",textDecoration:"underline"}}>A text link</span>
+      </div>
+    </div>
+  );
+}
+
+const Decision = ({ n, title, stake, weighing, principle, choice, mind, children }) => (
   <article className="decision">
     <div className="decision-top">
       <span style={{...labelStyle,display:"block",marginBottom:12}}>Decision {n}</span>
       <h3 style={{...h3Style,font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",margin:"0 0 20px"}}>{title}</h3>
-      <p style={bodyStyle}>{strong("The problem:")} {problem}</p>
+      <p style={bodyStyle}>{stake}</p>
     </div>
     <div className="decision-demo">{children}</div>
     <ol className="steps">
-      {[["What I considered",options],["What I chose, and why",choice],["How I checked it",check]].map(([l,x])=><li key={l}><h4 style={{...labelStyle,margin:0}}>{l}</h4><p style={bodyStyle}>{x}</p></li>)}
+      {[["What I was weighing",weighing],["The thinking behind it",principle],["What I chose, and gave up",choice],["What would change my mind",mind]].map(([l,x])=><li key={l}><h4 style={{...labelStyle,margin:0}}>{l}</h4><p style={bodyStyle}>{x}</p></li>)}
     </ol>
   </article>
 );
@@ -492,12 +534,12 @@ function App() {
           <SectionHeading n="01" id="sec-01">Design First, Then Prompt</SectionHeading>
           <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,5fr) minmax(0,6fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
             <div style={stack}>
-              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames for desktop, tablet and phone. A frame is a picture of a screen: nothing in it works yet.</p>
+              <p style={bodyStyle}>I started with a reference: a design with the kind of look I wanted. Then I made my own version as static frames. A frame is a picture of a screen: nothing in it works yet. Some of the pictures were still empty boxes, and that was fine.</p>
               <p style={bodyStyle}>That helped more than any prompt. Because I’d already worked out the layout and hierarchy, I had something to judge the AI’s work against. Without it, I’d have been reacting to whatever it came up with.</p>
               <p style={bodyStyle}>The layout, serif headline, navy and coral all carried over. Other things only happened because I could try them. “I cut the complexity” became “I build clarity”, and the scissors now cut through real lines on the page.</p>
               <p style={bodyStyle}>As the pages grew, I kept the repeating choices in a {strong("design system")}: the shared rules and parts a product is built from. It has {strong("design tokens")}, which are named values like a colour or a corner size, and {strong("components")}, which are reusable parts like a button. Change a token once and it updates everywhere.</p>
             </div>
-            <FrameCompare />
+            <FrameCompare mobile={mobile} />
           </div>
           {hr}
 
@@ -514,29 +556,39 @@ function App() {
           <SectionHeading n="03" id="sec-03">The UX Decisions</SectionHeading>
           <div style={{...stack,marginBottom:40}}>
             <p style={bodyStyle}>AI will build whatever you ask for. Working out what to ask for, and why, is the UX part.</p>
-            <p style={bodyStyle}>I designed for two people. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. For each big decision I worked out what was getting in their way, compared options, chose one, and checked it.</p>
+            <p style={bodyStyle}>I designed for two people. One is a {strong("recruiter")} with a few minutes and a lot of tabs open. The other is a {strong("designer")} who wants to see how I think. They want different things, so most of these decisions were trade-offs. I’ve included what I gave up each time.</p>
           </div>
-          <Decision n="1" title="Replace my AI chatbot with a form"
-            problem="I’d built AI-sha, an AI version of me that you could chat with. It was also how you got in touch, so a recruiter with one quick question had to get through a conversation first."
-            options="Keep the chat, show only an email address, or use a short form."
-            choice="A form with three fields, in the footer of every page. An email address alone can open an app people don’t use. I saved the chat, because it may still have a place, but contacting me shouldn’t depend on it."
-            check="I had Claude test empty fields, a wrong email address and a failed send. If sending fails, your message stays put and my email address appears."><ContactDemo /></Decision>
-          <Decision n="2" title="Show people where they are"
-            problem="Some of my pages are long, like this one. If you’re skimming, it’s hard to tell what’s coming, how much is left, or how to get back to something."
-            options="A list of sections at the top, a side menu, or a bar that stays with you."
-            choice="A progress bar that names the section you’re in, fills as you read, and opens a menu to jump around. A list scrolls away, and a side menu doesn’t fit on a phone."
-            check="I had Claude test it down to the smallest phones, where long section names ran out of room. They now shorten to fit."><BarReadout /></Decision>
-          <Decision n="3" title="Cut the type down to two fonts"
-            problem="By the time the site had six pages, it also had eleven text styles, and a third font had crept in. When everything looks slightly different, nothing looks important."
-            options="Tidy the styles page by page, or set a strict limit and make every page fit it."
-            choice="A strict limit: one serif for headings, one sans serif for everything else, and a short set of sizes. It’s easier to scan, and it leaves AI less room to invent a new size."
-            check="I had Claude measure every page at six screen widths. Some labels no longer fit on small phones, so those layouts changed too."><TypeDemo /></Decision>
-          <Decision n="4" title="Give every page one main action"
-            problem="Buttons had drifted apart as the site grew, with different shapes and shadows. Some looked like tags, and links of different importance looked the same."
-            options="Restyle each page on its own, or set one hierarchy for the whole site."
-            choice="One hierarchy. Yellow means the next step, and plain text means a quieter second choice. At the end of a page, seeing more work comes first and my resume sits beside it."
-            check="I compared the old and new buttons on phone and desktop, then added the rule to my design system so new pages follow it."><ButtonLevels /></Decision>
-          <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("What’s missing:")} so far the tester has been me. Next I’d watch a few recruiters and designers use the site, and see whether they can find a project, explain it back to me, and get in touch without help.</p>
+          <Decision n="1" title="Should an AI stand between me and a recruiter?"
+            stake="I’d built AI-sha, an AI version of me you could chat with. It was also the way to contact me. It showed off my AI skills, but it put them in the way of the one thing I most want people to do."
+            weighing="The chat was impressive and memorable. But someone who opens a contact page has already decided to write. They don’t need a conversation, they need a place to type."
+            principle={<React.Fragment>{strong("Cognitive load")}, the mental effort a task takes. In a chat you can’t see how many questions are coming, so you have to keep going to find out. A form shows the whole job at once.</React.Fragment>}
+            choice="A three-field form in the footer of every page. I gave up my most obvious AI showpiece. I think knowing when not to use AI says more."
+            mind="If people kept writing to ask things the site doesn’t answer, a chat would have a real job. I’ve kept it saved for that."><ContactDemo /></Decision>
+          <Decision n="2" title="How do you stop someone getting lost in a long page?"
+            stake="Some of my pages are long, like this one. A reader who can’t tell how much is left has to decide whether to trust me with their time."
+            weighing="Cutting the page would lose the thinking that a designer came for. Keeping it would lose the recruiter who’s skimming. I wanted one page that worked for both."
+            principle={<React.Fragment>{strong("Recognition over recall")}: it’s easier to see something than to remember it. People shouldn’t have to hold the page’s structure in their head while they read.</React.Fragment>}
+            choice="A bar that names your section, fills as you go, and opens a menu to jump. It costs a strip of screen on every phone, so I kept it thin and let long names shorten."
+            mind="If people scrolled straight past it and never opened the menu, I’d cut it back to a plain line, or shorten the page."><BarReadout /></Decision>
+          <Decision n="3" title="Which matters more at the end: my work or my resume?"
+            stake="The end of a page is where people decide what to do next. I had two good options for them, and at first both looked equally important."
+            weighing="A recruiter may well want the resume. But my work makes the stronger case, and the resume is already in the menu of every page. Nobody is stuck without it."
+            principle={<React.Fragment>{strong("Hick’s law")}: the more choices you give someone, the longer they take to pick. {strong("Visual hierarchy")} helps by making one choice look like the obvious one.</React.Fragment>}
+            choice="One yellow button for more work, and a plain text link for the resume. That probably costs me some resume clicks, and I’m fine with that if people keep looking at the work."
+            mind="If recruiters told me they had to hunt for the resume, I’d swap the two."><ButtonLevels /></Decision>
+          <Decision n="4" title="If a button says “Do not press”, will anyone press it?"
+            stake="The red button on my About page takes you back to 2004. It’s my favourite part, and I realized its label was telling people to leave it alone."
+            weighing="Explaining it would kill the joke. Not explaining it would hide it. Some people press anything, and others follow instructions. I was designing for only the first kind."
+            principle={<React.Fragment>A {strong("signifier")} is a cue that tells you what you can do. A big red button says “press me” and the words said the opposite, so people had to guess which one I meant.</React.Fragment>}
+            choice="The label argues with itself: “Do not press”, then “No really, press me”. I gave up a cleaner joke so that cautious people get to be in on it."
+            mind="If people pressed it and then left, the surprise would be costing me more than it’s worth."><PressDemo mobile={mobile} /></Decision>
+          <Decision n="5" title="How much attention is a cat allowed to take?"
+            stake="Ora makes the site feel like mine. She’s also a moving thing on a page where I’m asking people to read."
+            weighing="Delight and distraction are the same feature at different moments. The question wasn’t whether to have her. It was what the visitor is trying to do when she shows up."
+            principle={<React.Fragment>{strong("Attention is limited")}, and movement grabs it whether you want it to or not. So the more someone has to concentrate, the less she should move.</React.Fragment>}
+            choice="She does less as the task gets more serious, and you can send her away or call her back. She also stays still if your device is set to reduce motion. I gave up having her roam every page."
+            mind="If people shooed her a lot, she’d start out asleep and wait to be woken up."><AttentionDemo mobile={mobile} /></Decision>
+          <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("What I still don’t know:")} so far the tester has been me, so these are reasoned bets, not proof. Next I’d watch a few recruiters and designers use the site, and see whether they can find a project, explain it back to me, and get in touch without help.</p>
           {hr}
 
           <SectionHeading n="04" id="sec-04">The Practices I Followed</SectionHeading>
@@ -556,7 +608,7 @@ function App() {
           {hr}
 
           <SectionHeading n="05" id="sec-05">Ora and the About Page</SectionHeading>
-          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 40 : 64,alignItems:"start",...gap}}>
+          <div style={{display:"grid",gridTemplateColumns: mobile ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)",gap: mobile ? 40 : 64,alignItems:"start"}}>
             <div style={stack}>
               <p style={bodyStyle}>Most of a portfolio needs to be clear and calm. The About page is about me, so it was the right place to experiment. I wanted to see how far vibe coding could go past a normal page layout, and I wanted it to be fun.</p>
               <p style={bodyStyle}>So it has a messy desk you can drag, throw and tidy up, and a red button you probably shouldn’t press. I used to build Piczo pages and Tumblr themes, and this is the grown-up version.</p>
@@ -564,13 +616,6 @@ function App() {
               <div><a href="about.html" className="cta-chip">Play with the desk<span className="arrow">&rarr;</span></a></div>
             </div>
             <RealOra />
-          </div>
-          <h3 style={h3Style}>Fun still needs rules</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>A cat that gets in the way is a usability problem, so she has some limits.</p>
-          <div style={grid(260,32)}>
-            {[["She stays off the words","Every button she sits on has space above it, so she never covers text."],["You can send her away","Tap her and choose “Shoo, Ora”. She hides for the rest of your visit, unless you call her back."],["She’s calmer where you read","She roams on the homepage and About page. Everywhere else, she sits still."]].map(([h,x])=>(
-              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
-            ))}
           </div>
           {hr}
 
@@ -580,13 +625,25 @@ function App() {
             <p style={bodyStyle}>Designers are moving closer to code. In {link("https://www.figma.com/blog/2026-ai-report/","Figma’s 2026 AI report")}, 41% of designers said they take part in development, up from 21% the year before. In the same report, 76% of people still do at least half their work on the canvas. That’s Figma’s own survey, so I read it with some caution, but it matches what I found here.</p>
             <p style={bodyStyle}>{strong("Figma is better for")} comparing ideas side by side, agreeing on a direction with other people, and keeping a design system everyone can see. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
           </div>
+          <h3 style={h3Style}>Why I want my design system in Figma</h3>
+          <div style={{...stack,marginBottom:36}}>
+            <p style={bodyStyle}>My design system already works in code, so why build it twice? Because code is a slow place to think. To compare five layouts today, I have to ask for five pages.</p>
+            <p style={bodyStyle}>What makes a Figma version worth having is the {strong("design tokens")}. A token gives a choice a name and a job. The raw colour is {strong("coral-700")}, and its job is {strong("action-primary")}. Parts use the job, not the colour, so one change reaches all of them. Try it:</p>
+          </div>
+          <TokenDemo />
+          <div style={{...grid(400,32),marginTop:40}}>
+            {[["I can explore with real parts","I could try ten ideas in Figma with my actual colours and buttons, and only build the best one."],["Both sides use the same names","“Use action-primary” means the same thing in my design file, in my code and in a prompt."],["AI reads the reason, not just the colour","A hex code tells AI what colour something is. A token tells it what the colour is for, so it can choose correctly on a page it’s never seen."],["Other people can join in","A designer who doesn’t write code could open the file, understand the rules and add to it."]].map(([h,x])=>(
+              <div key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          <p style={{...bodyStyle,marginTop:36,...gap}}>{strong("The catch:")} two copies can drift apart. So the code stays the {strong("source of truth")}, the one version that’s always right, and the Figma variables are generated from it. If a token changes, I regenerate them instead of editing both by hand.</p>
           <h3 style={h3Style}>How they work together</h3>
           <p style={{...bodyStyle,marginBottom:36}}>The link between them is {strong("Figma MCP")}. MCP, or Model Context Protocol, is a standard way for AI tools to connect to other software. Figma’s version lets Claude Code read a design file directly, and write back to it.</p>
           <ol className="loop" style={gap}>
             {LOOP.map(([h,x],i)=><li key={h}><span className="num-badge-sm" style={{alignSelf:"flex-start"}}>{i+1}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={{...cardBodyStyle}}>{x}</p></li>)}
           </ol>
-          <h3 style={h3Style}>Why the design system goes in first</h3>
-          <p style={{...bodyStyle,marginBottom:28}}>MCP can only pass on what’s in the file. {link("https://github.com/figma/mcp-server-guide","Figma’s own guide")} recommends using components, variables and clear layer names. If those match my code, the AI can use my real button. If all it has is a picture, it has to guess.</p>
+          <h3 style={h3Style}>What the AI gets to work with</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>MCP can only pass on what’s in the file. {link("https://github.com/figma/mcp-server-guide","Figma’s own guide")} recommends using components, variables and clear layer names. That’s why the tokens go in first. Here’s the same button, seen two ways.</p>
           <WhatAiSees />
           <p style={{...bodyStyle,marginTop:28,...gap}}>That should mean fewer corrections, less drift between the design and the live site, and a system that other designers and developers could pick up too.</p>
           <div className="short-version">
