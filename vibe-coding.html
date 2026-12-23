@@ -648,21 +648,21 @@ function BarReadout() {
   );
 }
 
-// How strong teams connect a design system, Figma, Claude Code and the live product. A row on a computer, a column on a phone.
+// How I plan to connect my design system, Figma, Claude Code and the live site. A row on a computer, a column on a phone.
 const Arrow = ({ children, both }) => <span className={"rel-arrow"+(both?" both":"")}><small>{children}</small><i aria-hidden="true"></i></span>;
 const ToolMap = () => (
   <figure style={{margin:"0 0 var(--space-block)"}}>
-    <p style={{...labelStyle,margin:"0 0 20px"}}>How strong design teams use both</p>
+    <p style={{...labelStyle,margin:"0 0 20px"}}>How I’ll use both</p>
     <div className="rel">
-      <div className="rel-ds"><b>One design system</b><span>The same colours, text and buttons in Figma and in code</span></div>
-      <div className="rel-box"><b>Figma</b><span>Explore options, refine the details</span></div>
+      <div className="rel-ds"><b>My design system</b><span>The same colours, text and buttons in Figma and in code</span></div>
+      <div className="rel-box"><b>Figma</b><span>I explore options and refine details</span></div>
       <Arrow both>Back and forth</Arrow>
-      <div className="rel-box"><b>Claude Code</b><span>Build it, use it, find what breaks</span></div>
-      <Arrow>A person checks</Arrow>
-      <div className="rel-box rel-live"><b>Live product</b><span>People use it</span></div>
-      <div className="rel-back"><span>What they learn starts the next idea</span></div>
+      <div className="rel-box"><b>Claude Code</b><span>I build it, use it, find what breaks</span></div>
+      <Arrow>I say yes</Arrow>
+      <div className="rel-box rel-live"><b>My site</b><span>People use it</span></div>
+      <div className="rel-back"><span>What I learn starts the next idea</span></div>
     </div>
-    <figcaption style={{...captionStyle,marginTop:24}}>{strong("Figma MCP")} is the connection between the two. Anthropic’s own designers {link("https://claude.com/blog/how-anthropic-teams-use-claude-code","hand their Figma files to Claude Code")}, then review what it builds.</figcaption>
+    <figcaption style={{...captionStyle,marginTop:24}}>{strong("Figma MCP")} is the connection between the two. I based this on how strong teams work. Anthropic’s own designers {link("https://claude.com/blog/how-anthropic-teams-use-claude-code","hand their Figma files to Claude Code")}, then review what it builds.</figcaption>
   </figure>
 );
 
