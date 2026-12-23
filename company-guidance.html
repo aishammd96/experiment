@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="My AI-Ready Guidance case study: research into which company guidance to trust, before anyone builds an AI tool.">
+<meta name="description" content="My AI Readiness for Company Guidance case study: research into what to fix first, so an AI tool could give people the right answer.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Ready Guidance — Aisha Momand</title>
+<title>AI Readiness for Company Guidance — Aisha Momand</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
@@ -41,6 +41,8 @@
 .toc-menu-item.active{color:var(--text-accent-on-light)}
 .toc-bar-inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:8px 80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 @media (max-width:1100px){.toc-bar-inner{padding:8px 20px}.toc-menu{left:20px;right:20px;min-width:0}}
+/* the title can wrap, so the highlight follows each line of words */
+h1 .accent-hl{display:inline;background:linear-gradient(var(--butter-100),var(--butter-100)) 0 92%/100% .16em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}h1 .accent-hl::after{display:none}
 @media (max-width:360px){.toc-bar-inner{gap:8px}.toc-bar-inner>button{min-width:0;flex:0 1 auto}.toc-bar-label{letter-spacing:.02em!important;min-width:0;text-align:left}}
 @media (max-width:768px){.s04-grid{grid-template-columns:1fr !important}.s04-col{padding:32px 24px !important}.s04-grid .media-noise{padding:32px 24px !important}
 .sec-num{font-size:var(--size-num-badge) !important}
@@ -507,12 +509,12 @@ function App() {
           <nav aria-label="Breadcrumb" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10,marginBottom:24,font:"400 14px/1.14 Inter,sans-serif",letterSpacing:"0.6px",textTransform:"uppercase"}}>
             <a href="index.html" style={{color:"var(--text-muted,#62748e)",textDecoration:"none"}}>Work</a>
             <span aria-hidden="true" style={{color:"var(--text-muted,#62748e)"}}>/</span>
-            <span aria-current="page" style={{color:"var(--navy-900)",fontWeight:600}}>AI-Ready Guidance</span>
+            <span aria-current="page" style={{color:"var(--navy-900)",fontWeight:600}}>AI Readiness for Company Guidance</span>
           </nav>
           <div style={{display:"flex",gap:16,flexWrap:"wrap",marginBottom:40}}>
-            {["case study","Product Strategy","Service Design","UX Research","AI Readiness","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
+            {["case study","Product Strategy","Service Design","UX Research","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
           </div>
-          <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>AI-Ready Guidance</span></h1>
+          <h1 style={{font:"var(--text-hero)",fontStyle:"normal",fontWeight:700,fontSize:"var(--size-h1)",letterSpacing:"-0.05em",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>AI Readiness for Company Guidance</span></h1>
           <p style={{font:"var(--text-display-md)",fontWeight:500,fontSize:"clamp(24px,3vw,34px)",lineHeight:1.15,textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>How 18 conversations got a global firm to sort out who owns its guidance, before anyone builds AI.</p>
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
             <p style={{flex:"1 1 300px",...introStyle,maxWidth:"none"}}>People are moving from browsing for answers to asking for them. I led the research that showed what the company has to fix first: who owns the answer.</p>
