@@ -23,7 +23,7 @@
 <script src="da-drawings.js?v=28"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-cover.webp" data-resource-id="kindex" />
-<meta name="ext-resource-dependency" content="assets/mapping-brainstorm.png" data-resource-id="mapping" />
+<meta name="ext-resource-dependency" content="assets/mapping-brainstorm.webp" data-resource-id="mapping" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:var(--text-body-md);font-weight:700}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:var(--radius-button,10px) !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 
 .toc-index-link{position:relative}
@@ -142,6 +142,12 @@ const cardTitleStyle = {font:"var(--text-display-sm)",color:"var(--navy-900)"};
 const cardBodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-muted,#62748e)"};
 const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)"};
 const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
+// Pictures load as you reach them. If one fails on a weak signal it is asked for again, waiting longer each time.
+const retryPicture = e => {
+  const img=e.currentTarget,n=Number(img.dataset.tries||0)+1;if(n>6)return;img.dataset.tries=n;
+  const fresh=u=>u.replace(/\.webp(\?retry=\d+)?/g,".webp?retry="+n);
+  setTimeout(()=>{if(img.srcset)img.srcset=fresh(img.srcset);img.src=fresh(img.getAttribute("src"))},Math.min(1000*2**(n-1),16000));
+};
 const phoneShotStyle = {width:260,display:"block",borderRadius:20,boxShadow:"0 24px 48px rgba(20,30,50,0.16)"};
 const phoneSlotStyle = {width:260,aspectRatio:"300/546",boxShadow:"0 24px 48px rgba(20,30,50,0.14)"};
 const phoneCaptionStyle = {font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",maxWidth:260,margin:0,textAlign:"center"};
@@ -249,7 +255,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div style={{aspectRatio:"2560/1558",width:"100%",borderRadius:"var(--radius-card)",background:`url(${(window.__resources&&window.__resources.kindex)||"assets/kindex-cover.webp"}) center/cover no-repeat border-box`,marginBottom:24,border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
+          <div style={{aspectRatio:"2560/1558",width:"100%",borderRadius:"var(--radius-card)",background:"var(--coral-500)",overflow:"hidden",marginBottom:24}}><img src="assets/kindex-cover.webp" srcSet="assets/kindex-cover-small.webp 1120w, assets/kindex-cover.webp 2560w" sizes="(max-width:1200px) 92vw, 1120px" width="2560" height="1558" alt="" fetchpriority="high" onError={retryPicture} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}} /></div>
           <p style={captionStyle}>Wanda, the person I designed Kindex for, with three of its screens: the AI concierge, the live event map and a match’s profile.</p>
           <nav aria-label="Table of contents" style={{marginTop:60,marginBottom:0,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
             <span style={{...labelStyle,display:"block",marginBottom:28}}>On This Page</span>
@@ -298,7 +304,7 @@ function App() {
           <h2 id="sec-03" style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="sec-num num-badge">03</span><span>Mapping the Experience to Reveal Opportunity</span></h2>
           <p style={{...introStyle,marginBottom:48}}>As UX/UI Designer, I led a workshop mapping out the full event experience, from start to finish, to find exactly where and why connections were falling through.</p>
           <div className="media-noise" style={{borderRadius:"var(--radius-card)",marginBottom:24,border:"0.56px solid rgba(255,255,255,0.4)",boxSizing:"border-box"}}>
-            <button type="button" ref={zoomRef} aria-label="Enlarge the workshop map of event experiences and connection opportunities" onClick={()=>setLightbox("assets/mapping-brainstorm.png")} style={{display:"block",padding:0,border:"none",aspectRatio:"2560/1864",width:"100%",borderRadius:"calc(var(--radius-card) - 12px)",backgroundImage:`url(${(window.__resources&&window.__resources.mapping)||"assets/mapping-brainstorm.png"})`,backgroundSize:"cover",backgroundPosition:"center",position:"relative",cursor:"zoom-in"}}></button>
+            <button type="button" ref={zoomRef} aria-label="Enlarge the workshop map of event experiences and connection opportunities" onClick={()=>setLightbox("assets/mapping-brainstorm.webp")} style={{display:"block",padding:0,border:"none",aspectRatio:"2560/1864",width:"100%",borderRadius:"calc(var(--radius-card) - 12px)",overflow:"hidden",background:"none",position:"relative",cursor:"zoom-in"}}><img src="assets/mapping-brainstorm.webp" srcSet="assets/mapping-brainstorm-small.webp 1120w, assets/mapping-brainstorm.webp 2480w" sizes="(max-width:1200px) 86vw, 1070px" loading="lazy" onError={retryPicture} alt="" width="2480" height="1784" style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}} /></button>
           </div>
           <p style={captionStyle}>Early-stage workshop artifact: mapping event experiences and connection opportunities.</p>
           {hr}
@@ -394,7 +400,7 @@ function App() {
                       {shots.map((shot,si)=>(
                         <figure key={si} style={{display:"flex",flexDirection:"column",gap:10,margin:0}}>
                           {shot && shot[0]
-                            ? <img src={shot[0]} alt={shot[1]} style={phoneShotStyle} />
+                            ? <img src={shot[0]} alt={shot[1]} width="780" height={shot[0].includes("icebreakers")?821:1420} loading="lazy" onError={retryPicture} style={{...phoneShotStyle,height:"auto",background:"#0d2428"}} />
                             : <image-slot class="bda-slot" id={`bda-slot-${pi}-${i}-${si}`} shape="rounded" radius="20" placeholder="App screen" style={pi===1&&i===2&&si===1?{...phoneSlotStyle,aspectRatio:"300/316"}:phoneSlotStyle}></image-slot>}
                           <figcaption style={phoneCaptionStyle}>{shot ? shot[shot.length-1] : "Caption for this screen"}</figcaption>
                         </figure>
@@ -426,7 +432,7 @@ function App() {
       {lightbox && ReactDOM.createPortal(
         <div role="dialog" aria-modal="true" aria-label="Artifact viewer" style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(20,20,24,0.92)",display:"flex",alignItems:"center",justifyContent:"center",padding:40}} onClick={()=>setLightbox(null)}>
           <button ref={closeRef} aria-label="Close" onClick={()=>setLightbox(null)} style={{position:"absolute",top:24,right:28,width:44,height:44,borderRadius:"50%",border:"none",background:"rgba(255,255,255,0.12)",color:"#fff",fontSize:22,cursor:"pointer"}}>×</button>
-          <img src={lightbox} alt="Workshop map of event experiences and connection opportunities" style={{maxWidth:"92vw",maxHeight:"88vh",borderRadius:"var(--radius-card)",boxShadow:"0 24px 60px rgba(0,0,0,0.4)"}} onClick={(e)=>e.stopPropagation()} />
+          <img src={lightbox} onError={retryPicture} alt="Workshop map of event experiences and connection opportunities" style={{maxWidth:"92vw",maxHeight:"88vh",borderRadius:"var(--radius-card)",boxShadow:"0 24px 60px rgba(0,0,0,0.4)"}} onClick={(e)=>e.stopPropagation()} />
         </div>, document.body
       )}
     </React.Fragment>
