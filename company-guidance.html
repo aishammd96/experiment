@@ -323,7 +323,7 @@ const BLUEPRINT = [
   ["What they do","seen",["Asks a teammate","Finds two pages that disagree","Reads a page and still isn’t sure"]],
   ["What they see","seen",["Colleagues and the team site","The company site and the team site","A long page with no clear audience"]],
   ["Where it goes wrong","break",["The answer depends on who you know","There are two official answers","People stop reading and ask someone"]],
-  ["Why it happens","hidden",["A lot of what people know isn’t written down","Nobody has agreed which source to follow","The page was never labelled with who it’s for"]],
+  ["Why it happens","hidden",["A lot of what people know isn’t written down","Nobody has agreed who owns the answer","The page was never labelled with who it’s for"]],
 ];
 const cellStyle = (kind) => ({font:`${kind==="break"?600:400} 15px/1.45 ${BODY}`,padding:"14px 16px",borderRadius:10,boxSizing:"border-box",
   color: kind==="break" ? "var(--status-error)" : "var(--text-body)",
@@ -413,7 +413,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(240,mobile?28:40)}>
-              {[["The problem","The same question could get two different official answers, depending on which site you opened."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["What happened","The direction was endorsed: agree which source to follow first, and leave the AI tool until last."]].map(([l,x])=>(
+              {[["The problem","The same question could get two different official answers, depending on which site you opened."],["What I did","I interviewed 18 people, mapped where their searches went wrong, and wrote a plan to fix it."],["What happened","The direction was endorsed: agree who owns each answer first, and leave the AI tool until last."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={{...bodyStyle,font:"var(--text-body-md)"}}>{x}</p></div>
               ))}
             </div>
@@ -471,13 +471,13 @@ function App() {
           <h3 style={h3Style}>Where the search goes wrong</h3>
           <p style={{...bodyStyle,marginBottom:32}}>I mapped the new hire’s search step by step, including the parts they never see.</p>
           <div className="media-noise" style={{...panelStyle,marginBottom:32}}><div style={{position:"relative",zIndex:1}}><Blueprint mobile={mobile} /></div></div>
-          <p style={bodyStyle}>The ratings pointed the same way. People mostly knew who looked after a page. They were less sure whether to trust it over a different one.</p>
+          <p style={bodyStyle}>The ratings pointed the same way. People mostly knew who looked after a page. They were less sure whether to trust it over a different one. Every page can have an owner and the {strong("answer")} still doesn’t, because two teams have each written their own.</p>
           {hr}
 
           <SectionHeading n="04" id="sec-04">Why AI Comes Last</SectionHeading>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
             <p style={bodyStyle}>An AI tool was the most requested fix, and I understand why. Asking a question is easier than reading through several sites.</p>
-            <p style={bodyStyle}>But if you open two pages yourself, you can see that they disagree. An AI tool reads both and gives you one answer. If nobody has told it which page to follow, it can pick the wrong one and you’d never see the other.</p>
+            <p style={bodyStyle}>But if you open two pages yourself, you can see that they disagree. An AI tool reads both and gives you one answer. If nobody has decided who owns that answer, it can pick the wrong page and you’d never see the other.</p>
           </div>
           <h3 style={{...h3Style,marginBottom:28}}>The new hire asks the AI tool</h3>
           <div className="media-noise" style={{...panelStyle,marginBottom:24}}>
@@ -497,9 +497,9 @@ function App() {
           </div>
           <ol className="plan">
             {[
-              ["Agree which source to follow","For each topic, write down which source to follow and who keeps it up to date. Then check that list with the people who own the content. This comes first because you can’t point people to the right page until someone has decided which one it is.","An AI tool can’t settle a disagreement between two teams. This list gives it a rule to use when two pages say different things."],
-              ["Connect and label the pages","Link the company site and the team sites to each other. At the top of every page, say who it’s for and what to do next. This comes second because the list from step 1 tells you which pages to link and which to leave alone.","Labels tell the tool who each page is for, so it can give someone the answer for their team instead of the general one."],
-              ["Then look at the AI tool","If one gets built, start small and only let it use guidance that has been through steps 1 and 2. This comes last because the tool can only be as good as the pages behind it.","Once a source has been agreed for each topic, there’s something to check the tool’s answers against. You can measure how often it’s right before giving it more to read."],
+              ["Agree who owns each answer","For each topic, agree which team owns the answer. Their page becomes the one to follow, and they keep it up to date. This comes first because you can’t point people to the right page until someone is responsible for it.","An AI tool can’t settle a disagreement between two teams. Ownership gives it a rule: when two pages say different things, use the owner’s."],
+              ["Connect and label the pages","Link the company site and the team sites to each other. At the top of every page, say who it’s for and what to do next. This comes second because once you know who owns what, you know which pages to link and which to leave alone.","Labels tell the tool who each page is for, so it can give someone the answer for their team instead of the general one."],
+              ["Then look at the AI tool","If one gets built, start small and only let it use guidance that has been through steps 1 and 2. This comes last because the tool can only be as good as the pages behind it.","Each answer has an owner by now, so someone can say if the tool got it right, and fix the page if it didn’t. You can measure how often it’s right before giving it more to read."],
             ].map(([title,text,ai],i)=>(
               <li key={title}>
                 <span className="num-badge" aria-hidden="true">{i+1}</span>
@@ -529,13 +529,13 @@ function App() {
             <div style={{flex:"0 0 auto",width:"min(280px,60vw)",aspectRatio:"1"}}><Art name="results" /></div>
             <div style={{flex:"1 1 300px",minWidth:0,display:"flex",flexDirection:"column",gap:20}}>
               <p style={leadStyle}>The direction was endorsed.</p>
-              <p style={bodyStyle}>The next step was checking the list of sources with the people who own the content.</p>
+              <p style={bodyStyle}>The next step was checking who owns what with the teams themselves.</p>
               <p style={bodyStyle}>I’m building on this with more research, and I’ll write that up as its own case study.</p>
             </div>
           </div>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
-            <p style={bodyStyle}>I went in thinking people couldn’t find things. That was part of it. The bigger problem was that they found two answers and didn’t know which to trust. A better search box wouldn’t have fixed that.</p>
+            <p style={bodyStyle}>I went in thinking people couldn’t find things. That was part of it. The bigger problem was that they found two answers and didn’t know which to trust. A better search box wouldn’t have fixed that. Someone has to own the answer.</p>
             <p style={bodyStyle}>It also changed how I think about designing for AI. A lot of the work happens before there’s a screen to design, like deciding what the tool should read and who keeps it right.</p>
           </div>
           {hr}
