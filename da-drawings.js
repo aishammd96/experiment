@@ -1,4 +1,4 @@
-/* Digital Alignment drawings, made only of code. Navy ink on paper: tapered lines, speckled clothes, small doodles,
+/* AI-Ready Guidance drawings, made only of code. Navy ink on paper: tapered lines, speckled clothes, small doodles,
    and one coral accent. Each drawing is [viewBox, svg markup]; the page reads them from window.DA_DRAWINGS. */
 (function(){
 const INK="var(--navy-900)",PAPER="var(--surface-page)",HOT="var(--coral-500)",BUTTER="var(--butter-100)";
