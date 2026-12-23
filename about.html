@@ -19,7 +19,7 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=contact-5"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
-<script src="da-drawings.js?v=22"></script>
+<script src="da-drawings.js?v=23"></script>
 <script src="matter.min.js"></script>
 <script src="messy-desk.js?v=4"></script>
 <script defer src="ora.js?v=7"></script>
@@ -36,7 +36,7 @@ main p{text-wrap:pretty}
 .hw-draw .hw-pop{opacity:0}.hw-draw.in .hw-pop{animation:hw-pop 520ms calc(300ms + var(--i)*170ms) cubic-bezier(.2,1.5,.4,1) both}
 .hw-draw.in .hw-wobble{animation:hw-wobble 900ms 2 ease-in-out}.hw-draw.in .hw-blink{animation:hw-blink 500ms 200ms 4 ease-in-out}
 .hw-draw.in .hw-lift{animation:hw-lift 800ms 900ms cubic-bezier(.2,1.5,.4,1) both}
-.hw-draw .hw-turn{transform-origin:20% 90%!important}.hw-draw.in .hw-turn{animation:hw-turn 800ms 300ms 3 ease-in-out}
+.hw-draw g.hw-turn{transform-box:view-box}.hw-draw.in .hw-turn{animation:hw-turn 800ms 300ms 3 ease-in-out}
 .hw-draw.in .hw-drip{animation:hw-drip 900ms calc(var(--i)*260ms) 3 ease-in}}
 @media (prefers-reduced-motion:no-preference){
 .sc-dash{animation:sc-dash .7s 6 linear}.sc-drive{animation:sc-drive 1.2s cubic-bezier(.2,.9,.3,1) both}.sc-bump{animation:sc-bump .35s 12 ease-in-out}.sc-spin{animation:sc-spin .7s 6 linear}
@@ -51,8 +51,8 @@ main p{text-wrap:pretty}
 @keyframes sc-flutter{50%{transform:translateY(-12px) rotate(9deg)}}@keyframes sc-search{0%{transform:translate(-190px,10px)}35%{transform:translate(150px,30px)}65%{transform:translate(-90px,-10px)}100%{transform:none}}
 @keyframes hw-pop{from{opacity:0;transform:translateY(16px) scale(.6)}to{opacity:1;transform:none}}
 @keyframes hw-wobble{25%{transform:rotate(-7deg) scale(1.03)}75%{transform:rotate(7deg) scale(.98)}}
-@keyframes hw-blink{50%{opacity:.25}}@keyframes hw-lift{from{transform:translateY(46px)}to{transform:none}}
-@keyframes hw-turn{50%{transform:rotate(-14deg)}}@keyframes hw-drip{from{opacity:0;transform:translateY(-6px)}30%{opacity:1}to{opacity:0;transform:translateY(16px)}}
+@keyframes hw-blink{50%{opacity:.25}}@keyframes hw-lift{from{transform:translateY(calc(15px*var(--k,1)))}to{transform:none}}
+@keyframes hw-turn{50%{transform:rotate(-7deg)}}@keyframes hw-drip{from{opacity:0;transform:translateY(-6px)}30%{opacity:1}to{opacity:0;transform:translateY(16px)}}
 .scroll-cue-text{font:600 11px/1.3 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}
 a:hover .scroll-cue-text{color:var(--text-accent-on-light)}
 .scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}
@@ -237,7 +237,7 @@ function App() {
           <h2 style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>How I Work</span></h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:40,marginBottom:40}}>
             <div>
-              <Drawing name="structure" label="Aisha pulls a thread out of a tangle and connects it to three neat boxes" />
+              <Drawing name="structure" label="Aisha holds a magnifying glass over a job laid out in four steps, and finds the broken link between the second and third" />
               <h3 style={{...cardTitleStyle,marginBottom:12}}>Structure First</h3>
               <p style={{...cardBodyStyle,maxWidth:"none"}}>If people are confused, I haven't found the structure yet. So I watch how they really work, break the job into real tasks, and find where it falls apart. Screens come after.</p>
             </div>
