@@ -174,26 +174,31 @@ const bent=(s,e,w,[a,b,c],bow=1)=>{const L1=Math.hypot(e[0]-s[0],e[1]-s[1]),L2=M
   return{fill:thru([...cap,...out,...soft.slice().reverse(),...cap2])+"Z",outer:thru([...cap,...out]),edge:thru(out.slice(1)),inner:thru(soft.slice(Math.min(3,soft.length-3))),
     box:[Math.min(s[0],e[0],w[0])-a/2,Math.min(s[1],e[1],w[1])-a/2,Math.max(s[0],e[0],w[0])+a/2,Math.max(s[1],e[1],w[1])+a/2]}};
 /* the same arm for drawings that move: each edge is two straight lines joined by one curve, worked out from the pose alone, so the elbow never jumps between frames */
-const hinge=(s,e,w,[a,b,c],k=7)=>{const unit=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/l,(q[1]-p[1])/l]},u=unit(s,e),v=unit(e,w),z=u[0]*v[1]-u[1]*v[0]>0?-1:1,off=(p,d,h)=>[p[0]-d[1]*h,p[1]+d[0]*h],go=(p,d,l)=>[p[0]+d[0]*l,p[1]+d[1]*l],P=p=>f(p[0])+" "+f(p[1]);
+const hinge=(s,e,w,[a,b,c],k=7,tuck)=>{const unit=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/l,(q[1]-p[1])/l]},u=unit(s,e),v=unit(e,w),z=u[0]*v[1]-u[1]*v[0]>0?-1:1,off=(p,d,h)=>[p[0]-d[1]*h,p[1]+d[0]*h],go=(p,d,l)=>[p[0]+d[0]*l,p[1]+d[1]*l],P=p=>f(p[0])+" "+f(p[1]);
   /* one edge. m: 1 outside, -1 inside. soft: how far from the corner the curve starts */
   const edge=(m,soft)=>{const A=off(s,u,a/2*z*m),B=off(w,v,c/2*z*m),d=unit(A,off(e,u,b/2*z*m)),g=unit(off(e,v,b/2*z*m),B),n=((B[0]-A[0])*g[1]-(B[1]-A[1])*g[0])/(d[0]*g[1]-d[1]*g[0]),O=go(A,d,n);return{A,B,d,g,n,p:go(O,d,-soft),q:go(O,g,soft),c1:go(O,d,-soft*.42),c2:go(O,g,soft*.42)}},
     o=edge(1,b*.95),i=edge(-1,b*.26),x=go(s,u,-a*.46),bend=h=>`L${P(h.p)}C${P(h.c1)} ${P(h.c2)} ${P(h.q)}`,top=`Q${P(off(x,u,a*.44*z))} ${P(o.A)}`;
+  /* tuck: a tightly folded arm, where the crease is hidden behind the wrist. The upper arm simply runs in behind the hand */
+  if(tuck){const O=go(i.A,i.d,i.n);return`<path d="M${P(i.A)}Q${P(off(x,u,-a*.44*z))} ${P(x)}${top}${bend(o)}L${P(o.B)}L${P(i.B)}L${P(O)}Z" fill="${HOT}"/>`+line(`M${P(x)}${top}${bend(o)}L${P(o.B)}`,k)+line(`M${P(go(i.A,i.d,i.n*.3))}L${P(O)}`,k)}
   return`<path d="M${P(i.A)}Q${P(off(x,u,-a*.44*z))} ${P(x)}${top}${bend(o)}L${P(o.B)}L${P(i.B)}L${P(i.q)}C${P(i.c2)} ${P(i.c1)} ${P(i.p)}Z" fill="${HOT}"/>`+line(`M${P(x)}${top}${bend(o)}L${P(o.B)}`,k)+line(`M${P(go(i.A,i.d,i.n*.45))}${bend(i)}L${P(i.B)}`,k)};
 /* a coral sweater sleeve */
 const knit=(s,e,w,t=[80,66,50],k=7,bow=1)=>{const b=bent(s,e,w,t,bow);return`<path d="${b.fill}" fill="${HOT}"/>`+line(b.outer,k)+line(b.inner,k)};
 /* a whole arm: the sleeve ends in the hand's cuff, and the hand always lines up with the forearm. h: the hand. z: 1 or -1, which way it faces */
 const reach=(s,e,h,z=1,k=1.15,sleeve=knit,hand=grip,t)=>{const d=Math.hypot(e[0]-h[0],e[1]-h[1]),x=(e[0]-h[0])/d,y=(e[1]-h[1])/d;return[sleeve(s,e,[h[0]+x*70*k,h[1]+y*70*k],t),`<g transform="translate(${f(h[0])} ${f(h[1])}) rotate(${f(Math.atan2(-x,y)*180/Math.PI)}) scale(${k*z} ${k})">${hand}</g>`]};
-const FIND=reach([146,284],[198,446],[266,250]),SHOW=reach([146,284],[256,396],[250,130]),FIX=reach([146,284],[190,446],[241,285]),CALL=reach([146,284],[222,436],[236,226]);
+const folded=(s,e,w)=>hinge(s,e,w,[80,66,50],7,true),FIND=reach([146,284],[198,446],[266,250],1,1.15,folded),SHOW=reach([146,284],[256,396],[250,130]),FIX=reach([146,284],[190,446],[241,285],1,1.15,folded),CALL=reach([146,284],[222,436],[236,226]);
 BODY.turtle=()=>shape("M-78 206C-112 222 -150 226 -172 250C-166 330 -142 400 -142 460C-142 500 -148 530 -150 560H146C144 530 138 500 138 460C138 400 160 330 168 248C146 224 108 220 70 208C40 250 -40 250 -78 206Z",HOT,7)+knit([-150,282],[-186,440],[-166,600])+pens([[[-70,470],[-44,478],[-16,474]],[[50,420],[78,430],[108,424]]],5);
 const collar=shape("M-62 172C-30 192 30 192 58 168C64 190 72 210 80 226C40 258 -44 262 -86 228C-76 210 -68 190 -62 172Z",HOT)+pens([[[-40,192],[-44,214],[-50,234]],[[-12,198],[-13,222],[-15,246]],[[18,197],[20,220],[24,242]],[[44,188],[50,208],[58,228]]],3.6);
 /* arm: the raised arm, tucked under the hair */
 const me=(mood,arm="")=>BODY.turtle()+arm+head({hair:"waves",mood})+collar;
 /* one step of a job. r tilts it, ok marks it as working */
 const task=(x,y,i,ok,r=0)=>`<g class="hw-pop" style="--i:${i}">${at(x,y,1,shape("M-44 -37L43 -39L46 36L-43 39Z",ok?BUTTER:PAPER,6)+(ok?pen([[-19,1],[-5,16],[21,-15]],9.5,INK,.6):pens([[[-25,-10],[0,-12],[25,-10]],[[-25,10],[-8,9],[9,10]]],6,INK,.4)),r)}</g>`;
-const spanner=shape("M-12 -18L-15 104Q0 118 15 104L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
+const spanner=shape("M-12 -18L-14 58Q0 68 14 58L12 -18C34 -28 38 -58 22 -78L16 -48L-16 -48L-22 -78C-38 -58 -34 -28 -12 -18Z",PAPER,6);
 const pipe=d=>line(d,34)+line(d,22,PAPER);
-/* moves an arm and whatever it holds as one piece, around the point x,y */
-const around=(c,x,y,m)=>`<g class="${c}" style="transform-origin:${f(x)}px ${f(y)}px">${m}</g>`;
+/* the wrench arm at any angle: hand and elbow swing around the bolt, the shoulder stays put */
+const fixSleeve=deg=>{const a=deg*Math.PI/180,X=361.1,Y=137,go=([x,y])=>[X+(x-X)*Math.cos(a)-(y-Y)*Math.sin(a),Y+(x-X)*Math.sin(a)+(y-Y)*Math.cos(a)];return reach([146,284],go([190,446]),go([241,285]),1,1.15,folded)[0]};
+/* three turns of the wrench. Everything is set in the same frame, so the sleeve never leaves the hand */
+window.DA_TURN=svg=>{const s=svg.querySelector(".hw-sleeve"),h=svg.querySelector(".hw-turn"),set=d=>{s.innerHTML=fixSleeve(d);h.setAttribute("transform",`rotate(${f(d*10)/10} 355 270)`)};
+  const run=svg.daTurn=(svg.daTurn||0)+1,t0=performance.now()+300,step=n=>{if(svg.daTurn!==run)return;const p=Math.min(1,Math.max(0,(n-t0)/2700));set(-7*Math.sin(Math.PI*3*p)**2);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 Object.assign(window.DA_DRAWINGS,{
   /* a job laid out as four steps. She has found the spot where the second one never reaches the third */
   structure:["0 0 640 420",line("M352 58H476V130M476 270V346H590",6)+task(352,58,0,true)+task(476,58,1,true)+task(476,350,3,false,-7)+task(590,350,4,false,5)+
@@ -207,7 +212,7 @@ Object.assign(window.DA_DRAWINGS,{
   process:["0 0 640 420",pipe("M355 420V270H470V356H640")+pipe("M560 210V356")+[[355,270],[470,270],[470,356]].map(([x,y])=>shape(`M${x-23} ${y-23}H${x+23}V${y+23}H${x-23}Z`,PAPER,6)).join("")+shape("M532 330H588V382H532Z",BUTTER,6)+dot(560,356,8)+
     [0,1,2].map(i=>`<g class="hw-drip" style="--i:${i}"><path transform="translate(${450+i*22} ${[396,404,394][i]})" d="M0 -12C6 -2 8 2 8 6A8 8 0 0 1 -8 6C-8 2 -6 -2 0 -12Z" fill="${HOT}"/></g>`).join("")+
     shape("M322 44Q322 28 338 28L598 24Q614 24 614 40L616 214Q616 230 600 230L340 234Q324 234 324 218Z",PAPER,7)+line("M323 66L614 62",5)+dot(344,47,6,HOT)+dot(364,47,6)+dot(384,47,6)+shape("M346 90L450 88V208L347 210Z",BUTTER,5)+pen([[372,152],[390,172],[424,126]],11,HOT,.6)+pens([[[474,104],[530,106],[590,102]],[[474,130],[520,131],[566,129]],[[474,156],[528,157],[584,154]]],6,INK,.4)+shape("M474 178H550V206H474Z",HOT,5)+
-    at(160,196,.54,me("bold",around("hw-turn",361.1,137,FIX[0])))+around("hw-turn",355,270,at(322,306,.82,spanner,42)+at(160,196,.54,FIX[1])+shape("M343 270L349 260H361L367 270L361 280H349Z",HOT,5))+at(26,48,1,plus)+at(292,30,.9,spark)],
+    at(160,196,.54,me("bold",`<g class="hw-sleeve">${FIX[0]}</g>`))+`<g class="hw-turn" style="transform-box:view-box;transform-origin:0 0">${at(322,306,.82,spanner,42)+at(160,196,.54,FIX[1])+shape("M343 270L349 260H361L367 270L361 280H349Z",HOT,5)}</g>`+at(26,48,1,plus)+at(292,30,.9,spark)],
 });
 
 /* ── About page, "What I Do": four small scenes that take turns. Parts with an sc- class move; see about.html ── */
