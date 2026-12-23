@@ -35,8 +35,8 @@ const face=(mood)=>{const m=MOODS[mood],eye=(x,y)=>eyeAt(m,x,y);
   return eye(-34,4)+eye(84,-6)+pens(m.brow,7,INK,.3)+pen([[40,6],[48,28],[60,46],[56,56],[46,60]],6,INK,.3)+pen(m.mouth,5.5,INK,.35)};
 const ear=shape("M-98 14C-122 -8 -156 6 -154 42C-152 76 -118 96 -92 86",PAPER,6)+pen([[-110,34],[-126,28],[-137,44],[-126,56],[-122,70]],5);
 const jaw=pen([[-93,88],[-66,118],[-22,145],[20,155],[70,142],[108,102],[124,60],[124,10],[122,-44]],9,INK,.35);
-/* Aisha's own face is shorter and rounder than the others: a higher chin here, and MINE sets the whole head a little lower and less tall */
-const MYFACE="M-104 -40C-106 10 -104 56 -92 84C-66 112 -22 136 20 141C72 138 112 102 124 56C127 28 126 0 122 -46L60 -110L-60 -110Z",myJaw=pen([[-93,82],[-66,108],[-22,131],[20,140],[70,128],[108,93],[124,54],[124,8],[122,-44]],9,INK,.35),MINE=m=>`<g transform="translate(0 16) scale(1.02 .92)">${m}</g>`;
+/* Aisha's own face is a little shorter than the others: a slightly higher chin here, and MINE sets the whole head a little lower and less tall */
+const MYFACE="M-104 -40C-106 10 -104 59 -92 88C-66 119 -22 146 20 152C72 148 112 109 124 60C127 29 126 0 122 -46L60 -110L-60 -110Z",myJaw=pen([[-93,86],[-66,115],[-22,141],[20,151],[70,138],[108,99],[124,58],[124,9],[122,-44]],9,INK,.35),MINE=m=>`<g transform="translate(0 12) scale(1.01 .93)">${m}</g>`;
 const locks=(l,w=4)=>pens(l,w,INK,.05);
 const curls=(c,r)=>c.map(([x,y,k=1])=>dot(x,y,f(r*k))).join("")+c.map(([x,y,k=1],i)=>{const a=(i*2.1)%6.28,q=r*k*.52,g=t=>[x+q*Math.cos(a+t),y+q*Math.sin(a+t)];return pen([g(0),g(.9),g(1.8),g(2.7)],r*.24,PAPER,.05)}).join("");
 const HAIR={
@@ -59,7 +59,7 @@ const HAIR={
 };
 const glasses=line("M-68 12C-70 -14 -4 -20 2 6C6 40 -58 46 -68 12ZM54 0C58 -24 112 -26 114 -4C116 32 62 38 54 0ZM2 2Q28 -10 54 -2M-68 6L-104 12",5.5);
 const beard=shape("M-96 74C-84 116 -30 162 22 164C78 160 116 116 126 58C112 70 92 78 76 80C56 68 24 68 6 82C-24 92 -62 92 -96 74Z",INK,4)+`<path d="M14 96Q40 110 64 94Q42 86 14 96Z" fill="${PAPER}"/>`+pens([[[-60,104],[-36,126],[-10,140]],[[-20,112],[4,130],[30,138]],[[60,130],[84,112],[102,90]]],4,PAPER,.05);
-const head=({hair,mood,specs,bearded})=>{const own=hair==="waves",set=own?MINE:m=>m;return set(HAIR[hair].back)+shape("M-58 100C-54 150 -58 190 -74 220L66 224C52 200 48 176 50 140Z",PAPER,6)+`<path d="${own?"M-52 100C-20 124 10 134 50 128V172C10 172 -30 154 -54 130Z":"M-52 112C-20 146 10 160 50 150V178C10 178 -30 158 -54 132Z"}" fill="${INK}"/>`+set(`<path d="${own?MYFACE:FACE}" fill="${PAPER}"/>`+ear+(own?myJaw:jaw)+face(mood)+(bearded?beard:"")+(specs?glasses:"")+HAIR[hair].front)};
+const head=({hair,mood,specs,bearded})=>{const own=hair==="waves",set=own?MINE:m=>m;return set(HAIR[hair].back)+shape("M-58 100C-54 150 -58 190 -74 220L66 224C52 200 48 176 50 140Z",PAPER,6)+`<path d="${own?"M-52 108C-20 134 10 146 50 139V178C10 180 -30 160 -54 134Z":"M-52 112C-20 146 10 160 50 150V178C10 178 -30 158 -54 132Z"}" fill="${INK}"/>`+set(`<path d="${own?MYFACE:FACE}" fill="${PAPER}"/>`+ear+(own?myJaw:jaw)+face(mood)+(bearded?beard:"")+(specs?glasses:"")+HAIR[hair].front)};
 
 /* ── clothes ── */
 const TORSO="M-78 206C-120 226 -178 232 -208 262C-244 300 -250 400 -258 560H250C244 400 240 300 206 262C178 234 112 226 70 208C40 250 -40 250 -78 206Z",BOX=[-260,200,255,560];
