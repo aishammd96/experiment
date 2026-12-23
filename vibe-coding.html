@@ -122,16 +122,17 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .mini{box-sizing:border-box;width:100%;max-width:440px;min-height:308px;display:flex;flex-direction:column;gap:14px;padding:22px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);font:var(--text-small);color:var(--navy-900)}
 .mini .field{display:flex;flex-direction:column;gap:6px;font-weight:700}.mini .field i{height:34px;border:2px solid var(--gray-300);border-radius:8px}
 .mini .bub{max-width:82%;padding:10px 14px;border-radius:12px;background:var(--gray-100,#eef0f4)}.mini .me{align-self:flex-end;background:var(--navy-900);color:var(--cream-50)}
-.rel{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr) 104px minmax(0,1fr);row-gap:0;color:var(--navy-900)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr) 132px minmax(0,1fr);row-gap:0;color:var(--navy-900)}
 .rel b{display:block;font:var(--text-display-sm)}.rel span{font:var(--text-small)}
 .rel-box,.rel-ds{box-sizing:border-box;padding:20px 16px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white);text-align:center}
-.rel-ds{position:relative;grid-column:1/4;margin-bottom:32px;background:var(--butter-100)}.rel-ds::before,.rel-ds::after{content:"";position:absolute;top:calc(100% + 2px);height:32px;border-left:2px solid var(--navy-900)}.rel-ds::before{left:calc((100% - 104px)/4)}.rel-ds::after{right:calc((100% - 104px)/4)}
+.rel-ds{position:relative;grid-column:1/4;margin-bottom:32px;background:var(--butter-100)}.rel-ds::before,.rel-ds::after{content:"";position:absolute;top:calc(100% + 2px);height:32px;border-left:2px solid var(--navy-900)}.rel-ds::before{left:calc((100% - 132px)/4)}.rel-ds::after{right:calc((100% - 132px)/4)}
 .rel-ds+.rel-box{grid-column:1}.rel-live{background:var(--navy-900);color:var(--cream-50)}
 .rel-arrow{position:relative;display:flex;align-items:center;justify-content:center}.rel-arrow small{position:absolute;left:0;right:0;bottom:calc(50% + 8px);text-align:center;font:var(--text-small);font-weight:700;color:var(--text-accent-on-light)}
 .rel-arrow i{position:relative;width:calc(100% - 16px);height:2px;background:var(--navy-900)}.rel-arrow i::after{content:"";position:absolute;right:0;top:50%;width:9px;height:9px;border-top:2px solid var(--navy-900);border-right:2px solid var(--navy-900);transform:translateY(-50%) rotate(45deg)}
-.rel-back{position:relative;grid-column:1/6;height:52px;margin:8px calc((100% - 208px)/6) 0;border:2px dashed var(--navy-900);border-top:0;border-radius:0 0 var(--radius-card) var(--radius-card);display:flex;align-items:flex-end;justify-content:center}.rel-back span{padding:0 14px;margin-bottom:-11px;background:var(--surface-page);font-weight:700;color:var(--text-accent-on-light);text-align:center}
+.rel-arrow.both i::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;border-top:2px solid var(--navy-900);border-left:2px solid var(--navy-900);transform:translateY(-50%) rotate(-45deg)}
+.rel-back{position:relative;grid-column:1/6;height:52px;margin:8px calc((100% - 264px)/6) 0;border:2px dashed var(--navy-900);border-top:0;border-radius:0 0 var(--radius-card) var(--radius-card);display:flex;align-items:flex-end;justify-content:center}.rel-back span{padding:0 14px;margin-bottom:-11px;background:var(--surface-page);font-weight:700;color:var(--text-accent-on-light);text-align:center}
 .rel-back::before{content:"";position:absolute;left:-6px;top:0;width:9px;height:9px;border-top:2px solid var(--navy-900);border-left:2px solid var(--navy-900);transform:rotate(45deg)}
-@media (max-width:768px){.rel{display:flex;flex-direction:column}.rel-ds{margin-bottom:28px}.rel-ds::before{left:50%;height:28px}.rel-ds::after{display:none}.rel-arrow{height:52px}.rel-arrow i{position:absolute;left:50%;top:6px;width:2px;height:40px}.rel-arrow i::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}.rel-arrow small{left:calc(50% + 18px);right:auto;bottom:auto;text-align:left}.rel-back{height:auto;margin:16px 0 0;padding:14px 16px;border:2px dashed var(--navy-900);border-radius:var(--radius-card);align-items:center}.rel-back span{margin:0;padding:0;background:none}.rel-back::before{display:none}}
+@media (max-width:768px){.rel{display:flex;flex-direction:column}.rel-ds{margin-bottom:28px}.rel-ds::before{left:50%;height:28px}.rel-ds::after{display:none}.rel-arrow{height:52px}.rel-arrow i{position:absolute;left:50%;top:6px;width:2px;height:40px}.rel-arrow i::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}.rel-arrow.both i::before{left:50%;top:0;transform:translateX(-50%) rotate(45deg)}.rel-arrow small{left:calc(50% + 18px);right:auto;bottom:auto;text-align:left}.rel-back{height:auto;margin:16px 0 0;padding:14px 16px;border:2px dashed var(--navy-900);border-radius:var(--radius-card);align-items:center}.rel-back span{margin:0;padding:0;background:none}.rel-back::before{display:none}}
 .brand{list-style:none;margin:0 0 var(--space-block);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}.brand li{display:flex;gap:20px;align-items:flex-start}.brand-sw{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;box-sizing:border-box;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);color:var(--navy-900)}.brand p{margin:0;font:var(--text-body-md);color:var(--text-body)}.brand b{display:block;color:var(--navy-900)}@media (max-width:768px){.brand{grid-template-columns:minmax(0,1fr)}}
 .six{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .six li{display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--navy-900);border-radius:var(--radius-card);background:var(--white)}
@@ -648,15 +649,15 @@ function BarReadout() {
 }
 
 // How my design system, Figma, Claude Code and the live site fit together. A row on a computer, a column on a phone.
-const Arrow = ({ children }) => <span className="rel-arrow"><small>{children}</small><i aria-hidden="true"></i></span>;
+const Arrow = ({ children, both }) => <span className={"rel-arrow"+(both?" both":"")}><small>{children}</small><i aria-hidden="true"></i></span>;
 const ToolMap = () => (
   <figure style={{margin:"0 0 var(--space-block)"}}>
     <div className="rel">
       <div className="rel-ds"><b>My design system</b><span>The same colours, text and buttons in Figma and in code</span></div>
-      <div className="rel-box"><b>Figma</b><span>I try ideas</span></div>
-      <Arrow>I pick one</Arrow>
-      <div className="rel-box"><b>Claude Code</b><span>Builds the one I picked</span></div>
-      <Arrow>I check it</Arrow>
+      <div className="rel-box"><b>Figma</b><span>I compare ideas side by side</span></div>
+      <Arrow both>Back and forth</Arrow>
+      <div className="rel-box"><b>Claude Code</b><span>I try them as real pages</span></div>
+      <Arrow>I say yes</Arrow>
       <div className="rel-box rel-live"><b>Live site</b><span>People use it</span></div>
       <div className="rel-back"><span>What I learn starts the next idea</span></div>
     </div>
@@ -867,7 +868,7 @@ function App() {
           </div>
           <h3 style={h3Style}>Do I still need Figma?</h3>
           <div style={{...stack,marginBottom:40}}>
-            <p style={bodyStyle}>Yes, because {strong("it’s easier to change a design than a finished page")}. In Figma I can put ideas side by side, move things around and pick one before anything gets built.</p>
+            <p style={bodyStyle}>Yes, because {strong("it’s easier to change a design than a finished page")}. In Figma I can put ideas side by side and move things around before anything gets built. I try ideas in code too, when I need to click something or see it move.</p>
             <p style={bodyStyle}>My design system should be there too: the {strong("tokens")} (my colours and sizes, each with a name), the documentation, and every page with notes. Then each new idea starts with my real colours, text and buttons, and Claude can build it without guessing.</p>
             <p style={bodyStyle}>My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. On a big product, a whole team would need to work from the same designs. Mine still lives only in code, so moving it into Figma is next.</p>
           </div>
