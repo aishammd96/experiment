@@ -43,9 +43,12 @@
 body:has(button[aria-label="Menu"][aria-expanded="true"]) .ora:not(.still){z-index:9}
 
 /* A link that looks like the yellow Button. Add cta-lg for the main action on a page. */
-.cta-chip{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;line-height:1.43;text-decoration:none;box-shadow:4px 4px 0 var(--coral-500);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1)}
+.cta-chip{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;line-height:1.43;text-decoration:none;box-shadow:4px 4px 0 var(--coral-500);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1)}
 .cta-lg{padding:16px 32px;font:var(--text-body-md);font-weight:700;line-height:1.43}
 .cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-600);color:var(--navy-900)}
 .cta-chip:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--coral-500)}
 .cta-chip :is(.arrow,.arrow-back){display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}
 .cta-chip:hover .arrow{transform:translateX(4px)}.cta-chip:hover .arrow-back{transform:translateX(-4px)}
+/* The second choice beside a yellow button */
+.cta-quiet,.cta-quiet:hover,.cta-quiet:active{border-color:transparent;background:transparent;box-shadow:none;transform:none}
+.cta-quiet:hover{background:var(--action-secondary-hover)}.cta-quiet:active{background:var(--action-secondary-active)}
