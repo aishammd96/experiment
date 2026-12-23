@@ -905,13 +905,13 @@ function App() {
             <p style={bodyStyle}>I think so, just for different things. {strong("Figma is better for")} comparing ideas side by side and agreeing on a direction with other people. {strong("Code is better for")} anything you have to use to judge: movement, real content, odd screen sizes, and cats.</p>
           </div>
           <h3 style={{...h3Style,marginTop:"var(--space-block)"}}>What if the site gets big?</h3>
-          <p style={{...bodyStyle,marginBottom:32}}>A small site is easy to manage. I can keep most of this one in my head. Now imagine a big product, with hundreds of screens and a whole team working on them. Which button is the right one? Why does this page work that way? Nobody should have to ask around, or dig through code, to find out. My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. So this is what I want to keep together in Figma:</p>
+          <p style={{...bodyStyle,marginBottom:32}}>A small site is easy to manage. A big product has hundreds of screens and a whole team asking which button is the right one. My portfolio obviously isn’t software, but it’s the same idea on a smaller scale. So three things are going into Figma:</p>
           <div style={{...grid(260,24),marginBottom:32}}>
-            {[["The tokens","The same colours, text sizes and spacing as my code, with the same names. When I design something new with them, it already matches what’s built."],["The documentation","What each part is for, when to use it, and when not to."],["Every page, with notes","The real pages side by side, with notes on why they work the way they do. A picture can’t tell you when Ora should sit still. A note can."]].map(([h,x])=>(
+            {[["The tokens","The same colours, sizes and names as my code, so new designs already match."],["The documentation","What each part is for, and when to use it."],["Every page, with notes","Why each page works the way it does, like when Ora should sit still."]].map(([h,x])=>(
               <div key={h} style={{...cardStyle,border:`2px solid ${NAVY}`,background:"var(--white)"}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <p style={{...bodyStyle,marginBottom:40}}>Claude already reads my design system in the code, so it doesn’t need Figma for that. On a site this size, Figma helps with {strong("new designs")}: I can try an idea with the real parts, then hand it to Claude without it having to guess what I meant. If this were software, it would be for {strong("people")} too, because not everyone on a team reads code. I’ve prepared the design system for Figma, but I haven’t moved it over yet.</p>
+          <p style={{...bodyStyle,marginBottom:40}}>Claude already has my design system in code. Figma is where I’ll try {strong("new designs")}, and on a bigger product it would help {strong("the whole team")} too. I haven’t moved it over yet.</p>
           <details className="deep">
             <summary><span>My plan for Figma and Claude Code</span><small>What Figma MCP is, the five steps, why design tokens go in first, and what it won’t fix.</small></summary>
             <div className="deep-in">
