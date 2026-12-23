@@ -497,7 +497,7 @@ function App() {
           </div>
           <ol className="plan">
             {[
-              ["Agree who owns each answer","For each topic, agree which team owns the answer. Their page becomes the one to follow, and they keep it up to date. This comes first because you can’t point people to the right page until someone is responsible for it.","An AI tool can’t settle a disagreement between two teams. Ownership gives it a rule: when two pages say different things, use the owner’s."],
+              ["Agree who owns each answer","For each topic, agree which team owns the answer. Their page becomes the one to follow, and they keep it up to date. All of this goes into a source of truth matrix, which is a table of who owns what. This comes first because you can’t point people to the right page until someone is responsible for it.","An AI tool can’t settle a disagreement between two teams. Ownership gives it a rule: when two pages say different things, use the owner’s."],
               ["Link and label the related pages","The company site might have the overview of a topic while a team site has the details. Sometimes the company owns the answer, and sometimes a team does. Linking the two pages both ways means nobody has to copy the other’s content, which is how pages end up duplicated or contradicting each other. Each page also says at the top who it’s for and what to do next. This comes second because you need to know who owns the answer before you can decide which page holds it and which one links to it.","When each answer is written in one place, there’s less for the tool to mix up. Links take it from the overview to the details, and labels tell it who each page is for."],
               ["Then look at the AI tool","If one gets built, start small and only let it use guidance that has been through steps 1 and 2. This comes last because the tool can only be as good as the pages behind it.","Each answer has an owner by now, so someone can say if the tool got it right, and fix the page if it didn’t. You can measure how often it’s right before giving it more to read."],
             ].map(([title,text,ai],i)=>(
@@ -532,10 +532,17 @@ function App() {
             <div style={{flex:"0 0 auto",width:"min(280px,60vw)",aspectRatio:"1"}}><Art name="results" /></div>
             <div style={{flex:"1 1 300px",minWidth:0,display:"flex",flexDirection:"column",gap:20}}>
               <p style={leadStyle}>The direction was endorsed.</p>
-              <p style={bodyStyle}>The next step was checking who owns what with the teams themselves.</p>
-              <p style={bodyStyle}>I’m building on this with more research, and I’ll write that up as its own case study.</p>
+              <p style={bodyStyle}>We’ve drafted the {strong("source of truth matrix")} from step 1. For each topic, it shows who owns the answer and which page to follow.</p>
+              <p style={bodyStyle}>It still needs to be validated, so that research is the next step. {strong("Case study coming soon.")}</p>
             </div>
           </div>
+          <h3 style={{...h3Style,marginBottom:28}}>What this means for the business</h3>
+          <div style={{...grid(260,32),marginBottom:28}}>
+            {[["Done","The right order was agreed","The endorsed direction fixes the guidance before anyone spends money on an AI tool that could give wrong answers."],["Done","Everyone can see the whole problem","Each team knew its own part. This was the first study across teams and locations, so decisions can be based on the full picture."],["Expected","Less duplicate work","Once each answer has an owner, teams can link to it and stop maintaining their own copies. This hasn’t been measured yet."]].map(([l,h,x])=>(
+              <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>To show the value in numbers, I’d measure how often people pick the right source, how long it takes them to find an answer, and how many duplicate pages are left.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
             <p style={bodyStyle}>I went in thinking people couldn’t find things. That was part of it. The bigger problem was that they found two answers and didn’t know which to trust. A better search box wouldn’t have fixed that. Someone has to own the answer.</p>
