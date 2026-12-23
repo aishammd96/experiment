@@ -853,7 +853,7 @@ function App() {
             principle={<React.Fragment>{strong("Attention is limited")}, and movement grabs it whether you want it to or not. So the more someone has to concentrate, the less she should move.</React.Fragment>}
             choice="She does less as the task gets more serious, and you can send her away or call her back. She also stays still if your device is set to reduce motion. I gave up having her roam every page."
             mind="If people shooed her a lot, she’d start out asleep and wait to be woken up."><AttentionDemo mobile={mobile} /></Decision>
-          <p style={bodyStyle}>{strong("I’d test with real people:")} so far the tester has been me. Next I’d watch a few recruiters and designers use the site and see where they get stuck.</p>
+          <p style={{...bodyStyle,marginTop:"var(--space-block)"}}>{strong("I’d test with real people:")} so far the tester has been me. Next I’d watch a few recruiters and designers use the site and see where they get stuck.</p>
           <Aside pose="sit">I’ve been called many things. “Trade-off” is new.</Aside>
           {hr}
 
