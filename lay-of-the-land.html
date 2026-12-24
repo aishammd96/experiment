@@ -103,6 +103,15 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .way-row svg{flex:1;min-width:0;max-width:150px;height:44px;fill:none;stroke:var(--navy-900);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.way-row .back{stroke:var(--coral-500)}
 @media (max-width:900px){.decision,.decision.flip{grid-template-columns:minmax(0,1fr)}.decision.flip>figure{order:0}}
 @media (max-width:600px){.hero-shot.hero-panel{padding:14px 18px 18px 14px}.hero-shot img{box-shadow:4px 4px 0 var(--navy-900)}.shot{border-width:1.5px}.marked .mark{width:21px;height:21px;font-size:11px;border-width:1.5px}.marked .ring{stroke-width:2}}
+.change{padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--border-divider);margin-bottom:var(--space-block)}
+.change-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,3vw,40px);margin-bottom:28px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,3vw,40px);align-items:start}.pair figure{margin:0}
+.pair-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:8px}.when{padding:4px 12px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--surface-page);color:var(--navy-900);font:700 15px/1.4 Inter,sans-serif}.after .when{background:var(--butter-100)}
+.pair .marked button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}.spot{position:absolute;box-sizing:border-box;border:3px solid var(--coral-500);border-radius:var(--radius-badge);pointer-events:none}
+.after .shot{box-shadow:6px 6px 0 var(--coral-500)}.pair figcaption{margin-top:16px;color:var(--navy-900);font:600 15px/1.5 Inter,sans-serif}
+.picture-dialog.tall>figure{width:max(min(720px,86vw),600px);padding:84px 16px 32px;box-sizing:content-box}
+.how{list-style:none;margin:0 0 var(--space-block);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+@media (max-width:700px){.pair,.change-text{grid-template-columns:minmax(0,1fr)}.spot{border-width:2px}}
 </style>
 </head>
 <body>
@@ -194,7 +203,8 @@ const SECTIONS = [
   ["01","That Area Near the Highway","sec-01"],
   ["02","Where It Started","sec-02"],
   ["03","Four Decisions","sec-03"],
-  ["04","The Outcome","sec-04"],
+  ["04","Testing With Simulated Users","sec-04"],
+  ["05","The Outcome","sec-05"],
 ];
 
 function TableOfContents() {
@@ -308,6 +318,8 @@ const SRC = {
   words: "https://arxiv.org/abs/2504.13700",
   imaia: "https://arxiv.org/abs/2507.06993",
   trust: "https://arxiv.org/abs/2502.08554",
+  sims: "https://arxiv.org/abs/2603.11245",
+  nng: "https://www.nngroup.com/articles/synthetic-users/",
 };
 const Cite = ({ to, children }) => <a href={SRC[to]} target="_blank" rel="noopener">{children}</a>;
 
@@ -353,7 +365,7 @@ function Guess() {
 
 /* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
    "line" is the coral line, from A to B, which stays bright too. If a picture is taken again, measure these again. */
-const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[582,1008,501,90]],"line":""}};
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,643,525,79],[582,1008,501,90]],"line":""}};
 
 /* The shading, outlines, line and letters over a picture */
 function Marks({ name, id = "m-" + name }) {
@@ -448,6 +460,41 @@ function TestStep({ n, title, pin, picked, say, children }) {
   );
 }
 
+/* Before and after from the test with simulated users. box is the part to look at, in percent: left, top, width, height. Measure again if a picture is retaken. */
+const TESTS = {"report-after": [2.6, 4.75, 44, 4.5, 712, 1104], "report-before": [3.2, 73.4, 93.5, 5.1, 712, 908], "number-after": [3.4, 20, 66.5, 11.4, 387, 617], "cover-before": [60.1, 5.3, 36.8, 22.3, 387, 320], "number-before": [3.4, 54.8, 93.5, 16.3, 387, 348], "cover-after": [52.3, 5.4, 44.6, 16.2, 387, 316]};
+function Picture({ name, when, alt, note }) {
+  const from = React.useRef(null), big = React.useRef(null), [open, setOpen] = React.useState(false);
+  const [l, t, w, h, W, H] = TESTS[name];
+  React.useEffect(() => { if (big.current) openDialog(big.current, from.current, big.current.querySelector(".marked")); }, [open]);
+  const pic = <React.Fragment><Shot name={"test-" + name} alt={alt} w={W} h={H} /><span className="spot" aria-hidden="true" style={{left:l+"%",top:t+"%",width:w+"%",height:h+"%"}}></span></React.Fragment>;
+  return (
+    <figure className={when.toLowerCase()}>
+      <div className="pair-top"><span className="when">{when}</span>
+        <button type="button" className="look-sign" aria-label={`Expand the picture: ${alt}`} onClick={() => setOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</button></div>
+      <div className="marked">{pic}<button type="button" ref={from} tabIndex="-1" aria-hidden="true" onClick={() => setOpen(true)}></button></div>
+      <figcaption>{note}</figcaption>
+      {open && ReactDOM.createPortal(
+        <dialog ref={big} className="picture-dialog wide tall" aria-label={alt} onClose={() => setOpen(false)} onClick={e => { if (!e.target.closest("figure")) big.current.leave(); }}>
+          <button type="button" aria-label="Close">×</button>
+          <figure><div className="marked">{pic}</div></figure>
+        </dialog>, document.body)}
+    </figure>
+  );
+}
+function Change({ n, name, title, problem, change, before, after }) {
+  return (
+    <div className="change">
+      <span style={{...labelStyle,display:"block",marginBottom:12}}>Change {n}</span>
+      <h3 style={{...h3Style,marginBottom:20}}>{title}</h3>
+      <div className="change-text">
+        <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What went wrong</h4><p style={bodyStyle}>{problem}</p></div>
+        <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What I changed</h4><p style={bodyStyle}>{change}</p></div>
+      </div>
+      <div className="pair"><Picture name={name + "-before"} when="Before" alt={before[0]} note={before[1]} /><Picture name={name + "-after"} when="After" alt={after[0]} note={after[1]} /></div>
+    </div>
+  );
+}
+
 function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
@@ -474,7 +521,7 @@ function App() {
               <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"28px 0 0",maxWidth:"34em"}}>I first explored this idea at work. That version isn’t mine to share, so I made this one in my own time, with my own design and a made-up city.</p>
             </div>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
-              {[["role","Concept, interaction design and direction. I used AI to write the code and help find studies"],["type","Personal project, based on an exploration I did at work"],["year","2026"],["methods","Review of published studies and current products, prototyping"],["note","The city and its data are made up. Ora’s answers are scripted, not live AI"]].map(([l,v])=>(
+              {[["role","Concept, interaction design and direction. I used AI to write the code and help find studies"],["type","Personal project, based on an exploration I did at work"],["year","2026"],["methods","Review of published studies and current products, prototyping, usability test with simulated users"],["note","The city and its data are made up. Ora’s answers are scripted, not live AI"]].map(([l,v])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
                   <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
                   <span style={{margin:0,font:"var(--text-body-md)",color:"var(--text-body)"}}>{v}</span>
@@ -489,7 +536,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(mobile?240:400,mobile?28:36)}>
-              {[["The problem","People often know where a place is but not what it’s called. If they describe it loosely, the AI has to guess, and a wrong guess gives them facts about the wrong place."],["What I designed","A map and a chat that share the same information. A place you tap is added to your question, and a place named in an answer is linked to the map."],["What I made","A demo for computers and phones, built around four design decisions. Each one is tied to a published source."],["The outcome","My exploration at work was added to our design system. This demo builds on it and hasn’t been tested with people yet."]].map(([l,x])=>(
+              {[["The problem","People often know where a place is but not what it’s called. If they describe it loosely, the AI has to guess, and a wrong guess gives them facts about the wrong place."],["What I designed","A map and a chat that share the same information. A place you tap is added to your question, and a place named in an answer is linked to the map."],["What I made","A demo for computers and phones, built around four design decisions. Each one is tied to a published source."],["The outcome","My exploration at work was added to our design system. This demo builds on it. A test with five simulated users led to three changes, and it hasn’t been tested with people yet."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={bodyStyle}>{x}</p></div>
               ))}
             </div>
@@ -569,14 +616,51 @@ function App() {
           </Decision>
           {hr}
 
-          <SectionHeading n="04" id="sec-04">The Outcome</SectionHeading>
+          <SectionHeading n="04" id="sec-04">Testing With Simulated Users</SectionHeading>
+          <p style={{...introStyle,marginBottom:40}}>I wanted to find the obvious problems before asking people for their time. So I had an AI play five people who might use a map like this at work, and gave each one the same task.</p>
+          <h3 style={{...h3Style,marginBottom:24}}>How it worked</h3>
+          <ol className="how">
+            {[["Five users","A junior planner, a site inspector on a phone, a community engagement coordinator, a GIS analyst and a planning manager. Their skill with maps and AI varied."],["One task","Heavy rain is coming, and your team can visit one neighbourhood. Find where a flood would affect the most people, then open a one-page report for your manager."],["Look for patterns","All five finished, but the same three problems came up for all of them. Each one was repeated in the full demo before anything changed."],["Fix and repeat","I made three changes, then gave the task to five new simulated users with the same jobs."]].map(([h,x],i)=>(
+              <li key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{i+1}. {h}</h4><p style={cardBodyStyle}>{x}</p></li>
+            ))}
+          </ol>
+          <Change n={1} name="number" title="Show the number"
+            problem="The chat said Reedbank has the most residents, but the only big number was the total for all six areas. Everyone needed extra steps to find how many people live in Reedbank."
+            change="The answer now starts with the place and its number, then lists all six areas. The card on the map shows the number too."
+            before={["Before: the heading says 27,980 people live in the high-risk areas. Reedbank is named below it without a number.","Reedbank is named, but its number is missing."]}
+            after={["After: the heading says Reedbank has the most people at high risk, 7,600. A table lists all six areas.","The place and its number come first."]} />
+          <Change n={2} name="report" title="Say where to start"
+            problem="The report never said which neighbourhood to visit first. Reedbank was fourth in the table, and the map was cut off, with no names or colour key."
+            change="The report now opens with the answer and the reason. Reedbank is first in the table and outlined on the map, and the sources are named."
+            before={["Before: the report is titled 6 neighbourhoods in Port Linden are at high flood risk. Reedbank is the fourth row of the table.","Reedbank is in the fourth row, with nothing to mark it."]}
+            after={["After: the report is titled Start with Reedbank. The map shows the whole city with names, and Reedbank is the first row, marked Start here.","The title says where to start."]} />
+          <Change n={3} name="cover" title="Say what it covers"
+            problem="With Reedbank selected, a report request was labelled “Reedbank”, but the report covered the whole city. All five hesitated over which one they would get."
+            change="The button now says “Make a city report”, and the request no longer carries the name of the selected place."
+            before={["Before: the request reads Reedbank, make a report. The reply says the report covers the whole city.","The label says Reedbank. The report is about the whole city."]}
+            after={["After: the request reads make a city report, with no place name.","The request says what you’ll get."]} />
+          <h3 style={h3Style}>What happened the second time</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
+            <p style={bodyStyle}>All five finished again, and none of them ran into the same three problems. Together they took {strong("57 actions instead of 72")}. An action is one tap, scroll or typed step.</p>
+            <p style={bodyStyle}>The second round also found something I had made worse. The longer answer pushed its source out of view, so I moved the source above the table. The map also didn’t keep Reedbank marked, and now it does. Those two fixes haven’t been tested again.</p>
+          </div>
+          <div className="evidence" style={{marginTop:0}}>
+            <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
+            <div style={{display:"flex",flexDirection:"column",gap:16}}>
+              <p style={bodyStyle}>They can show where the design breaks, but not how real people would use it. In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</p>
+              <p style={bodyStyle}>This test had its own limits too. The test version only allowed the steps this task needs, so finishing it doesn’t prove the demo is easy to use. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
+            </div>
+          </div>
+          {hr}
+
+          <SectionHeading n="05" id="sec-05">The Outcome</SectionHeading>
           <p style={{...leadStyle,marginBottom:"var(--space-block)",maxWidth:"26em"}}>My exploration at work was added to our design system.</p>
           <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
-            {[["At work","Reusable patterns","It was an exploratory exercise, so there are no usage numbers to share. Being in the design system means other designers can reuse the patterns."],["This project","A demo you can try","It runs on computers and phones and includes a guided tour of the four decisions."],["Still unknown","Whether it works for people","I haven’t tested it. The studies support the ideas behind it, but they didn’t test this design."]].map(([l,h,x])=>(
+            {[["At work","Reusable patterns","It was an exploratory exercise, so there are no usage numbers to share. Being in the design system means other designers can reuse the patterns."],["This project","A demo you can try","It runs on computers and phones and includes a guided tour of the four decisions."],["Still unknown","Whether it works for people","Simulated users helped me find problems, but I haven’t tested it with people. The studies support the ideas behind it, not this exact design."]].map(([l,h,x])=>(
               <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <h3 style={{...h3Style,marginBottom:12}}>How I’d test it</h3>
+          <h3 style={{...h3Style,marginBottom:12}}>How I’d test it with people</h3>
           <p style={{...bodyStyle,marginBottom:32}}>I’d check whether pointing really is easier than typing.</p>
           <ol className="steps">
             <TestStep n={1} title="Show a place" pin>I mark a place on a map, without its name, and ask the person to find its flood risk.</TestStep>
@@ -605,6 +689,8 @@ function App() {
             <li>Griffin and Robinson, 2015. <Cite to="lines">Comparing Color and Leader Line Highlighting Strategies in Coordinated View Geovisualizations</Cite>.</li>
             <li>Su and Cardie, 2026. <Cite to="ask">Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions</Cite>. A preprint, so not peer reviewed yet.</li>
             <li>Kim and others, 2025. <Cite to="trust">Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies</Cite>.</li>
+            <li>Zhou and others, 2026. <Cite to="sims">Mind the Sim2Real Gap in User Simulation for Agentic Tasks</Cite>. Compares simulated users with 451 people, in chat tasks rather than maps.</li>
+            <li>Nielsen Norman Group. <Cite to="nng">Synthetic Users: If, When, and How to Use AI-Generated “Research”</Cite>.</li>
           </ol>
           {hr}
           {/* room for Ora’s ears under the line */}

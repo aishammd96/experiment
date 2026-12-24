@@ -156,11 +156,15 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
 .rep{padding:30px 32px}
 .rep h2{margin:0 0 8px;font:700 38px/1.04 var(--display);color:var(--navy);letter-spacing:-.025em;text-wrap:balance}
 .rep>p{margin:0;max-width:60ch}
-.rep svg.mini{display:block;width:100%;height:270px;margin:18px 0;border:2px solid var(--navy);border-radius:var(--r)}
+.rep svg.mini{display:block;width:100%;height:400px;margin:18px 0 10px;border:2px solid var(--navy);border-radius:var(--r)}
+.rep .on{font:700 27px var(--display);fill:var(--navy);stroke:#fffdf6;stroke-width:6px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}
+.rep .kind{margin:0 0 6px;font-weight:700;font-size:14px}.mkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;font-size:14px}
+.rep .first{background:var(--butter)}.rep .first b{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}
 .figs dt{font-size:14px}.figs dd{margin:0;font:700 40px/1 var(--display);color:var(--navy);font-variant-numeric:lining-nums}
 .figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.bot [data-report]{margin:2px 0 14px}
 .btn{min-height:46px;padding:0 20px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:700}
 .btn.go{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--navy)}.btn.go:hover{background:#b03c30}
 .idea{padding:20px 0;border-top:2px solid var(--navy);margin-top:20px}.idea+.idea{margin-top:0}
@@ -194,7 +198,7 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
  #log{transition:opacity .2s}.solo #log{opacity:0;visibility:hidden}.full #chat{border-top-color:transparent}
  form,#tour{flex:none}
  .touring form{display:none}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
- .lab{font-size:15px}.rep{padding:24px 18px}.rep h2{font-size:31px}.rep svg.mini{height:200px}.figs dd{font-size:30px}
+ .lab{font-size:15px}.rep{padding:24px 18px}.rep h2{font-size:31px}.rep svg.mini{height:300px}.rep .on{font-size:36px}.rep .first b{display:table;margin:3px 0 0}.figs dd{font-size:30px}
 }
 @media(max-width:860px) and (max-height:720px){body:not(.solo) .picked #find,body:not(.solo) .picked #zoom{display:none}#pop:not([hidden])+#ora{display:none}}
 /* phones: the logo becomes a clear way back to the home page, and Start over becomes an icon to make room */
@@ -424,7 +428,7 @@ const framed=parent!==window;document.body.classList.toggle('framed',framed); /*
 /* The conversation moves forward. Each topic has the words on its button and the question Ora ends on, which is always about the first button.
    follow() offers the next topics not covered yet for whatever is selected, so nothing repeats and "yes" always makes sense. */
 const TOPIC={here:['What’s happening here?','Want a quick overview of the city?'],flood:['Show flood risk','Want to see flood risk on the map?'],most:['Who’s most at risk?','Want to see who lives in the high-risk areas?'],dev:['View building activity','Want to see where the city is building?'],road:['What’s near the highway?','Want to look at the area near the highway?'],
-  risks:['What are the risks?','Want to look at the risks?'],who:['Who lives here?','Want to know who lives there?'],near:['Compare nearby','Want to see how it compares with its neighbours?'],these:['Compare these','Want to see them side by side?'],next:['What’s next?','Want to know what I’d do next?'],report:['Make a report','Want this as a one-page report?'],home:['Show the whole city','Want to go back to the whole city?']};
+  risks:['What are the risks?','Want to look at the risks?'],who:['Who lives here?','Want to know who lives there?'],near:['Compare nearby','Want to see how it compares with its neighbours?'],these:['Compare these','Want to see them side by side?'],next:['What’s next?','Want to know what I’d do next?'],report:['Make a city report','Want a one-page report on the whole city?'],home:['Show the whole city','Want to go back to the whole city?']};
 const PATHS={city:['here','flood','most','next','report','dev','road'],one:['here','risks','near','next','report','who'],some:['these','next','report','who']};
 let covered=new Set();const about=z=>z?members(z).map(m=>m.id).sort().join():'city';
 const follow=z=>{const a=PATHS[z?z.all?'some':'one':'city'].filter(k=>!covered.has(about(z)+k)&&!(k==='here'&&PATHS[z?z.all?'some':'one':'city'].some(o=>covered.has(about(z)+o))));if(z&&a.length<2)a.push('home');return a.slice(0,2)};
@@ -441,12 +445,12 @@ const setCands=(a,line)=>{cands=a;$('cands').innerHTML=a.map(z=>`<path class="ca
 
 const bundle=a=>a.length<2?a[0]||null:{all:a,name:plural(a.length,'place'),pts:a.flatMap(z=>z.pts),d:a.map(z=>z.d).join(''),s:[a.reduce((t,z)=>t+z.s[0],0)/a.length,a.reduce((t,z)=>t+z.s[1],0)/a.length],flood:Math.min(...a.map(z=>z.flood)),pop:a.reduce((t,z)=>t+z.pop,0)};
 const members=z=>z?z.all||[z]:[];
-const pick=(z,go=true)=>{const was=picked;picked=z;delete $('pop').spot;untie();paint();
+const pick=(z,go=true)=>{const was=picked;picked=z;if(z&&small.matches)$('legend').open=false;delete $('pop').spot;untie();paint();
   $('sel').innerHTML=z?`<mask id="not" maskUnits="userSpaceOnUse" x="-1200" y="-1000" width="3800" height="3600"><rect x="-1200" y="-1000" width="3800" height="3600" fill="#fff"/><path d="${z.d}" fill="#000" stroke="#000" stroke-width="3"/></mask><g mask="url(#not)" fill="none" stroke-linejoin="round" pointer-events="none"><rect x="-1200" y="-1000" width="3800" height="3600" fill="#fbfaf7" opacity=".3"/><path d="${z.d}" stroke="#fffdf8" stroke-width="17"/><path d="${z.d}" stroke="${N}" stroke-width="10"/></g>`:'';
   $('pop').hidden=!z;$('map').classList.toggle('picked',!!z);suggest(z||$('log').querySelector('.me')?follow(z):[]);$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+(z.all?'these places':z.name):'Ask Ora, or tap the map';
   if(z){$('ctx').firstElementChild.textContent=z.name;
     const h=members(z).filter(m=>!m.flood).length;
-    $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p>${z.all?(h?`${h} at high flood risk`:'None at high flood risk'):`<span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk`}</p>`;
+    $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p>${z.all?(h?`${h} at high flood risk`:'None at high flood risk'):`<span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk`}</p><p>${num(z.pop)} people</p>`;
     if(go){if(z.all){const f=fit(z.all,small.matches?.85:.92,small.matches?130:200);fly({...f,k:Math.min(f.k,1.5)})}else{const k=!small.matches?Math.max(view.k,1.25):size[1]<310?.68:.82;fly({x:z.s[0]+(small.matches?size[0]/2-95:75)/k,y:z.s[1]-(small.matches?6/k:0),k})}}}
   draw();if(was!==z)stroll();if(z)emit('pick');
   if(z&&was!==z){$('ctx').classList.remove('new');void $('ctx').offsetWidth;$('ctx').classList.add('new');if(!small.matches)link($('ctx'),z.all?{s:z.s}:z,1500,true)}};
@@ -489,6 +493,7 @@ const go=z=>`<button class="place" data-go="${z.id}">${z.name}</button>`, sum=(a
 const elders=a=>sum(a,z=>Math.round(z.pop*z.old/100)), by=k=>[...zones].sort((a,b)=>b[k]-a[k]);
 const high=zones.filter(z=>!z.flood),mod=zones.filter(z=>z.flood===1),SRC={flood:'Sample flood survey, 2025',dev:'Sample building permits, 2025',people:'Sample census, 2025'};
 const why=z=>z.flood===0?'It sits right at the water’s edge, on low ground.':z.flood===1?'It’s a short way from the water, so heavy rain could reach the lower streets.':'It’s well back from the water.';
+const crowd=[...high].sort((a,b)=>b.pop-a.pop);
 const start1=a=>[...a].sort((x,y)=>x.flood-y.flood||y.pop-x.pop)[0]; /* where to look first: highest risk, then most people */
 const near3=z=>zones.filter(o=>o!==z).sort((a,b)=>dist(a.s,z.s)-dist(b.s,z.s));
 const answers={
@@ -508,7 +513,7 @@ const answers={
    const e=elders([z]);return{k:'risks',steps:[['Reading the location',`Staying on ${z.name}.`],['Checking the map layers','Looking for anything that makes the flood risk worse.']],act(){setLayer('flood')},
     html:`<h2>${z.flood===2?'Nothing urgent here':'Heavy rain, and who it would reach first'}</h2><p>${z.flood===2?`Flood risk is low in ${go(z)}. Keep an eye on drainage if building carries on at ${z.grow}% a year.`:`About ${num(e)} people over 65 live in ${go(z)}, and they may need more time and help to leave.${z.dev===0?` It’s also growing quickly, at ${z.grow}% a year, which leaves less open ground to soak up rain.`:''}`}</p>`,src:[SRC.flood,SRC.people]}},
  dev(){const a=by('grow'),n=a.filter(z=>z.dev===0&&!z.flood).length;return{k:'dev',steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Ranking them by growth in building stock.']],act(){setLayer('dev');pick(null);whole()},html:`<h2>${a[0].name} is growing fastest</h2><p>${go(a[0])} grew ${a[0].grow}% last year, followed by ${go(a[1])} at ${a[1].grow}%. ${plural(n,'fast-growing neighbourhood')} also ${n===1?'has':'have'} high flood risk.</p>`,src:[SRC.dev]}},
- people(){const p=sum(high,z=>z.pop);return{k:'most',steps:[['Reading the location',`Using the ${high.length} high-risk neighbourhoods.`],['Checking the map layers','Adding up residents, then those over 65.']],act(){setLayer('people');pick(null);whole()},html:`<h2>${num(p)} people live in the high-risk areas</h2><p>About ${num(elders(high))} of them are over 65. ${go([...high].sort((a,b)=>b.pop-a.pop)[0])} has the most residents.</p>`,src:[SRC.people,SRC.flood]}},
+ people(){const p=sum(high,z=>z.pop);return{k:'most',steps:[['Reading the location',`Using the ${high.length} high-risk neighbourhoods.`],['Checking the map layers','Comparing how many people live in each one.']],act(){setLayer('people');pick(null);whole()},html:`<h2>${crowd[0].name} has the most people at high risk: ${num(crowd[0].pop)}</h2><p>${num(p)} people live in all ${high.length} high-risk areas. About ${num(elders(high))} are over 65.</p>`,hold:true,more:`<table><thead><tr><th>High-risk area</th><th>People</th></tr></thead><tbody>${crowd.map(z=>`<tr><th>${go(z)}</th><td>${num(z.pop)}</td></tr>`).join('')}</tbody></table>`,src:[SRC.people,SRC.flood]}},
  next(z){const low=z&&z.flood===2;return{k:'next',steps:[['Reading the location',z?`Staying on ${z.name}.`:'Looking at the whole city.'],['Weighing the options','Matching the next step to the risk level.']],act(){setLayer('flood')},html:`<h2>${low?'A light touch is enough':'Start with a site check'}</h2><p>${low?`${z.all?'These places':z.name} can wait. Look at the higher-risk areas by the water first.`:`I’d confirm the drains and low streets in ${go(start1(z?members(z):zones))} on site before anyone acts on this map. Then share what you find with whoever makes the call.`}</p>`,src:[SRC.flood]}},
  compare(z,two){const a=two||(z?z.all?z.all.slice(0,6):[z,...near3(z).slice(0,2)]:null);if(!a)return answers.unsure();const b=start1(a);
    return{k:z&&!z.all?'near':'these',steps:[['Reading the location',`Comparing ${list(a.map(z=>z.name))}.`],['Checking the map layers','Lining up risk, residents and growth.']],act(){setLayer('flood');pick(bundle(a))},html:`<table><thead><tr><th>Place</th><th>Risk</th><th>People</th><th>Growth</th></tr></thead><tbody>${a.map(z=>`<tr><th>${go(z)}</th><td>${RISK[z.flood]}</td><td>${num(z.pop)}</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table><p>${a.every(z=>z.flood===a[0].flood)?`All ${a.length} have ${RISK[b.flood].toLowerCase()} flood risk, so residents and growth are what set them apart.`:`I’d look at ${b.name} first.`}</p>`,src:[SRC.flood,SRC.people,SRC.dev]}},
@@ -539,7 +544,7 @@ const route=(q,z,sure)=>{ /* sure: they already said which place they mean, so d
   if(/compar|neighbours|versus|\bvs\b/.test(t))return answers.compare(z);
   if(/next|do about|should i do|recommend|action/.test(t))return answers.next(z);
   if(/watch|worr|careful|concern|(are|about) the risks/.test(t))return answers.watch(z);
-  if(/people|who lives|live|demograph|resident|population|senior|65/.test(t))return z?answers.who(z):answers.people();
+  if(/people|who lives|live|demograph|resident|population|senior|65/.test(t))return z&&!/\b(each|every)\b|high.?risk/.test(t)?answers.who(z):answers.people();
   if(/build|develop|grow|permit|construct|trend/.test(t))return z?answers.grow(z):answers.dev();
   if(/risk|flood|zone|highlight|danger|safe|environment|water|rain/.test(t))return z&&!/highlight|zones|show flood/.test(t)?answers.watch(z):answers.zones();
   if(z&&/what|area|place|near|spot|part/.test(t)||/happen|here|this area|tell me|about|going on|overview/.test(t)||named[0])return answers.here(z);
@@ -558,15 +563,15 @@ async function ask(q,z=picked,shown=q){
   log.querySelectorAll('.busy').forEach(b=>{b.classList.remove('busy');b.querySelector('summary span').textContent='Stopped'});
   const me=document.createElement('div');me.className='me';me.textContent=shown;
   const a=route(q,z,shown!==q);z=a.wait?null:picked||z;
-  if(z&&shown===q&&!zones.some(n=>q.toLowerCase().includes(n.name.toLowerCase()))){const s=document.createElement('small');s.innerHTML=icon(PIN)+z.name;me.prepend(s)}
+  if(z&&shown===q&&a.k!=='report'&&!zones.some(n=>q.toLowerCase().includes(n.name.toLowerCase()))){const s=document.createElement('small');s.innerHTML=icon(PIN)+z.name;me.prepend(s)}
   const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary>'+face()+'<b>Ora</b><span>Thinking</span></summary><ol></ol></details>';
   log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-14,behavior:still?'auto':'smooth'});down();
   for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;clearTimeout(hush);spoken='Ora is '+h[0].toLowerCase()+h.slice(1);see();const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
-  busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);a.act?.();see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
+  if(small.matches)$('legend').open=false;busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);a.act?.();see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
   const r=document.createElement('div');if(a.k)for(const c of new Set([was,about(picked)]))covered.add(c+a.k);if(a.k==='near')covered.add(about(picked)+'these');const then=a.wait?[]:a.then||follow(picked),end=a.wait||a.quiet||!then.length?'':`<p>${TOPIC[then[0]][1]}</p>`;lastNext=end?TOPIC[then[0]][0]:'';
-  r.innerHTML=a.html+end+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button></div>`:'');suggest(then);
+  r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.more||'')+end+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button></div>`:'');suggest(then);
   b.append(r);down();if(document.body.classList.contains('solo')){const h=r.querySelector('h2,p').textContent;clearTimeout(hush);spoken=`<b>${esc(h)}</b><button class="open">Read the full answer</button>`;see();if(!walk)seat()}
-  if(!a.wait&&step>=0&&TOUR[step].on==='which')$('tour').querySelector('p').textContent='That one was clear enough to answer. Try something fuzzier, like “somewhere near the highway”.';emit(cands.length?'which':'answer');setTimeout(()=>{if(id===run&&!tied){const f=r.querySelector('.place');if(f&&!small.matches)link(f,zones[f.dataset.go],1900)}},still?50:800)}
+  if(!a.wait&&step>=0&&TOUR[step].on==='which')$('tour').querySelector('p').textContent='That one was clear enough to answer. Try something fuzzier, like “somewhere near the highway”.';emit(cands.length?'which':'answer');setTimeout(()=>{if(id===run&&!tied){const f=r.querySelector('.place');if(f&&(a.hold||!small.matches))link(f,zones[f.dataset.go],a.hold?3e5:1900)}},still?50:800)}
 
 log.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('tour'in d)startTour();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
@@ -575,13 +580,14 @@ const copy=async(t,b)=>{if(b.dataset.busy)return;let ok=true;b.dataset.busy=1;tr
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();$('q').value='';if(small.matches&&stop==='low')stopAt('half');ask(q)};
 
 const shut=D=>D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-x]'))D.close()});shut($('rep'));shut($('ideas'));
-const report=()=>{setLayer('flood');setCands([]);const p=sum(high,z=>z.pop),D=$('rep');
-  D.innerHTML=`<div class="rep"><h2>${high.length} neighbourhoods in Port Linden are at high flood risk</h2><p>They follow the river, the creek and the bay.</p>
-  <svg class="mini" viewBox="60 40 960 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of flood risk in Port Linden">${$('world').innerHTML.replace(/ id="\w+"/g,'')}</svg>
+const report=()=>{setLayer('flood');setCands([]);const p=sum(high,z=>z.pop),D=$('rep'),f=crowd[0],L=LAYERS.flood,src=[SRC.flood,SRC.people,SRC.dev].join('; ');
+  D.innerHTML=`<div class="rep"><p class="kind">Port Linden flood report</p><h2>Start with ${f.name}</h2><p>It’s at high flood risk, and more people live there than in any other high-risk area: ${num(f.pop)}.</p>
+  <svg class="mini" viewBox="112 24 840 790" role="img" aria-label="Map of flood risk across Port Linden, with the ${high.length} high-risk areas named">${$('world').innerHTML.replace(/ id="\w+"/g,'')}<path d="${f.d}" fill="none" stroke="${N}" stroke-width="7" stroke-linejoin="round"/>${high.map(z=>`<text class="on" x="${z.lab[0]}" y="${z.lab[1]+7}">${z.name}</text>`).join('')}</svg>
+  <div class="mkey">${L.k.map((k,i)=>`<span><i class="key" style="background:${L.c[i]}"></i>${k}</span>`).join('')}</div>
   <dl class="figs"><div><dt>high-risk areas</dt><dd>${high.length}</dd></div><div><dt>people living in them</dt><dd>${num(p)}</dd></div><div><dt>of those, over 65</dt><dd>${num(elders(high))}</dd></div></dl>
-  <table><thead><tr><th>Neighbourhood</th><th>People</th><th>Over 65</th><th>Growth</th></tr></thead><tbody>${high.map(z=>`<tr><th>${z.name}</th><td>${num(z.pop)}</td><td>${z.old}%</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table>
-  <p class="src">Sample data, 2025. Port Linden is a made-up city.</p><div class="btns"><button class="btn go" data-c>Copy the summary</button><button class="btn" data-x>Close</button></div></div>`;
-  D.querySelector('[data-c]').onclick=e=>copy(`${high.length} neighbourhoods in Port Linden are at high flood risk. ${num(p)} people live in them, and ${num(elders(high))} are over 65.\n`+high.map(z=>`${z.name}: ${num(z.pop)} people, ${z.old}% over 65, ${z.grow}% growth`).join('\n'),e.currentTarget);
+  <table><thead><tr><th>High-risk area</th><th>People</th><th>Over 65</th><th>New buildings</th></tr></thead><tbody>${crowd.map((z,i)=>`<tr${i?'':' class="first"'}><th>${z.name}${i?'':'<b>Start here</b>'}</th><td>${num(z.pop)}</td><td>${z.old}%</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table>
+  <p class="src">Source: ${src}. Port Linden is a made-up city.</p><div class="btns"><button class="btn go" data-c>Copy the summary</button><button class="btn" data-x>Close</button></div></div>`;
+  D.querySelector('[data-c]').onclick=e=>copy(`Start with ${f.name}. It’s at high flood risk, and ${num(f.pop)} people live there.\n${high.length} neighbourhoods in Port Linden are at high flood risk. ${num(p)} people live in them, and ${num(elders(high))} are over 65.\n`+crowd.map(z=>`${z.name}: ${num(z.pop)} people, ${z.old}% over 65, ${z.grow}% new buildings`).join('\n')+`\nSource: ${src}.`,e.currentTarget);
   D.showModal();D.scrollTop=0};
 
 /* Why it works: each decision, the research behind it, and a button that shows it */
