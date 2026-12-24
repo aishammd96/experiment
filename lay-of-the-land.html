@@ -109,7 +109,6 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .pair-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:8px}.when{padding:4px 12px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--surface-page);color:var(--navy-900);font:700 15px/1.4 Inter,sans-serif}.after .when{background:var(--butter-100)}
 .pair .marked button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}.spot{position:absolute;box-sizing:border-box;border:3px solid var(--coral-500);border-radius:var(--radius-badge);pointer-events:none}
 .after .shot{box-shadow:6px 6px 0 var(--coral-500)}.pair figcaption{margin-top:16px;color:var(--navy-900);font:600 15px/1.5 Inter,sans-serif}
-.picture-dialog.tall>figure{width:max(min(720px,86vw),600px);padding:84px 16px 32px;box-sizing:content-box}
 .how{list-style:none;margin:0 0 var(--space-block);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
 @media (max-width:700px){.pair,.change-text{grid-template-columns:minmax(0,1fr)}.spot{border-width:2px}}
 </style>
@@ -320,6 +319,7 @@ const SRC = {
   trust: "https://arxiv.org/abs/2502.08554",
   sims: "https://arxiv.org/abs/2603.11245",
   nng: "https://www.nngroup.com/articles/synthetic-users/",
+  heuristics: "https://www.nngroup.com/articles/ten-usability-heuristics/",
 };
 const Cite = ({ to, children }) => <a href={SRC[to]} target="_blank" rel="noopener">{children}</a>;
 
@@ -461,7 +461,7 @@ function TestStep({ n, title, pin, picked, say, children }) {
 }
 
 /* Before and after from the test with simulated users. box is the part to look at, in percent: left, top, width, height. Measure again if a picture is retaken. */
-const TESTS = {"report-after": [2.6, 4.75, 44, 4.5, 712, 1104], "report-before": [3.2, 73.4, 93.5, 5.1, 712, 908], "number-before": [3.4, 54.8, 93.5, 16.3, 387, 348], "number-after": [3.4, 20, 66.5, 11.4, 387, 617], "cover-after": [52.3, 6.0, 44.6, 18.1, 387, 283], "cover-before": [60.1, 5.7, 36.8, 23.7, 387, 301]};
+const TESTS = {"start-before": [38.1, 46.9, 15, 11.6, 1200, 676], "start-after": [37.3, 45.3, 15.8, 14.8, 1200, 676], "words-before": [1.2, 29.2, 30, 53, 1200, 676], "words-after": [1.2, 15.1, 30, 60.5, 1200, 676], "marked-before": [39.7, 22.5, 8.3, 17.2, 1200, 676], "marked-after": [39.7, 22.5, 8.3, 17.2, 1200, 676]};
 function Picture({ name, when, alt, note }) {
   const from = React.useRef(null), big = React.useRef(null), [open, setOpen] = React.useState(false);
   const [l, t, w, h, W, H] = TESTS[name];
@@ -474,20 +474,21 @@ function Picture({ name, when, alt, note }) {
       <div className="marked">{pic}<button type="button" ref={from} tabIndex="-1" aria-hidden="true" onClick={() => setOpen(true)}></button></div>
       <figcaption>{note}</figcaption>
       {open && ReactDOM.createPortal(
-        <dialog ref={big} className="picture-dialog wide tall" aria-label={alt} onClose={() => setOpen(false)} onClick={e => { if (!e.target.closest("figure")) big.current.leave(); }}>
+        <dialog ref={big} className="picture-dialog wide" aria-label={alt} onClose={() => setOpen(false)} onClick={e => { if (!e.target.closest("figure")) big.current.leave(); }}>
           <button type="button" aria-label="Close">×</button>
           <figure><div className="marked">{pic}</div></figure>
         </dialog>, document.body)}
     </figure>
   );
 }
-function Change({ n, name, title, problem, change, before, after }) {
+function Change({ n, name, title, rule, problem, change, before, after }) {
   return (
     <div className="change">
-      <span style={{...labelStyle,display:"block",marginBottom:12}}>Change {n}</span>
-      <h3 style={{...h3Style,marginBottom:20}}>{title}</h3>
+      <span style={{...labelStyle,display:"block",marginBottom:12}}>Insight {n}</span>
+      <h3 style={{...h3Style,marginBottom:12}}>{title}</h3>
+      <p style={{...bodyStyle,marginBottom:24}}>Usability principle: {rule}</p>
       <div className="change-text">
-        <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What went wrong</h4><p style={bodyStyle}>{problem}</p></div>
+        <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What I saw</h4><p style={bodyStyle}>{problem}</p></div>
         <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What I changed</h4><p style={bodyStyle}>{change}</p></div>
       </div>
       <div className="pair"><Picture name={name + "-before"} when="Before" alt={before[0]} note={before[1]} /><Picture name={name + "-after"} when="After" alt={after[0]} note={after[1]} /></div>
@@ -536,7 +537,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(mobile?240:400,mobile?28:36)}>
-              {[["The problem","People often know where a place is but not what it’s called. If they describe it loosely, the AI has to guess, and a wrong guess gives them facts about the wrong place."],["What I designed","A map and a chat that share the same information. A place you tap is added to your question, and a place named in an answer is linked to the map."],["What I made","A demo for computers and phones, built around four design decisions. Each one is tied to a published source."],["The outcome","My exploration at work was added to our design system. This demo builds on it. A test with five simulated users led to three changes, and it hasn’t been tested with people yet."]].map(([l,x])=>(
+              {[["The problem","People often know where a place is but not what it’s called. If they describe it loosely, the AI has to guess, and a wrong guess gives them facts about the wrong place."],["What I designed","A map and a chat that share the same information. A place you tap is added to your question, and a place named in an answer is linked to the map."],["What I made","A demo for computers and phones, built around four design decisions. Each one is tied to a published source."],["The outcome","My exploration at work was added to our design system. This demo builds on it. Testing with simulated users led to three changes to how the map and chat work together, and it hasn’t been tested with people yet."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={bodyStyle}>{x}</p></div>
               ))}
             </div>
@@ -617,39 +618,42 @@ function App() {
           {hr}
 
           <SectionHeading n="04" id="sec-04">Testing With Simulated Users</SectionHeading>
-          <p style={{...introStyle,marginBottom:40}}>I wanted to find the obvious problems before asking people for their time. So I had an AI play five people who might use a map like this at work, and gave each one the same task.</p>
+          <p style={{...introStyle,marginBottom:40}}>I wanted to know how well the map and the chat work together before asking people for their time. So I had an AI play people who might use a map like this at work.</p>
           <h3 style={{...h3Style,marginBottom:24}}>How it worked</h3>
           <ol className="how">
-            {[["Five users","A junior planner, a site inspector on a phone, a community engagement coordinator, a GIS analyst and a planning manager. Their skill with maps and AI varied."],["One task","Heavy rain is coming, and your team can visit one neighbourhood. Find where a flood would affect the most people, then open a one-page report for your manager."],["Look for patterns","All five finished, but the same three problems came up for all of them. Each one was repeated in the full demo before anything changed."],["Fix and repeat","I made three changes, then gave the task to five new simulated users with the same jobs."]].map(([h,x],i)=>(
+            {[["Five users","A junior planner, a site inspector on a phone, a community engagement coordinator, a GIS analyst and a planning manager. Their skill with maps and AI varied."],["Three map tasks","Find a place from a picture, find one from a description, and compare a few places. They could use the map, the chat or both."],["Look for patterns","I looked for moments where the map and the chat didn’t work together, then matched each one to a known usability principle."],["Change and repeat","I changed the demo, then gave the same tasks to five new simulated users with the same jobs."]].map(([h,x],i)=>(
               <li key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{i+1}. {h}</h4><p style={cardBodyStyle}>{x}</p></li>
             ))}
           </ol>
-          <Change n={1} name="number" title="Show the number"
-            problem="The chat said Reedbank has the most residents, but the only big number was the total for all six areas. Everyone needed extra steps to find how many people live in Reedbank."
-            change="The answer now starts with the place and its number, then lists all six areas. The card on the map shows the number too."
-            before={["Before: the heading says 27,980 people live in the high-risk areas. Reedbank is named below it without a number.","Reedbank is named, but its number is missing."]}
-            after={["After: the heading says Reedbank has the most people at high risk, 7,600. A table lists all six areas.","The place and its number come first."]} />
-          <Change n={2} name="report" title="Say where to start"
-            problem="The report never said which neighbourhood to visit first. Reedbank was fourth in the table, and the map was cut off, with no names or colour key."
-            change="The report now opens with the answer and the reason. Reedbank is first in the table and outlined on the map, and the sources are named."
-            before={["Before: the report is titled 6 neighbourhoods in Port Linden are at high flood risk. Reedbank is the fourth row of the table.","Reedbank is in the fourth row, with nothing to mark it."]}
-            after={["After: the report is titled Start with Reedbank. The map shows the whole city with names, and Reedbank is the first row, marked Start here.","The title says where to start."]} />
-          <Change n={3} name="cover" title="Say what it covers"
-            problem="With Reedbank selected, a report request was labelled “Reedbank”, but the report covered the whole city. All five hesitated over which one they would get."
-            change="The button now says “Make a city report”, and the request no longer carries the name of the selected place."
-            before={["Before: the request reads Reedbank, make a report. The reply says the report covers the whole city.","The label says Reedbank. The report is about the whole city."]}
-            after={["After: the request reads make a city report, with no place name.","The request says what you’ll get."]} />
+          <Change n={1} name="start" title="Let people start on the map or in the chat"
+            rule={<React.Fragment>flexibility and efficiency of use (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
+            problem="The inspector, the coordinator and the analyst went to the map first. The junior planner and the manager kept going back to the chat. But the map alone didn’t say enough, so two of the people who prefer maps had to type to get a number."
+            change="A tap now gives the number for whatever the map is showing. Nobody has to use the chat to get a basic fact, and nobody has to use the map either."
+            before={["Before: the map shows building activity, but the card for Weir End only says High flood risk.","The map shows building activity. The card doesn’t."]}
+            after={["After: the card for Weir End says High flood risk and Buildings grew 16%.","The card answers the question the map is showing."]} />
+          <Change n={2} name="words" title="Let people describe a place in their own words"
+            rule={<React.Fragment>match between the system and the real world (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
+            problem="People don’t always know a place’s name, so they describe what’s around it. The junior planner and the manager both asked about the place where the river meets the bay. The chat only picked up “river”, and offered eight places along all of it."
+            change="The chat now looks at more of the description. If it’s clear enough, the map marks the places that fit and the chat answers. If it isn’t, the chat still asks which one."
+            before={["Before: asked which area where the river meets the bay is building fastest, the chat replies Which one do you mean? and lists eight places.","Eight places to choose from, and no answer yet."]}
+            after={["After: the same question gets the answer Weir End is growing fastest of these. Weir End and Saltmarket are outlined on the map.","An answer, with both places outlined on the map."]} />
+          <Change n={3} name="marked" title="Show what the AI is talking about"
+            rule={<React.Fragment>visibility of system status (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
+            problem="This came from a separate round, where five other simulated users looked for the place a flood would affect most. The chat named Reedbank, but the map didn’t point it out. Three of the five noticed."
+            change="The place in the answer stays outlined on the map, with a line joining it to its name in the chat. People can check that the AI means the same place they do."
+            before={["Before: the chat names Reedbank, and nothing on the map marks it.","The chat names Reedbank. The map doesn’t mark it."]}
+            after={["After: Reedbank is outlined on the map, and a coral line joins it to its name in the chat.","The answer and the map point to the same place."]} />
           <h3 style={h3Style}>What happened the second time</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
-            <p style={bodyStyle}>All five finished again, and none of them ran into the same three problems. Together they took {strong("57 actions instead of 72")}. An action is one tap, scroll or typed step.</p>
-            <p style={bodyStyle}>The second round also found something I had made worse. The longer answer pushed its source out of view, so I moved the source above the table. The map also didn’t keep Reedbank marked, and now it does. Two users wanted to know what “high risk” means, so the demo now explains it.</p>
-            <p style={bodyStyle}>After that, I had every button path and 118 typed questions checked, and fixed the answers that didn’t fit. These later fixes haven’t been tested with users.</p>
+            <p style={bodyStyle}>Both groups found all three places. The first group took 85 actions in total, and the second took {strong("57")}. An action is one tap, scroll or typed step.</p>
+            <p style={bodyStyle}>The three who prefer the map finished without typing. The two who asked about the river and the bay got an answer the first time.</p>
+            <p style={bodyStyle}>One description still didn’t work: the chat ignored “bottom left”. I’ve fixed that since, but neither that fix nor the third insight’s has been tried by new users.</p>
           </div>
           <div className="evidence" style={{marginTop:0}}>
             <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
             <div style={{display:"flex",flexDirection:"column",gap:16}}>
               <p style={bodyStyle}>They can show where the design breaks, but not how real people would use it. In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</p>
-              <p style={bodyStyle}>This test had its own limits too. The test version only allowed the steps this task needs, so finishing it doesn’t prove the demo is easy to use. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
+              <p style={bodyStyle}>This test had its own limits too. Five users is a small group, so 85 and 57 don’t prove the new version is faster. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
             </div>
           </div>
           {hr}
@@ -691,6 +695,7 @@ function App() {
             <li>Su and Cardie, 2026. <Cite to="ask">Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions</Cite>. A preprint, so not peer reviewed yet.</li>
             <li>Kim and others, 2025. <Cite to="trust">Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies</Cite>.</li>
             <li>Zhou and others, 2026. <Cite to="sims">Mind the Sim2Real Gap in User Simulation for Agentic Tasks</Cite>. Compares simulated users with 451 people, in chat tasks rather than maps.</li>
+            <li>Nielsen, 1994. <Cite to="heuristics">10 Usability Heuristics for User Interface Design</Cite>. The principles behind the three insights.</li>
             <li>Nielsen Norman Group. <Cite to="nng">Synthetic Users: If, When, and How to Use AI-Generated “Research”</Cite>.</li>
           </ol>
           {hr}
