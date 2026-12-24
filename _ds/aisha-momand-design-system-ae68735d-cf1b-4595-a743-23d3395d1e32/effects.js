@@ -33,3 +33,23 @@ window.initMotion=function(){
   },{rootMargin:"100000px 0px -10% 0px"});
   items.forEach(el=>io.observe(el));
 };
+
+/* The custom cursor turns light over dark backgrounds. It looks up from whatever is under the pointer to the first solid colour,
+   so a white field inside the navy footer still gets the dark ring. It checks again on scroll, when the page moves under a still pointer. */
+(function(){
+  if(matchMedia("(hover:none)").matches)return;
+  let x=-1,y=-1,due=false;
+  const check=()=>{
+    due=false;
+    let dark=false;
+    for(let el=x<0?null:document.elementFromPoint(x,y);el;el=el.parentElement){
+      const c=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+      if(c.length<3||(c.length>3&&c[3]<.5))continue;
+      dark=c[0]*.299+c[1]*.587+c[2]*.114<110;break;
+    }
+    document.querySelectorAll(".cursor-dot,.cursor-ring").forEach(el=>el.classList.toggle("on-dark",dark));
+  };
+  const queue=()=>{if(!due){due=true;requestAnimationFrame(check);}};
+  addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;queue();},{passive:true});
+  addEventListener("scroll",queue,{passive:true});
+})();

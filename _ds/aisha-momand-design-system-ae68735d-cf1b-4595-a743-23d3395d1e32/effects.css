@@ -7,6 +7,10 @@
 .cursor-ring.active{opacity:1}
 .cursor-dot.hovering{width:6px;height:6px}
 .cursor-ring.hovering{width:44px;height:44px;border-color:var(--text-accent-on-light)}
+/* over navy, such as the footer, both turn light so they stay visible: effects.js adds .on-dark */
+.cursor-dot.on-dark{background:var(--text-accent-on-dark)}
+.cursor-ring.on-dark{border-color:rgba(255,255,255,.6)}
+.cursor-ring.on-dark.hovering{border-color:var(--text-accent-on-dark)}
 @media (hover:none){.cursor-dot,.cursor-ring{display:none}}
 
 /* Logo: a curl that is also an a. Point at it and Ora's ears pop up behind it (assets/logo-ears.svg shares the logo's width and units) */
