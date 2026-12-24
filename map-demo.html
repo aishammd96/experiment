@@ -47,11 +47,14 @@ main{position:relative;display:grid;grid-template-columns:minmax(330px,390px) mi
 .num{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/1 var(--body)}
 .think{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .think summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+.who{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px}.who b,.think summary b{display:inline;font-size:15px;font-weight:700;color:var(--navy)}.who em{padding:2px 9px;border:1.5px solid var(--navy);border-radius:20px;font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--butter)}
+.face{flex:none;width:38px;height:38px;border:2px solid var(--navy);border-radius:50%;background:#ffe08a;overflow:hidden;display:block}.face svg{display:block;width:100%;height:100%}.face .ora-head,.face .ora-look{animation:none}
+.busy .face svg{animation:ponder .7s infinite alternate ease-in-out}@keyframes ponder{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 .think summary::-webkit-details-marker{display:none}
 .think summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 .think[open] summary::after{transform:rotate(225deg);margin-top:4px}
 .think ol{list-style:none;margin:2px 0 8px;padding:0 0 0 14px;border-left:2px solid var(--navy)}
-.think li{padding:3px 0}.think b{display:block;color:var(--navy);font-weight:600}
+.think ol{margin-left:18px}.think li{padding:3px 0}.think b{display:block;color:var(--navy);font-weight:600}
 .busy .think summary{color:var(--coral)}
 .acts{display:flex;align-items:center;margin-left:-11px;color:var(--mute)}
 .acts button{min-width:42px;height:40px;border:0;border-radius:var(--r);background:none;display:grid;place-items:center}
@@ -188,7 +191,7 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
     <div id="tour" role="status" hidden></div>
     <form id="f">
       <div id="ctx" hidden><span></span><button type="button" aria-label="Remove this place">×</button></div>
-      <div class="ask"><input id="q" autocomplete="off" maxlength="200" aria-label="Ask about the map" placeholder="Ask, or tap the map"><button id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="ask"><input id="q" autocomplete="off" maxlength="200" aria-label="Ask Ora about the map" placeholder="Ask Ora, or tap the map"><button id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </form>
     <p class="fine">Prototype with scripted answers and made-up data.</p>
   </section>
@@ -371,7 +374,7 @@ const bundle=a=>a.length<2?a[0]||null:{all:a,name:plural(a.length,'place'),pts:a
 const members=z=>z?z.all||[z]:[];
 const pick=(z,go=true)=>{const was=picked;picked=z;untie();paint();
   $('sel').innerHTML=z?`<path class="sel" d="${z.d}" transform="translate(5 5)" fill="none" stroke="#ee6a5c" stroke-width="7"/><path class="sel" d="${z.d}" fill="none" stroke="#fffdf8" stroke-width="9"/><path class="sel" d="${z.d}" fill="none" stroke="${N}" stroke-width="4"/>`:'';
-  $('pop').hidden=!z;$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+(z.all?'these places':z.name):'Ask, or tap the map';
+  $('pop').hidden=!z;$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+(z.all?'these places':z.name):'Ask Ora, or tap the map';
   if(z){$('ctx').firstElementChild.textContent=z.name;
     const h=members(z).filter(m=>!m.flood).length;
     $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p>${z.all?(h?`${h} at high flood risk`:'None at high flood risk'):`<span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk`}</p><button class="chip" data-ask="What’s happening here?">What’s happening here?</button>${z.all?'<button class="chip" data-ask="Compare these places">Compare these places</button>':'<button class="chip" data-ask="What should I watch for?">What should I watch for?</button>'}<button class="chip extra" data-ask="What can I do next?">What can I do next?</button>`;
@@ -465,17 +468,18 @@ const log=$('log');let run=0,pending=null,lastNext='',busy=false;const places=[]
 const wait=ms=>new Promise(r=>setTimeout(r,still?ms/3:ms)), chips=a=>a?.length?`<div class="chips">${a.map(c=>`<button class="chip" data-ask="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:'';
 const icon=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,PIN='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11zM12 8v4';
 const thumb='M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h5.500c1 0 2 1 1.700 2.200l-1.500 6.300c-.2.900-1 1.500-2 1.500H7';
-const intro=()=>{log.innerHTML=`<div class="bot"><h2>Hi, I’m Ora. I know the area.</h2><p>Ask me about flood risk, building activity or who lives where. Or tap the map, and I’ll know exactly which place you mean.</p><div class="chips"><button class="chip start" data-tour>Show me around</button></div>${chips(['What’s happening here?','What’s that area near the highway?','Show flood risk','View building activity'])}</div>`;log.scrollTop=0};
+const face=()=>`<i class="face" aria-hidden="true"><svg viewBox="52 -8 106 100">${$('ora').querySelector('.o-sit .ora-head').outerHTML}</svg></i>`;
+const intro=()=>{log.innerHTML=`<div class="bot"><div class="who">${face()}<b>Ora</b><em>AI map guide</em></div><h2>Hi, I’m Ora. I know the area.</h2><p>Ask me about flood risk, building activity or who lives where. Or tap the map, and I’ll know exactly which place you mean.</p><div class="chips"><button class="chip start" data-tour>Show me around</button></div>${chips(['What’s happening here?','What’s that area near the highway?','Show flood risk','View building activity'])}</div>`;log.scrollTop=0};
 async function ask(q,z=picked,shown=q){
   const id=++run;busy=true;untie();setCands([]);if(shown===q)pending=null;pose('sit');
   log.querySelectorAll('.busy').forEach(b=>{b.classList.remove('busy');b.querySelector('summary span').textContent='Stopped'});
   const me=document.createElement('div');me.className='me';me.textContent=shown;
   const a=route(q,z);z=picked||z;
   if(z&&shown===q&&!zones.some(n=>q.toLowerCase().includes(n.name.toLowerCase()))){const s=document.createElement('small');s.innerHTML=icon(PIN)+z.name;me.prepend(s)}
-  const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary><span>Thinking</span></summary><ol></ol></details>';
+  const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary>'+face()+'<b>Ora</b><span>Thinking</span></summary><ol></ol></details>';
   log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-14,behavior:still?'auto':'smooth'});down();
-  for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
-  busy=false;a.act?.();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
+  for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;clearTimeout(hush);spoken='Ora is '+h[0].toLowerCase()+h.slice(1);see();const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
+  busy=false;spoken='';a.act?.();see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
   const r=document.createElement('div');lastNext=a.next?.[0]||'';const kept=places.push({q,layer,picked,cands:!!cands.length})-1;
   r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button><button data-rate aria-pressed="false" aria-label="Good answer">${icon(thumb)}</button><button data-rate aria-pressed="false" aria-label="Poor answer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(180 12 12)" d="${thumb}"/></svg></button><button data-redo aria-label="Ask again">${icon('M4 12a8 8 0 1 0 3-6.200L4 8M4 3v5h5')}</button><button class="back" data-back="${kept}">${icon('M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14')}Show this map</button></div>`:'')+chips(a.next);
   const redo=r.querySelector('[data-redo]');if(redo)redo.onclick=()=>{if(z&&z!==picked)pick(z);ask(q,z)};
