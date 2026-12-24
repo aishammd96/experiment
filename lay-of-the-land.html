@@ -77,10 +77,8 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .guess text{font:700 16px Inter,sans-serif;fill:var(--navy-900);text-anchor:middle;pointer-events:none}.guess circle{fill:var(--butter-100);stroke:#4a6bbd;stroke-width:1.8;pointer-events:none}
 .decision{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
 .decision.flip>figure{order:-1}.decision.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.decision figure,.ba figure{margin:0}
+.decision figure{margin:0}
 .evidence{margin-top:24px;padding:16px 20px;background:var(--butter-100);border-radius:var(--radius-badge)}
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.ba figcaption{margin-bottom:12px}
 .sources{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px;font:var(--text-small);color:var(--text-body)}
 .demo-box{width:min(1440px,100vw - 56px);height:min(920px,100vh - 56px);max-width:none;max-height:none;padding:0;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--surface-page);box-shadow:8px 8px 0 var(--coral-500);overflow:hidden}
 .demo-box[open]{display:flex;flex-direction:column}.demo-box::backdrop{background:rgba(15,31,76,.55)}
@@ -88,8 +86,11 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .demo-bar{display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:0 8px 0 20px;background:var(--navy-900)}
 .demo-bar a,.demo-bar button{font:var(--text-small);font-weight:700;color:var(--cream-50);min-height:44px;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0 12px;cursor:pointer}
 .demo-bar a:hover,.demo-bar button:hover{color:var(--butter-100)}.demo-bar :focus-visible{outline:2px solid var(--butter-100);outline-offset:-4px}.demo-bar span{font-size:20px;line-height:1}
+.way{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,28px);background:var(--surface-page);border:2px solid var(--navy-900);border-radius:var(--radius-badge)}
+.way-row{display:flex;align-items:center;gap:14px}.way-row span{flex:none;padding:10px 16px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--butter-100);color:var(--navy-900);font:700 15px Inter,sans-serif}
+.way-row svg{flex:1;min-width:0;max-width:150px;height:44px;fill:none;stroke:var(--navy-900);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.way-row .back{stroke:var(--coral-500)}
 @media (max-width:900px){.decision,.decision.flip{grid-template-columns:minmax(0,1fr)}.decision.flip>figure{order:0}}
-@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}.ba{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}}
 </style>
 </head>
 <body>
@@ -291,6 +292,9 @@ const SRC = {
   geo: "https://arxiv.org/abs/2603.07446",
   lines: "https://doi.org/10.1109/TVCG.2014.2371858",
   ask: "https://arxiv.org/abs/2605.25284",
+  chatgeo: "https://www.earthgenome.org/blog/chatgeopt-exploring-the-future-of-talking-to-our-maps",
+  words: "https://arxiv.org/abs/2504.13700",
+  imaia: "https://arxiv.org/abs/2507.06993",
   nng: "https://www.nngroup.com/articles/ten-usability-heuristics/",
 };
 const Cite = ({ to, children }) => <a href={SRC[to]} target="_blank" rel="noopener">{children}</a>;
@@ -345,6 +349,21 @@ function Decision({ n, title, children, evidence, img, alt, flip }) {
         <div className="evidence"><span style={{...labelStyle,display:"block",marginBottom:6}}>What backs it up</span><p style={bodyStyle}>{evidence}</p></div>
       </div>
       <figure><Shot name={img} alt={alt} w="1800" h="1113" /></figure>
+    </div>
+  );
+}
+
+/* Chat and map, with the link running one way or both ways */
+function Way({ both, title, children }) {
+  return (
+    <div className="way">
+      <h4 style={{...cardTitleStyle,margin:0}}>{title}</h4>
+      <div className="way-row" aria-hidden="true">
+        <span>Chat</span>
+        <svg viewBox="0 0 120 44"><path d={both ? "M4 13H112M103 5l9 8-9 8" : "M4 22H112M103 14l9 8-9 8"} />{both && <path className="back" d="M116 32H8M17 24l-9 8 9 8" />}</svg>
+        <span>Map</span>
+      </div>
+      <p style={cardBodyStyle}>{children}</p>
     </div>
   );
 }
@@ -423,12 +442,22 @@ function App() {
             <p style={bodyStyle}>At work, I explored how a chat assistant and a map could sit side by side. In that version, tapping the map added the place to your question, and the assistant showed the steps behind its answer.</p>
             <p style={bodyStyle}>That left me with two questions: how do you tell which place on the map a sentence is about, and what should the assistant do when a question is vague? I made this demo in my own time to work on both, with a made-up city and my own visual style.</p>
           </div>
+          <h3 style={h3Style}>Why the link should go both ways</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
+            <p style={bodyStyle}>The simplest way to add AI to a map is a chat box. You type, and the map changes, but the chat doesn’t know what you tap on the map. The maker of ChatGeoPT, an early AI map assistant, pointed out this limit in 2023: the chat box was the only way to interact with it (<Cite to="chatgeo">Strong, 2023</Cite>).</p>
+            <p style={bodyStyle}>That leaves people to describe everything in words. A 2025 study of AI chart tools found that text alone is often too imprecise. Letting people sketch and point as well was more intuitive, and didn’t slow them down overall (<Cite to="words">Wen et al., 2025</Cite>).</p>
+          </div>
+          <div style={{...grid(280,32),marginBottom:"var(--space-block)"}}>
+            <Way title="One way">Your words change the map. What you tap stays on the map.</Way>
+            <Way both title="Both ways">Your words change the map, and what you tap becomes part of your question.</Way>
+          </div>
           <h3 style={{...h3Style,marginBottom:12}}>What already exists</h3>
-          <p style={{...bodyStyle,marginBottom:32}}>Asking a map questions is no longer new. These two showed me where to focus.</p>
-          <div style={{...grid(280,32)}}>
+          <p style={{...bodyStyle,marginBottom:32}}>Newer tools are starting to close this gap. Here’s how mine is different.</p>
+          <div style={{...grid(260,32)}}>
             {[
               ["Product","Google Maps",<React.Fragment><Cite to="google">Ask Maps</Cite>, launched in March 2026, lets you type or say a question and answers with a map. It’s made for finding places to go. I designed for someone who already has a place in mind.</React.Fragment>],
-              ["Research","GeoVisA11y",<React.Fragment>This <Cite to="geo">2026 prototype</Cite> keeps a map and a chat in sync for people who use screen readers. It shows that a two-way link can be built, so I focused on how that link should look.</React.Fragment>],
+              ["Research","IMAIA",<React.Fragment>This <Cite to="imaia">2026 research system</Cite> gives the AI the map you’re looking at, so it can work out what words like “here” refer to. Mine also shows people what it understood, so they can correct it.</React.Fragment>],
+              ["Research","GeoVisA11y",<React.Fragment>This <Cite to="geo">2026 prototype</Cite> keeps a map and a chat in sync for people who use screen readers. It shows that a two-way link can be built. I focused on how that link should look on the map.</React.Fragment>],
             ].map(([l,h,x])=><div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0,fontVariantNumeric:"lining-nums"}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>)}
           </div>
           {hr}
@@ -477,7 +506,10 @@ function App() {
           <ol className="sources">
             <li>Johnston and others, 1997. <Cite to="johnston">Unification-based Multimodal Integration</Cite>. Reports the results of Oviatt’s 1996 map study.</li>
             <li>Montello, Goodchild, Gottsegen and Fohl, 2003. <Cite to="downtown">Where’s Downtown? Behavioral Methods for Determining Referents of Vague Spatial Queries</Cite>.</li>
+            <li>Strong, 2023. <Cite to="chatgeo">ChatGeoPT: Exploring the Future of Talking to Our Maps</Cite>. A blog post by the person who built it.</li>
+            <li>Wen and others, 2025. <Cite to="words">Exploring Multimodal Prompt for Visualization Authoring with Large Language Models</Cite>. A preprint about charts, not maps.</li>
             <li>Google, 2026. <Cite to="google">How we’re reimagining Maps with Gemini</Cite>.</li>
+            <li>IMAIA, 2026. <Cite to="imaia">Interactive Maps AI Assistant for Travel Planning and Geo-Spatial Intelligence</Cite>.</li>
             <li>Li, Pang and others, 2026. <Cite to="geo">GeoVisA11y: An AI-based Geovisualization Question-Answering System for Screen-Reader Users</Cite>.</li>
             <li>Griffin and Robinson, 2015. <Cite to="lines">Comparing Color and Leader Line Highlighting Strategies in Coordinated View Geovisualizations</Cite>.</li>
             <li>Su and Cardie, 2026. <Cite to="ask">Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions</Cite>. A preprint, so not peer reviewed yet.</li>
