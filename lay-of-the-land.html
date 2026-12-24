@@ -448,11 +448,11 @@ function App() {
             <p style={bodyStyle}>If you ask about “that area near the highway,” Ora numbers the eight places it could be, in the chat and on the map, and asks which one you mean. This adds a step, but it’s quicker than finding out later that the answer was about somewhere else.</p>
             <p style={bodyStyle}>The shading along the highway fades out because “near” has no exact border. A solid edge would suggest one.</p>
           </Decision>
-          <h3 style={h3Style}><span style={{...labelStyle,display:"block",marginBottom:12}}>Decision 4</span>Show what the assistant is using</h3>
-          <div style={{display:"flex",flexDirection:"column",gap:20}}>
-            <p style={bodyStyle}>A small card on the map always says which places and data the assistant is using, such as “Ora can see Heron Park, and flood risk is on.” Answers about the data name their source, and “How I got this” lists the steps. If an answer looks wrong, you can check whether it used the wrong place or the wrong data.</p>
-            <p style={bodyStyle}>This follows a long-standing usability guideline: keep people informed about what the system is doing (<Cite to="nng">Nielsen Norman Group</Cite>).</p>
-          </div>
+          <Decision n={4} flip title="Show what the assistant is using" img="see" alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer."
+            evidence={<React.Fragment>A long-standing usability guideline: keep people informed about what the system is doing (<Cite to="nng">Nielsen Norman Group</Cite>).</React.Fragment>}>
+            <p style={bodyStyle}>The card at the bottom of the map always says which places and data the assistant is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” lists the steps behind the answer.</p>
+            <p style={bodyStyle}>If an answer looks wrong, you can check whether it used the wrong place or the wrong data.</p>
+          </Decision>
           {hr}
 
           <SectionHeading n="04" id="sec-04">The Outcome</SectionHeading>
