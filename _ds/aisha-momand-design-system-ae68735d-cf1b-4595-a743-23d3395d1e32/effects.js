@@ -127,7 +127,8 @@ window.grow=function(el,from,{closed,backdrop,solid}={}){
 /* A <dialog> that opens this way. Close it with dialog.leave(). picture: the part that grows, if it isn't the whole dialog. */
 window.openDialog=function(dialog,from,picture){
   if(dialog.open)return;
-  const off=new AbortController(),win=(dialog.showModal(),grow(picture||dialog,from,{backdrop:dialog,closed:()=>dialog.close()}));
+  const centre=()=>{if(!from.spot)return;const p=(picture||dialog).getBoundingClientRect(),[a,b]=from.spot;dialog.scrollTo({left:p.left+p.width*a-innerWidth/2,top:p.top+p.height*b-innerHeight/2,behavior:"instant"})};
+  const off=new AbortController(),win=(dialog.showModal(),centre(),grow(picture||dialog,from,{backdrop:dialog,closed:()=>dialog.close()}));
   dialog.leave=()=>win.close();
   dialog.addEventListener("cancel",e=>{e.preventDefault();win.close()},{signal:off.signal});
   dialog.addEventListener("close",()=>{off.abort();win.end();const src=typeof from==="function"?from():from;src&&src.focus&&src.focus({preventScroll:true})},{signal:off.signal});
@@ -143,3 +144,28 @@ document.addEventListener("click",e=>{
   if(!to.hasAttribute("tabindex"))to.tabIndex=-1;
   to.focus({preventScroll:true});to.scrollIntoView({behavior:"smooth",block:"start"});
 });
+
+/* A magnifying glass that follows the mouse over a picture. It holds a copy of the picture with its shading, outlines and letters, so it shows just what is on the page. button: covers the picture. Touch and keyboard press the button instead.
+   The button carries class "look", sits beside the picture in a positioned box, and holds the Expand label (.look-sign). */
+window.magnify = function (button) {
+  const ZOOM = 1.6, glass = document.createElement("span"); glass.className = "glass"; glass.innerHTML = "<span><span></span></span>"; button.append(glass);
+  const sheet = glass.firstChild.firstChild;
+  /* made the first time it is needed, from the full-size picture; until that arrives the small one shows */
+  const fill = () => [...button.parentNode.children].forEach(el => {
+    if (el === button) return; const copy = el.cloneNode(true);
+    if (copy.tagName === "IMG") { copy.alt = ""; copy.loading = "eager"; copy.style.background = `url("${el.currentSrc || el.src}") center/cover`; copy.removeAttribute("srcset"); }
+    sheet.append(copy);
+  });
+  let x = 0, y = 0;
+  const move = () => {
+    const q = button.getBoundingClientRect(), k = q.width / button.offsetWidth, w = button.offsetWidth, h = button.offsetHeight, r = glass.clientWidth / 2;
+    const a = Math.min(w, Math.max(0, (x - q.left) / k)), b = Math.min(h, Math.max(0, (y - q.top) / k));
+    glass.style.translate = `${a}px ${b}px`; sheet.style.cssText = `width:${w}px;height:${h}px;transform:translate(${r - a * ZOOM}px,${r - b * ZOOM}px) scale(${ZOOM})`;
+  };
+  const on = e => { if (e.pointerType === "touch") return; if (!sheet.firstChild) fill(); x = e.clientX; y = e.clientY; move(); button.classList.add("is-looking"); addEventListener("scroll", move, { passive: true }); };
+  /* remembered so a picture bigger than the screen opens at the spot that was pressed */
+  const press = e => { const q = button.getBoundingClientRect(); button.spot = e.detail ? [(e.clientX - q.left) / q.width, (e.clientY - q.top) / q.height] : [.5, 0]; off(); };
+  const off = () => { button.classList.remove("is-looking"); removeEventListener("scroll", move); };
+  button.addEventListener("pointerenter", on); button.addEventListener("pointermove", on); button.addEventListener("pointerleave", off); button.addEventListener("click", press);
+  return () => { off(); glass.remove(); button.removeEventListener("pointerenter", on); button.removeEventListener("pointermove", on); button.removeEventListener("pointerleave", off); button.removeEventListener("click", press); };
+};
