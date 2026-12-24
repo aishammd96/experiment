@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;height:var(--tall,100dvh);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font:15px/1.55 var(--body);overflow:hidden}
+body{position:relative;top:var(--pan,0);margin:0;height:var(--tall,100dvh);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font:15px/1.55 var(--body);overflow:hidden}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -698,9 +698,12 @@ log.addEventListener('click',e=>{if(small.matches&&stop==='full'&&e.target.close
 press('full',flip.full);press('hide',flip.hide);
 $('hide').onkeydown=e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d&&small.matches){e.preventDefault();stopAt(STOPS[Math.max(0,Math.min(2,STOPS.indexOf(stop)+d))])}};
 /* the keyboard covers the bottom of a phone screen, so the page shrinks to the part that can still be seen */
-const vv=visualViewport,fitKeys=()=>{if(!vv||!small.matches||vv.scale>1.05)return;const on=document.activeElement===$('q')&&innerHeight-vv.height>120,E=document.documentElement;
-  if(on===document.body.classList.contains('typing')&&!on)return;document.body.classList.toggle('typing',on);if(on){E.style.setProperty('--tall',vv.height+'px');scrollTo(0,0)}else E.style.removeProperty('--tall');place(true)};
-vv?.addEventListener('resize',fitKeys);$('q').addEventListener('blur',()=>setTimeout(fitKeys,60));
+const vv=visualViewport,fitKeys=()=>{if(!vv||!small.matches||vv.scale>1.05)return;const B=document.body,E=document.documentElement.style,on=document.activeElement===$('q')&&innerHeight-vv.height>120,was=B.classList.contains('typing');
+  if(!on){if(was){B.classList.remove('typing');E.removeProperty('--tall');E.removeProperty('--pan');scrollTo(0,0);place(true)}return}
+  /* a phone also slides the page up to show the box, sometimes a moment later, so the page follows it down again */
+  const tall=vv.height+'px',grew=E.getPropertyValue('--tall')!==tall;B.classList.add('typing');E.setProperty('--tall',tall);E.setProperty('--pan',Math.max(0,vv.pageTop)+'px');if(!was||grew)place(true)};
+for(const e of['resize','scroll'])vv?.addEventListener(e,fitKeys);addEventListener('scroll',fitKeys);
+$('q').addEventListener('focus',()=>[100,350,700].forEach(t=>setTimeout(fitKeys,t)));$('q').addEventListener('blur',()=>setTimeout(fitKeys,60));
 small.addEventListener('change',()=>{document.body.classList.remove('solo','full');stop='half';place(true)});
 new ResizeObserver(()=>place(true)).observe(ROOM);new ResizeObserver(()=>stop!=='half'&&place()).observe($('f'));
 $('panel').onclick=()=>{const v=!document.body.classList.contains('solo');if(v&&step>=0)endTour();solo(v)};
