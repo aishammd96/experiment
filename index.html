@@ -35,9 +35,15 @@
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-cover.webp" data-resource-id="kindex" />
 <style>/* The drawings in More of My Work move once when they come into view, and again on hover or tap. Same movements as the About page */
-.more-art{display:block;width:100%;height:auto;margin-bottom:24px;overflow:hidden}.more-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;padding:36px 0;border-top:1px solid var(--border-divider)}.more-row:first-child{border-top:0;padding-top:0}.more-row:last-child{border-bottom:1px solid var(--border-divider)}.more-row .more-art{margin:0}
+.more-art{display:block;width:100%;height:auto;margin-bottom:24px;overflow:hidden}
+/* More of My Work: cards. Side by side they share their rows, so headings, tags and links stay level. The link covers the whole card. */
+.more-list{display:grid;gap:24px}.more-row{position:relative;display:grid;gap:20px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--border-divider);border-radius:var(--radius-card);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+.more-row .more-art{margin:0}.more-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.more-row:focus-within,.more-row:active{border-color:var(--navy-900)}@media (hover:hover){.more-row:hover{border-color:var(--navy-900);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--navy-900);background:var(--surface-page)}.more-row:hover .more-link{color:var(--text-accent-on-light)}}
+@media (min-width:768px) and (max-width:999px){.more-row{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:center}}
+@media (min-width:1000px){.more-list{grid-template-columns:1fr 1fr;gap:32px 40px}.more-row{grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.more-words{display:contents}.more-row .more-art{margin-bottom:28px;align-self:end}}
+@media (prefers-reduced-motion:reduce){.more-row,.more-row:hover{transition:none;transform:none}}
 .more-row h3{margin:0;font:var(--text-display-md);color:var(--navy-900);text-wrap:balance}.more-row h3 em{display:block;color:var(--text-accent-on-light)}.more-story{margin:0 0 16px;max-width:60ch;font:var(--text-body-md);color:var(--text-body)}.more-name span{color:var(--text-muted,#62748e)}
-@media (max-width:767px){.more-row{grid-template-columns:1fr;gap:20px;padding:36px 0}}
 .more-name{margin:8px 0 12px;font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--navy-900)}.more-link{min-height:44px;margin-top:8px;text-decoration:none}.more-art g[class]{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
 .more-art .sc-drive{animation:sc-drive 1.9s cubic-bezier(.3,.5,.3,1) both}.more-art .sc-spin{animation:sc-spin 1.9s cubic-bezier(.3,.5,.3,1) both}.more-art .sc-bump{animation:sc-bump .32s 5 ease-in-out}.more-art .sc-whoosh{animation:sc-whoosh 1.9s both}
@@ -373,11 +379,11 @@ function MoreWork({ mobile }) {
         {MORE.map(m=>(
           <article key={m.name} className="more-row">
             <Scene name={m.art} label={m.alt} />
-            <div>
+            <div className="more-words">
               <h3>{m.from} <em>{m.to}</em></h3>
               <p className="more-name">{m.name}{m.note && <span> · {m.note}</span>}</p>
               <p className="more-story">{m.story}</p>
-              <div style={{display:"flex",flexWrap:"wrap",gap:"8px 10px"}}>{m.tags.map(t=><Tag key={t}>{t}</Tag>)}</div>
+              <div style={{display:"flex",flexWrap:"wrap",alignContent:"flex-start",gap:"8px 10px"}}>{m.tags.map(t=><Tag key={t}>{t}</Tag>)}</div>
               <a href={m.href} target="_blank" rel="noopener" className="story-more more-link" aria-label={"See "+(m.see || m.name)+" on stantec.com (opens in a new tab)"}>See {m.see || "it"} on stantec.com <span aria-hidden="true">→</span></a>
             </div>
           </article>
