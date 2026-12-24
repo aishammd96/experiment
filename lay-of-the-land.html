@@ -304,7 +304,7 @@ const SRC = {
   chatgeo: "https://www.earthgenome.org/blog/chatgeopt-exploring-the-future-of-talking-to-our-maps",
   words: "https://arxiv.org/abs/2504.13700",
   imaia: "https://arxiv.org/abs/2507.06993",
-  nng: "https://www.nngroup.com/articles/ten-usability-heuristics/",
+  trust: "https://arxiv.org/abs/2502.08554",
 };
 const Cite = ({ to, children }) => <a href={SRC[to]} target="_blank" rel="noopener">{children}</a>;
 
@@ -506,9 +506,9 @@ function App() {
             <p style={bodyStyle}>If you ask about “that area near the highway,” Ora numbers the eight places it could be, in the chat and on the map, and asks which one you mean. This adds a step, but it’s quicker than finding out later that the answer was about somewhere else.</p>
             <p style={bodyStyle}>The shading along the highway fades out because “near” has no exact border. A solid edge would suggest one.</p>
           </Decision>
-          <Decision n={4} flip title="Show what the assistant is using" img="see" alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer."
-            evidence={<React.Fragment>A long-standing usability guideline: keep people informed about what the system is doing (<Cite to="nng">Nielsen Norman Group</Cite>).</React.Fragment>}>
-            <p style={bodyStyle}>The card at the bottom of the map always says which places and data the assistant is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” lists the steps behind the answer.</p>
+          <Decision n={4} flip title="Show the AI’s sources and thinking" img="see" alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer, with the source below it."
+            evidence={<React.Fragment>In a 2025 study of 308 people, seeing an AI’s explanation made them rely more on its answers, right or wrong. Seeing its sources made them rely less on the wrong ones (<Cite to="trust">Kim et al., 2025</Cite>). That’s a good reason to show both.</React.Fragment>}>
+            <p style={bodyStyle}>The card at the bottom of the map always says which places and data the assistant is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” opens the AI’s steps, and answers about the data name their source.</p>
             <p style={bodyStyle}>If an answer looks wrong, you can check whether it used the wrong place or the wrong data.</p>
           </Decision>
           {hr}
@@ -534,6 +534,7 @@ function App() {
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
             <p style={bodyStyle}>I learned to design the chat and the map as one bidirectional conversation. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
             <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
+            <p style={bodyStyle}>I also learned that showing how the AI thinks isn’t enough by itself. Clear steps can make a wrong answer sound right. People need to see the source too, so they can check the answer for themselves.</p>
           </div>
           {demoLink}
           <h3 style={{...cardTitleStyle,margin:"var(--space-block) 0 20px"}}>Sources</h3>
@@ -547,7 +548,7 @@ function App() {
             <li>Li, Pang and others, 2026. <Cite to="geo">GeoVisA11y: An AI-based Geovisualization Question-Answering System for Screen-Reader Users</Cite>.</li>
             <li>Griffin and Robinson, 2015. <Cite to="lines">Comparing Color and Leader Line Highlighting Strategies in Coordinated View Geovisualizations</Cite>.</li>
             <li>Su and Cardie, 2026. <Cite to="ask">Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions</Cite>. A preprint, so not peer reviewed yet.</li>
-            <li>Nielsen Norman Group. <Cite to="nng">10 Usability Heuristics for User Interface Design</Cite>.</li>
+            <li>Kim and others, 2025. <Cite to="trust">Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies</Cite>.</li>
           </ol>
           {hr}
           {/* room for Ora’s ears under the line */}
