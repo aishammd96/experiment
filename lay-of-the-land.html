@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="My Lay of the Land case study: a map you can talk to by pointing at it, and an AI guide that asks which place you mean before it answers.">
+<!-- The picture and words shown when this page is shared -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aisha Momand">
+<meta property="og:title" content="Lay of the Land — Aisha Momand">
+<meta property="og:description" content="My Lay of the Land case study: a map you can talk to by pointing at it, and an AI guide that asks which place you mean before it answers.">
+<meta property="og:url" content="https://www.aishamomand.com/lay-of-the-land.html">
+<meta property="og:image" content="https://www.aishamomand.com/assets/share-map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Someone asks “That area near the highway?” above a drawn map where eight numbered places all fit, with a cat sitting on top">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay of the Land — Aisha Momand</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css?v=lean-2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=7">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-2"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=1"></script>
+<script defer src="ora.js?v=7" data-stay></script>
+<meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
+<style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:var(--text-body-md);font-weight:700}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted,#62748e);transition:color 240ms cubic-bezier(0.16,1,0.3,1)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color 240ms cubic-bezier(0.16,1,0.3,1)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.toc-index-link:hover span:first-child{transform:translateX(6px)}a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}.toc-wrap{position:relative}button{border-radius:var(--radius-button,10px) !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}.logo-link:hover::after{transform:scaleX(1)}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.toc-index-link{position:relative}
+.toc-index-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.toc-index-link:hover::after{transform:scaleX(1)}
+.toc-bar-trigger{display:inline-flex;align-items:center;gap:12px;background:none;border:none;padding:4px 0;cursor:pointer;font:inherit;color:inherit;min-height:32px}
+.toc-bar-num{font:var(--text-label);color:var(--text-accent-on-light)}
+.toc-bar-label{font:var(--text-small);font-weight:700;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-bar-chev{width:8px;height:8px;border-right:1.5px solid var(--text-muted,#62748e);border-bottom:1.5px solid var(--text-muted,#62748e);transform:rotate(45deg) translateY(-2px);transition:transform 240ms cubic-bezier(0.16,1,0.3,1)}
+.toc-bar-trigger[aria-expanded="true"] .toc-bar-chev{transform:rotate(-135deg) translateY(-2px)}
+.toc-bar-trigger:hover .toc-bar-label{color:var(--coral-700)}
+.toc-bar-count{font:var(--text-small);color:var(--text-muted,#62748e);flex-shrink:0}
+.toc-bar-track{height:2px;background:var(--border-divider)}
+.toc-bar-fill{height:100%;background:var(--text-accent-on-light);transition:width 120ms linear}
+.toc-menu{position:absolute;top:calc(100% + 6px);left:80px;min-width:280px;background:var(--surface-page);border:1px solid var(--border-divider);border-radius:14px;box-shadow:0 18px 44px rgba(20,30,50,0.14);padding:8px;display:flex;flex-direction:column;z-index:20}
+.toc-menu-item{display:flex;align-items:baseline;gap:14px;padding:10px 14px;border-radius:9px;text-decoration:none;font:var(--text-small);font-weight:700;color:var(--navy-900);transition:background 200ms ease,color 200ms ease}
+.toc-menu-num{font:var(--text-label);color:var(--coral-500);flex-shrink:0}
+.toc-menu-item:hover{background:color-mix(in oklch, var(--text-accent-on-light) 8%, transparent)}
+.toc-menu-item.active{color:var(--text-accent-on-light)}
+.toc-bar-inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:8px 80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (max-width:1100px){.toc-bar-inner{padding:8px 20px}.toc-menu{left:20px;right:20px;min-width:0}}
+/* the title can wrap, so the highlight follows each line of words */
+h1 .accent-hl{display:inline;background:linear-gradient(var(--butter-100),var(--butter-100)) 0 92%/100% .16em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}h1 .accent-hl::after{display:none}
+@media (max-width:480px){.toc-bar-inner{gap:8px}.toc-bar-inner>button{min-width:0;flex:0 1 auto}.toc-bar-label{min-width:0;text-align:left}}
+@media (max-width:768px){.s04-grid{grid-template-columns:1fr !important}.s04-col{padding:32px 24px !important}.s04-grid .media-noise{padding:32px 24px !important}
+.sec-num{font-size:var(--size-num-badge) !important}
+
+}.num-badge{letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--size-num-badge);min-width:1.5em;padding:0.08em 0.5em;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;box-shadow:3px 3px 0 var(--coral-500);flex-shrink:0}.num-badge-sm{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;padding:0.15em 0.5em;border:1.5px solid var(--navy-900);border-radius:6px;background:var(--butter-100);color:var(--navy-900);font-style:normal !important;font-weight:800 !important;font-family:Inter,sans-serif !important;font-size:14px !important;box-shadow:2px 2px 0 var(--coral-500);flex-shrink:0;transition:box-shadow 200ms cubic-bezier(0.16,1,0.3,1),transform 200ms cubic-bezier(0.16,1,0.3,1)}.toc-menu-item:hover .num-badge-sm,.toc-bar-trigger:hover .num-badge-sm{box-shadow:3px 3px 0 var(--coral-500);transform:translate(-1px,-1px)}.accent-hl{position:relative;display:inline-block}.accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}</style>
+<style>.toc-bar{position:relative !important;top:auto !important;z-index:auto !important;background:transparent !important;border-bottom:none;box-shadow:none}</style>
+<style>
+h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
+.hero-panel{position:relative;overflow:hidden;border-radius:var(--radius-card);background:radial-gradient(70% 80% at 100% 100%,#355bb2 0%,transparent 100%),radial-gradient(65% 75% at 0% 0%,#0f1f4c 0%,transparent 100%),var(--navy-900)}
+.hero-panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.short-version{border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--white);box-shadow:8px 8px 0 var(--coral-500);padding:clamp(24px,3vw,40px)}
+.shot{display:block;width:100%;height:auto;border:2px solid var(--navy-900);border-radius:var(--radius-badge);box-sizing:border-box}
+.hero-shot{display:flex;align-items:flex-end;padding:clamp(20px,4vw,56px);gap:0}
+.hero-shot img:first-child{flex:1;min-width:0}
+.hero-shot img:last-child{width:22%;margin-left:-13%;margin-bottom:-2%;position:relative;z-index:1;box-shadow:8px 8px 0 var(--coral-500)}
+.guess{position:relative;border:2px solid var(--navy-900);border-radius:var(--radius-badge);overflow:hidden;background:#d9e6cc}
+.guess img{display:block;width:100%;height:auto}.guess svg{position:absolute;inset:0;width:100%;height:100%}
+.guess polygon{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;cursor:pointer;outline:none}
+.guess polygon:hover,.guess polygon:focus-visible{stroke:var(--navy-900)}
+.guess polygon.fits{fill:rgba(53,91,178,.24);stroke:var(--navy-900);stroke-dasharray:7 5}
+.guess polygon.mine{fill:var(--butter-100);fill-opacity:.55;stroke:var(--navy-900);stroke-width:5;stroke-dasharray:none}
+.guess text{font:700 17px Inter,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}.guess circle{fill:var(--navy-900);stroke:#fff;stroke-width:2;pointer-events:none}
+.decision{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
+.decision.flip>figure{order:-1}.decision.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.decision figure,.ba figure{margin:0}
+.evidence{margin-top:24px;padding:16px 20px;background:var(--butter-100);border-radius:var(--radius-badge)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.ba figcaption{margin-bottom:12px}
+.sources{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px;font:var(--text-small);color:var(--text-body)}
+@media (max-width:900px){.decision,.decision.flip{grid-template-columns:minmax(0,1fr)}.decision.flip>figure{order:0}}
+@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="root"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<script>(function(){const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');if(!dot||!ring||window.matchMedia('(hover:none)').matches)return;let rx=0,ry=0,tx=0,ty=0;window.addEventListener('mousemove',e=>{dot.classList.add('active');ring.classList.add('active');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);const hovering=!!(el&&el.closest('a,button'));dot.classList.toggle('hovering',hovering);ring.classList.toggle('hovering',hovering);});function loop(){rx+=(tx-rx)*0.18;ry+=(ty-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}loop();})();</script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#FDF8F2"><rect width="100" height="100" fill="#FDF8F2"></rect><text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="600" fill="#F0634C">D</text></svg></template>
+<script type="text/babel" data-presets="react">
+const { Link, Tag, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
+function SiteLogo({ size = 40 }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
+      <span className="logo-mark" style={{ height: size }}><span className="logo-ears"></span><img src="assets/logo-mark.svg" alt="" /></span>
+      <span style={{ font:"var(--text-display-sm)", color: "var(--navy-900)", whiteSpace: "nowrap" }}>Aisha Momand</span>
+    </div>
+  );
+}
+
+
+function useIsMobile() {
+  const [mobile, setMobile] = React.useState(window.innerWidth < 1000);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1000px)");
+    const onChange = () => setMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return mobile;
+}
+
+function MenuIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-900)" strokeWidth="2" strokeLinecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+  );
+}
+
+function Navbar() {
+  const mobile = useIsMobile();
+  const [open, setOpen] = React.useState(false);
+  if (mobile) {
+    return (
+      <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 20px"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={36} /></a>
+          <button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)} style={{background:"none",border:"none",padding:10,cursor:"pointer",minHeight:44,minWidth:44,display:"inline-flex",alignItems:"center",justifyContent:"center"}}><MenuIcon /></button>
+        </div>
+        {open && (
+          <nav style={{display:"flex",flexDirection:"column",padding:"0 20px 16px",gap:4}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <div style={{paddingTop:8}}><Button variant="primary" size="sm" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button></div>
+          </nav>
+        )}
+        <TableOfContents />
+      </div>
+    );
+  }
+  return (
+    <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
+      <div style={{display:"flex",justifyContent:"center",padding:"20px 80px"}}>
+        <div style={{maxWidth:"var(--container-max)",width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <a href="index.html" className="logo-link"><SiteLogo size={46} /></a>
+          <nav style={{display:"flex",gap:40,alignItems:"center"}}>
+            <Link href="index.html" active>Work</Link>
+            <Link href="about.html">About</Link>
+            <Link href="resume.html">Resume</Link>
+            <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
+            <Button variant="primary" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button>
+          </nav>
+        </div>
+      </div>
+      <TableOfContents />
+    </div>
+  );
+}
+
+const container = {maxWidth:"var(--container-max)",margin:"0 auto",padding:"0 80px 60px"};
+const hr = <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"clamp(80px,8vw,120px) 0"}} />;
+const h2Style = {font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 36px"};
+const h3Style = {font:"var(--text-display-md)",color:"var(--navy-900)",margin:"0 0 16px"};
+const bodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:"70ch"};
+const introStyle = {margin:0,font:"var(--text-body-md)",color:"var(--navy-900)",maxWidth:"62ch"};
+const cardTitleStyle = {font:"var(--text-display-sm)",color:"var(--navy-900)"};
+const cardBodyStyle = {margin:0,font:"var(--text-body-md)",color:"var(--text-muted,#62748e)"};
+const labelStyle = {font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)"};
+const captionStyle = {textAlign:"center",font:"var(--text-small)",fontStyle:"italic",color:"var(--text-muted,#62748e)",margin:0};
+const SECTIONS = [
+  ["01","That Area Near the Highway","sec-01"],
+  ["02","Where It Started","sec-02"],
+  ["03","Four Decisions","sec-03"],
+  ["04","What I Got Wrong First","sec-04"],
+  ["05","The Outcome","sec-05"],
+];
+
+function TableOfContents() {
+  const [activeIdx, setActiveIdx] = React.useState(0);
+  const [hoverIdx, setHoverIdx] = React.useState(null);
+  const [progress, setProgress] = React.useState(0);
+  const [segFill, setSegFill] = React.useState(0);
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(()=>{const onDoc=e=>{if(!e.target.closest(".toc-bar-inner"))setOpen(false);};document.addEventListener("click",onDoc);return()=>document.removeEventListener("click",onDoc);},[]);
+  React.useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      setProgress(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
+      const positions = SECTIONS.map(([,,id]) => {
+        const el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top : Infinity;
+      });
+      let idx = 0;
+      positions.forEach((top, i) => { if (top - 220 <= 0) idx = i; });
+      setActiveIdx(idx);
+      const start = positions[idx];
+      const next = positions[idx+1];
+      if (next !== undefined && isFinite(next)) {
+        const span = next - start;
+        setSegFill(span > 0 ? Math.min(1, Math.max(0, (220 - start) / span)) : 1);
+      } else { setSegFill(1); }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="toc-bar">
+      <div className="toc-bar-inner">
+        <button className="toc-bar-trigger" aria-expanded={open} aria-haspopup="true" onClick={()=>setOpen(o=>!o)}>
+          <span className="toc-bar-num num-badge-sm">{SECTIONS[activeIdx][0]}</span>
+          <span className="toc-bar-label">{SECTIONS[activeIdx][1]}</span>
+          <span className="toc-bar-chev" aria-hidden="true"></span>
+        </button>
+        <span className="toc-bar-count">{activeIdx+1}/{SECTIONS.length}</span>
+        {open && (
+          <div className="toc-menu" role="menu">
+            {SECTIONS.map(([num,label,id],i)=>(
+              <a key={id} href={`#${id}`} role="menuitem" className={`toc-menu-item${i===activeIdx?" active":""}`} onClick={()=>setOpen(false)}>
+                <span className="toc-menu-num num-badge-sm">{num}</span><span>{label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="toc-bar-track" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(progress*100)} aria-valuemin={0} aria-valuemax={100}><div className="toc-bar-fill" style={{width:`${progress*100}%`}}></div></div>
+    </div>
+  );
+}
+
+/* ── Pieces ────────────────────────────────────────────────────────────────
+   Every picture is taken from the working demo, map-demo.html, and lives in
+   assets/map-case/. The “before” pictures are its own earlier versions.
+   If the demo’s look changes, take these pictures again. */
+const NAVY = "var(--navy-900)";
+const cardStyle = {display:"flex",flexDirection:"column",gap:16,border:"1px solid var(--border-divider)",borderRadius:"var(--radius-card)",padding:"clamp(22px,2.4vw,32px)"};
+const panelStyle = {borderRadius:"var(--radius-card)",padding:"clamp(22px,3vw,40px)",boxSizing:"border-box"};
+const grid = (min, gap=32) => ({display:"grid",gridTemplateColumns:`repeat(auto-fit,minmax(min(100%,${min}px),1fr))`,gap});
+const leadStyle = {margin:0,font:"var(--text-display-md)",color:NAVY};
+const strong = (t) => <strong style={{color:NAVY}}>{t}</strong>;
+const DEMO = "map-demo.html";
+
+const SRC = {
+  johnston: "https://aclanthology.org/P97-1036/",
+  downtown: "https://asu.elsevierpure.com/en/publications/wheres-downtown-behavioral-methods-for-determining-referents-of-v",
+  google: "https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/",
+  geo: "https://arxiv.org/abs/2603.07446",
+  lines: "https://doi.org/10.1109/TVCG.2014.2371858",
+  ask: "https://arxiv.org/abs/2605.25284",
+  nng: "https://www.nngroup.com/articles/ten-usability-heuristics/",
+};
+const Cite = ({ to, children }) => <a href={SRC[to]} target="_blank" rel="noopener">{children}</a>;
+
+const SectionHeading = ({ n, id, children }) => (
+  <h2 id={id} style={{...h2Style,display:"flex",alignItems:"baseline",gap:16}}><span className="sec-num num-badge">{n}</span><span>{children}</span></h2>
+);
+const Shot = ({ name, alt, w, h, eager }) => <img className="shot" src={`assets/map-case/${name}.webp`} alt={alt} width={w} height={h} loading={eager ? "eager" : "lazy"} />;
+
+/* name, beside the highway or not, outline, and where its number goes (same units as game.webp at 720 by 560) */
+const PLACES = [["Tannery Flats",0,"316,437 318,418 325,401 328,383 329,365 342,354 353,342 368,334 383,326 394,329 405,333 415,338 426,340 427,367 427,394 432,420 443,445 425,449 409,456 392,460 374,464 358,461 344,453 330,445",392,395],["Millrace",1,"181,324 187,307 189,290 192,273 188,255 190,254 192,252 194,251 196,249 215,257 234,264 254,267 274,264 275,280 275,296 277,312 283,327 263,334 247,347 228,352 207,354 203,345 197,337 190,329",238,307],["Ferry Landing",1,"211,408 206,395 204,381 206,368 207,354 228,352 247,347 263,334 283,327 296,335 305,347 317,356 329,365 328,383 325,401 318,418 316,437 312,439 307,442 302,445 297,446 275,437 255,425 232,419",261,371],["Reedbank",0,"103,242 103,217 108,193 106,168 100,144 110,139 122,134 134,131 146,131 162,137 176,146 190,153 205,160 205,182 200,204 200,227 196,249 194,251 192,252 190,254 188,255 167,254 145,250 123,250",144,199],["Lower Quay",1,"312,236 310,215 315,195 316,175 310,155 332,156 353,152 374,150 395,144 404,151 414,158 425,164 434,173 434,181 437,188 437,195 439,202 424,220 407,237 391,254 371,266 358,256 344,247 329,239",366,208],["Weir End",0,"381,548 380,526 385,506 381,485 374,464 392,460 409,456 425,449 443,445 451,448 458,452 465,455 473,456 481,479 487,501 489,525 494,548 482,559 469,569 458,581 443,588 430,575 413,566 396,559",425,514],["Saltmarket",0,"494,548 489,525 487,501 481,479 473,456 486,446 498,437 512,430 527,424 545,430 561,440 579,444 598,442 596,464 600,487 598,509 598,532 581,536 564,541 550,552 533,557 523,554 514,551 504,550",541,488],["Ropewalk",0,"383,326 379,312 376,297 372,282 371,266 391,254 407,237 424,220 439,202 454,222 474,238 495,251 514,267 511,278 506,287 502,297 499,307 480,316 459,316 442,326 426,340 415,338 405,333 394,329",429,275],["Heron Park",1,"283,327 277,312 275,296 275,280 274,264 283,256 292,248 302,242 312,236 329,239 344,247 358,256 371,266 372,282 376,297 379,312 383,326 368,334 353,342 342,354 329,365 317,356 305,347 296,335",321,296],["Cannery Row",0,"64,333 60,318 62,304 62,289 59,275 71,267 84,262 94,252 103,242 123,250 145,250 167,254 188,255 192,273 189,290 187,307 181,324 163,331 145,337 126,341 108,349 96,347 85,343 75,337",129,296],["Willowbrook",0,"308,612 306,605 305,598 306,591 304,584 325,577 342,565 361,556 381,548 396,559 413,566 430,575 443,588 444,600 440,612 440,625 437,637 425,644 416,654 406,664 397,674 379,653 358,635 335,619",369,603],["Old Exchange",0,"274,127 276,114 279,101 275,89 274,76 288,66 300,53 314,44 330,37 349,42 368,43 387,49 402,62 397,83 400,103 396,123 395,144 374,150 353,152 332,156 310,155 302,147 294,138 285,130",351,90],["Chandler Square",0,"443,445 432,420 427,394 427,367 426,340 442,326 459,316 480,316 499,307 507,316 512,326 518,336 521,347 525,366 524,385 524,405 527,424 512,430 498,437 486,446 473,456 465,455 458,452 451,448",477,382],["Birchmount",1,"144,446 138,421 129,397 116,374 108,349 126,341 145,337 163,331 181,324 190,329 197,337 203,345 207,354 206,368 204,381 206,395 211,408 198,422 183,432 167,442 150,448 148,448 147,448 145,447",157,378],["Foundry Lane",0,"196,249 200,227 200,204 205,182 205,160 221,148 236,136 255,132 274,127 285,130 294,138 302,147 310,155 316,175 315,195 310,215 312,236 302,242 292,248 283,256 274,264 254,267 234,264 215,257",257,210],["Larkfield",0,"527,424 524,405 524,385 525,366 521,347 541,343 561,343 581,345 600,353 612,362 624,372 634,383 643,396 642,399 642,403 642,406 643,409 630,416 619,423 608,432 598,442 579,444 561,440 545,430",570,374],["Clocktower",0,"254,539 266,515 267,489 283,468 297,446 302,445 307,442 312,439 316,437 330,445 344,453 358,461 374,464 381,485 385,506 380,526 381,548 361,556 342,565 325,577 304,584 292,573 281,560 266,551",331,521],["Orchard Hill",0,"188,628 193,607 200,587 209,568 212,547 223,549 234,546 245,544 254,539 266,551 281,560 292,573 304,584 306,591 305,598 306,605 308,612 299,621 290,630 285,642 278,652 254,649 233,640 210,634",246,617],["Stonegate",1,"180,528 174,508 166,488 160,467 150,448 167,442 183,432 198,422 211,408 232,419 255,425 275,437 297,446 283,468 267,489 266,515 254,539 245,544 234,546 223,549 212,547 204,543 197,537 188,534",217,470],["Northmoor",1,"439,202 437,195 437,188 434,181 434,173 453,162 470,147 490,137 506,120 523,134 543,144 562,155 582,164 566,183 557,206 555,231 546,253 537,255 529,259 522,265 514,267 495,251 474,238 454,222",509,182],["Beacon Heights",0,"146,131 144,115 145,99 148,83 155,69 172,58 185,42 200,29 218,20 233,34 251,44 260,62 274,76 275,89 279,101 276,114 274,127 255,132 236,136 221,148 205,160 190,153 176,146 162,137",198,88],["Pinecrest",0,"499,307 502,297 506,287 511,278 514,267 522,265 529,259 537,255 546,253 557,259 568,268 580,272 593,276 592,295 592,315 598,334 600,353 581,345 561,343 541,343 521,347 518,336 512,326 507,316",574,328],["Highfield",0,"7,418 8,409 9,400 13,391 15,382 30,373 41,359 54,348 64,333 75,337 85,343 96,347 108,349 116,374 129,397 138,421 144,446 128,451 113,456 97,459 81,461 63,450 45,438 28,425",90,403],["Ridgeway",1,"71,531 73,513 72,495 79,479 81,461 97,459 113,456 128,451 144,446 145,447 147,448 148,448 150,448 160,467 166,488 174,508 180,528 162,532 146,540 130,548 114,555 105,546 93,540 81,537",114,509]];
+const FITS = PLACES.filter(p => p[1]);
+
+function Guess() {
+  const [picked, setPicked] = React.useState(null);
+  const place = PLACES.find(p => p[0] === picked);
+  const onKey = (name) => (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPicked(name); } };
+  return (
+    <div className="media-noise" style={panelStyle}>
+      <div style={{position:"relative",zIndex:1}}>
+        <span style={{...labelStyle,display:"block",marginBottom:10}}>You’re the map assistant</span>
+        <h3 style={{...h3Style,margin:"0 0 8px"}}>“What’s the flood risk in that area near the highway?”</h3>
+        <p style={{...bodyStyle,marginBottom:24}}>Which neighbourhood do they mean? Tap your best guess.</p>
+        <div className="guess">
+          <img src="assets/map-case/game.webp" alt="" width="1440" height="1120" />
+          <svg viewBox="0 0 720 560" role="group" aria-label="Map of a made-up city with a highway running across it">
+            {PLACES.map(([name, fits, pts]) => (
+              <polygon key={name} points={pts} role="button" tabIndex={fits ? 0 : -1} aria-label={name} aria-pressed={picked === name}
+                className={picked === name ? "mine" : picked && fits ? "fits" : ""} onClick={() => setPicked(name)} onKeyDown={onKey(name)} />
+            ))}
+            {picked && FITS.map(([name,,, x, y], i) => <g key={name}><circle cx={x} cy={y} r="14" /><text x={x} y={y + 6}>{i + 1}</text></g>)}
+          </svg>
+        </div>
+        <div aria-live="polite" style={{marginTop:24,minHeight:"5.5em"}}>
+          {place ? <React.Fragment>
+            <p style={{...cardTitleStyle,margin:"0 0 8px"}}>{place[1] ? `${picked} is a good guess. So are ${FITS.length - 1} others.` : `You said ${picked}. ${FITS.length} other places touch the highway.`}</p>
+            <p style={bodyStyle}>All {FITS.length} numbered places are beside the highway, and nothing in the question says which one. A person would point. A chat box makes you type it again.</p>
+          </React.Fragment> : <p style={{...bodyStyle,color:"var(--text-muted,#62748e)"}}>There’s no trick. Pick the one you’d go with.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Decision({ n, title, children, evidence, img, alt, flip }) {
+  return (
+    <div className={`decision${flip ? " flip" : ""}`} style={{marginBottom:"var(--space-block)"}}>
+      <div>
+        <span style={{...labelStyle,display:"block",marginBottom:12}}>Decision {n}</span>
+        <h3 style={h3Style}>{title}</h3>
+        <div style={{display:"flex",flexDirection:"column",gap:16}}>{children}</div>
+        <div className="evidence"><span style={{...labelStyle,display:"block",marginBottom:6}}>What backs it up</span><p style={bodyStyle}>{evidence}</p></div>
+      </div>
+      <figure><Shot name={img} alt={alt} w="1800" h="1113" /></figure>
+    </div>
+  );
+}
+
+function Change({ title, before, after, altBefore, altAfter, w, h, children }) {
+  return (
+    <div style={{marginBottom:"var(--space-block)"}}>
+      <h3 style={h3Style}>{title}</h3>
+      <p style={{...bodyStyle,marginBottom:28}}>{children}</p>
+      <div className="ba">
+        <figure><figcaption style={labelStyle}>Before</figcaption><Shot name={before} alt={altBefore} w={w} h={h} /></figure>
+        <figure><figcaption style={labelStyle}>After</figcaption><Shot name={after} alt={altAfter} w={w} h={h} /></figure>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const mobile = useIsMobile();
+  React.useLayoutEffect(() => { window.initMotion(); }, []);
+  const demoLink = <a href={DEMO} className="cta-chip">Try the demo<span className="arrow">&rarr;</span></a>;
+  return (
+    <React.Fragment>
+      <Navbar />
+      <main id="main" style={{paddingBottom:56}}>
+        <div data-motion-root style={{...container,padding: mobile ? "0 20px 60px" : "0 80px 60px",paddingTop: mobile ? 32 : 60}}>
+          <nav aria-label="Breadcrumb" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10,marginBottom:24,font:"var(--text-small)"}}>
+            <a href="index.html" style={{color:"var(--text-muted,#62748e)",textDecoration:"none"}}>Work</a>
+            <span aria-hidden="true" style={{color:"var(--text-muted,#62748e)"}}>/</span>
+            <span aria-current="page" style={{color:"var(--navy-900)",fontWeight:700}}>Lay of the Land</span>
+          </nav>
+          <div style={{display:"flex",gap:16,flexWrap:"wrap",marginBottom:40}}>
+            {["case study","AI Concept","Interaction Design","Maps","2026"].map((t,i)=><Tag key={i}>{t}</Tag>)}
+          </div>
+          <h1 style={{font:"var(--text-hero)",letterSpacing:"var(--track-hero)",margin:"0 0 24px"}}><span className="accent-hl" style={{color:"var(--coral-600)"}}>Lay of the Land</span></h1>
+          <p style={{font:"var(--text-display-md)",textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>Most map assistants make you describe a place in words. I designed one where you can just point.</p>
+          <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
+            <div style={{flex:"1 1 300px"}}>
+              <p style={{...introStyle,maxWidth:"none",marginBottom:28}}>Lay of the Land is a map you can talk to. Tap a place and ask about it. Ask a question and the map shows you the answer. Ora, my cat, is the AI guide.</p>
+              {demoLink}
+            </div>
+            <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
+              {[["role","Research, concept and interaction design. An AI wrote the code, with my direction"],["type","Self-directed, inspired by an exploration I did at work"],["year","2026"],["methods","Literature review, competitor scan, prototyping"],["note","The city and its data are made up, and Ora’s answers are scripted"]].map(([l,v])=>(
+                <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
+                  <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
+                  <span style={{margin:0,font:"var(--text-body-md)",color:"var(--text-body)"}}>{v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="hero-panel hero-shot" style={{marginBottom:24}}>
+            <Shot eager name="hero" w="2000" h="1250" alt="The demo on a computer. The chat says 6 neighbourhoods are at high risk, and a line joins the name Tannery Flats to its place on the map." />
+            <Shot eager name="phone" w="780" h="1560" alt="The demo on a phone, with Heron Park selected on the map and added to the question." />
+          </div>
+          <p style={captionStyle}>A name in the chat, joined to its place on the map.</p>
+          <div className="short-version" style={{marginTop:60}}>
+            <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
+            <div style={grid(mobile?240:400,mobile?28:36)}>
+              {[["The problem","Places are hard to put into words. When you type “that area near the highway,” the AI has to guess."],["The idea","Let the map talk back. Tap a place and it goes into your question, so there’s nothing to describe."],["What I made","A working demo for computer and phone, with four design decisions, each checked against published research."],["The outcome","The work exploration was added to our design system. This version is my own next step, and testing it with people comes next."]].map(([l,x])=>(
+                <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={bodyStyle}>{x}</p></div>
+              ))}
+            </div>
+          </div>
+          <nav aria-label="Table of contents" style={{marginTop:60,marginBottom:0,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
+            <span style={{...labelStyle,display:"block",marginBottom:28}}>On This Page</span>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",columnGap:40,rowGap:0}}>
+              {SECTIONS.map(([num,label,id])=>(
+                <a key={id} href={`#${id}`} className="toc-inline-link toc-index-link" style={{display:"flex",alignItems:"center",gap:18,textDecoration:"none",padding:"14px 0",minHeight:64}}>
+                  <span className="num-badge-sm">{num}</span>
+                  <span style={{font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--navy-900)"}}>{label}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+          <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"28px 0 88px"}} />
+
+          <SectionHeading n="01" id="sec-01">That Area Near the Highway</SectionHeading>
+          <p style={{...bodyStyle,marginBottom:40}}>Say someone is checking flood risk before a project. They know the spot. They can picture it. They just don’t know what it’s called, so they type this:</p>
+          <div style={{marginBottom:48}}><Guess /></div>
+          <div style={{display:"flex",flexDirection:"column",gap:20}}>
+            <p style={bodyStyle}>This isn’t a new problem. In a 1996 study, people using a map made {strong("36% fewer mistakes")} when they could speak and use a pen than when they could only speak. They were 10% faster too (<Cite to="johnston">reported in Johnston et al., 1997</Cite>).</p>
+            <p style={bodyStyle}>We also don’t agree on where places end. When people in Santa Barbara were asked to draw their downtown, they mostly agreed on the middle and less and less towards the edges (<Cite to="downtown">Montello et al., 2003</Cite>).</p>
+            <p style={{...leadStyle,maxWidth:"26em",marginTop:12}}>So better wording won’t fix it. People need a way to point.</p>
+          </div>
+          {hr}
+
+          <SectionHeading n="02" id="sec-02">Where It Started</SectionHeading>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
+            <p style={bodyStyle}>It began as an exploration at work: what should a chat assistant look like when it lives beside a map? One idea stuck with me. {strong("The chat could control the map, so why couldn’t the map control the chat?")}</p>
+            <p style={bodyStyle}>I wanted to take that further, so I started again on my own, with a made-up city, my own style and my own cat. Then I looked at what already exists.</p>
+          </div>
+          <div style={{...grid(280,32),marginBottom:48}}>
+            {[
+              ["In your pocket","Google Maps",<React.Fragment>Google launched <Cite to="google">Ask Maps</Cite> in March 2026. You type or say a question, and it answers with a map made for you.</React.Fragment>],
+              ["In research","GeoVisA11y",<React.Fragment>A <Cite to="geo">2026 research prototype</Cite> for people who use screen readers. It keeps the map and the chat in step with each other.</React.Fragment>],
+              ["What I wanted to try","Lay of the Land","Pointing instead of describing, seeing which words belong to which place, and an AI that asks when it isn’t sure."],
+            ].map(([l,h,x])=><div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0,fontVariantNumeric:"lining-nums"}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>)}
+          </div>
+          <p style={bodyStyle}>So talking to a map isn’t new, and I’m not claiming it is. I was interested in the part where the two sides understand each other.</p>
+          {hr}
+
+          <SectionHeading n="03" id="sec-03">Four Decisions</SectionHeading>
+          <p style={{...introStyle,marginBottom:"var(--space-block)"}}>Each one takes away a bit of guessing, either for the person or for the AI.</p>
+          <Decision n={1} title="Point, don’t describe" img="point" alt="Heron Park is outlined on the map, and its name sits in the question box."
+            evidence={<React.Fragment>That 1996 study again: 48% of the mistakes were about location, and using a pen nearly got rid of them (<Cite to="johnston">Johnston et al., 1997</Cite>). It tested speaking, not typing, so I’m borrowing the idea and not the number.</React.Fragment>}>
+            <p style={bodyStyle}>Tap a neighbourhood and its name drops into the question. You can also circle a few at once. Now “What’s happening here?” is a complete question, because the map knows where “here” is.</p>
+          </Decision>
+          <Decision n={2} flip title="Join the word to the place" img="line" alt="A coral line runs from the name Weir End in the chat to Weir End on the map."
+            evidence={<React.Fragment>In an experiment with linked maps, people worked just as efficiently with lines as with colour highlights. The authors point out that this leaves colour free for the data (<Cite to="lines">Griffin and Robinson, 2015</Cite>).</React.Fragment>}>
+            <p style={bodyStyle}>If an answer lists six neighbourhoods, you shouldn’t have to hunt for them. Point at a name and a line runs to it on the map. The map’s colours already mean flood risk, so I didn’t want to add another colour on top.</p>
+          </Decision>
+          <Decision n={3} title="Ask before guessing" img="ask" alt="Ora asks which one do you mean. Eight numbered places appear in the chat and on the map, over soft shading along the highway."
+            evidence={<React.Fragment>AI models can often spot an unclear question, but they still answered directly over 95% of the time in one study (<Cite to="ask">Su and Cardie, 2026, a preprint</Cite>).</React.Fragment>}>
+            <p style={bodyStyle}>Ask about “that area near the highway” and Ora doesn’t pick one for you. She numbers the eight places it could be, and you tap the right one.</p>
+            <p style={bodyStyle}>“Near” has no border, so its shading has no hard edge either.</p>
+          </Decision>
+          <h3 style={h3Style}><span style={{...labelStyle,display:"block",marginBottom:12}}>Decision 4</span>Always show what the AI knows</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20}}>
+            <p style={bodyStyle}>Ora sits on a small card that says what she can see right now, like “Ora can see Heron Park.” Each answer names its source and has a “How I got this” you can open. If the answer looks wrong, you can tell where it went wrong.</p>
+            <p style={bodyStyle}>This is one of the oldest rules in interface design: keep people informed about what’s going on (<Cite to="nng">Nielsen’s first heuristic</Cite>). It matters more when the answer could change a real decision.</p>
+          </div>
+          {hr}
+
+          <SectionHeading n="04" id="sec-04">What I Got Wrong First</SectionHeading>
+          <p style={{...introStyle,marginBottom:"var(--space-block)"}}>The ideas held up. A lot of the first drawings didn’t.</p>
+          <Change title="I branded the land" before="land-before" after="land-after" w="1280" h="920" altBefore="The map with a navy river and butter yellow fields." altAfter="The map with a soft blue river and green fields.">
+            My first version had navy water and butter fields. It matched my site, but the yellow button disappeared into the yellow land. So land and water got natural colours, and my brand colours are only for things you can use.
+          </Change>
+          <Change title="I covered the thing you tapped" before="card-before" after="card-after" w="1224" h="880" altBefore="A large card with three questions covers most of Heron Park." altAfter="Heron Park is fully visible, with a small name tag beside it and two questions around it.">
+            You’d tap a place and a big card would land right on top of it. The outline was coral and yellow, which are also the flood risk colours. Now there’s one navy outline, a small name tag beside the place, and two questions around it.
+          </Change>
+          <h3 style={h3Style}>I offered too much</h3>
+          <p style={bodyStyle}>At one point there were suggestions in the chat, on the map and above the text box, all at once. It looked helpful and felt like homework. After the welcome, you now see two at most, and only in one spot.</p>
+          {hr}
+
+          <SectionHeading n="05" id="sec-05">The Outcome</SectionHeading>
+          <p style={{...leadStyle,marginBottom:"var(--space-block)",maxWidth:"26em"}}>The work exploration became part of our design system.</p>
+          <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
+            {[["At work","Patterns to build on","It was an exploratory exercise, not a product launch. Adding it to the design system means the patterns are there to reuse, so the next map assistant doesn’t have to start from a blank page."],["On my own","A demo you can use","This version works on computer and phone, with a guided tour. You can try the idea instead of taking my word for it."],["Not yet","Proof with real people","I haven’t tested it, and Ora’s answers are scripted. The research supports the direction. It doesn’t prove my design works."]].map(([l,h,x])=>(
+              <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>
+            ))}
+          </div>
+          <h3 style={h3Style}>How I’d test it</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:"var(--space-block)"}}>
+            <p style={bodyStyle}>I’d give people the same task twice: find the flood risk for a place they can see but can’t name. Once with only the chat, and once with pointing too.</p>
+            <p style={bodyStyle}>{strong("What success looks like:")} they get to the right place in fewer tries, and they work out that they can tap the map without being told. That second one is what I’m least sure about.</p>
+          </div>
+          <h3 style={h3Style}>What I learned</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
+            <p style={bodyStyle}>I thought I was designing a chat. Honestly, the best parts are the ones where you don’t have to type.</p>
+            <p style={bodyStyle}>It also changed what I think a good AI answer is. Sometimes it’s a short question back: which one do you mean?</p>
+          </div>
+          {demoLink}
+          <h3 style={{...cardTitleStyle,margin:"var(--space-block) 0 20px"}}>Sources</h3>
+          <ol className="sources">
+            <li>Johnston and others, 1997. <Cite to="johnston">Unification-based Multimodal Integration</Cite>. Reports the results of Oviatt’s 1996 map study.</li>
+            <li>Montello, Goodchild, Gottsegen and Fohl, 2003. <Cite to="downtown">Where’s Downtown? Behavioral Methods for Determining Referents of Vague Spatial Queries</Cite>.</li>
+            <li>Google, 2026. <Cite to="google">How we’re reimagining Maps with Gemini</Cite>.</li>
+            <li>Li, Pang and others, 2026. <Cite to="geo">GeoVisA11y: An AI-based Geovisualization Question-Answering System for Screen-Reader Users</Cite>.</li>
+            <li>Griffin and Robinson, 2015. <Cite to="lines">Comparing Color and Leader Line Highlighting Strategies in Coordinated View Geovisualizations</Cite>.</li>
+            <li>Su and Cardie, 2026. <Cite to="ask">Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions</Cite>. A preprint, so not peer reviewed yet.</li>
+            <li>Nielsen Norman Group. <Cite to="nng">10 Usability Heuristics for User Interface Design</Cite>.</li>
+          </ol>
+          {hr}
+          <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent: mobile ? "center" : "flex-start"}}>
+            <a href="index.html#work" data-ora-seat className="cta-chip">
+              <span className="arrow-back">&larr;</span>See more work
+            </a>
+            <a href="resume.html" className="cta-chip cta-quiet">
+              View my resume<span className="arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+</html>
