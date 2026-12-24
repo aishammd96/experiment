@@ -37,7 +37,7 @@
 <style>/* The drawings in More of My Work move once when they come into view, and again on hover or tap. Same movements as the About page */
 .more-art{display:block;width:100%;height:auto;margin-bottom:24px;overflow:hidden}
 /* More of My Work: cards. Side by side they share their rows, so headings, tags and links stay level. The link covers the whole card. */
-.more-list{display:grid;gap:24px}.more-row{position:relative;display:grid;gap:20px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--border-divider);border-radius:var(--radius-card);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+.more-list{display:grid;gap:24px}.more-row{--settle-from:.93;position:relative;display:grid;gap:20px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--border-divider);border-radius:var(--radius-card);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
 .more-row .more-art{margin:0}.more-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .more-row:focus-within,.more-row:active{border-color:var(--navy-900)}@media (hover:hover){.more-row:hover{border-color:var(--navy-900);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--navy-900);background:var(--surface-page)}.more-row:hover .more-link{color:var(--text-accent-on-light)}}
 @media (min-width:768px) and (max-width:999px){.more-row{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:center}}
@@ -377,7 +377,7 @@ function MoreWork({ mobile }) {
       <p style={{font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:680,margin: mobile ? "0 0 48px" : "0 0 64px"}}>I designed these at work, and the screens belong to the companies I made them for, so they aren’t mine to share. <b style={{color:"var(--navy-900)"}}>Here’s what I helped make clearer.</b></p>
       <div className="more-list">
         {MORE.map(m=>(
-          <article key={m.name} className="more-row">
+          <article key={m.name} data-settle className="more-row">
             <Scene name={m.art} label={m.alt} />
             <div className="more-words">
               <h3>{m.from} <em>{m.to}</em></h3>
