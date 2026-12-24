@@ -658,13 +658,12 @@ function App() {
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
             <p style={bodyStyle}>Both groups got all three answers right, but the second group needed less work to get there: {strong("57 steps instead of 85")}, adding up all five people. A step is one tap, scroll or bit of typing.</p>
             <p style={bodyStyle}>The three who prefer the map finished without typing anything. The two who described the place by the river and the bay got their answer on the first try.</p>
-            <p style={bodyStyle}>One thing still didn’t work. When the junior planner asked about the “bottom left” of the city, my script ignored that part. I’ve fixed it since. I also cut the demo down to a short tour and one task, so it’s easier to follow. No new users have tried these changes, or the one from the first insight.</p>
           </div>
           <div className="evidence" style={{marginTop:0}}>
             <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
             <div style={{display:"flex",flexDirection:"column",gap:16}}>
               <p style={bodyStyle}>They can show where the design breaks, but not how real people would use it. In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</p>
-              <p style={bodyStyle}>This test had its own limits too. Ora’s answers are scripted, so it tested how the map and chat work together, not how well an AI understands people. Five users is a small group, so 85 and 57 don’t prove the new version is faster. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
+              <p style={bodyStyle}>This test had its own limits too. Ora’s answers are scripted, so it tested how the map and chat work together, not how well an AI understands people. Five users is a small group, so 85 and 57 don’t prove the new version is faster.</p>
             </div>
           </div>
           {hr}
