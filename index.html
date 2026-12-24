@@ -87,7 +87,6 @@
 .story-words{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .story-lead{grid-template-columns:minmax(0,8fr) minmax(0,3.6fr);grid-template-rows:1fr auto;gap:16px 48px}
 .story-lead .work-media{grid-area:1/1/3/2}.story-lead .work-title{grid-area:1/2;align-self:end;font:var(--text-display-lg)}
-.story-lead .work-title em{font-style:italic;color:var(--coral-600)}
 .story-lead .story-words{grid-area:2/2;gap:20px}
 .story-more{font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
 .story-flip{grid-template-columns:minmax(0,3.6fr) minmax(0,8fr)}.story-flip .work-media{grid-area:1/2/3/3}.story-flip .work-title{grid-area:1/1}.story-flip .story-words{grid-area:2/1}
@@ -96,6 +95,8 @@
 .front-pair .rule{grid-row:1/4;height:auto;margin:0}
 /* the two share their rows, so titles, tags and links always line up */
 .story-mid{grid-row:1/4;grid-template-rows:subgrid;gap:20px}.story-mid .story-more{margin-top:auto}
+/* narrower windows: the longer title needs two lines, so both take two and no gap opens under the shorter one */
+@media (max-width:1180px){.story-mid .work-title{max-width:9.5em}}
 .story-mid .work-title{order:1;font:var(--text-display-md)}.story-mid .story-words{order:2}
 </style>
 </head>
@@ -136,8 +137,8 @@ function MenuIcon() {
 
 // Newest first. Tags: what I did, then the subject or setting, then the year. Keep them the same as on the case study page.
 const PROJECTS = [
-  { accent: "Land", title: "Lay of the Land — an AI map assistant that lets you point at a place instead of describing it.", tags: ["Interaction Design","Conversational AI","Maps","Personal Project","2026"], href: "lay-of-the-land.html", img: "assets/map-cover.webp" },
-  { title: "AI Readiness for Company Guidance — staff wanted AI to answer their questions. First, someone had to agree on the answers.", tags: ["UX Research","Service Design","Information Architecture","Enterprise","2026"], href: "company-guidance.html", img: "assets/guidance-cover-9.webp" },
+  {, title: "Lay of the Land — an AI map assistant that lets you point at a place instead of describing it.", tags: ["Interaction Design","Conversational AI","Maps","Personal Project","2026"], href: "lay-of-the-land.html", img: "assets/map-cover.webp" },
+  { title: "AI Readiness for Company Guidance — staff wanted AI to answer their questions. First, someone had to agree on the answers.", tags: ["UX Research","Information Architecture","Service Design","Enterprise","2026"], href: "company-guidance.html", img: "assets/guidance-cover-9.webp" },
   { title: "How I Vibe Coded This Site — I designed it, an AI built it, and my cat kept interfering. Here’s how I made the decisions.", tags: ["Interaction Design","Design Systems","Branding","Claude Code","2026"], href: "vibe-coding.html", img: "assets/vibe-cover.webp" },
   { title: "Kindex — a 2nd-place AI networking assistant, built at TechTO's hackathon.", tags: ["UX/UI Design","Journey Mapping","AI Prototyping","Hackathon","2025"], href: "kindex.html", img: "assets/kindex-cover.webp" },
 ];
@@ -274,16 +275,15 @@ function WorkCard({ p }) {
 }
 
 /* On a computer the work reads like a front page: one big story, then two side by side, then another
-   big one with its picture on the other side, and so on. "accent" is the word set in coral italics. */
+   big one with its picture on the other side, and so on. */
 /* The one divider on this page */
 const Rule = (props) => <hr className="rule" {...props} />;
 
 function Story({ p, kind }) {
   const name = p.title.split(" — ")[0];
-  const [before, after] = p.accent ? name.split(p.accent) : [name];
   return (
     <a href={p.href} data-motion-group className={"work-card story story-"+kind}>
-      <h3 className="work-title">{before}{p.accent && <em>{p.accent}</em>}{after}</h3>
+      <h3 className="work-title">{name}</h3>
       <div data-settle className="work-media" style={{backgroundImage:`url(${p.img})`}}></div>
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
