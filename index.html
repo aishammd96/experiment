@@ -344,7 +344,7 @@ function MoreWork({ mobile }) {
       <Rule style={{margin: mobile ? "0 0 32px" : "0 0 72px"}} />
       <h2 style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 16px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>More of My Work</span></h2>
       <div style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : "repeat(2,1fr)",gap: mobile ? 24 : 80,margin: mobile ? "24px 0 48px" : "32px 0 72px"}}>
-        {[["Why you can’t see it","This is work from my job, so I’m keeping the screens private."],
+        {[["Why you can’t see it","I designed these at work, and the screens belong to the companies I made them for, so they aren’t mine to share."],
           ["What I can do","I can talk you through the problem, how I worked and what I learned, without the confidential parts."]].map(([label,words],i)=>(
           <div key={label}>
             <h3 style={{font:"var(--text-label)",letterSpacing:"var(--track-label)",textTransform:"uppercase",color:"var(--text-accent-on-light)",margin:"0 0 8px"}}>{label}</h3>
