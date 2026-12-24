@@ -28,7 +28,7 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=5"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=6"></script>
 <script defer src="ora.js?v=10" data-stay></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <style>body{margin:0;background:var(--surface-page)}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy-900);color:var(--cream-50);padding:12px 20px;z-index:100;font:var(--text-body-md);font-weight:700}.skip-link:focus{left:16px;top:16px}.media-noise{position:relative;background-color:#fbfaf7;padding:24px}.media-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:inherit}.scroll-cue-text{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted,#62748e);transition:color var(--duration-base) var(--ease-out)}a:hover .scroll-cue-text{color:var(--text-accent-on-light)}.scroll-line-left{position:relative;width:32px;height:1px;background:var(--text-accent-on-light);transition:width var(--duration-slow) var(--ease-out)}.scroll-line-left::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-left:1.5px solid var(--text-accent-on-light);border-bottom:1.5px solid var(--text-accent-on-light);transform:translateY(-50%) rotate(45deg)}.scroll-link:hover .scroll-line-left{width:48px}h2[id^="sec-"]{scroll-margin-top:180px}.toc-inline-link span:last-child{transition:color var(--duration-base) var(--ease-out)}.toc-inline-link:hover span:last-child{color:var(--text-accent-on-light)}.toc-index-link span:first-child{transition:transform var(--duration-base) var(--ease-out)}@media (hover:hover){.toc-index-link:hover span:first-child{transform:translateX(6px)}}@media (hover:hover){a[href="index.html#work"].toc-inline-link:hover span:first-child{transform:translateX(-4px)}}.toc-wrap{position:relative}button{border-radius:var(--radius-button,10px) !important}@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}}.bda-slot{background:#0d2428;border-radius:20px;overflow:hidden}}}a{color:var(--text-accent-on-light)}a:hover{color:var(--coral-800)}.navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.logo-link{display:inline-flex;text-decoration:none;position:relative}.logo-link img{transition:filter var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out)}.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-slow) var(--ease-out)}@media (hover:hover){.logo-link:hover img{transform:scale(1.04);filter:drop-shadow(0 4px 10px rgba(20,30,50,0.18))}}@media (hover:hover){.logo-link:hover::after{transform:scaleX(1)}}.logo-link:active img{transform:scale(0.98)}nav a[href]:not(.toc-inline-link):hover{color:var(--coral-700) !important}}}}.toc-bar{position:sticky;top:var(--nav-h,56px);z-index:11;background:color-mix(in oklch, var(--surface-page) 92%, transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
@@ -77,6 +77,10 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .decision.flip>figure{order:-1}.decision.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .decision figure{margin:0}
 .marked{position:relative}.marked>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-badge)}.marked .ring{fill:none;stroke:var(--coral-500);stroke-width:3;vector-effect:non-scaling-stroke}
+/* Each picture is shown whole first. Then the rest dims, A appears, the coral line lights up from A, and B appears (initMotion in effects.js). Once. */
+.m-marks.m-wait :is(.dim,.ring,.mark){opacity:0}.m-marks.m-wait .mark{scale:var(--settle-from)}.m-marks .lit{stroke-dasharray:1}.m-marks.m-wait .lit{stroke-dashoffset:1}
+.m-marks:not(.m-wait) :is(.dim,.ring,.mark){transition:opacity var(--duration-slow) var(--ease-out),scale var(--duration-slow) var(--ease-out);transition-delay:var(--at,0ms)}.m-marks:not(.m-wait) .lit{transition:stroke-dashoffset 600ms var(--ease-in-out) 500ms}
+@media print{.m-marks.m-wait :is(.dim,.ring,.mark){opacity:1;scale:none}.m-marks.m-wait .lit{stroke-dashoffset:0}}
 .mark{display:grid;place-items:center;flex:none;width:28px;height:28px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:var(--coral-700);color:#fff;font:700 14px/1 Inter,sans-serif}.marked .mark{position:absolute;transform:translate(-12%,-78%)}
 .notes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}.notes li{display:flex;align-items:center;gap:8px;color:var(--navy-900);font:600 15px/1.4 Inter,sans-serif}
 .evidence{margin-top:24px;padding:16px 20px;background:var(--butter-100);border-radius:var(--radius-badge)}
@@ -347,25 +351,25 @@ function Guess() {
 }
 
 /* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
-   "line" is the coral line, which stays bright too. If a picture is taken again, measure these again. */
-const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"281,933 304,933 327,933 349,933 372,933 395,933 418,933 440,933 463,933 486,933 509,933 531,933 554,933 577,933 600,933 622,933 645,933 667,928 689,920 708,909 728,896 746,883 764,869 781,854 798,839 815,824 832,809 849,794 866,779 883,764 900,749 918,734 935,720 953,706 972,692 991,680 1010,668 1031,658 1052,649 1074,644 1096,642"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[582,1008,501,90]],"line":""}};
+   "line" is the coral line, from A to B, which stays bright too. If a picture is taken again, measure these again. */
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[582,1008,501,90]],"line":""}};
 
 function Marked({ name, alt, notes }) {
-  const { boxes, line } = MARKS[name];
+  const { boxes, line } = MARKS[name], at = i => ({"--at":`${300 + i * (line ? 650 : 200)}ms`});
   return (
     <figure>
-      <div data-settle className="marked">
+      <div data-settle data-motion="marks" className="marked">
         <Shot name={name} alt={alt} w="1800" h="1113" />
         <svg viewBox="0 0 1800 1113" preserveAspectRatio="none" aria-hidden="true">
           <mask id={`m-${name}`}>
             <rect width="1800" height="1113" fill="#fff" />
-            {line && <polyline points={line} fill="none" stroke="#000" strokeWidth="22" strokeLinecap="round" />}
+            {line && <polyline className="lit" pathLength="1" points={line} fill="none" stroke="#000" strokeWidth="22" strokeLinecap="round" />}
             {boxes.map(([x,y,w,h]) => <rect key={x+y} x={x} y={y} width={w} height={h} rx="16" fill="#000" />)}
           </mask>
-          <rect width="1800" height="1113" fill="#0f1f4c" fillOpacity=".5" mask={`url(#m-${name})`} />
-          {boxes.map(([x,y,w,h]) => <rect key={x+y} className="ring" x={x} y={y} width={w} height={h} rx="16" />)}
+          <rect className="dim" width="1800" height="1113" fill="#0f1f4c" fillOpacity=".5" mask={`url(#m-${name})`} />
+          {boxes.map(([x,y,w,h], i) => <rect key={x+y} style={at(i)} className="ring" x={x} y={y} width={w} height={h} rx="16" />)}
         </svg>
-        {boxes.map(([x,y,w], i) => <b key={i} className="mark" aria-hidden="true" style={{left:`${(x+w)/18}%`,top:`${y/11.13}%`}}>{"ABC"[i]}</b>)}
+        {boxes.map(([x,y,w], i) => <b key={i} className="mark" aria-hidden="true" style={{...at(i),left:`${(x+w)/18}%`,top:`${y/11.13}%`}}>{"ABC"[i]}</b>)}
       </div>
       <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
     </figure>
