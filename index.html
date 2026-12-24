@@ -92,9 +92,10 @@
 .story-more{font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
 .story-flip{grid-template-columns:minmax(0,3.6fr) minmax(0,8fr)}.story-flip .work-media{grid-area:1/2/3/3}.story-flip .work-title{grid-area:1/1}.story-flip .story-words{grid-area:2/1}
 .rule{height:1px;margin:56px 0;border:0;background:var(--border-divider)}
-.front-pair{display:grid;grid-template-columns:minmax(0,7fr) 1px minmax(0,5fr);column-gap:40px}
-.front-pair .rule{height:auto;margin:0}
-.story-mid{align-content:start;gap:20px}
+.front-pair{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:20px 40px}
+.front-pair .rule{grid-row:1/4;height:auto;margin:0}
+/* the two share their rows, so titles, tags and links always line up */
+.story-mid{grid-row:1/4;grid-template-rows:subgrid;gap:20px}.story-mid .story-more{margin-top:auto}
 .story-mid .work-title{order:1;font:var(--text-display-md)}.story-mid .story-words{order:2}
 </style>
 </head>
@@ -138,7 +139,7 @@ const PROJECTS = [
   { accent: "Land", title: "Lay of the Land — an AI map assistant that lets you point at a place instead of describing it.", tags: ["Interaction Design","Conversational AI","Maps","Personal Project","2026"], href: "lay-of-the-land.html", img: "assets/map-cover.webp" },
   { title: "AI Readiness for Company Guidance — staff wanted AI to answer their questions. First, someone had to agree on the answers.", tags: ["UX Research","Service Design","Information Architecture","Enterprise","2026"], href: "company-guidance.html", img: "assets/guidance-cover-9.webp" },
   { title: "How I Vibe Coded This Site — I designed it, an AI built it, and my cat kept interfering. Here’s how I made the decisions.", tags: ["Interaction Design","Design Systems","Branding","Claude Code","2026"], href: "vibe-coding.html", img: "assets/vibe-cover.webp" },
-  { title: "Kindex — a 2nd-place AI networking assistant, built at TechTO's hackathon", tags: ["UX/UI Design","Journey Mapping","AI Prototyping","Hackathon","2025"], href: "kindex.html", img: "assets/kindex-cover.webp" },
+  { title: "Kindex — a 2nd-place AI networking assistant, built at TechTO's hackathon.", tags: ["UX/UI Design","Journey Mapping","AI Prototyping","Hackathon","2025"], href: "kindex.html", img: "assets/kindex-cover.webp" },
 ];
 
 function Navbar({ mobile }) {
@@ -287,7 +288,7 @@ function Story({ p, kind }) {
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
         <div className="story-tags">{p.tags.map(t=><Tag key={t}>{t}</Tag>)}</div>
-        {kind.startsWith("lead") && <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>}
+        <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>
       </div>
     </a>
   );
