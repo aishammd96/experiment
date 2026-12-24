@@ -29,7 +29,7 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-2"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=2"></script>
-<script src="da-drawings.js?v=29"></script>
+<script src="da-drawings.js?v=30"></script>
 <script src="cut-the-tangle.js?v=2"></script>
 <script defer src="ora.js?v=8"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
@@ -307,6 +307,35 @@ function Works({ mobile }) {
   );
 }
 
+// Work I can name but mostly can’t show. Only say what is on the linked public page, and leave out why anything was paused.
+const MORE = [
+  {name:"Stantec Beacon",art:"solar",alt:"The sun over a row of solar panels",href:"https://www.stantec.com/en/services/digital/stantec-beacon",what:"Helps engineers design solar farms with less digging. It was used on Travers, Canada’s largest solar site.",part:"I designed the interface."},
+  {name:"AirLogic",art:"emissions",alt:"Smoke rising from a factory beside a chart",href:"https://www.stantec.com/en/news/2021/stantec-bluesky-resources-to-provide-tracking-data-air-pollutants-ghg-emissions",what:"A dashboard by BlueSky Resources that tracks air pollution and emissions around industrial sites.",part:"I redesigned and modernized the interface."},
+  {name:"Active Strain Analytics",art:"pipeline",alt:"An underground pipe bending where the ground has slipped",href:"https://www.stantec.com/en/services/digital/active-strain-analytics",what:"Shows pipeline owners where moving ground may be bending their pipes.",part:"I designed the interface."},
+];
+
+function MoreWork({ mobile }) {
+  return (
+    <div data-motion-root style={{maxWidth:"var(--container-max)",margin:"0 auto",padding: mobile ? "0 20px 56px" : "0 80px 96px"}}>
+      <Rule style={{margin: mobile ? "0 0 32px" : "0 0 72px"}} />
+      <h2 style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 16px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>More of My Work</span></h2>
+      <p style={{font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:640,margin: mobile ? "0 0 40px" : "0 0 56px"}}>I can’t show most of these screens, but I’m happy to talk through how I worked on them.</p>
+      <div style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : "repeat(2,1fr)",gap: mobile ? 56 : "80px 80px"}}>
+        {MORE.map(m=>(
+          <div key={m.name}>
+            <svg viewBox={window.DA_DRAWINGS[m.art][0]} role="img" aria-label={m.alt} style={{display:"block",width:"100%",height:"auto",marginBottom:24}} dangerouslySetInnerHTML={{__html:window.DA_DRAWINGS[m.art][1]}} />
+            <h3 style={{font:"var(--text-display-md)",color:"var(--navy-900)",margin:"0 0 12px"}}>{m.name}</h3>
+            <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"0 0 8px"}}>{m.what}</p>
+            <p style={{font:"var(--text-body-md)",fontWeight:700,color:"var(--navy-900)",margin:0}}>{m.part}</p>
+            {m.after && <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"8px 0 0"}}>{m.after}</p>}
+            {m.href && <a href={m.href} target="_blank" rel="noopener" aria-label={"Read about "+m.name+" (opens in a new tab)"} style={{display:"inline-flex",alignItems:"center",minHeight:44,font:"var(--text-body-md)"}}>Read about it&nbsp;↗</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const TESTIMONIALS = [
   {quote:"I have been working with Aisha for a couple of years now and even as a student hire, her skills and attention to detail were so high that we had no choice but to instantly hire her upon graduation. Since her hiring, she has become an integral part of our UI/UX team and was instrumental in the winning of a large [federal] contract.",name:"Mike Fougere",title:"Finance Automation Manager at Stantec"},
   {quote:"Aisha is a great addition to any team. I know her as a talented, hardworking, and collaborative UI/UX Designer. She's team-oriented and brings excellence to her craft. I have only ever heard praise from everyone who has worked with her.",name:"Andrea Springer, AIA, NCARB",title:"Chief Technology Officer at SSOE Group"},
@@ -317,7 +346,7 @@ function Testimonials({ mobile }) {
   return (
     <div data-motion-root style={{maxWidth:"var(--container-max)",margin:"0 auto",padding: mobile ? "0 20px 40px" : "0 80px 120px"}}>
       <Rule style={{margin: mobile ? "0 0 32px" : "0 0 72px"}} />
-      <h2 style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin: mobile ? "0 0 40px" : "0 0 88px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>What People Say</span></h2>
+      <h2 style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin: mobile ? "0 0 40px" : "0 0 88px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">03</span><span>What People Say</span></h2>
       <div style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : "repeat(3,1fr)",gap: mobile ? 48 : 56}}>
         {TESTIMONIALS.map((t)=>(
           <blockquote key={t.name} style={{margin:0,padding:"4px 0 4px 24px",borderLeft:"2px solid var(--text-accent-on-light)",display:"flex",flexDirection:"column",gap:16}}>
@@ -348,6 +377,7 @@ function App() {
           <Hero key={mobile} mobile={mobile} />
           <Works mobile={mobile} />
         </div>
+        <MoreWork mobile={mobile} />
         <Testimonials mobile={mobile} />
       </main>
       <Footer />
