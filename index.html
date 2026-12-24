@@ -222,11 +222,12 @@ function Hero({ mobile }) {
 
 function WorkCard({ p, i, mobile }) {
   const [name, line] = p.title.split(" — ");
+  const big = i % 4 === 0 || i % 4 === 3; // on a computer: big and small, then small and big
   return (
-    <a href={p.href || "#"} className="work-card" style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : i%2 ? "4fr 8fr" : "8fr 4fr",gap: mobile ? 16 : 56,alignItems:"center",textDecoration:"none"}}>
-      <div className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",order: !mobile && i%2 ? 2 : 0,background: p.img ? `url(${p.img}) center/cover no-repeat border-box` : "var(--surface-media-placeholder)",border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
-      <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap: mobile ? 12 : 20}}>
-        <h3 className="work-title" style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",margin:0}}>{name}</h3>
+    <a href={p.href || "#"} className="work-card" style={{display:"flex",flexDirection:"column",gap: mobile ? 16 : 24,gridColumn: mobile ? undefined : big ? "span 7" : "span 5",textDecoration:"none"}}>
+      <div className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",background: p.img ? `url(${p.img}) center/cover no-repeat border-box` : "var(--surface-media-placeholder)",border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
+      <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap: mobile ? 12 : 14}}>
+        <h3 className="work-title" style={{font: mobile || big ? "var(--text-display-lg)" : "var(--text-display-md)",letterSpacing:"var(--track-display)",margin:0}}>{name}</h3>
         <span style={{font:"var(--text-display-sm)",color:"var(--text-body)"}}>{line.charAt(0).toUpperCase()+line.slice(1)}</span>
         <div className="tag-pop" style={{display:"flex",gap:12,flexWrap:"wrap"}}>{p.tags.map((t,j)=><Tag key={j}>{t}</Tag>)}</div>
       </div>
@@ -238,7 +239,7 @@ function Works({ mobile }) {
   return (
     <div data-motion-root style={{maxWidth:"var(--container-max)",margin:"0 auto",padding: mobile ? "72px 20px 40px" : "120px 80px 96px"}}>
       <h2 id="work" style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin: mobile ? "0 0 24px" : "0 0 60px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">01</span><span>Selected Works</span></h2>
-      <div data-motion-group style={{display:"flex",flexDirection:"column",gap: mobile ? 56 : 104}}>
+      <div data-motion-group style={mobile ? {display:"flex",flexDirection:"column",gap:56} : {display:"grid",gridTemplateColumns:"repeat(12,minmax(0,1fr))",gap:"80px 40px",alignItems:"start"}}>
         {PROJECTS.map((p,i)=><WorkCard key={i} p={p} i={i} mobile={mobile} />)}
       </div>
     </div>
