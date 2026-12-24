@@ -87,6 +87,11 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .demo-bar .cta-chip{position:relative;width:46px;height:46px;margin:0;padding:0;justify-content:center;cursor:pointer}.demo-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .demo-bar .tip{position:absolute;top:calc(100% + 12px);right:-2px;z-index:1;padding:8px 12px;border-radius:var(--radius-badge);background:var(--navy-900);color:var(--cream-50);font:600 14px/1.3 Inter,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity 140ms;pointer-events:none}
 .demo-bar .cta-chip:is(:hover,:focus-visible) .tip{opacity:1;visibility:visible}.demo-bar :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.steps,.measures{list-style:none;margin:0;padding:0;display:grid;gap:24px}.steps{margin-bottom:40px}@media (min-width:700px){.steps,.measures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{display:flex;flex-direction:column;border:2px solid var(--navy-900);border-radius:var(--radius-badge);overflow:hidden;background:var(--surface-page)}.step>svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--navy-900)}
+.step polygon{fill:var(--butter-100);fill-opacity:.6;stroke:var(--navy-900);stroke-width:4;stroke-linejoin:round}.step .pin{fill:var(--coral-500);stroke:var(--navy-900);stroke-width:3}.step circle{fill:var(--cream-50)}.step .hand{fill:#fff;stroke:var(--navy-900);stroke-width:2.5;stroke-linejoin:round}
+.step-text{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px}.say{align-self:flex-end;margin:auto 0 0;padding:10px 14px;border-radius:14px 14px 2px 14px;background:var(--navy-900);color:var(--cream-50);font:500 15px/1.45 Inter,sans-serif}.say b{display:block;font-size:13px;color:var(--butter-100)}
+.measures{gap:16px;margin-bottom:24px}.measures li{padding:14px 18px;border-radius:var(--radius-badge);background:var(--butter-100);color:var(--navy-900);font:700 16px/1.4 Inter,sans-serif}
 .way{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,28px);background:var(--surface-page);border:2px solid var(--navy-900);border-radius:var(--radius-badge)}
 .way-row{display:flex;align-items:center;gap:14px}.way-row span{flex:none;padding:10px 16px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--butter-100);color:var(--navy-900);font:700 15px Inter,sans-serif}
 .way-row svg{flex:1;min-width:0;max-width:150px;height:44px;fill:none;stroke:var(--navy-900);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.way-row .back{stroke:var(--coral-500)}
@@ -372,6 +377,26 @@ function Way({ both, title, children }) {
   );
 }
 
+/* How I'd test it, as three small pictures. The third uses a different place, like the test would. */
+function TestStep({ n, title, pin, picked, say, children }) {
+  return (
+    <li className="step">
+      <svg viewBox={picked ? "115 262 300 200" : "180 192 300 200"} aria-hidden="true">
+        <image href="assets/map-case/plain.webp" x="0" y="90" width="720" height="470" />
+        {picked && <polygon points={PLACES.find(p => p[0] === picked)[2]} />}
+        {pin && <path className="pin" d="M329 312c-15-19-24-30-24-42a24 24 0 0 1 48 0c0 12-9 23-24 42z" />}
+        {pin && <circle cx="329" cy="270" r="8" />}
+        {picked && <path className="hand" d="M264 376v34l8-7 6 13 7-3-6-13h11z" />}
+      </svg>
+      <div className="step-text">
+        <h4 style={{...cardTitleStyle,margin:0}}>{n}. {title}</h4>
+        <p style={cardBodyStyle}>{children}</p>
+        {say && <p className="say">{picked && <b>{picked}</b>}{say}</p>}
+      </div>
+    </li>
+  );
+}
+
 function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
@@ -495,11 +520,16 @@ function App() {
               <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
-          <h3 style={h3Style}>How I’d test it</h3>
-          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:"var(--space-block)"}}>
-            <p style={bodyStyle}>I’d ask people to find the flood risk of places they can recognize on a map but can’t name. They’d do it with typing only and with pointing, using different places each time and switching which comes first.</p>
-            <p style={bodyStyle}>I’d compare how often they reach the right place, how many tries it takes and how long. I’d also watch whether they tap the map without being told to. If they don’t, the first screen needs to make that clearer.</p>
-          </div>
+          <h3 style={{...h3Style,marginBottom:12}}>How I’d test it</h3>
+          <p style={{...bodyStyle,marginBottom:32}}>I’d check whether pointing really is easier than typing.</p>
+          <ol className="steps">
+            <TestStep n={1} title="Show a place" pin>I mark a place on a map, without its name, and ask the person to find its flood risk.</TestStep>
+            <TestStep n={2} title="Ask by typing" say="What’s the flood risk by the river, near the highway?">They can only type, so they have to describe the place.</TestStep>
+            <TestStep n={3} title="Ask by pointing" picked="Ferry Landing" say="What’s the flood risk here?">For a different place, they can tap the map and then ask.</TestStep>
+          </ol>
+          <h4 style={{...cardTitleStyle,margin:"0 0 16px"}}>What I’d compare</h4>
+          <ul className="measures"><li>Did they get the right place?</li><li>How many tries did it take?</li><li>How long did it take?</li></ul>
+          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Half the group would point first and half would type first, so practice doesn’t favour either one.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
             <p style={bodyStyle}>I learned to design the chat and the map as one bidirectional conversation. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
