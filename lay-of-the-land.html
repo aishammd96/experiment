@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css?v=2">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-3">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=13">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=14">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
@@ -383,9 +383,7 @@ function Marked({ name, title, alt, notes }) {
       <div data-settle data-motion="marks" className="marked">
         <Shot name={name} alt={alt} w="1800" h="1113" />
         <Marks name={name} />
-        <button type="button" ref={look} className="look" aria-label={`Expand the picture: ${title}`} onClick={() => setOpen(true)}>
-          <span className="look-sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</span>
-        </button>
+        <button type="button" ref={look} className="look" tabIndex="-1" aria-label={`Expand the picture: ${title}`} onClick={() => setOpen(true)}></button>
       </div>
       {open && ReactDOM.createPortal(
         <dialog ref={big} className="picture-dialog wide" aria-label={title} onClose={() => setOpen(false)} onClick={e => { if (!e.target.closest("figure")) big.current.leave(); }}>
@@ -395,7 +393,9 @@ function Marked({ name, title, alt, notes }) {
             <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
           </figure>
         </dialog>, document.body)}
-      <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
+      <figcaption className="under"><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul>
+        <button type="button" className="look-sign" aria-label={`Expand the picture: ${title}`} onClick={() => { look.current.spot = [.5, 0]; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</button>
+      </figcaption>
     </figure>
   );
 }
