@@ -339,7 +339,7 @@ function Guess() {
   return (
     <div className="media-noise" style={panelStyle}>
       <div style={{position:"relative",zIndex:1}}>
-        <span style={{...labelStyle,display:"block",marginBottom:10}}>You’re the map assistant</span>
+        <span style={{...labelStyle,display:"block",marginBottom:10}}>Now switch sides: you’re the AI</span>
         <h3 style={{...h3Style,margin:"0 0 8px"}}>“What’s the flood risk in that area near the highway?”</h3>
         <p style={{...bodyStyle,marginBottom:24}}>Which neighbourhood do they mean? Tap one.</p>
         <div className="guess">
@@ -365,7 +365,7 @@ function Guess() {
 
 /* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
    "line" is the coral line, from A to B, which stays bright too. If a picture is taken again, measure these again. */
-const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,221,525,253],[19,680,525,79],[582,1008,501,90]],"line":""}};
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":""},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,221,525,253],[19,680,525,79],[582,1008,501,90]],"line":""}};
 
 /* The shading, outlines, line and letters over a picture */
 function Marks({ name, id = "m-" + name }) {
@@ -486,7 +486,7 @@ function Change({ n, name, title, rule, problem, change, before, after }) {
     <div className="change">
       <span style={{...labelStyle,display:"block",marginBottom:12}}>Insight {n}</span>
       <h3 style={{...h3Style,marginBottom:12}}>{title}</h3>
-      <p style={{...bodyStyle,marginBottom:24}}>Usability principle: {rule}</p>
+      <p style={{...bodyStyle,marginBottom:24}}>{strong("Why it matters: ")}{rule}</p>
       <div className="change-text">
         <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What I saw</h4><p style={bodyStyle}>{problem}</p></div>
         <div><h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>What I changed</h4><p style={bodyStyle}>{change}</p></div>
@@ -517,12 +517,13 @@ function App() {
           <p style={{font:"var(--text-display-md)",textWrap:"balance",color:"var(--slate-500)",margin:"0 0 60px"}}>It’s hard to describe a place to an AI. I designed a map where you can point at it instead.</p>
           <div style={{display:"flex",gap: mobile ? 40 : 60,marginBottom:60,flexWrap:"wrap"}}>
             <div style={{flex:"1 1 300px"}}>
-              <p style={{...introStyle,maxWidth:"none",marginBottom:28}}>Lay of the Land is a demo of an AI map assistant. You can tap a place and ask about it, or ask a question and see the answer on the map. The assistant is named after my cat, Ora.</p>
+              <p style={{...introStyle,maxWidth:"none",marginBottom:28}}>City planners and inspectors use maps to check things like flood risk and new buildings. If you add an AI chat to one of those maps, there’s a new problem: the AI doesn’t know which place you’re looking at, and you can’t always tell which place it’s talking about.</p>
+              <p style={{...introStyle,maxWidth:"none",marginBottom:28}}>Lay of the Land is a demo that connects the two. Tap a place and ask about it, or ask a question and see the answer on the map. The AI is called Ora, after my cat.</p>
               {demoLink}
               <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"28px 0 0",maxWidth:"34em"}}>I first explored this idea at work. That version isn’t mine to share, so I made this one in my own time, with my own design and a made-up city.</p>
             </div>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
-              {[["role","Concept, interaction design and direction. I used AI to write the code and help find studies"],["type","Personal project, based on an exploration I did at work"],["year","2026"],["methods","Review of published studies and current products, prototyping, usability test with simulated users"],["note","The city and its data are made up. Ora’s answers are scripted, not live AI"]].map(([l,v])=>(
+              {[["role","Concept, interaction design and direction. I used AI to write the code and help find studies"],["type","Personal project, based on an exploration I did at work"],["year","2026"],["methods","Review of published studies and current products, prototyping, a usability test with simulated users (AI playing the part of people)"],["note","The city and its data are made up. Ora’s answers are scripted, not live AI"]].map(([l,v])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:10}}>
                   <span style={{...labelStyle,color:"var(--navy-900)"}}>{l}</span>
                   <span style={{margin:0,font:"var(--text-body-md)",color:"var(--text-body)"}}>{v}</span>
@@ -537,7 +538,7 @@ function App() {
           <div className="short-version" style={{marginTop:60}}>
             <h2 style={{...h3Style,margin:"0 0 28px"}}>The short version</h2>
             <div style={grid(mobile?240:400,mobile?28:36)}>
-              {[["The problem","People often know where a place is but not what it’s called. If they describe it loosely, the AI has to guess, and a wrong guess gives them facts about the wrong place."],["What I designed","A map and a chat that share the same information. A place you tap is added to your question, and a place named in an answer is linked to the map."],["What I made","A demo for computers and phones, built around four design decisions. Each one is tied to a published source."],["The outcome","My exploration at work was added to our design system. This demo builds on it. Testing with simulated users led to three changes to how the map and chat work together, and it hasn’t been tested with people yet."]].map(([l,x])=>(
+              {[["The problem","You want to know if a place could flood. You know where it is, but not what it’s called, so you type “that area near the highway”. The AI has to guess, and you may get facts about the wrong place."],["What I designed","A map and a chat that know the same things. Tap a place and it’s added to your question. Ask a question and the place in the answer is marked on the map."],["What I made","A demo for computers and phones, set in a made-up city. It has a short tour and one task you can try yourself."],["The outcome","My exploration at work was added to our design system, the shared set of parts our designers build with. I tested this demo with AI playing the users and made three changes. It hasn’t been tested with real people yet."]].map(([l,x])=>(
                 <div key={l} style={{display:"flex",flexDirection:"column",gap:8}}><span style={{...labelStyle,lineHeight:"28px"}}>{l}</span><p style={bodyStyle}>{x}</p></div>
               ))}
             </div>
@@ -556,10 +557,10 @@ function App() {
           <hr style={{border:"none",borderTop:"1px solid var(--border-divider)",margin:"28px 0 88px"}} />
 
           <SectionHeading n="01" id="sec-01">That Area Near the Highway</SectionHeading>
-          <p style={{...bodyStyle,marginBottom:40}}>Someone is checking flood risk before a project. They know where the site is, but not what the neighbourhood is called. They type this:</p>
+          <p style={{...bodyStyle,marginBottom:40}}>Imagine you’re a city planner. A new project is about to start, and you need to know if the area could flood. You can picture where it is, but you don’t know what the neighbourhood is called. So you type this:</p>
           <div style={{marginBottom:48}}><Guess /></div>
           <div style={{display:"flex",flexDirection:"column",gap:20}}>
-            <p style={bodyStyle}>Researchers measured this in 1996. People using a map made {strong("36% fewer mistakes")} when they could speak and point with a pen than when they could only speak (<Cite to="johnston">reported in Johnston et al., 1997</Cite>).</p>
+            <p style={bodyStyle}>Pointing helps. In a 1996 study, people using a map made {strong("36% fewer mistakes")} when they could speak and point with a pen than when they could only speak (<Cite to="johnston">reported in Johnston et al., 1997</Cite>).</p>
             <p style={bodyStyle}>Knowing the name doesn’t always help either. When researchers asked people in Santa Barbara to draw the edges of downtown, they agreed on the centre, and agreed less the farther out they went (<Cite to="downtown">Montello et al., 2003</Cite>).</p>
             <p style={{...leadStyle,maxWidth:"26em",marginTop:12}}>My question was: how can someone show an AI which place they mean, and how can they check that it understood?</p>
           </div>
@@ -567,8 +568,8 @@ function App() {
 
           <SectionHeading n="02" id="sec-02">Where It Started</SectionHeading>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
-            <p style={bodyStyle}>At work, I explored how a chat assistant and a map could sit side by side. In that version, tapping the map added the place to your question, and the assistant showed the steps behind its answer.</p>
-            <p style={bodyStyle}>That left me with two questions: how do you tell which place on the map a sentence is about, and what should the assistant do when a question is vague? I made this demo to work on both.</p>
+            <p style={bodyStyle}>At work, I explored how an AI chat and a map could sit side by side. In that version, tapping the map added the place to your question, and the AI showed the steps behind its answer.</p>
+            <p style={bodyStyle}>That left me with two questions: when the AI names a place, how do you see where that is? And what should the AI do when a question is vague? I made this demo to work on both.</p>
           </div>
           <div style={{...grid(280,32),marginBottom:"var(--space-block)"}}>
             {[["At work","An exploration of a chat and a map working together. It was added to our design system."],["My version","A new demo with my own design and a made-up city. It works on the two questions the first one left me with."]].map(([l,x])=>(
@@ -596,58 +597,59 @@ function App() {
           {hr}
 
           <SectionHeading n="03" id="sec-03">Four Decisions</SectionHeading>
-          <p style={{...introStyle,marginBottom:"var(--space-block)"}}>The first and third help the AI find the right place. The second and fourth help the person check that it did.</p>
+          <p style={{...introStyle,marginBottom:"var(--space-block)"}}>I made four design decisions to connect the map and the chat. The first and third help the AI find the place you mean. The second and fourth help you check that it did.</p>
           <Decision n={1} title="Let people point" img="point" notes={["Tap a place on the map.", "Its name joins your question."]} alt="Heron Park is outlined on the map, and its name sits in the question box."
             evidence={<React.Fragment>In the 1996 study, 48% of mistakes were about location, and letting people use a pen nearly removed them (<Cite to="johnston">Johnston et al., 1997</Cite>). The study compared pointing with speaking, not typing, so the exact numbers may not carry over.</React.Fragment>}>
-            <p style={bodyStyle}>Tap a neighbourhood and its name is added to your question. You can also draw a circle around several. After that, “What’s happening here?” is a clear question, because the assistant knows where “here” is.</p>
+            <p style={bodyStyle}>The planner knows where the place is, so they shouldn’t have to put it into words. Tap a neighbourhood and its name is added to your question. You can also draw a circle around several. After that, “What’s happening here?” is a clear question, because the AI knows where “here” is.</p>
           </Decision>
           <Decision n={2} flip title="Link each name to its place" img="line" notes={["Point at a name in the answer.", "The line shows you where it is."]} alt="A coral line runs from the name Weir End in the chat to Weir End on the map."
             evidence={<React.Fragment>In an experiment with linked maps, people found information as efficiently with lines as with colour highlights. The authors note that lines leave colour free to show data (<Cite to="lines">Griffin and Robinson, 2015</Cite>).</React.Fragment>}>
-            <p style={bodyStyle}>An answer can name six neighbourhoods. Point at any name and a line runs to that place on the map, so you don’t have to search for it. I used a line because the map’s colours already show flood risk, and a highlight colour could be mistaken for a risk level.</p>
+            <p style={bodyStyle}>An answer can name six neighbourhoods, and you may not know where any of them are. Point at any name and a line runs to that place on the map, so you don’t have to search for it. I used a line because the map’s colours already show flood risk, and a highlight colour could be mistaken for a risk level.</p>
           </Decision>
           <Decision n={3} title="Ask before guessing" img="ask" notes={["Ora asks which place you mean.", "The same numbers are on the map."]} alt="Ora asks which one do you mean. Eight numbered places appear in the chat and on the map, over soft shading along the highway."
             evidence={<React.Fragment>In one study, AI models could often recognize an unclear question when asked to check it. In normal use, they still answered over 95% of them without asking what the person meant (<Cite to="ask">Su and Cardie, 2026, a preprint</Cite>).</React.Fragment>}>
-            <p style={bodyStyle}>If you ask about “that area near the highway,” Ora numbers the eight places it could be, in the chat and on the map, and asks which one you mean. This adds a step, but it’s quicker than finding out later that the answer was about somewhere else.</p>
+            <p style={bodyStyle}>Sometimes people will still be vague. If you ask about “that area near the highway,” Ora numbers the eight places it could be, in the chat and on the map, and asks which one you mean. This adds a step, but it’s quicker than finding out later that the answer was about somewhere else.</p>
             <p style={bodyStyle}>The shading along the highway fades out because “near” has no exact border. A solid edge would suggest one.</p>
           </Decision>
           <Decision n={4} flip title="Show the AI’s sources and thinking" img="see" notes={["The steps the AI took.", "Where the data came from.", "What the AI is looking at."]} alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer, with the source below it."
             evidence={<React.Fragment>In a 2025 study of 308 people, seeing an AI’s explanation made them rely more on its answers, right or wrong. Seeing its sources made them rely less on the wrong ones (<Cite to="trust">Kim et al., 2025</Cite>). That’s a good reason to show both.</React.Fragment>}>
-            <p style={bodyStyle}>The card at the bottom of the map always says which places and data the assistant is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” opens the AI’s steps, and answers about the data name their source.</p>
+            <p style={bodyStyle}>Even a clear answer can be about the wrong place. So the card at the bottom of the map always says which places and data the AI is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” opens the AI’s steps, and answers about the data name their source.</p>
             <p style={bodyStyle}>If an answer looks wrong, you can check whether it used the wrong place or the wrong data.</p>
           </Decision>
           {hr}
 
           <SectionHeading n="04" id="sec-04">Testing With Simulated Users</SectionHeading>
-          <p style={{...introStyle,marginBottom:40}}>I wanted to know how well the map and the chat work together before asking people for their time. So I had an AI play people who might use a map like this at work.</p>
+          <p style={{...introStyle,marginBottom:20}}>Before asking real people for their time, I wanted to find the obvious problems. So I used simulated users: an AI is told to act like a certain person, then uses the demo and writes down what confuses it.</p>
+          <p style={{...introStyle,marginBottom:40}}>I had one question: do the map and the chat help each other, or get in each other’s way?</p>
           <h3 style={{...h3Style,marginBottom:24}}>How it worked</h3>
           <ol className="how">
-            {[["Five users","A junior planner, a site inspector on a phone, a community engagement coordinator, a GIS analyst and a planning manager. Their skill with maps and AI varied."],["Three map tasks","Find a place from a picture, find one from a description, and compare a few places. They could use the map, the chat or both."],["Look for patterns","I looked for moments where the map and the chat didn’t work together, then matched each one to a known usability principle."],["Change and repeat","I changed the demo, then gave the same tasks to five new simulated users with the same jobs."]].map(([h,x],i)=>(
+            {[["Five users","A junior planner, a site inspector on a phone, a coordinator who runs public meetings, a map specialist and a planning manager. Some use maps every day, and some rarely do."],["Three tasks","Find a place from a picture and check its flood risk. Find how many people live where the main road leaves the city. Find which area by the bay is building fastest."],["What I looked for","Moments where the map and the chat got in each other’s way. I left out small bugs, and compared the rest with well-known usability principles."],["Change and repeat","I changed the demo, then gave the same three tasks to five new simulated users with the same jobs."]].map(([h,x],i)=>(
               <li key={h} style={cardStyle}><h4 style={{...cardTitleStyle,margin:0}}>{i+1}. {h}</h4><p style={cardBodyStyle}>{x}</p></li>
             ))}
           </ol>
           <Change n={1} name="start" title="Let people start on the map or in the chat"
-            rule={<React.Fragment>flexibility and efficiency of use (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
-            problem="The inspector, the coordinator and the analyst went to the map first. The junior planner and the manager kept going back to the chat. But the map alone didn’t say enough, so two of the people who prefer maps had to type to get a number."
-            change="A tap now gives the number for whatever the map is showing. Nobody has to use the chat to get a basic fact, and nobody has to use the map either."
-            before={["Before: the map shows building activity, but the card for Weir End only says High flood risk.","The map shows building activity. The card doesn’t."]}
-            after={["After: the card for Weir End says High flood risk and Buildings grew 16%.","The card answers the question the map is showing."]} />
+            rule={<React.Fragment>people work in different ways, so there should be more than one way to get an answer. Jakob Nielsen calls this flexibility and efficiency of use (<Cite to="heuristics">1994</Cite>).</React.Fragment>}
+            problem="The inspector, the coordinator and the map specialist went to the map first. The junior planner and the manager kept going back to the chat. The chat could give them the number they wanted, but tapping a place on the map only gave its flood risk. So two of the three map users had to stop and type a question."
+            change="Tapping a place now gives the number for whatever the map is showing. If you’re looking at new buildings, you see how fast that place is growing. You can get the same fact from the map or the chat."
+            before={["Before: the map shows building activity, but the card for Weir End only says High flood risk.","The map is coloured by new buildings, but the card only gives flood risk."]}
+            after={["After: the card for Weir End says High flood risk and Buildings grew 16%.","The card also says how fast Weir End is growing: 16%."]} />
           <Change n={2} name="words" title="Let people describe a place in their own words"
-            rule={<React.Fragment>match between the system and the real world (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
-            problem="People don’t always know a place’s name, so they describe what’s around it. The junior planner and the manager both asked about the place where the river meets the bay. The chat only picked up “river”, and offered eight places along all of it."
-            change="The chat now looks at more of the description. If it’s clear enough, the map marks the places that fit and the chat answers. If it isn’t, the chat still asks which one."
+            rule={<React.Fragment>a design should understand the words people already use. Nielsen calls this a match between the system and the real world (<Cite to="heuristics">1994</Cite>).</React.Fragment>}
+            problem="The junior planner and the manager both asked which area is building fastest “where the river meets the bay”. The AI only noticed the word “river”. It listed all eight areas along the river and asked them to pick one, when they wanted it to compare the ones by the bay."
+            change="The AI now uses more of the description. Here, only two areas fit, so it marks both on the map and answers the question. If a description is still too vague, it asks which place you mean."
             before={["Before: asked which area where the river meets the bay is building fastest, the chat replies Which one do you mean? and lists eight places.","Eight places to choose from, and no answer yet."]}
             after={["After: the same question gets the answer Weir End is growing fastest of these. Weir End and Saltmarket are outlined on the map.","An answer, with both places outlined on the map."]} />
           <Change n={3} name="marked" title="Show what the AI is talking about"
-            rule={<React.Fragment>visibility of system status (<Cite to="heuristics">Nielsen</Cite>)</React.Fragment>}
-            problem="This came from a separate round, where five other simulated users looked for the place a flood would affect most. The chat named Reedbank, but the map didn’t point it out. Three of the five noticed."
-            change="The place in the answer stays outlined on the map, with a line joining it to its name in the chat. People can check that the AI means the same place they do."
+            rule={<React.Fragment>people should always be able to see what’s going on. Nielsen calls this visibility of system status (<Cite to="heuristics">1994</Cite>).</React.Fragment>}
+            problem="In a separate round, five other simulated users had to find where a flood would affect the most people. The chat answered “Reedbank”, one of the city’s 24 neighbourhoods, but nothing on the map showed where that was. Three of the five pointed this out."
+            change="The place in the answer now stays outlined on the map, with a line joining it to its name in the chat. You can see where it is, and check that the AI means the same place you do."
             before={["Before: the chat names Reedbank, and nothing on the map marks it.","The chat names Reedbank. The map doesn’t mark it."]}
             after={["After: Reedbank is outlined on the map, and a coral line joins it to its name in the chat.","The answer and the map point to the same place."]} />
           <h3 style={h3Style}>What happened the second time</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
-            <p style={bodyStyle}>Both groups found all three places. The first group took 85 actions in total, and the second took {strong("57")}. An action is one tap, scroll or typed step.</p>
-            <p style={bodyStyle}>The three who prefer the map finished without typing. The two who asked about the river and the bay got an answer the first time.</p>
-            <p style={bodyStyle}>One description still didn’t work: the chat ignored “bottom left”. I’ve fixed that since, but neither that fix nor the third insight’s has been tried by new users.</p>
+            <p style={bodyStyle}>Both groups got all three answers right, but the second group needed less work to get there: {strong("57 steps instead of 85")}, adding up all five people. A step is one tap, scroll or bit of typing.</p>
+            <p style={bodyStyle}>The three who prefer the map finished without typing anything. The two who described the place by the river and the bay got their answer on the first try.</p>
+            <p style={bodyStyle}>One thing still didn’t work. When the junior planner asked about the “bottom left” of the city, the AI ignored that part. I’ve fixed it since. I also cut the demo down to a short tour and one task, so it’s easier to follow. No new users have tried these changes, or the one from the third insight.</p>
           </div>
           <div className="evidence" style={{marginTop:0}}>
             <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
@@ -661,7 +663,7 @@ function App() {
           <SectionHeading n="05" id="sec-05">The Outcome</SectionHeading>
           <p style={{...leadStyle,marginBottom:"var(--space-block)",maxWidth:"26em"}}>My exploration at work was added to our design system.</p>
           <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
-            {[["At work","Reusable patterns","It was an exploratory exercise, so there are no usage numbers to share. Being in the design system means other designers can reuse the patterns."],["This project","A demo you can try","It runs on computers and phones and includes a guided tour of the four decisions."],["Still unknown","Whether it works for people","Simulated users helped me find problems, but I haven’t tested it with people. The studies support the ideas behind it, not this exact design."]].map(([l,h,x])=>(
+            {[["At work","Reusable patterns","It was an exploratory exercise, so there are no usage numbers to share. But other designers can now reuse the patterns in their own work."],["This project","A demo you can try","It runs on computers and phones. A short tour shows how the map and chat connect, and a task lets you try it yourself."],["Still unknown","Whether it works for people","Simulated users helped me find problems, but I haven’t tested it with people. The studies support the ideas behind it, not this exact design."]].map(([l,h,x])=>(
               <div key={h} style={cardStyle}><span style={labelStyle}>{l}</span><h3 style={{...cardTitleStyle,margin:0}}>{h}</h3><p style={cardBodyStyle}>{x}</p></div>
             ))}
           </div>
@@ -677,9 +679,9 @@ function App() {
           <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Half the group would point first and half would type first, so practice doesn’t favour either one.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
-            <p style={bodyStyle}>I learned to design the chat and the map as one bidirectional conversation. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
+            <p style={bodyStyle}>I learned to design the chat and the map as one conversation that goes both ways. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
             <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
-            <p style={bodyStyle}>I also learned that showing how the AI thinks isn’t enough by itself. Clear steps can make a wrong answer sound right. People need to see the source too, so they can check the answer for themselves.</p>
+            <p style={bodyStyle}>I also learned that showing how the AI thinks isn’t enough by itself. A neat list of steps can make a wrong answer sound right. People need to see the source too, so they can check the answer for themselves.</p>
           </div>
           {demoLink}
           <h3 style={{...cardTitleStyle,margin:"var(--space-block) 0 20px"}}>Sources</h3>

@@ -197,7 +197,7 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
  .fine{flex:none;overflow:hidden;white-space:nowrap;height:20px;transition:height .25s,margin .25s,opacity .2s}.solo .fine,.typing .fine{height:0;margin:0 14px 12px;opacity:0}.solo #sugg,.typing :is(#sugg,#sats,#find,#zoom,#legend,#see){display:none}
  #log{transition:opacity .2s}.solo #log{opacity:0;visibility:hidden}.full #chat{border-top-color:transparent}
  form,#tour{flex:none}
- .touring form{display:none}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
+ .touring form{display:none}.tasking.solo #tour,.tasking.asked #tour p{display:none}.tasking.asked #tour .row{margin-top:2px}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
  .lab{font-size:15px}.rep{padding:24px 18px}.rep h2{font-size:31px}.rep svg.mini{height:300px}.rep .on{font-size:36px}.rep .first b{display:table;margin:3px 0 0}.figs dd{font-size:30px}
 }
 @media(max-width:860px) and (max-height:720px){body:not(.solo) .picked #find,body:not(.solo) .picked #zoom{display:none}#pop:not([hidden])+#ora{display:none}}
@@ -352,7 +352,8 @@ const draw=()=>{const[w,h]=size,k=view.k,tx=w/2-view.x*k,ty=h/2-view.y*k,t=`tran
   $('nums').innerHTML=cands.map((z,i)=>{const q=screen(z.lab);return`<g transform="translate(${q[0]} ${q[1]})"><circle r="15" fill="#fbeec3" stroke="#4a6bbd" stroke-width="1.8"/><text y="5" text-anchor="middle" fill="${N}" style="font:700 15px var(--body)">${i+1}</text></g>`}).join('');$('nums').style.pointerEvents='none';
   if(picked){const p=$('pop'),head=$('ora').offsetHeight,mr=$('map').getBoundingClientRect(),pt=picked.pts.map(screen),X=pt.map(q=>q[0]),Y=pt.map(q=>q[1]),L=Math.min(...X),R=Math.max(...X),A=Math.min(...Y),B=Math.max(...Y);
     /* the tag and the questions sit around the place, never on it: each takes the free spot that covers least, then stays there */
-    const taken=[[L,A,R,B,5],...['see','find','legend'].map($).concat($('zoom')).filter(n=>n.offsetWidth).map(n=>{const c=n.getBoundingClientRect();return[c.left-mr.left,c.top-mr.top,c.right-mr.left,c.bottom-mr.top,4]})];
+    const taken=[[L,A,R,B,5],...['see','find','legend'].map($).concat($('zoom')).filter(n=>n.offsetWidth).map(n=>{const c=n.getBoundingClientRect();return[c.left-mr.left,c.top-mr.top,c.right-mr.left,c.bottom-mr.top,4]}),
+      ...(task?zones.filter(z=>z.mouth&&z!==picked):[]).map(z=>{const q=z.pts.map(screen),X=q.map(c=>c[0]),Y=q.map(c=>c[1]);return[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y),3]})]; /* in the task, keep the other area in view */
     [p,...($('map').classList.contains('flying')?[]:$('sats').children)].forEach((el,n)=>{const W=el.offsetWidth,H=el.offsetHeight,up=n?0:head,cx=(L+R)/2-W/2,cy=(A+B)/2-H/2,g=n?12:14;
       const cost=([x,y])=>taken.reduce((t,q)=>t+q[4]*Math.max(0,Math.min(x+W+7,q[2])-Math.max(x-7,q[0]))*Math.max(0,Math.min(y+H+7,q[3])-Math.max(y-up-7,q[1])),0);
       const all=n?[[cx,A-H-g],[cx,B+g],[L-W-g,cy],[R+g,cy],[R+g,B-H],[L-W-g,A],[L-W-g,B-H],[R+g,A],[R-20,B+g],[L-W+20,B+g],[R-20,A-H-g],[L-W+20,A-H-g],[cx,B+g+H+10],[R+g,B+g+H+10]]:[[R+g,cy+14],[L-W-g,cy+14],[R+g,A+head],[R+g,B-H],[L-W-g,A+head],[L-W-g,B-H],[cx,B+head+4],[cx,A-H-g]];
@@ -429,10 +430,12 @@ const framed=parent!==window;document.body.classList.toggle('framed',framed); /*
 /* The conversation moves forward. Each topic has the words on its button and the question Ora ends on, which is always about the first button.
    follow() offers the next topics not covered yet for whatever is selected, so nothing repeats and "yes" always makes sense. */
 const TOPIC={here:['What’s happening here?','Want a quick overview of the city?'],flood:['Show flood risk','Want to see flood risk on the map?'],most:['Who’s most at risk?','Want to see who lives in the high-risk areas?'],dev:['View building activity','Want to see where the city is building?'],road:['What’s near the highway?','Want to look at the area near the highway?'],
-  risks:['What are the risks?','Want to look at the risks?'],who:['Who lives here?','Want to know who lives there?'],near:['Compare nearby','Want to see how it compares with its neighbours?'],these:['Compare these','Want to see them side by side?'],next:['What should I do first?','Want to know what I’d do first?'],safe:['Which areas are safest?','Want to see which areas are safest?'],report:['Make a city report','Want a one-page report on the whole city?'],home:['Show the whole city','Want to go back to the whole city?']};
-const PATHS={city:['here','flood','most','next','report','dev','safe','road'],one:['here','risks','near','next','report','who'],some:['these','next','report','who']};
-let covered=new Set();const about=z=>z?members(z).map(m=>m.id).sort().join():'city';
-const follow=z=>{const a=PATHS[z?z.all?'some':'one':'city'].filter(k=>!covered.has(about(z)+k)&&!(k==='here'&&PATHS[z?z.all?'some':'one':'city'].some(o=>covered.has(about(z)+o))));if(z&&a.length<2)a.push('home');return a.slice(0,2)};
+  risks:['What are the risks?','Want to look at the risks?'],who:['Who lives here?','Want to know who lives there?'],near:['Compare nearby','Want to see how it compares with its neighbours?'],these:['Compare these','Want to see them side by side?'],next:['What should I do first?','Want to know what I’d do first?'],safe:['Which areas are safest?','Want to see which areas are safest?'],report:['Make a city report','Want a one-page report on the whole city?'],home:['Show the whole city','Want to go back to the whole city?'],grow:['How fast is it growing?','Want to know how fast it’s growing?'],fast:['Which is growing fastest?','Want to know which is growing fastest?']};
+const PATHS={city:['here','flood','most','dev'],one:['here','risks','near'],some:['these','who']};
+let covered=new Set(),task=null,via='map'; /* the task being tried, and whether the map or the chat is making the change */
+const about=z=>z?members(z).map(m=>m.id).sort().join():'city';
+const follow=z=>{if(task)return z&&!covered.has(about(z)+'dev')?[z.all?'fast':'grow']:[]; /* a task only offers what helps with it */
+  const a=PATHS[z?z.all?'some':'one':'city'].filter(k=>!covered.has(about(z)+k)&&!(k==='here'&&PATHS[z?z.all?'some':'one':'city'].some(o=>covered.has(about(z)+o))));if(z&&a.length<2)a.push('home');return a.slice(0,2)};
 /* one set of suggestions at a time: around the selected place, or above the chat box when nothing is selected */
 function suggest(a){const h=a.map(k=>`<button class="chip up" data-ask="${esc(TOPIC[k][0])}">${TOPIC[k][0]}</button>`).join('');$('sugg').innerHTML=picked?'':h;$('sats').innerHTML=picked?h:'';if(picked)draw()}
 const paint=()=>{const c=LAYERS[layer].c,m=members(picked);tints.forEach((t,i)=>t.style.fill=c?c[zones[i][layer]]:m.includes(zones[i])?'#fffdf8':'')};
@@ -440,7 +443,7 @@ const keep=()=>{if(layer==='none')setLayer('flood')};
 const setLayer=n=>{layer=n;const L=LAYERS[n];paint();$('map').classList.toggle('data',n!=='none');$('dots').setAttribute('visibility',n==='people'?'visible':'hidden');
   $('keys').hidden=!L.k;$('keys').innerHTML=L.k?L.k.map((k,i)=>`<div><span class="key" style="${L.c?'background:'+L.c[i]:'border:0;width:8px;height:8px;border-radius:50%;background:#c14538'}"></span>${k}</div>`).join(''):'';
   document.querySelectorAll('[name=layer]').forEach(r=>r.checked=r.value===n);see();
-  if(picked){facts();delete $('pop').spot;[...$('sats').children].forEach(c=>delete c.spot);draw()}else if(!walk)seat()};
+  if(picked){facts();delete $('pop').spot;[...$('sats').children].forEach(c=>delete c.spot);draw()}else if(!walk)seat();solved()};
 $('layers').innerHTML=Object.entries(LAYERS).map(([k,l])=>`<label><input type="radio" name="layer" value="${k}">${l.n}</label>`).join('');
 $('layers').onchange=e=>setLayer(e.target.value);
 /* "near" has no hard edge, so neither does its shape */
@@ -458,7 +461,7 @@ const pick=(z,go=true)=>{const was=picked;if(z&&!was)back=goal||view;const home=
   if(z){$('ctx').firstElementChild.textContent=z.name;
     facts();
     if(go){if(z.all){const f=fit(z.all,small.matches?.85:.92,small.matches?130:200);fly({...f,k:Math.min(f.k,1.5)})}else{const k=!small.matches?Math.max(view.k,1.25):size[1]<310?.68:.82;fly({x:z.s[0]+(small.matches?size[0]/2-95:75)/k,y:z.s[1]-(small.matches?6/k:0),k})}}}
-  draw();if(was!==z)stroll();if(z)emit('pick');
+  draw();if(was!==z)stroll();if(z)emit('pick');solved();
   if(z&&was!==z){$('ctx').classList.remove('new');void $('ctx').offsetWidth;$('ctx').classList.add('new');if(!small.matches)link($('ctx'),z.all?{s:z.s}:z,1500,true)}};
 const tap=(z,add)=>{ // map → chat
   if(pending&&cands.includes(z)){const q=pending;pending=null;setCands([]);pick(z);return ask(q,z,'I meant '+z.name)}
@@ -600,9 +603,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,still?ms/3:ms)), chips=a=>a?.length?`
 const icon=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,PIN='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11zM12 8v4';
 const thumb='M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h5.500c1 0 2 1 1.700 2.200l-1.500 6.300c-.2.900-1 1.500-2 1.500H7';
 const face=()=>`<i class="face" aria-hidden="true"><svg viewBox="52 -8 106 100">${$('ora').querySelector('.o-sit .ora-head').outerHTML}</svg></i>`;
-const intro=()=>{log.innerHTML=`<div class="bot"><div class="who">${face()}<b>Ora</b><em>AI map guide</em></div><h2>Hi, I’m Ora. I know the area.</h2><p>Ask me about flood risk, building activity or who lives where. Or tap the map, and I’ll know exactly which place you mean.</p><div class="chips"><button class="chip start" data-tour>Show me around</button></div>${chips(['What’s happening here?','What’s that area near the highway?','Show flood risk','View building activity'])}</div>`;suggest([]);log.scrollTop=0};
+const intro=()=>{log.innerHTML=`<div class="bot"><div class="who">${face()}<b>Ora</b><em>AI map guide</em></div><h2>Hi, I’m Ora. I know the area.</h2><p>This is a map of a made-up city. You can tap it, ask me about it, or do both. Take a short tour, or try finding something yourself.</p><div class="chips"><button class="chip start" data-tour>Show me around</button><button class="chip" data-task>Try a task</button></div></div>`;suggest([]);log.scrollTop=0};
 async function ask(q,z=picked,shown=q){
-  const m=shown===q&&meant(q);if(m)return tap(m);
+  const m=shown===q&&meant(q);if(m)return tap(m);if(task)document.body.classList.add('asked');via='chat';
   if(step>=0&&TOUR[step].on==='which'){pick(null);z=null} /* a place left selected would answer the vague question for them */
   const id=++run;busy=true;document.body.classList.add('busy-now');untie();setCands([]);if(shown===q)pending=null;pose('sit');
   log.querySelectorAll('.busy').forEach(b=>{b.classList.remove('busy');b.querySelector('summary span').textContent='Stopped'});
@@ -612,14 +615,14 @@ async function ask(q,z=picked,shown=q){
   const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary>'+face()+'<b>Ora</b><span>Thinking</span></summary><ol></ol></details>';
   log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-14,behavior:still?'auto':'smooth'});down();
   for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;clearTimeout(hush);spoken='Ora is '+h[0].toLowerCase()+h.slice(1);see();const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
-  if(small.matches)$('legend').open=false;busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);a.act?.();see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
+  if(small.matches)$('legend').open=false;busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);via='chat';a.act?.();via='map';see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
   const r=document.createElement('div');if(a.k)for(const c of new Set([was,about(picked)]))covered.add(c+a.k);if(a.k==='near')covered.add(about(picked)+'these');const then=a.wait?[]:a.then||follow(picked),end=a.wait||a.quiet||!then.length?'':`<p>${TOPIC[then[0]][1]}</p>`;lastNext=end?TOPIC[then[0]][0]:'';
   r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.more||'')+end+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button></div>`:'');suggest(then);
   b.append(r);down();if(document.body.classList.contains('solo')){const h=r.querySelector('h2,p').textContent;clearTimeout(hush);spoken=`<b>${esc(h)}</b><button class="open">Read the full answer</button>`;see();if(!walk)seat()}
   if(!a.wait&&step>=0&&TOUR[step].on==='which')$('tour').querySelector('p').textContent='That one was clear enough to answer. Try something fuzzier, like “somewhere near the highway”.';emit(cands.length?'which':'answer');setTimeout(()=>{if(id===run&&!tied){const f=r.querySelector('.place');if(f&&(a.hold||!small.matches))link(f,zones[f.dataset.go],a.hold?3e5:1900)}},still?50:800)}
 
 log.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('tour'in d)startTour();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
+  if('tour'in d)startTour();else if('task'in d)startTask();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
   else if('copy'in d){const c=b.closest('.acts').parentNode,t=[...c.querySelectorAll('h2,p,tr')].map(x=>[...(x.tagName==='TR'?x.children:[x])].map(y=>y.textContent).join('  ')).join('\n');copy(t,b)}};
 const copy=async(t,b)=>{if(b.dataset.busy)return;let ok=true;b.dataset.busy=1;try{await navigator.clipboard.writeText(t)}catch{ok=false}const o=b.innerHTML,w=b.classList.contains('btn');b.innerHTML=w?ok?'Copied':'Couldn’t copy':icon(ok?'M5 13l4 4L19 7':'M6 6l12 12M18 6L6 18');setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1500)};
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();$('q').value='';if(small.matches&&stop==='low')stopAt('half');ask(q)};
@@ -715,15 +718,31 @@ const TOUR=[
  {h:'That’s everything',p:'The chat and the map always know the same things, so use whichever is easier.',end:true}];
 const unaim=()=>{document.querySelectorAll('.aim').forEach(e=>e.classList.remove('aim'));$('aim').setAttribute('d','')};
 const showStep=i=>{step=i;unaim();const t=TOUR[i],n=TOUR.length-1;t.in?.();$('tour').hidden=false;document.body.classList.add('touring');document.body.classList.toggle('asking',i===1);
-  $('tour').innerHTML=`<div class="steps" aria-hidden="true">${TOUR.slice(0,n).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><h2>${t.h}</h2><p>${t.p}</p><div class="row">${t.end?'<button class="chip start" data-t="end">Explore on my own</button><button class="chip" data-t="why">Why it works</button>':`<button class="chip" data-t="show">${t.label||'Show me'}</button><button class="skip" data-t="end">Skip the tour</button>`}</div>`;
+  $('tour').innerHTML=`<div class="steps" aria-hidden="true">${TOUR.slice(0,n).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><h2>${t.h}</h2><p>${t.p}</p><div class="row">${t.end?'<button class="chip start" data-t="task">Try a task</button><button class="chip" data-t="why">Why it works</button>':`<button class="chip" data-t="show">${t.label||'Show me'}</button><button class="skip" data-t="end">Skip the tour</button>`}</div>`;
   if(t.zone!==undefined)$('aim').setAttribute('d',zones[t.zone].d);t.aim?.()?.classList.add('aim');
   if(small.matches){if(stop==='full'||stop==='low'&&t.on==='follow')stopAt('half');else place()}
   const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14;
   if(t.on==='follow'){const e=t.aim(),L=log.getBoundingClientRect(),q=e?.getBoundingClientRect();if(q&&q.bottom>L.bottom-12)log.scrollTop+=q.bottom-L.bottom+40}};
 const emit=k=>{if(step<0||moving||TOUR[step].on!==k)return;unaim();const at=step;moving=setTimeout(()=>{moving=0;if(step===at)showStep(at+1)},k==='follow'?1700:k==='loop'?1500:step===4?2600:900)};
-const endTour=()=>{clearTimeout(moving);moving=0;step=-1;unaim();$('tour').hidden=true;$('loop').setAttribute('d','');document.body.classList.remove('touring')};
+const endTour=()=>{endTask();clearTimeout(moving);moving=0;step=-1;unaim();$('tour').hidden=true;$('loop').setAttribute('d','');document.body.classList.remove('touring')};
 const startTour=()=>{reset();showStep(0)};
-$('tour').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;if(k==='show'){b.disabled=true;TOUR[step].show();setTimeout(()=>b.disabled=false,2500)}else{endTour();$('q').focus({preventScroll:true});if(k==='why')$('why').click()}};
+/* One task to try alone. The map and the chat both lead to the answer, and afterwards Ora can show the way they didn't use. */
+const GOAL=zones.find(z=>z.name==='Weir End'),TASK='Which area where the river meets the bay is building fastest?';
+const taskCard=(h,p,row)=>{$('tour').innerHTML=`<h2>${h}</h2><p>${p}</p><div class="row">${row}</div>`;$('tour').hidden=false;if(small.matches)place()};
+const startTask=()=>{reset();task={ways:new Set()};document.body.classList.add('tasking');suggest([]);
+  taskCard('Which area is building fastest?','Look at the two areas where the river meets the bay. Use the map, or ask me in your own words.','<button class="chip" data-t="hint">Give me a hint</button><button class="skip" data-t="done">Stop</button>')};
+const solved=()=>{if(!task||task.done||layer!=='dev'||!members(picked).includes(GOAL)||picked.all&&picked.all.some(z=>z.grow>GOAL.grow))return;
+  const way=via;task.done=true;task.ways.add(way);setTimeout(()=>{if(!task)return;const both=task.ways.size>1;if(document.body.classList.contains('solo'))solo(false);if(small.matches&&stop!=='half')stopAt('half');
+    taskCard(both?'Same answer, both ways':'You found it: Weir End, 16%',both?'Weir End grew 16%, whether you use the map or ask. The two always know the same things.':way==='map'?'You used the map. You can also just ask me, even without knowing the name.':'You asked me. You can also turn on Building activity and tap the places.',
+      (both?'<button class="chip start" data-t="tour">Show me around</button>':`<button class="chip start" data-t="other">${way==='map'?'Show me by asking':'Show me on the map'}</button>`)+'<button class="skip" data-t="done">Finish</button>')},way==='map'?1100:2600)};
+const other=()=>{const ask2=task.ways.has('map');task.done=false;pick(null);covered=new Set();
+  if(ask2){setLayer('none');whole();return ask(TASK)}
+  setLayer('none');whole();setTimeout(()=>{if(!task)return;setLayer('dev');setTimeout(()=>{if(task){via='map';pick(GOAL)}},still?300:1300)},still?200:900)};
+const endTask=()=>{task=null;via='map';document.body.classList.remove('tasking','asked')};
+$('tour').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;
+  if(k==='task')return startTask();if(k==='tour')return startTour();if(k==='done')return reset();if(k==='other'){b.disabled=true;return other()}
+  if(k==='hint'){b.remove();if(small.matches)$('legend').open=true;$('tour').querySelector('p').innerHTML='On the map, choose <b>Building activity</b> under Map layer, then tap the two areas. Or ask me: “'+TASK+'”';return small.matches?place():undefined}
+  if(k==='show'){b.disabled=true;TOUR[step].show();setTimeout(()=>b.disabled=false,2500)}else{const why=k==='why';why?endTour():reset();if(why)$('why').click()}};
 
 const reset=()=>{run++;endTour();solo(false);busy=false;document.body.classList.remove('busy-now');pending=null;lastNext='';covered=new Set();if(lasso)setLasso(false);setCands([]);pick(null);setLayer('none');intro();napAt=performance.now()+25000;if(!first)whole()};
 $('reset').onclick=reset;if(small.matches)$('legend').open=false;reset();
