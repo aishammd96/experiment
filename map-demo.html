@@ -740,7 +740,7 @@ const startTour=()=>{reset();says('Show me around');showStep(0)};
 const GOAL=zones.find(z=>z.name==='Weir End'),TASK='Which area where the river meets the bay is building fastest?';
 const taskCard=(h,p,row)=>{speak(`<h2>${h}</h2><p>${p}</p><div class="row">${row}</div>`)};
 const startTask=()=>{reset();task={ways:new Set()};document.body.classList.add('tasking');suggest([]);says('Try a task');
-  taskCard('Which area is building fastest?','Look at the two areas where the river meets the bay. Use the map, or ask me in your own words.','<button class="chip" data-t="hint">Give me a hint</button><button class="skip" data-t="done">Stop</button>')};
+  taskCard('Which area is building fastest?','Look at the two areas where the river meets the bay. You can ask me, or find it on the map.','<button class="chip start" data-t="ask">Ask Ora</button><button class="chip" data-t="map">Use the map</button><button class="skip" data-t="done">Stop</button>')};
 const solved=()=>{if(!task||task.done||layer!=='dev'||!members(picked).includes(GOAL)||picked.all&&picked.all.some(z=>z.grow>GOAL.grow))return;
   const way=via;task.done=true;task.ways.add(way);setTimeout(()=>{if(!task)return;const both=task.ways.size>1;if(document.body.classList.contains('solo'))solo(false);if(small.matches&&stop!=='half')stopAt('half');
     taskCard(both?'Same answer, both ways':'You found it: Weir End, 16%',both?'Weir End grew 16%, whether you use the map or ask. The two always know the same things.':way==='map'?'You used the map. You can also just ask me, even without knowing the name.':'You asked me. You can also turn on Building activity and tap the places.',
@@ -751,7 +751,8 @@ const other=()=>{const ask2=task.ways.has('map');task.done=false;pick(null);cove
 const endTask=()=>{task=null;via='map';document.body.classList.remove('tasking')};
 $('tour').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;
   if(k==='task')return startTask();if(k==='tour')return startTour();if(k==='done')return reset();if(k==='other'){says(b.textContent);b.closest('.row').remove();return other()}
-  if(k==='hint'){b.remove();if(small.matches)$('legend').open=true;$('tour').querySelector('p').innerHTML='On the map, choose <b>Building activity</b> under Map layer, then tap the two areas. Or ask me: “'+TASK+'”';log.scrollTo({top:log.scrollHeight});return}
+  if(k==='ask'){b.closest('.row').remove();return ask(TASK,null)}
+  if(k==='map'){b.remove();$('legend').open=true;$('tour').querySelector('p').innerHTML='Choose <b>Building activity</b> under Map layer, then tap the two areas where the river meets the bay.';log.scrollTo({top:log.scrollHeight});return}
   if(k==='show'){b.disabled=true;TOUR[step].show();setTimeout(()=>b.disabled=false,2500)}else{const why=k==='why';why?endTour():reset();if(why)$('why').click()}};
 
 const reset=()=>{run++;endTour();solo(false);busy=false;document.body.classList.remove('busy-now');pending=null;lastNext='';covered=new Set();if(lasso)setLasso(false);setCands([]);pick(null);setLayer('none');intro();napAt=performance.now()+25000;if(!first)whole()};
