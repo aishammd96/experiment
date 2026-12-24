@@ -109,6 +109,14 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .pair-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:8px}.when{padding:4px 12px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--surface-page);color:var(--navy-900);font:700 15px/1.4 Inter,sans-serif}.after .when{background:var(--butter-100)}
 .pair .marked button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}.spot{position:absolute;box-sizing:border-box;border:3px solid var(--coral-500);border-radius:var(--radius-badge);pointer-events:none}
 .after .shot{box-shadow:6px 6px 0 var(--coral-500)}.pair figcaption{margin-top:16px;color:var(--navy-900);font:600 15px/1.5 Inter,sans-serif}
+/* before and after, side by side: the number that improved is the one that stands out */
+.rounds{width:100%;table-layout:fixed;max-width:820px;margin:0 0 var(--space-block);border-collapse:collapse;color:var(--navy-900)}
+.rounds th,.rounds td{padding:18px 12px;border-bottom:1px solid var(--border-divider);vertical-align:middle}.rounds thead :is(th,td){padding-top:0;padding-bottom:12px;border-bottom:2px solid var(--navy-900)}
+.rounds thead th{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase}.rounds :is(td,thead th){width:22%;text-align:center}.rounds thead td{width:auto}
+.rounds tbody th{padding-left:0;text-align:left;font:var(--text-body-md);font-weight:700}.rounds small{display:block;margin-top:4px;font:var(--text-small);color:var(--text-body)}
+.rounds td{font:var(--text-body-md);color:var(--text-body)}.rounds tbody td:last-child{background:var(--butter-100,#fbeec3);color:var(--navy-900);font-weight:700}.rounds .main td{font:var(--text-display-md)}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:700px){.rounds :is(td,thead th){padding-left:4px;padding-right:4px}}
 .rule{display:block;margin-top:12px;font:var(--text-small)}
 .how{list-style:none;margin:0 0 var(--space-block);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
 @media (max-width:960px){.change-text{grid-template-columns:minmax(0,1fr)}}
@@ -631,9 +639,9 @@ function App() {
             ))}
           </ol>
           <h3 style={{...h3Style,marginBottom:12}}>What I found</h3>
-          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Three problems stood out. The most serious comes first. I judged that by what each one could cost a person, and whether they’d notice something was wrong.</p>
+          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Three problems stood out. The most serious comes first. I judged that by what each one could cost a person, and whether they’d notice something was wrong. Nobody in the test ended up with the wrong place, so the order is my judgement about risk, not a test result.</p>
           <Change n={1} name="marked" title="Show which place the answer is about" rank="first"
-            saw="Five simulated users had to find where a flood would affect the most people. The chat answered with a name, “Reedbank”, but nothing on the map showed where Reedbank is. Three of the five pointed this out."
+            saw="In a separate round, five other simulated users had to find where a flood would affect the most people. The chat answered with a name, “Reedbank”, but nothing on the map showed where Reedbank is. Three of the five pointed this out."
             change="The map now outlines Reedbank and draws a line to it from the chat. You can see right away which place the answer is about."
             why="An answer about the wrong place still looks right. You could make plans using another neighbourhood’s flood risk and never know."
             rule="visibility of system status"
@@ -653,19 +661,24 @@ function App() {
             rule="flexibility and efficiency of use"
             before={["Before: the map shows building activity, but the card for Weir End only says High flood risk.","The map shows building activity. The label only gives flood risk."]}
             after={["After: the card for Weir End says High flood risk and Buildings grew 16%.","The label now says how much building there is too."]} />
-          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Nobody in the test ended up with the wrong place, so this order is my judgement about risk, not a test result. The first insight came from a separate round with five other simulated users.</p>
-          <h3 style={h3Style}>What happened the second time</h3>
-          <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
-            <p style={bodyStyle}>Both groups got all three answers right, but the second group needed less work to get there: {strong("57 steps instead of 85")}, adding up all five people. A step is one tap, scroll or bit of typing.</p>
-            <p style={bodyStyle}>The three who prefer the map finished without typing anything. The two who described the place by the river and the bay got their answer on the first try.</p>
-          </div>
-          <div className="evidence" style={{marginTop:0}}>
-            <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
-            <div style={{display:"flex",flexDirection:"column",gap:16}}>
-              <p style={bodyStyle}>They can show where the design breaks, but not how real people would use it. In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</p>
-              <p style={bodyStyle}>This test had its own limits too. Ora’s answers are scripted, so it tested how the map and chat work together, not how well an AI understands people. Five users is a small group, so 85 and 57 don’t prove the new version is faster.</p>
-            </div>
-          </div>
+          <h3 style={{...h3Style,marginBottom:12}}>Did the changes help?</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>Yes, in this small test. Both groups got every answer right, but the second group needed fewer steps to get there.</p>
+          <table className="rounds">
+            <caption className="unseen">The two groups of five simulated users, before and after the changes</caption>
+            <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              {[["Steps to finish all three tasks","Every tap, scroll or bit of typing, added up for all five users","85","57"],["Map users who had to type","Users who prefer tapping the map to chatting","2 of 3","0 of 3"],["Answered on the first try","When users asked about “where the river meets the bay”","0 of 2","2 of 2"]].map(([h,n,a,b],i)=>(
+                <tr key={h} className={i?undefined:"main"}><th scope="row">{h}<small>{n}</small></th><td>{a}</td><td>{b}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <h3 style={{...h3Style,marginBottom:12}}>What this test can’t tell me</h3>
+          <p style={{...bodyStyle,marginBottom:28}}>It shows where the design breaks, but not how real people would use it. Here’s why:</p>
+          <ul className="how">
+            {[["The users weren’t real",<React.Fragment>In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</React.Fragment>],["The answers were scripted","Ora follows a script. So this tested how the map and chat work together, not how well an AI understands people."],["The groups were small","There were only five users in each group, so 85 and 57 don’t prove the new version is faster."]].map(([h,t])=>(
+              <li key={h} style={{...cardStyle,gap:10}}><h4 style={{...cardTitleStyle,margin:0}}>{h}</h4><p style={bodyStyle}>{t}</p></li>
+            ))}
+          </ul>
           {hr}
 
           <SectionHeading n="05" id="sec-05">The Outcome</SectionHeading>
