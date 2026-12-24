@@ -38,7 +38,7 @@ const POSES={
 POSES.mail=POSES.sit+`<g transform="translate(105 84) rotate(-7)"><path d="M-27 -17H27V18H-27Z" fill="var(--butter-100)" stroke="${INK}" stroke-width="4"/><path d="M-27 -17L0 5L27 -17" fill="none" stroke="${INK}" stroke-width="4"/><circle cy="5" r="6" fill="${PINK}" stroke="${INK}" stroke-width="3"/></g>`;
 window.ORA_POSES=POSES;
 const LINES=["I’m not following you. We’re just going the same way.","You again.","Is there a snack on this page?","I don’t design. I approve.","Yes. There. Keep scratching.","Keep scrolling. I have time.","I sat on the wireframes. You’re welcome."];
-const CSS=`.ora{position:fixed;left:0;top:0;width:0;height:0;z-index:60;visibility:hidden}.ora.on{visibility:visible}
+const CSS=`.ora{position:fixed;left:0;top:0;width:0;height:0;z-index:9;visibility:hidden}.ora.on{visibility:visible}
 /* on a page where she stays put she is part of the page, not pinned to the screen: a phone keyboard moves pinned things */
 .ora.still{position:absolute;z-index:5}.ora-mail #main .contact-sent{padding-top:92px}@media(max-width:700px){.ora-mail #main .contact-sent{padding-top:74px}}
 .ora-cat{position:absolute;left:0;top:0;width:var(--ora,112px);height:calc(var(--ora,112px)*.762);margin:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
