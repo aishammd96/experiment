@@ -79,11 +79,12 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .marked{position:relative}.marked>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-badge)}.marked .ring{fill:none;stroke:var(--coral-500);stroke-width:3;vector-effect:non-scaling-stroke}
 /* The magnifying glass (magnify), and the button that opens the picture bigger */
 .look{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;background:none;border-radius:var(--radius-badge)}.look:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
-.look-sign{position:absolute;right:8px;bottom:8px;box-sizing:border-box;width:32px;height:32px;padding:4px;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);fill:none;stroke:var(--navy-900);stroke-width:2;stroke-linecap:round;transition:opacity var(--duration-fast)}
+/* says the picture opens. It stays on top of the glass, so it can always be read */.look-sign{position:absolute;right:8px;bottom:8px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);color:var(--navy-900);font:700 14px/1.4 Inter,sans-serif;box-shadow:3px 3px 0 var(--coral-500);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out)}.look-sign svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.look:active .look-sign{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--coral-500);transition-duration:var(--duration-press)}@media (prefers-reduced-motion:reduce){.look:active .look-sign{transform:none}}@media (max-width:600px){.look-sign{right:6px;bottom:6px;padding:3px 8px 3px 6px;font-size:12px}.look-sign svg{width:14px;height:14px}}
 .glass{position:absolute;left:-100px;top:-100px;box-sizing:border-box;width:200px;height:200px;border:4px solid var(--navy-900);border-radius:50%;background:var(--surface-page);box-shadow:0 0 0 2px #fff,0 12px 28px rgba(15,31,76,.35);opacity:0;scale:.9;pointer-events:none;transition:opacity var(--duration-fast),scale var(--duration-fast) var(--ease-out)}
 .glass>span{position:absolute;inset:0;overflow:hidden;border-radius:50%}.glass>span>span{position:absolute;left:0;top:0;transform-origin:0 0}.glass svg{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-badge)}
 .glass::after{content:"";position:absolute;left:calc(85.4% + 2px);top:calc(85.4% + 2px);width:62px;height:14px;border-radius:7px;background:var(--navy-900);box-shadow:0 0 0 2px #fff;transform-origin:0 50%;transform:translateY(-50%) rotate(45deg)}
-.is-looking .glass{opacity:1;scale:1}.is-looking .look-sign{opacity:0}body:has(.is-looking) :is(.cursor-ring,.cursor-dot){opacity:0!important}
+.is-looking .glass{opacity:1;scale:1}body:has(.is-looking) :is(.cursor-ring,.cursor-dot){opacity:0!important}
 .picture-dialog.wide{overflow:auto;place-items:safe center}.picture-dialog.wide>figure{margin:0;width:max(min(92vw,84dvh*1800/1113),min(900px,72dvh*1800/1113))}.picture-dialog.wide figcaption{position:sticky;left:20px;width:fit-content;max-width:calc(100vw - 40px)}.picture-dialog.wide .notes,.picture-dialog.wide .notes li{color:#fff}.picture-dialog.wide>button{position:fixed}
 /* Each picture is shown whole first. Then the rest dims, A appears, the coral line lights up from A, and B appears (initMotion in effects.js). Once. */
 .m-marks.m-wait :is(.dim,.ring,.mark){opacity:0}.m-marks.m-wait .mark{scale:var(--settle-from)}.m-marks .lit{stroke-dasharray:1}.m-marks.m-wait .lit{stroke-dashoffset:1}
@@ -411,8 +412,8 @@ function Marked({ name, title, alt, notes }) {
       <div data-settle data-motion="marks" className="marked">
         <Shot name={name} alt={alt} w="1800" h="1113" />
         <Marks name={name} />
-        <button type="button" ref={look} className="look" aria-label={`See the picture bigger: ${title}`} onClick={e => { const q = e.currentTarget.getBoundingClientRect(); spot.current = e.detail ? (e.clientX - q.left) / q.width : .5; setOpen(true); }}>
-          <svg className="look-sign" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+        <button type="button" ref={look} className="look" aria-label={`Expand the picture: ${title}`} onClick={e => { const q = e.currentTarget.getBoundingClientRect(); spot.current = e.detail ? (e.clientX - q.left) / q.width : .5; setOpen(true); }}>
+          <span className="look-sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</span>
         </button>
       </div>
       {open && ReactDOM.createPortal(
