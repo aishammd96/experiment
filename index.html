@@ -73,13 +73,11 @@
 .story-lead .work-title em{font-style:italic;color:var(--coral-600)}
 .story-lead .story-words{grid-area:2/2;gap:20px}
 .story-more{font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
-.front-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:64px;border-top:1px solid var(--navy-900);padding-top:32px}
-.story-second{align-content:start;gap:20px;padding-right:40px}
-.story-second .work-title{order:1;font:var(--text-display-md)}.story-second .story-words{order:2}
-.front-briefs{display:grid;align-content:space-between;border-left:1px solid var(--navy-900);padding-left:40px}
-.story-brief{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-items:start;grid-template-rows:auto 1fr}
-.story-brief+.story-brief{border-top:1px solid var(--navy-900);margin-top:32px;padding-top:32px}
-.story-brief .work-title{grid-area:1/2;font:var(--text-display-sm)}.story-brief .work-media{grid-area:1/1/3/2}.story-brief .story-words{grid-area:2/2;gap:12px}
+.story-flip{grid-template-columns:minmax(0,3.6fr) minmax(0,8fr)}.story-flip .work-media{grid-area:1/2/3/3}.story-flip .work-title{grid-area:1/1}.story-flip .story-words{grid-area:2/1}
+.front>*+*{margin-top:56px;border-top:1px solid var(--navy-900);padding-top:56px}
+.front-pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.story-mid{align-content:start;gap:20px;padding-right:40px}.story-mid+.story-mid{border-left:1px solid var(--navy-900);padding:0 0 0 40px}
+.story-mid .work-title{order:1;font:var(--text-display-md)}.story-mid .story-words{order:2}
 </style>
 </head>
 <body>
@@ -256,8 +254,8 @@ function WorkCard({ p }) {
   );
 }
 
-/* On a computer the work reads like a front page: the first project is the lead, the second gets
-   a large picture, and the rest are short stories beside it. "accent" is the word set in coral italics. */
+/* On a computer the work reads like a front page: one big story, then two side by side, then another
+   big one with its picture on the other side, and so on. "accent" is the word set in coral italics. */
 function Story({ p, kind }) {
   const name = p.title.split(" — ")[0];
   const [before, after] = p.accent ? name.split(p.accent) : [name];
@@ -268,23 +266,20 @@ function Story({ p, kind }) {
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
         <div className="story-tags">{p.tags.slice(1).map(t=><Tag key={t}>{t}</Tag>)}</div>
-        {kind === "lead" && <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>}
+        {kind.startsWith("lead") && <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>}
       </div>
     </a>
   );
 }
 
 function FrontPage() {
-  const [lead, second, ...rest] = PROJECTS;
-  return (
-    <div data-motion-group className="front">
-      <Story p={lead} kind="lead" />
-      <div className="front-row">
-        <Story p={second} kind="second" />
-        <div className="front-briefs">{rest.map(p=><Story key={p.href} p={p} kind="brief" />)}</div>
-      </div>
-    </div>
-  );
+  const rows = [];
+  for (let i = 0; i < PROJECTS.length; i += 3) {
+    rows.push(<Story key={i} p={PROJECTS[i]} kind={rows.length % 4 ? "lead story-flip" : "lead"} />);
+    const pair = PROJECTS.slice(i + 1, i + 3);
+    if (pair.length) rows.push(<div key={i + "pair"} className="front-pair">{pair.map(p=><Story key={p.href} p={p} kind="mid" />)}</div>);
+  }
+  return <div data-motion-group className="front">{rows}</div>;
 }
 
 function Works({ mobile }) {
