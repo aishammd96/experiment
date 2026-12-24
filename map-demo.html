@@ -44,7 +44,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(330px,390px) mi
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .chip{min-height:44px;padding:6px 14px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:600;font-size:14px;line-height:1.25;text-align:left}
 .chip.lit{background:var(--butter);box-shadow:3px 3px 0 var(--glow)}@media(hover:hover){.chip:hover{background:var(--butter);box-shadow:3px 3px 0 var(--glow);transform:translate(-1px,-1px)}}
-.num{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/1 var(--body)}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px #4a6bbd;color:var(--navy);font:700 13px/1 var(--body)}.chip:has(.num){border-color:#8ea4d8}
 .think{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .think summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
 .who{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px}.who b,.think summary b{display:inline;font-size:15px;font-weight:700;color:var(--navy)}.who em{padding:2px 9px;border:1.5px solid var(--navy);border-radius:20px;font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--butter)}
@@ -85,7 +85,7 @@ form:focus-within{box-shadow:3px 3px 0 var(--glow)}
 #bld{transition:opacity .5s}.data #bld{opacity:.5}
 .lab{font:700 17px var(--display);fill:var(--navy);stroke:#fffdf6;stroke-width:4.5px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}
 .sel{pointer-events:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.cand{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.cand{fill:none;stroke:#4a6bbd;stroke-width:1.8;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
 #loop{fill:rgba(238,106,92,.16);stroke:var(--glow);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .card{background:var(--page);border:2px solid var(--navy);border-radius:var(--r)}
 #zoom{position:absolute;left:16px;top:16px;display:grid;gap:10px}
@@ -320,7 +320,7 @@ const draw=()=>{const[w,h]=size,k=view.k,tx=w/2-view.x*k,ty=h/2-view.y*k,t=`tran
   $('world').setAttribute('transform',t);$('over').setAttribute('transform',t);
   labs.forEach((l,i)=>{const z=zones[i],q=screen(z.lab);l.style.display=!cands.length&&(k>.8||linked===z)&&(picked!==z||small.matches)?'':'none';l.setAttribute('x',q[0]);l.setAttribute('y',q[1]+5)});
   const b=screen([985,775]);$('lbay').setAttribute('x',b[0]);$('lbay').setAttribute('y',b[1]);
-  $('nums').innerHTML=cands.map((z,i)=>{const q=screen(z.lab);return`<g transform="translate(${q[0]} ${q[1]})"><circle r="15" fill="${N}" stroke="#fffdf8" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" style="font:700 15px var(--body)">${i+1}</text></g>`}).join('');$('nums').style.pointerEvents='none';
+  $('nums').innerHTML=cands.map((z,i)=>{const q=screen(z.lab);return`<g transform="translate(${q[0]} ${q[1]})"><circle r="15" fill="#fbeec3" stroke="#4a6bbd" stroke-width="1.8"/><text y="5" text-anchor="middle" fill="${N}" style="font:700 15px var(--body)">${i+1}</text></g>`}).join('');$('nums').style.pointerEvents='none';
   if(picked){const p=$('pop'),head=$('ora').offsetHeight,mr=$('map').getBoundingClientRect(),pt=picked.pts.map(screen),X=pt.map(q=>q[0]),Y=pt.map(q=>q[1]),L=Math.min(...X),R=Math.max(...X),A=Math.min(...Y),B=Math.max(...Y);
     /* the tag and the questions sit around the place, never on it: each takes the free spot that covers least, then stays there */
     const taken=[[L,A,R,B,5],...['fold','see','find','legend'].map($).concat($('zoom')).filter(n=>n.offsetWidth).map(n=>{const c=n.getBoundingClientRect();return[c.left-mr.left,c.top-mr.top,c.right-mr.left,c.bottom-mr.top,4]})];
