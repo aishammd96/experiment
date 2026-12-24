@@ -447,6 +447,7 @@ function App() {
             <div style={{flex:"1 1 300px"}}>
               <p style={{...introStyle,maxWidth:"none",marginBottom:28}}>Lay of the Land is a demo of an AI map assistant. You can tap a place and ask about it, or ask a question and see the answer on the map. The assistant is named after my cat, Ora.</p>
               {demoLink}
+              <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"28px 0 0",maxWidth:"34em"}}>I first explored this idea at work. That version isn’t mine to share, so I made this one in my own time, with my own design and a made-up city.</p>
             </div>
             <div style={{flex:"1 1 300px",display:"grid",gridTemplateColumns:`repeat(${mobile?2:3},1fr)`,gap:24}}>
               {[["role","Concept, interaction design and direction. I used AI to write the code and help find studies"],["type","Personal project, based on an exploration I did at work"],["year","2026"],["methods","Review of published studies and current products, prototyping"],["note","The city and its data are made up. Ora’s answers are scripted, not live AI"]].map(([l,v])=>(
@@ -495,7 +496,12 @@ function App() {
           <SectionHeading n="02" id="sec-02">Where It Started</SectionHeading>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:48}}>
             <p style={bodyStyle}>At work, I explored how a chat assistant and a map could sit side by side. In that version, tapping the map added the place to your question, and the assistant showed the steps behind its answer.</p>
-            <p style={bodyStyle}>That left me with two questions: how do you tell which place on the map a sentence is about, and what should the assistant do when a question is vague? I made this demo in my own time to work on both, with a made-up city and my own visual style.</p>
+            <p style={bodyStyle}>That left me with two questions: how do you tell which place on the map a sentence is about, and what should the assistant do when a question is vague? I made this demo to work on both.</p>
+          </div>
+          <div style={{...grid(280,32),marginBottom:"var(--space-block)"}}>
+            {[["At work","An exploration of a chat and a map working together. It was added to our design system."],["My version","A new demo with my own design and a made-up city. It works on the two questions the first one left me with."]].map(([l,x])=>(
+              <div key={l} style={cardStyle}><h3 style={{...cardTitleStyle,margin:0}}>{l}</h3><p style={cardBodyStyle}>{x}</p></div>
+            ))}
           </div>
           <h3 style={h3Style}>Why the link should go both ways</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
