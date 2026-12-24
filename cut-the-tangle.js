@@ -1,14 +1,15 @@
 /* The homepage opening. A tangle runs into the scissors in the drawing; when cut() is called it snaps into straight
    rows, starting at the blades. The coral row then turns down the page and leads to Selected Works as people scroll.
    root: positioned element to draw in. figure: the cropped drawing. target: where the coral line ends.
-   onCut: called as the cut starts, so the scissors can snip. With reduced motion, only the finished rows are shown. */
-window.cutTheTangle=function({root,figure,target,onCut}){
-const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.3;
+   onCut: called as the cut starts, so the scissors can snip. With reduced motion, only the finished rows are shown.
+   finished: start with the rows already straight. skip() goes straight there. */
+window.cutTheTangle=function({root,figure,target,onCut,finished}){
+const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.3,PACE=1.4;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3);
 const svg=mk(root,"svg",{"aria-hidden":"true",fill:"none","stroke-linecap":"round","stroke-linejoin":"round",style:"position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden"});
-let S,rows=[],bits=[],lead,geo={},t0=null,id=0,shown=0,gone=false;
+let S,rows=[],bits=[],lead,geo={},t0=null,id=0,shown=0,gone=!!finished;
 const at=el=>{let x=0,y=0,e=el;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 
 function build(){
@@ -30,7 +31,7 @@ function build(){
 }
 
 function draw(now){
-  const t=still||gone?99:t0===null?-1:(now-t0)/1000,w=now/1000;let busy=t<CUT+.4;
+  const t=still||gone?99:t0===null?-1:(now-t0)/1000*PACE,w=now/1000;let busy=t<CUT+.4;
   for(const r of rows){let d="";const p=r.pluck,a=p?w-p.t:9;if(a>1.4)r.pluck=null;else busy=true;
     for(const q of r.pts){
       const e=t-(.24+q.d*1.15),m=e<=0?0:out(clamp(e/.5));
@@ -58,6 +59,27 @@ let py=null;
 addEventListener("pointermove",e=>{if(still||!gone||e.pointerType!=="mouse")return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   if(py!==null&&x<geo.tip&&!e.target.closest("a,button"))for(const r of rows)if((py-r.Y)*(y-r.Y)<=0&&py!==y&&(!r.hot||x>geo.turn))r.pluck={x,t:performance.now()/1000,a:clamp((y-py)*.8,-13,13)};
   py=y;wake()},{passive:true});
-return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},cut(){if(t0!==null||still)return;t0=performance.now();wake();
+return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
   onCut&&onCut()}};
+};
+
+/* The end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
+   svg: sits inside the word, with data-motion="thread" (initMotion says when). Once. A jump, reduced motion or print gets the straight line. */
+window.pullThread=function(svg){
+  const path=svg.firstChild,word=svg.parentNode,N=150,TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t;let loose=0,id=0;
+  /* loose: 1 hanging in a tangle, 0 straight. Everything is measured from the word, so it fits at any size. */
+  const draw=()=>{
+    const W=word.offsetWidth,em=parseFloat(getComputedStyle(word).fontSize);if(!loose){path.setAttribute("d",`M0 0H${W}`);return}
+    let d="";
+    for(let i=0;i<=N;i++){
+      const u=i/N,v=Math.max(0,(u-.36)/.64),k=Math.min(1,v*5),s=k*k*(3-2*k),own=Math.min(1,loose*(1+.6*u));
+      const x=mix(W*Math.min(1,u/.36),W+em*(.3+1.15*v+(.34-.1*v)*Math.sin(TAU*3.2*v)),s),y=mix(em*.06*Math.sin(TAU*u/.12)*(1-s),em*(-.4+(.36-.1*Math.sin(TAU*1.3*v))*Math.cos(TAU*3.2*v)),s);
+      d+=(i?"L":"M")+mix(W*u,x,own).toFixed(1)+" "+mix(0,y,own).toFixed(1);
+    }
+    path.setAttribute("d",d);
+  };
+  const straight=()=>{cancelAnimationFrame(id);loose=0;draw()};
+  const pull=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/600);loose=t<1?(t<.5?1-4*t*t*t:4*Math.pow(1-t,3)):0;draw();if(t<1)id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;svg.addEventListener("motion",e=>e.detail.now?straight():setTimeout(pull,300),{once:true});addEventListener("beforeprint",straight,{once:true})}
+  draw();new ResizeObserver(draw).observe(word);
 };
