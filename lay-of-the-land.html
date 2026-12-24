@@ -533,7 +533,7 @@ function App() {
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
             <p style={bodyStyle}>I learned to design the chat and the map as one bidirectional conversation. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
-            <p style={bodyStyle}>That check matters because an AI can have accurate data and still give a wrong answer, if it looked up the wrong place. Next time I’d design how it confirms the question before I design how it answers.</p>
+            <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
           </div>
           {demoLink}
           <h3 style={{...cardTitleStyle,margin:"var(--space-block) 0 20px"}}>Sources</h3>
