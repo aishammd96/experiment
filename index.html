@@ -66,8 +66,7 @@
 .story:hover{color:var(--text-body)}
 .story:hover .work-media,.story:focus-visible .work-media{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--navy-900)}
 .story p{margin:0}.story-line{font:var(--text-display-sm);text-wrap:pretty}
-.story-tags{font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-accent-on-light);line-height:1.7;overflow:hidden}
-.story-tags>span{display:flex;flex-wrap:wrap;margin-left:-18px}.story-tags>span>span{position:relative;padding-left:18px;white-space:nowrap}.story-tags>span>span::before{content:"·";position:absolute;left:7px}
+.story-tags{display:flex;flex-wrap:wrap;gap:8px 10px}
 .story-words{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .story-lead{grid-template-columns:minmax(0,8fr) minmax(0,3.6fr);grid-template-rows:1fr auto;gap:16px 48px}
 .story-lead .work-media{grid-area:1/1/3/2}.story-lead .work-title{grid-area:1/2;align-self:end;font:var(--text-display-lg)}
@@ -269,7 +268,7 @@ function Story({ p, kind }) {
       <div className="work-media" style={{backgroundImage:`url(${p.img})`}}></div>
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
-        <p className="story-tags"><span>{p.tags.slice(1).map(t=><span key={t}>{t} </span>)}</span></p>
+        <div className="story-tags">{p.tags.slice(1).map(t=><Tag key={t}>{t}</Tag>)}</div>
         {kind === "lead" && <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>}
       </div>
     </a>
