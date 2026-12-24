@@ -365,7 +365,7 @@ function Guess() {
 
 /* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
    "line" is the coral line, from A to B, which stays bright too. If a picture is taken again, measure these again. */
-const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,643,525,79],[582,1008,501,90]],"line":""}};
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,221,525,253],[19,680,525,79],[582,1008,501,90]],"line":""}};
 
 /* The shading, outlines, line and letters over a picture */
 function Marks({ name, id = "m-" + name }) {
@@ -461,7 +461,7 @@ function TestStep({ n, title, pin, picked, say, children }) {
 }
 
 /* Before and after from the test with simulated users. box is the part to look at, in percent: left, top, width, height. Measure again if a picture is retaken. */
-const TESTS = {"report-after": [2.6, 4.75, 44, 4.5, 712, 1104], "report-before": [3.2, 73.4, 93.5, 5.1, 712, 908], "number-after": [3.4, 20, 66.5, 11.4, 387, 617], "cover-before": [60.1, 5.3, 36.8, 22.3, 387, 320], "number-before": [3.4, 54.8, 93.5, 16.3, 387, 348], "cover-after": [52.3, 5.4, 44.6, 16.2, 387, 316]};
+const TESTS = {"report-after": [2.6, 4.75, 44, 4.5, 712, 1104], "report-before": [3.2, 73.4, 93.5, 5.1, 712, 908], "number-before": [3.4, 54.8, 93.5, 16.3, 387, 348], "number-after": [3.4, 20, 66.5, 11.4, 387, 617], "cover-after": [52.3, 6.0, 44.6, 18.1, 387, 283], "cover-before": [60.1, 5.7, 36.8, 23.7, 387, 301]};
 function Picture({ name, when, alt, note }) {
   const from = React.useRef(null), big = React.useRef(null), [open, setOpen] = React.useState(false);
   const [l, t, w, h, W, H] = TESTS[name];
@@ -642,7 +642,8 @@ function App() {
           <h3 style={h3Style}>What happened the second time</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
             <p style={bodyStyle}>All five finished again, and none of them ran into the same three problems. Together they took {strong("57 actions instead of 72")}. An action is one tap, scroll or typed step.</p>
-            <p style={bodyStyle}>The second round also found something I had made worse. The longer answer pushed its source out of view, so I moved the source above the table. The map also didn’t keep Reedbank marked, and now it does. Those two fixes haven’t been tested again.</p>
+            <p style={bodyStyle}>The second round also found something I had made worse. The longer answer pushed its source out of view, so I moved the source above the table. The map also didn’t keep Reedbank marked, and now it does. Two users wanted to know what “high risk” means, so the demo now explains it.</p>
+            <p style={bodyStyle}>After that, I had every button path and 118 typed questions checked, and fixed the answers that didn’t fit. These later fixes haven’t been tested with users.</p>
           </div>
           <div className="evidence" style={{marginTop:0}}>
             <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
