@@ -74,13 +74,15 @@
 .story-lead .story-words{grid-area:2/2;gap:20px}
 .story-more{font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
 .story-flip{grid-template-columns:minmax(0,3.6fr) minmax(0,8fr)}.story-flip .work-media{grid-area:1/2/3/3}.story-flip .work-title{grid-area:1/1}.story-flip .story-words{grid-area:2/1}
-.rule{height:1px;margin:56px 0}.rule i{display:block;height:100%;background:var(--border-divider)}
+.rule{height:1px;margin:56px 0;border:0;background:var(--border-divider)}
 .front-pair{display:grid;grid-template-columns:minmax(0,7fr) 1px minmax(0,5fr);column-gap:40px}
-.front-pair .rule{height:auto;margin:0}.front-pair .rule i{transform-origin:top}.front-pair .rule.m-wait i{transform:scaleY(0)}
-/* As you scroll, each picture wipes open and its words follow */
-@media screen{.front .work-media.m-rise{--wipe:inset(0 100% 0 0)}.front .story-flip .work-media.m-rise{--wipe:inset(0 0 0 100%)}
-.front .work-media.m-rise.m-wait{opacity:1;transform:none;clip-path:var(--wipe)}
-.front .work-media.m-rise:not(.m-wait){clip-path:inset(-12px);transition:clip-path 1000ms var(--ease-in-out),transform var(--duration-base) var(--ease-out),box-shadow var(--duration-base) var(--ease-out)}}
+.front-pair .rule{height:auto;margin:0}
+/* As you scroll, each picture grows gently into place, moved by the scroll itself, and its words fade in */
+.front .m-rise.m-wait{transform:translateY(12px)}
+@supports (animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){
+.front .work-media{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.front .work-media.m-rise{opacity:1;transition:transform var(--duration-base) var(--ease-out),box-shadow var(--duration-base) var(--ease-out)}.front .work-media.m-wait{transform:none}
+@keyframes settle{from{scale:.88}}}}
 .story-mid{align-content:start;gap:20px}
 .story-mid .work-title{order:1;font:var(--text-display-md)}.story-mid .story-words{order:2}
 </style>
@@ -261,8 +263,8 @@ function WorkCard({ p }) {
 
 /* On a computer the work reads like a front page: one big story, then two side by side, then another
    big one with its picture on the other side, and so on. "accent" is the word set in coral italics. */
-/* The one divider on this page. It draws itself in as you reach it. */
-const Rule = (props) => <div data-motion="bar" className="rule" aria-hidden="true" {...props}><i></i></div>;
+/* The one divider on this page */
+const Rule = (props) => <hr className="rule" {...props} />;
 
 function Story({ p, kind }) {
   const name = p.title.split(" — ")[0];
