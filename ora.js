@@ -146,6 +146,6 @@ function start(from){
   put();if(from){cat.focus({preventScroll:true});talk("I knew you’d miss me.")}
 }
 /* wait for the page, and on the homepage for the headline to be cut */
-const wait=()=>{const go=()=>base()?setTimeout(()=>start(),document.querySelector(".cut-line")?3600:1400):setTimeout(go,150);go()};
+const wait=()=>{const go=()=>base()?setTimeout(()=>start(),document.querySelector(".cut-line:not(.is-still)")?2400:1400):setTimeout(go,150);go()};
 document.readyState==="complete"?wait():addEventListener("load",wait);
 })();

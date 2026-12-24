@@ -21,15 +21,15 @@
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/colors.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/typography.css?v=lean-2">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-2">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=9">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css?v=2">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-3">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=10">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-2"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=3"></script>
-<script defer src="ora.js?v=9" data-stay></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-3"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=4"></script>
+<script defer src="ora.js?v=10" data-stay></script>
 <script src="da-drawings.js?v=31"></script>
 <script src="contact-line.js?v=3"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
@@ -41,10 +41,10 @@ a:hover{color:var(--coral-800)}
 .skip-link:focus{left:16px;top:16px}
 .navbar-noise::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .logo-link{display:inline-flex;text-decoration:none;position:relative}
-.logo-link img{transition:filter 420ms cubic-bezier(0.16,1,0.3,1),transform 420ms cubic-bezier(0.16,1,0.3,1)}
-.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
-.logo-link:hover::after{transform:scaleX(1)}
-.logo-link:hover img{transform:scale(1.04)}
+.logo-link img{transition:filter var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out)}
+.logo-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text-accent-on-light);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-slow) var(--ease-out)}
+@media (hover:hover){.logo-link:hover::after{transform:scaleX(1)}}
+@media (hover:hover){.logo-link:hover img{transform:scale(1.04)}}
 .accent-hl{position:relative;display:inline-block;color:var(--coral-600);font-style:italic}
 .accent-hl::after{content:"";position:absolute;left:0;right:0;bottom:6%;height:14%;background:var(--butter-100);z-index:-1;transform:skewX(-6deg)}
 .contact-main{box-sizing:border-box;max-width:calc(var(--container-max) + 160px);margin:0 auto;padding:64px 80px 120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
@@ -55,7 +55,7 @@ a:hover{color:var(--coral-800)}
 /* room for Ora, asleep on the Send button */
 .contact-main .contact-form [type=submit]{margin-top:46px}@media(max-width:700px){.contact-main .contact-form [type=submit]{margin-top:30px}}
 .contact-phone{display:block;width:100%;max-width:520px;height:auto;margin-top:44px;overflow:hidden}
-.ph-got{opacity:0;transform:translateY(14px) scale(.7);transform-box:fill-box;transform-origin:0 100%;transition:opacity 200ms,transform 420ms cubic-bezier(.2,1.5,.4,1)}
+.ph-got{opacity:0;transform:translateY(14px) scale(.7);transform-box:fill-box;transform-origin:0 100%;transition:opacity var(--duration-fast),transform var(--duration-slow) cubic-bezier(.2,1.5,.4,1)}
 .sent .ph-got{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ph-got{transition:none}}
 @media (max-width:1000px){.contact-phone{max-width:340px;margin-top:28px}.contact-main{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 20px 116px}}
@@ -66,7 +66,6 @@ a:hover{color:var(--coral-800)}
 <div id="root"></div>
 <div class="cursor-dot"></div>
 <div class="cursor-ring"></div>
-<script>(function(){const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');if(!dot||!ring||window.matchMedia('(hover:none)').matches)return;let rx=0,ry=0,tx=0,ty=0;window.addEventListener('mousemove',e=>{dot.classList.add('active');ring.classList.add('active');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);const hovering=!!(el&&el.closest('a,button'));dot.classList.toggle('hovering',hovering);ring.classList.toggle('hovering',hovering);});function loop(){rx+=(tx-rx)*0.18;ry+=(ty-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}loop();})();</script>
 <script type="text/babel" data-presets="react">
 const { Link, Button, ContactForm, Footer } = window.AishaMomandDesignSystem_ae6873;
 

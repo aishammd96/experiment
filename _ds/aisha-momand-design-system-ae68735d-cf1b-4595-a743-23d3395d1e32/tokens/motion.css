@@ -1,13 +1,16 @@
-/* Motion language: calm, precise, no bounce. Two easings, three durations, one signature scroll effect. */
+/* Motion language: quick to answer, calm, then still. Four easings, four durations, one signature scroll effect.
+   The design system window (design-window.js) shows these same values: keep the two in step. */
 :root{
---ease-out:cubic-bezier(0.22,1,0.36,1); /* @kind other */ /* default: entrances, hovers */
---ease-in-out:cubic-bezier(0.65,0,0.35,1); /* @kind other */ /* layout shifts, page transitions */
---duration-fast:120ms; /* @kind other */   /* hover/press feedback */
---duration-base:240ms; /* @kind other */   /* reveals, fades, color shifts */
---duration-slow:480ms; /* @kind other */   /* hero/atmospheric entrances only */
+--ease-out:cubic-bezier(.16,1,.3,1); /* @kind other */ /* default: fast, then a soft landing */
+--ease-in-out:cubic-bezier(.65,0,.35,1); /* @kind other */ /* something moving from one place to another */
+--ease-exit:cubic-bezier(.4,0,1,1); /* @kind other */ /* leaving */
+--ease-play:cubic-bezier(.34,1.5,.5,1); /* @kind other */ /* a small bounce, for drawings, logo ears and Ora only: never interface or text */
+--duration-press:100ms; /* @kind other */   /* pressing */
+--duration-fast:160ms; /* @kind other */   /* hover, colour, leaving */
+--duration-base:240ms; /* @kind other */   /* menus, form messages */
+--duration-slow:400ms; /* @kind other */   /* reveals, windows, big pictures */
 /* Scroll: a big picture starts at --settle-from and grows to full size, moved by the scroll itself. Words fade in and lift by --rise. */
 --settle-from:.88; /* @kind other */
 --rise:12px; /* @kind other */
---transition-interactive:color var(--duration-fast) var(--ease-out),background-color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-base) var(--ease-out),transform var(--duration-fast) var(--ease-out);
-/* Press state: scale(0.98). Hover lift: translateY(-1px) max — restraint over spectacle. */
+--transition-interactive:color var(--duration-fast) var(--ease-out),background-color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out);
 }

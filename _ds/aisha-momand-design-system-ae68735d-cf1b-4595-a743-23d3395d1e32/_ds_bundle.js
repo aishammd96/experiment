@@ -103,13 +103,14 @@ function Button({
     type: type,
     disabled: disabled,
     onClick: onClick,
-    onMouseEnter: () => setHovered(true),
-    onMouseLeave: () => {
+    onPointerEnter: event => event.pointerType !== "touch" && setHovered(true),
+    onPointerLeave: () => {
       setHovered(false);
       setActive(false);
     },
-    onMouseDown: () => setActive(true),
-    onMouseUp: () => setActive(false),
+    onPointerDown: () => setActive(true),
+    onPointerUp: () => setActive(false),
+    onPointerCancel: () => setActive(false),
     onFocus: () => setFocused(true),
     onBlur: () => setFocused(false),
     style: {
@@ -123,9 +124,9 @@ function Button({
       borderRadius: "var(--radius-button,10px)",
       cursor: disabled ? "not-allowed" : "pointer",
       opacity: disabled ? 0.6 : 1,
-      transition: "transform 220ms cubic-bezier(0.16,1,0.3,1), box-shadow 220ms cubic-bezier(0.16,1,0.3,1), background 220ms ease, border-color 220ms ease",
+      transition: active ? "transform var(--duration-press) var(--ease-out), box-shadow var(--duration-press) var(--ease-out)" : "transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background var(--duration-fast) ease, border-color var(--duration-fast) ease",
       boxShadow: isOffset ? `${offset}px ${offset}px 0 ${shadowColor}` : "none",
-      transform: isOffset ? (active ? "translate(0,0)" : hovered ? "translate(-2px,-2px)" : "translate(0,0)") : (active && !disabled ? "scale(0.98)" : hovered && !disabled ? "translateY(-1px)" : "none"),
+      transform: matchMedia("(prefers-reduced-motion:reduce)").matches ? "none" : isOffset ? (active ? "translate(0,0)" : hovered ? "translate(-2px,-2px)" : "translate(0,0)") : (active && !disabled ? "scale(0.98)" : hovered && !disabled ? "translateY(-1px)" : "none"),
       outline: focused ? "2px solid var(--focus-ring)" : "none",
       outlineOffset: 2,
       minHeight: 44,

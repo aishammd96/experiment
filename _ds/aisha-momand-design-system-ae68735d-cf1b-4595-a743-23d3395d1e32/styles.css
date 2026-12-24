@@ -2,16 +2,16 @@
 @import "tokens/colors.css";
 @import "tokens/typography.css?v=lean-2";
 @import "tokens/spacing.css";
-@import "tokens/motion.css";
+@import "tokens/motion.css?v=2";
 
 /* Global design-system footer */
 .ds-footer .ds-footer-link {
-  transition: color 180ms ease, transform 180ms ease;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) ease;
 }
 
 .ds-footer .ds-footer-link svg {
   display: block !important;
-  transition: transform 180ms ease;
+  transition: transform var(--duration-fast) ease;
 }
 
 .ds-footer .ds-footer-link::before {
@@ -19,10 +19,10 @@
   display: none !important;
 }
 
-.ds-footer .ds-footer-link:hover {
+@media (hover:hover){.ds-footer .ds-footer-link:hover {
   color: var(--text-inverse) !important;
   transform: translateX(4px);
-}
+}}
 
 .ds-footer .ds-footer-link:hover svg {
   transform: none;

@@ -1,9 +1,9 @@
 /* Shared by every page: the custom cursor, scroll motion, and the case study type sizes. */
 
-/* Custom cursor (the script sits next to .cursor-dot in each page) */
-.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--text-accent-on-light);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width 220ms cubic-bezier(0.16,1,0.3,1),height 220ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease}
+/* Custom cursor (moved by effects.js) */
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--text-accent-on-light);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width var(--duration-base) var(--ease-out),height var(--duration-base) var(--ease-out),opacity var(--duration-fast) ease}
 .cursor-dot.active{opacity:1}
-.cursor-ring{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-divider);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:width 280ms cubic-bezier(0.16,1,0.3,1),height 280ms cubic-bezier(0.16,1,0.3,1),opacity 200ms ease,border-color 280ms cubic-bezier(0.16,1,0.3,1)}
+.cursor-ring{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-divider);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:width var(--duration-base) var(--ease-out),height var(--duration-base) var(--ease-out),opacity var(--duration-fast) ease,border-color var(--duration-base) var(--ease-out)}
 .cursor-ring.active{opacity:1}
 .cursor-dot.hovering{width:6px;height:6px}
 .cursor-ring.hovering{width:44px;height:44px;border-color:var(--text-accent-on-light)}
@@ -14,11 +14,11 @@
 @media (hover:none){.cursor-dot,.cursor-ring{display:none}}
 
 /* Logo: a curl that is also an a. Point at it and Ora's ears pop up behind it (assets/logo-ears.svg shares the logo's width and units) */
-.logo-mark{position:relative;display:block;flex-shrink:0;transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.logo-mark{position:relative;display:block;flex-shrink:0;transition:transform var(--duration-slow) var(--ease-out)}
 .logo-mark img{height:100%;width:auto;display:block}
-.logo-ears{position:absolute;left:0;right:0;top:-21.17%;height:80.37%;background:url(../../assets/logo-ears.svg?v=2) center/100% 100% no-repeat;transform:scaleY(0);transform-origin:50% 57%;transition:transform 200ms cubic-bezier(0.4,0,1,1)}
-.logo-link:focus-visible .logo-ears,.logo-link:active .logo-ears{transform:none;transition:transform 420ms cubic-bezier(0.34,1.7,0.5,1)}
-@media (hover:hover){.logo-link:hover .logo-ears{transform:none;transition:transform 420ms cubic-bezier(0.34,1.7,0.5,1)}.logo-link:hover .logo-mark{transform:scale(1.04)}.logo-link:hover .logo-mark img{transform:none;filter:none}}
+.logo-ears{position:absolute;left:0;right:0;top:-21.17%;height:80.37%;background:url(../../assets/logo-ears.svg?v=2) center/100% 100% no-repeat;transform:scaleY(0);transform-origin:50% 57%;transition:transform var(--duration-fast) var(--ease-exit)}
+.logo-link:focus-visible .logo-ears,.logo-link:active .logo-ears{transform:none;transition:transform var(--duration-slow) var(--ease-play)}
+@media (hover:hover){.logo-link:hover .logo-ears{transform:none;transition:transform var(--duration-slow) var(--ease-play)}.logo-link:hover .logo-mark{transform:scale(1.04)}.logo-link:hover .logo-mark img{transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.logo-link .logo-ears,.logo-link .logo-mark{transition:none!important}}
 
 /* Scroll motion: initMotion in effects.js adds .m-wait before first paint and removes it once, on entry. Without it everything is simply visible. */
@@ -28,11 +28,11 @@
 @supports (animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){[data-settle]{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}}
 @keyframes settle{from{scale:var(--settle-from,.88)}}
 .m-rise.m-wait{opacity:0;transform:translateY(var(--rise,12px))}
-.m-rise:not(.m-wait){transition:opacity 700ms var(--ease-out) var(--d,0ms),transform 700ms var(--ease-out) var(--d,0ms)}
+.m-rise:not(.m-wait){transition:opacity var(--duration-slow) var(--ease-out) var(--d,0ms),transform var(--duration-slow) var(--ease-out) var(--d,0ms)}
 .m-rise.num-badge.m-wait{transform:scale(var(--settle-from,.88))}
 .m-pop.m-wait>*{opacity:0;transform:scale(.4)}
 .m-pop>*{transform-box:fill-box;transform-origin:center}
-.m-pop:not(.m-wait)>*{transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out);transition-delay:calc(200ms + var(--i,0)*var(--step,40ms))}
+.m-pop:not(.m-wait)>*{transition:opacity var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out);transition-delay:calc(200ms + var(--i,0)*var(--step,40ms))}
 .m-bar.m-wait>*{transform:scaleX(0)}
 .m-bar>*{transform-origin:left}
 .m-bar:not(.m-wait)>*{transition:transform 900ms var(--ease-out) 200ms}
@@ -52,12 +52,18 @@
 body:has(button[aria-label="Menu"][aria-expanded="true"]) .ora:not(.still){z-index:9}
 
 /* A link that looks like the yellow Button. Add cta-lg for the main action on a page. */
-.cta-chip{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;line-height:1.43;text-decoration:none;box-shadow:4px 4px 0 var(--coral-500);transition:transform 220ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1)}
+.cta-chip{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;line-height:1.43;text-decoration:none;box-shadow:4px 4px 0 var(--coral-500);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out)}
 .cta-lg{padding:16px 32px;font:var(--text-body-md);font-weight:700;line-height:1.43}
-.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-600);color:var(--navy-900)}
-.cta-chip:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--coral-500)}
-.cta-chip :is(.arrow,.arrow-back){display:inline-block;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}
-.cta-chip:hover .arrow{transform:translateX(4px)}.cta-chip:hover .arrow-back{transform:translateX(-4px)}
+@media (hover:hover){.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-600);color:var(--navy-900)}}
+.cta-chip:active{transition-duration:var(--duration-press);transform:translate(0,0);box-shadow:1px 1px 0 var(--coral-500)}
+.cta-chip :is(.arrow,.arrow-back){display:inline-block;transition:transform var(--duration-fast) var(--ease-out)}
+@media (hover:hover){.cta-chip:hover .arrow{transform:translateX(4px)}}@media (hover:hover){.cta-chip:hover .arrow-back{transform:translateX(-4px)}}
 /* The second choice beside a yellow button */
 .cta-quiet,.cta-quiet:hover,.cta-quiet:active{border-color:transparent;background:transparent;box-shadow:none;transform:none}
 .cta-quiet:hover{background:var(--action-secondary-hover)}.cta-quiet:active{background:var(--action-secondary-active)}
+
+/* Less motion: nothing slides, grows or bounces. Colours, shadows and short fades stay, so everything still answers. */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{transition-property:color,background-color,border-color,box-shadow,opacity,fill,stroke,text-decoration-color!important}
+.cta-chip:hover,.cta-chip:hover :is(.arrow,.arrow-back),.ds-footer .ds-footer-link:hover,.work-card:is(:hover,:active,:focus-visible) .work-media,a:hover .tag-pop,.logo-link:is(:hover,:active) :is(.logo-mark,img),.toc-index-link:hover span,.toc-inline-link:hover span,:is(.toc-menu-item,.toc-bar-trigger):hover .num-badge-sm{transform:none!important}
+}

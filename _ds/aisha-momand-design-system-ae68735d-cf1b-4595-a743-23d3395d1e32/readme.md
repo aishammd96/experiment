@@ -67,8 +67,8 @@ First-person, direct, quietly confident — never salesy. Short declaratives: *"
 - **Type:** Cormorant Garamond for all display/headings and the hero statement (weight 500–700); Inter for body, labels, links. Two families max per page. Hero line mixes navy + coral spans in one heading.
 - **Backgrounds:** flat color only — no gradients; the footer is a solid navy block.
 - **Imagery:** homepage project cards intentionally ship with the sand placeholder (art added per-project — do not invent thumbnails); case-study pages carry real screenshots as `<img>` with alt text. One hand-drawn navy line illustration accompanies the hero.
-- **Motion/hover/press:** minimal — underline on hover/focus for links; Button darkens + scales 0.97 on press.
-- **Scroll:** big, still pictures (`data-settle`) start at `--settle-from` and grow to full size, moved by the scroll itself; they are never hidden. Words fade in once and lift by `--rise`. Lines stay still. See `effects.css` and `effects.js`.
+- **Motion/hover/press:** minimal — underline on hover/focus for links; a button drops into its shadow in `--duration-press`. Use the tokens in `tokens/motion.css`, never a curve or time by hand. `--ease-play` (the small bounce) is for drawings, logo ears and Ora only. Put hover lifts inside `@media (hover:hover)` so they never stick after a tap. With reduced motion nothing slides, grows or bounces, but colours and short fades stay.
+- **Scroll:** big, still pictures (`data-settle`) start at `--settle-from` and grow to full size, moved by the scroll itself; they are never hidden. Words fade in once and lift by `--rise`, 40ms apart; the first screen, and anything on screen after a jump, is simply there. Lines stay still. See `effects.css` and `effects.js`.
 - **Borders/shadows:** hairline `rgba(255,255,255,.2)` outlines on media tiles; near-invisible navbar shadow; inset vignette on framed screenshots; no card drop shadows.
 - **Radii:** 4px badges · 14px project-card media · 24px case-study media/panels. Nothing rounder.
 - **Layout:** centered 1280px container, 80px page gutters, 60px section rhythm, two-column grids for works/comparisons.
