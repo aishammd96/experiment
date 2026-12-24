@@ -417,13 +417,15 @@ const tie=()=>{const T=$('thread'),b=$('chat').parentNode.getBoundingClientRect(
   if(tied.fresh&&!still){tied.fresh=false;T.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength();p.animate([{strokeDasharray:L,strokeDashoffset:tied.back?-L:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:320,easing:'ease-out'})})}};
 const link=(el,z,ms,back)=>{untie();tied={el,z,fresh:true,back};linked=z;if(el.matches('.place,.chip'))el.classList.add('lit');if(z.d)$('hov').setAttribute('d',z.d);draw();if(ms)tieEnd=setTimeout(untie,ms)};
 const untie=()=>{clearTimeout(tieEnd);tied=linked=null;$('thread').innerHTML='';$('hov').setAttribute('d','');$('log').querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));};
+/* When an answer comes down to one place, its line stays as long as the answer does. Pointing at another name borrows the line, then it goes back. */
+let held=null;const rest=()=>{untie();const B=document.body.classList;if(held?.el.isConnected&&!B.contains('solo')&&!B.contains('full'))link(held.el,held.z);else draw()};
 $('log').addEventListener('scroll',()=>tied&&tie());
 /* chat → map: point at a name. map → chat: point at a place that has been mentioned */
-const over=e=>{const b=e.target.closest?.('[data-go]');if(b){if(!tied||tied.el!==b)link(b,zones[b.dataset.go]);if(b.matches('.place'))emit('follow')}},out=e=>{if(e.target.closest?.('[data-go]')&&!e.relatedTarget?.closest?.('[data-go]')){untie();draw()}};
+const over=e=>{const b=e.target.closest?.('[data-go]');if(b){if(!tied||tied.el!==b)link(b,zones[b.dataset.go]);if(b.matches('.place'))emit('follow')}},out=e=>{if(e.target.closest?.('[data-go]')&&!e.relatedTarget?.closest?.('[data-go]'))rest()};
 if(matchMedia('(hover:hover)').matches){$('log').addEventListener('mouseover',over);$('log').addEventListener('mouseout',out)}
 $('log').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))over(e)});$('log').addEventListener('focusout',out);
 $('hit').addEventListener('mouseover',e=>{const z=zones[e.target.dataset.z];if(!z||down||tied?.el.id==='ctx')return;const g=$('log').getBoundingClientRect(),el=[...$('log').querySelectorAll(`[data-go="${z.id}"]`)].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>g.top+8&&r.top<g.bottom-8}).at(-1);if(el&&picked!==z)link(el,z,0,true);else{untie();$('hov').setAttribute('d',z.d);linked=z;draw()}});
-$('hit').addEventListener('mouseout',()=>{if(tied?.el.id==='ctx')return;untie();draw()});
+$('hit').addEventListener('mouseout',()=>{if(tied?.el.id==='ctx')return;rest()});
 
 const framed=parent!==window;document.body.classList.toggle('framed',framed); /* open in the case study's pop-up */
 /* The conversation moves forward. Each topic has the words on its button and the question Ora ends on, which is always about the first button.
@@ -454,7 +456,7 @@ const members=z=>z?z.all||[z]:[];
 const facts=()=>{const z=picked,h=members(z).filter(m=>!m.flood).length,g=[...members(z)].sort((a,b)=>b.grow-a.grow)[0];
   $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p>${z.all?(h?`${h} at high flood risk`:'None at high flood risk'):`<span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk`}</p><p>${layer==='dev'?z.all?`${g.name} is growing fastest, ${g.grow}%`:`Buildings grew ${z.grow}%`:`${num(z.pop)} people`}</p>`};
 let back=null; /* the view before a place was chosen, until the map is moved by hand */
-const pick=(z,go=true)=>{const was=picked;if(z&&!was)back=goal||view;const home=!z&&was&&back;if(!z)back=null;picked=z;if(home)fly(home);if(z&&small.matches)$('legend').open=false;delete $('pop').spot;untie();paint();
+const pick=(z,go=true)=>{const was=picked;if(z&&!was)back=goal||view;const home=!z&&was&&back;if(!z)back=null;picked=z;if(home)fly(home);if(z&&small.matches)$('legend').open=false;delete $('pop').spot;held=null;untie();paint();
   $('sel').innerHTML=z?`<mask id="not" maskUnits="userSpaceOnUse" x="-1200" y="-1000" width="3800" height="3600"><rect x="-1200" y="-1000" width="3800" height="3600" fill="#fff"/><path d="${z.d}" fill="#000" stroke="#000" stroke-width="3"/></mask><g mask="url(#not)" fill="none" stroke-linejoin="round" pointer-events="none"><rect x="-1200" y="-1000" width="3800" height="3600" fill="#fbfaf7" opacity=".3"/><path d="${z.d}" stroke="#fffdf8" stroke-width="17"/><path d="${z.d}" stroke="${N}" stroke-width="10"/></g>`:'';
   $('pop').hidden=!z;$('map').classList.toggle('picked',!!z);suggest(z||$('log').querySelector('.me')?follow(z):[]);$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+(z.all?'these places':z.name):'Ask Ora, or tap the map';
   if(z){$('ctx').firstElementChild.textContent=z.name;
@@ -522,7 +524,7 @@ const answers={
     return{k:'risks',steps:[['Reading the location',z?`Staying on your ${z.all.length} places.`:'No place picked, so I’m looking at the whole city.'],['Checking the map layers','Finding where flood risk and new building overlap.']],act(){setLayer('flood');if(!z)whole()},html:a.length?`<h2>Watch for new building on low ground</h2><p>${go(a[0])} is at high flood risk and still grew ${a[0].grow}% last year.${a[1]?` ${go(a[1])} is next, at ${a[1].grow}%.`:''}</p>`:'<h2>Nothing urgent here</h2><p>None of these places are at high flood risk.</p>',src:[SRC.flood,SRC.dev]}}
    const e=elders([z]);return{k:'risks',steps:[['Reading the location',`Staying on ${z.name}.`],['Checking the map layers','Looking for anything that makes the flood risk worse.']],act(){setLayer('flood')},
     html:`<h2>${z.flood===2?`Flooding is unlikely in ${z.name}`:z.flood?`Heavy rain could flood parts of ${z.name}`:`Heavy rain could flood ${z.name}`}</h2><p>${z.flood===2?`Flood risk is low in ${go(z)}, because it’s well back from the water. Keep an eye on drainage if building carries on at ${z.grow}% a year.`:`Flood risk is ${RISK[z.flood].toLowerCase()} in ${go(z)}. About ${num(e)} people there are over 65, and they may need more time and help to leave.${z.dev===0?` It’s also growing quickly, at ${z.grow}% a year, which leaves less open ground to soak up rain.`:''}`}${exact?' I don’t have an exact chance, only high, moderate or low.':''}</p>`,src:[SRC.flood,SRC.people]}},
- dev(){const a=by('grow'),n=a.filter(z=>z.dev===0&&!z.flood).length;return{k:'dev',steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Ranking them by growth in building stock.']],act(){setLayer('dev');pick(null);whole()},html:`<h2>${a[0].name} is growing fastest</h2><p>${go(a[0])} grew ${a[0].grow}% last year, followed by ${go(a[1])} at ${a[1].grow}%. ${plural(n,'fast-growing neighbourhood')} also ${n===1?'has':'have'} high flood risk.</p>`,src:[SRC.dev]}},
+ dev(){const a=by('grow'),n=a.filter(z=>z.dev===0&&!z.flood).length;return{k:'dev',steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Ranking them by growth in building stock.']],act(){setLayer('dev');pick(null);whole()},html:`<h2>${a[0].name} is growing fastest</h2><p>${go(a[0])} grew ${a[0].grow}% last year, followed by ${go(a[1])} at ${a[1].grow}%. ${plural(n,'fast-growing neighbourhood')} also ${n===1?'has':'have'} high flood risk.</p>`,hold:true,src:[SRC.dev]}},
  people(){const p=sum(high,z=>z.pop);return{k:'most',steps:[['Reading the location',`Using the ${high.length} high-risk neighbourhoods.`],['Checking the map layers','Comparing how many people live in each one.']],act(){setLayer('people');pick(null);whole()},html:`<h2>${crowd[0].name} has the most people at high risk: ${num(crowd[0].pop)}</h2><p>${num(p)} people live in all ${high.length} high-risk areas. About ${num(elders(high))} are over 65.</p>`,hold:true,more:`<table><thead><tr><th>High-risk area</th><th>People</th></tr></thead><tbody>${crowd.map(z=>`<tr><th>${go(z)}</th><td>${num(z.pop)}</td></tr>`).join('')}</tbody></table>`,src:[SRC.people,SRC.flood]}},
  next(z){const low=z&&z.flood===2;return{k:'next',steps:[['Reading the location',z?`Staying on ${z.name}.`:'Looking at the whole city.'],['Weighing the options','Matching the next step to the risk level.']],act(){setLayer('flood')},html:`<h2>${low?'A light touch is enough':'Start with a site check'}</h2><p>${low?`${z.all?'These places':z.name} can wait. Look at the higher-risk areas by the water first.`:`I’d confirm the drains and low streets in ${go(start1(z?members(z):zones))} on site before anyone acts on this map. Then share what you find with whoever makes the call.`}</p>`,src:[SRC.flood]}},
  compare(z,two){const a=two||(z?z.all||[z,...nextTo(z)]:null);if(!a)return answers.which();const b=start1(a),one=!two&&z&&!z.all,low=high.every(h=>!a.includes(h));
@@ -606,7 +608,7 @@ const intro=()=>{log.innerHTML=`<div class="bot"><div class="who">${face()}<b>Or
 async function ask(q,z=picked,shown=q){
   const m=shown===q&&meant(q);if(m)return tap(m);via='chat';
   if(step>=0&&TOUR[step].on==='which'){pick(null);z=null} /* a place left selected would answer the vague question for them */
-  const id=++run;busy=true;document.body.classList.add('busy-now');untie();setCands([]);if(shown===q)pending=null;pose('sit');
+  const id=++run;busy=true;document.body.classList.add('busy-now');held=null;untie();setCands([]);if(shown===q)pending=null;pose('sit');
   log.querySelectorAll('.busy').forEach(b=>{b.classList.remove('busy');b.querySelector('summary span').textContent='Stopped'});
   const me=document.createElement('div');me.className='me';me.textContent=shown;
   const a=route(q,z,shown!==q);z=a.wait?null:picked||z;
@@ -614,14 +616,14 @@ async function ask(q,z=picked,shown=q){
   const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary>'+face()+'<b>Ora</b><span>Thinking</span></summary><ol></ol></details>';
   log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-14,behavior:still?'auto':'smooth'});down();
   for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;clearTimeout(hush);spoken='Ora is '+h[0].toLowerCase()+h.slice(1);see();const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
-  if(small.matches)$('legend').open=false;busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);via='chat';a.act?.();via='map';see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
+  if(small.matches)$('legend').open=false;busy=false;document.body.classList.remove('busy-now');spoken='';const was=about(picked);via='chat';a.act?.();via='map';const one=a.hold||(picked?.all&&!a.wait&&/class="place"/.test(a.html));if(one)untie();see();if(!walk)seat();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
   const r=document.createElement('div');if(a.k)for(const c of new Set([was,about(picked)]))covered.add(c+a.k);if(a.k==='near')covered.add(about(picked)+'these');const then=a.wait?[]:a.then||follow(picked),end=a.wait||a.quiet||!then.length?'':`<p class="then">${TOPIC[then[0]][1]}</p>`;lastNext=end?TOPIC[then[0]][0]:'';
   r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.more||'')+end+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button></div>`:'');suggest(then);
   b.append(r);down();if(document.body.classList.contains('solo')){const h=r.querySelector('h2,p').textContent;clearTimeout(hush);spoken=`<b>${esc(h)}</b><button class="open">Read the full answer</button>`;see();if(!walk)seat()}
   if(!a.wait&&step>=0&&TOUR[step].on==='which')$('tour').querySelector('p').textContent='That one was clear enough to answer. Try something fuzzier, like “somewhere near the highway”.';emit(cands.length?'which':'answer');
   /* asked something else along the way: the step they were on moves below the answer, so it is never lost */
   if(!tourEl.hidden&&!moving&&!task?.done){log.append(tourEl);if(step>=0){unaim();TOUR[step].aim?.()?.classList.add('aim');if(TOUR[step].zone!==undefined)$('aim').setAttribute('d',zones[TOUR[step].zone].d)}}
-  setTimeout(()=>{if(id===run&&!tied){const f=r.querySelector('.place');if(f&&(a.hold||!small.matches))link(f,zones[f.dataset.go],a.hold?3e5:1900)}},still?50:800)}
+  setTimeout(()=>{if(id!==run)return;const f=r.querySelector('.place');if(!f)return;if(one)held={el:f,z:zones[f.dataset.go]};if(tied)return;if(one)rest();else if(!small.matches)link(f,zones[f.dataset.go],1900)},still?50:800)}
 
 log.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('tour'in d)startTour();else if('task'in d)startTask();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
@@ -653,7 +655,7 @@ $('why').onclick=()=>{const D=$('ideas');D.innerHTML=`<div class="rep"><h2>Why i
 /* ---------- Hide or show the chat ---------- */
 const solo=v=>{if(small.matches)return stopAt(v?'low':'half');
   document.body.classList.toggle('solo',v);$('panel').setAttribute('aria-expanded',!v);untie();if(!v)opened();
-  requestAnimationFrame(()=>{size=[$('map').clientWidth,$('map').clientHeight];see();picked?draw():whole();if(!walk)seat()})};
+  requestAnimationFrame(()=>{size=[$('map').clientWidth,$('map').clientHeight];see();picked?draw():whole();if(!walk)seat();if(!v)rest()})};
 const opened=()=>{spoken='';seen='';if(!tourEl.hidden){log.scrollTop=log.scrollHeight;return}const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14};
 
 /* Phones: the chat is a sheet you swipe between three stops. Drag it by anything that doesn't scroll, or pull the messages down once they are at the top.
@@ -668,7 +670,7 @@ const stopAt=to=>{const was=stop,B=document.body.classList;if(!drag?.on)home=atW
   if(was==='low'&&to!=='low')opened();
   $('hide').setAttribute('aria-expanded',to!=='low');$('hide').setAttribute('aria-label',{low:'Open chat',half:'Hide chat',full:'Make chat smaller'}[to]);
   $('full').setAttribute('aria-pressed',to==='full');$('full').setAttribute('aria-label',to==='full'?'See the map':'Full view of the chat');
-  if(to==='full')$('q').blur();place();clearTimeout(settled);settled=setTimeout(()=>{see();if(to!=='full'&&home&&!picked&&!cands.length)whole();else draw()},still?0:380)};
+  if(to==='full')$('q').blur();place();clearTimeout(settled);settled=setTimeout(()=>{see();if(to!=='full'&&home&&!picked&&!cands.length)whole();else draw();if(held)rest()},still?0:380)};
 let drag=null,settled=0,ate=0;
 const grab=(y,x)=>{drag={y,x,h:$('chat').offsetHeight,on:false,past:[[performance.now(),y]]}};
 const pull=(y,x)=>{const d=drag;if(!d)return false;
