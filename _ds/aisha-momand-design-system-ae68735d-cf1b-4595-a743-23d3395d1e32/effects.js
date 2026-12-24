@@ -146,7 +146,7 @@ document.addEventListener("click",e=>{
 });
 
 /* A magnifying glass that follows the mouse over a picture. It holds a copy of the picture with its shading, outlines and letters, so it shows just what is on the page. button: covers the picture. Touch and keyboard press the button instead.
-   The button carries class "look", sits beside the picture in a positioned box; the Expand label (.look-sign) goes under the picture. */
+   The button carries class "look", sits beside the picture in a positioned box; the Expand label (.look-sign) goes above the picture. */
 window.magnify = function (button) {
   const ZOOM = 1.6, glass = document.createElement("span"); glass.className = "glass"; glass.innerHTML = "<span><span></span></span>"; button.append(glass);
   const sheet = glass.firstChild.firstChild;

@@ -380,6 +380,7 @@ function Marked({ name, title, alt, notes }) {
   React.useEffect(() => { if (big.current) openDialog(big.current, look.current, big.current.querySelector(".marked")); }, [open]);
   return (
     <figure>
+      <button type="button" className="look-sign" aria-label={`Expand the picture: ${title}`} onClick={() => { look.current.spot = [.5, 0]; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</button>
       <div data-settle data-motion="marks" className="marked">
         <Shot name={name} alt={alt} w="1800" h="1113" />
         <Marks name={name} />
@@ -393,9 +394,7 @@ function Marked({ name, title, alt, notes }) {
             <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
           </figure>
         </dialog>, document.body)}
-      <figcaption className="under"><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul>
-        <button type="button" className="look-sign" aria-label={`Expand the picture: ${title}`} onClick={() => { look.current.spot = [.5, 0]; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Expand</button>
-      </figcaption>
+      <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
     </figure>
   );
 }
