@@ -62,3 +62,24 @@ addEventListener("pointermove",e=>{if(still||!gone||e.pointerType!=="mouse")retu
 return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
   onCut&&onCut()}};
 };
+
+/* The end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
+   svg: sits inside the word, with data-motion="thread" (initMotion says when). Once. A jump, reduced motion or print gets the straight line. */
+window.pullThread=function(svg){
+  const path=svg.firstChild,word=svg.parentNode,N=150,TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t;let loose=0,id=0;
+  /* loose: 1 hanging in a tangle, 0 straight. Everything is measured from the word, so it fits at any size. */
+  const draw=()=>{
+    const W=word.offsetWidth,em=parseFloat(getComputedStyle(word).fontSize);if(!loose){path.setAttribute("d",`M0 0H${W}`);return}
+    let d="";
+    for(let i=0;i<=N;i++){
+      const u=i/N,v=Math.max(0,(u-.36)/.64),k=Math.min(1,v*5),s=k*k*(3-2*k),own=Math.min(1,loose*(1+.6*u));
+      const x=mix(W*Math.min(1,u/.36),W+em*(.3+1.15*v+(.34-.1*v)*Math.sin(TAU*3.2*v)),s),y=mix(em*.06*Math.sin(TAU*u/.12)*(1-s),em*(-.4+(.36-.1*Math.sin(TAU*1.3*v))*Math.cos(TAU*3.2*v)),s);
+      d+=(i?"L":"M")+mix(W*u,x,own).toFixed(1)+" "+mix(0,y,own).toFixed(1);
+    }
+    path.setAttribute("d",d);
+  };
+  const straight=()=>{cancelAnimationFrame(id);loose=0;draw()};
+  const pull=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/600);loose=t<1?(t<.5?1-4*t*t*t:4*Math.pow(1-t,3)):0;draw();if(t<1)id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;svg.addEventListener("motion",e=>e.detail.now?straight():setTimeout(pull,300),{once:true});addEventListener("beforeprint",straight,{once:true})}
+  draw();new ResizeObserver(draw).observe(word);
+};

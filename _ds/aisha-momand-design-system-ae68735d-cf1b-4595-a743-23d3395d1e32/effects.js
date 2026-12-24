@@ -1,6 +1,7 @@
 /* Scroll motion, shared by every page.
    Mark a container with data-motion-root: its blocks reveal once, as they enter. Anything on the first screen, or on screen after a jump, is simply there. A block made of several items reveals
    item by item; data-motion-group does the same for a container deeper inside. data-motion="pop|bar|curve" animates a chart, and "marks" points things out on a picture once its middle nears the middle of the screen.
+   Anything drawn by a script can listen for the "motion" event instead (detail.now: be finished, don't move).
    data-settle marks a big picture that grows into place as the page scrolls (see effects.css); it is never hidden.
    Call initMotion() once the page is rendered. Reduced motion skips all of it, and without this file everything is visible. */
 window.initMotion=function(){
@@ -22,7 +23,7 @@ window.initMotion=function(){
   const waiting=new Set(items),done=["m-rise","m-pop","m-bar","m-curve","m-marks"];
   /* now: simply there, with no movement */
   const show=(el,delay,now)=>{
-    waiting.delete(el);io.unobserve(el);late.unobserve(el);mid.unobserve(el);
+    waiting.delete(el);el.dispatchEvent(new CustomEvent("motion",{detail:{now}}));io.unobserve(el);late.unobserve(el);mid.unobserve(el);
     if(now){el.classList.remove("m-wait",...done);return}
     el.style.setProperty("--d",delay+"ms");el.classList.remove("m-wait");
     setTimeout(()=>el.classList.remove(...done),el.dataset.motion?3200:700);
@@ -37,7 +38,7 @@ window.initMotion=function(){
   /* words start just before they come into view; charts wait until they can be seen */
   const io=new IntersectionObserver(enter,{rootMargin:"100000px 0px 4% 0px"}),late=new IntersectionObserver(enter,{rootMargin:"100000px 0px -10% 0px"}),mid=new IntersectionObserver(enter,{rootMargin:"100000px 0px -40% 0px",threshold:.5});
   /* nobody waits: whatever is on the first screen, or on screen after a jump or a very fast scroll, is there already */
-  const settle=reach=>[...waiting].filter(el=>el.getBoundingClientRect().top<innerHeight*(el.dataset.motion==="marks"?1:reach)).forEach(el=>show(el,0,true));
+  const settle=reach=>[...waiting].filter(el=>el.getBoundingClientRect().top<innerHeight*(/marks|thread/.test(el.dataset.motion)?1:reach)).forEach(el=>show(el,0,true));
   settle(1);items.forEach(el=>waiting.has(el)&&(el.dataset.motion==="marks"?mid:el.dataset.motion?late:io).observe(el));
   let y=scrollY,t=performance.now();
   const moved=()=>{
