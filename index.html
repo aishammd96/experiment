@@ -320,7 +320,7 @@ function MoreWork({ mobile }) {
       <Rule style={{margin: mobile ? "0 0 32px" : "0 0 72px"}} />
       <h2 style={{font:"var(--text-display-lg)",letterSpacing:"var(--track-display)",color:"var(--navy-900)",margin:"0 0 16px",display:"flex",alignItems:"baseline",gap:16}}><span className="num-badge">02</span><span>More of My Work</span></h2>
       <p style={{font:"var(--text-body-md)",color:"var(--text-body)",maxWidth:640,margin: mobile ? "0 0 40px" : "0 0 56px"}}>I can’t show most of these screens, but I’m happy to talk through how I worked on them.</p>
-      <div style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : "repeat(2,1fr)",gap: mobile ? 56 : "80px 80px"}}>
+      <div style={{display:"grid",gridTemplateColumns: mobile ? "1fr" : MORE.length === 3 ? "repeat(3,1fr)" : "repeat(2,1fr)",gap: mobile ? 56 : MORE.length === 3 ? 56 : 80}}>
         {MORE.map(m=>(
           <div key={m.name}>
             <svg viewBox={window.DA_DRAWINGS[m.art][0]} role="img" aria-label={m.alt} style={{display:"block",width:"100%",height:"auto",marginBottom:24}} dangerouslySetInnerHTML={{__html:window.DA_DRAWINGS[m.art][1]}} />
@@ -328,7 +328,7 @@ function MoreWork({ mobile }) {
             <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"0 0 8px"}}>{m.what}</p>
             <p style={{font:"var(--text-body-md)",fontWeight:700,color:"var(--navy-900)",margin:0}}>{m.part}</p>
             {m.after && <p style={{font:"var(--text-body-md)",color:"var(--text-body)",margin:"8px 0 0"}}>{m.after}</p>}
-            {m.href && <a href={m.href} target="_blank" rel="noopener" aria-label={"Read about "+m.name+" (opens in a new tab)"} style={{display:"inline-flex",alignItems:"center",minHeight:44,font:"var(--text-body-md)"}}>Read about it&nbsp;↗</a>}
+            {m.href && <a href={m.href} target="_blank" rel="noopener" className="cta-chip" style={{marginTop:16}} aria-label={"See "+m.name+" on stantec.com (opens in a new tab)"}>See it on stantec.com<span className="arrow" aria-hidden="true">↗</span></a>}
           </div>
         ))}
       </div>
