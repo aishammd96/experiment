@@ -134,7 +134,7 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-menubtn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--radius-button);background:none;color:var(--text-heading);cursor:pointer}
 .am-nav-mobile .am-nav-bar{padding:12px var(--page-gutter-mobile)}
 .am-nav-sheet{align-items:flex-start}
-.dsw-stage:has(.menu-sheet,.toc-menu){position:relative;z-index:1;overflow:visible}
+.dsw-stage:has(.menu-sheet,.toc-menu,.look){position:relative;z-index:1;overflow:visible}
 .am-crumbs{display:flex;align-items:center;gap:10px;color:var(--text-muted);font:var(--text-small)}
 .am-crumbs a{color:inherit;text-decoration:none}.am-crumbs a:hover{color:var(--text-accent-on-light)}
 .am-crumbs [aria-current]{color:var(--text-heading);font-weight:700}
@@ -220,6 +220,9 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-on-dark .am-cfield input:focus-visible,.am-on-dark .am-cfield textarea:focus-visible{outline-color:var(--text-accent-on-dark)}
 .am-on-dark .am-cfield [aria-invalid="true"]{border-color:var(--text-accent-on-dark)}
 .am-on-dark .am-cfield-error{color:var(--text-accent-on-dark)}
+
+/* CloserLook: the glass and the Expand link are in effects.css */
+.am-closer{margin:0;width:100%}.am-closer-pic{position:relative}.am-closer-pic img{display:block;box-sizing:border-box;width:100%;height:auto;border:2px solid var(--navy-900);border-radius:var(--radius-badge)}
 
 /* NavyPanel: the lit navy ground with grain */
 .am-navypanel{position:relative;overflow:hidden;border-radius:var(--radius-card);background:radial-gradient(70% 80% at 100% 100%,#355bb2 0%,transparent 100%),radial-gradient(65% 75% at 0% 0%,#0f1f4c 0%,transparent 100%),var(--navy-900);color:var(--text-inverse)}

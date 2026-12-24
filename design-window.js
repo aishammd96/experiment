@@ -27,12 +27,20 @@ function DeviceShot(p){return el("figure",p,["src","alt"],"am-device",null,h("im
 function GrainPanel(p){return el("section",p,["label"],"am-panel",null,p.label?h("span",{className:"am-kicker"},p.label):null,h("div",{className:"am-panel-body"},p.children));}
 function NavyPanel(p){return el("div",p,[],"am-navypanel",null,p.children);}
 
+/* a picture with small details: Expand above it, a magnifying glass on it (.look, .look-sign and magnify in effects) */
+function CloserLook(p){var look=R.useRef(null),st=R.useState(false);
+  R.useEffect(function(){return window.magnify(look.current);},[]);
+  var open=function(){look.current.focus({preventScroll:true});st[1](true);};
+  return h("figure",{className:cx("am-closer",p.className)},
+    h("button",{type:"button",className:"look-sign","aria-label":"Expand the picture: "+p.label,onClick:open},h("svg",{viewBox:"0 0 24 24","aria-hidden":"true"},h("path",{d:"M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"})),"Expand"),
+    h("div",{className:"am-closer-pic"},h("img",{src:p.src,alt:p.alt||"",width:p.width,height:p.height,loading:"lazy"}),h("button",{type:"button",ref:look,className:"look",tabIndex:-1,"aria-label":"Expand the picture: "+p.label,onClick:open})),
+    h(Lightbox,{open:st[0],onClose:function(){st[1](false);},src:p.src,alt:p.alt,width:p.width,height:p.height,label:p.label,wide:true}));}
 /* opens from whatever was pressed, and goes back to it */
 function Lightbox(p){var ref=R.useRef(null);
   R.useEffect(function(){var d=ref.current;if(p.open&&d)window.openDialog(d,document.activeElement,d.querySelector("img"));},[p.open]);
   if(!p.open)return null;
-  return window.ReactDOM.createPortal(h("dialog",{ref:ref,className:"am-lightbox picture-dialog","aria-label":p.label||"Artifact viewer",onClose:p.onClose,onClick:function(e){if(e.target.tagName!=="IMG")ref.current.leave();}},
-    h("button",{type:"button","aria-label":"Close"},"×"),h("img",{src:p.src,alt:p.alt||"",width:p.width,height:p.height,style:p.width?{width:"min(92vw, 88vh * "+p.width+" / "+p.height+")"}:null})),document.body);}
+  return window.ReactDOM.createPortal(h("dialog",{ref:ref,className:"am-lightbox picture-dialog"+(p.wide?" wide":""),"aria-label":p.label||"Artifact viewer",onClose:p.onClose,onClick:function(e){if(e.target.tagName!=="IMG")ref.current.leave();}},
+    h("button",{type:"button","aria-label":"Close"},"×"),h("img",{src:p.src,alt:p.alt||"",width:p.width,height:p.height,style:p.width?{width:(p.wide?"max(900px, ":"max(0px, ")+"min(92vw, 88vh * "+p.width+" / "+p.height+"))"}:null})),document.body);}
 function Reveal(p){var ref=R.useRef(null),st=R.useState(false),on=st[0],set=st[1];
   R.useEffect(function(){var n=ref.current;if(!n)return;if(!window.IntersectionObserver){set(true);return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(true);io.disconnect();}});},{rootMargin:"0px 0px -10% 0px"});io.observe(n);return function(){io.disconnect();};},[]);
@@ -92,7 +100,7 @@ function ResumeEntry(p){return el("section",p,["role","org","dates","points"],"a
   h("div",{className:"am-entry-head"},h("div",null,h("strong",null,p.role),h("br"),h("span",{className:"am-entry-org"},p.org)),h("span",{className:"am-entry-meta"},p.dates)),
   h("ul",null,(p.points||[]).map(function(t,i){return h("li",{key:i},t);})));}
 
-window.AishaMomand={Logo:Logo,AccentWord:AccentWord,Button:Button,Tag:Tag,NumBadge:NumBadge,SectionHeading:SectionHeading,MetaField:MetaField,ProjectCard:ProjectCard,StageCard:StageCard,LetteredRow:LetteredRow,Quote:Quote,FramedPhoto:FramedPhoto,DeviceShot:DeviceShot,GrainPanel:GrainPanel,NavyPanel:NavyPanel,Lightbox:Lightbox,Reveal:Reveal,Settle:Settle,Navbar:Navbar,Link:Link,Breadcrumb:Breadcrumb,ReadingBar:ReadingBar,ContentsIndex:ContentsIndex,ContactForm:ContactForm,Footer:Footer,ResumeSheet:ResumeSheet,ResumeEntry:ResumeEntry};
+window.AishaMomand={Logo:Logo,AccentWord:AccentWord,Button:Button,Tag:Tag,NumBadge:NumBadge,SectionHeading:SectionHeading,MetaField:MetaField,ProjectCard:ProjectCard,StageCard:StageCard,LetteredRow:LetteredRow,CloserLook:CloserLook,Quote:Quote,FramedPhoto:FramedPhoto,DeviceShot:DeviceShot,GrainPanel:GrainPanel,NavyPanel:NavyPanel,Lightbox:Lightbox,Reveal:Reveal,Settle:Settle,Navbar:Navbar,Link:Link,Breadcrumb:Breadcrumb,ReadingBar:ReadingBar,ContentsIndex:ContentsIndex,ContactForm:ContactForm,Footer:Footer,ResumeSheet:ResumeSheet,ResumeEntry:ResumeEntry};
 })();
 
 /* ── the window ── */
@@ -205,7 +213,8 @@ var PARTS = [
   ["StageCard", "Cards and pictures", "One moment in a journey. It has no shadow, because you read it and don’t press it.", {}, function () { return h(A.StageCard, { stage: "Before", title: "Too many choices", image: "assets/ds/wanda.webp", imageAlt: "Drawing of Wanda, who has a straight bob and a navy blazer" }, "Wanda has a full schedule and no idea who to talk to."); }, 1],
   ["FramedPhoto", "Cards and pictures", "Every photo gets a navy outline and a coral shadow, like it’s been stuck on the page.", {}, function () { return h(A.FramedPhoto, { src: "assets/case-ora.webp", alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", width: 240, height: 300 }); }],
   ["DeviceShot", "Cards and pictures", "A phone screen with a caption. It keeps the product’s own colours.", {}, function () { return h(A.DeviceShot, { src: "assets/kindex-screens/map.webp", alt: "A Kindex screen with a map of an event and its booths" }, "Kindex helps you find your way around"); }],
-  ["Lightbox", "Cards and pictures", "Makes a picture bigger. It opens from what you pressed. Escape or a tap sends it back there.", {}, function () { return h(LightboxDemo); }],
+  ["Lightbox", "Cards and pictures", "Makes a picture bigger. It opens from what you pressed. Escape or a tap sends it back there. Navy behind it, never black, with a yellow button to close.", {}, function () { return h(LightboxDemo); }],
+  ["CloserLook", "Cards and pictures", "For pictures with small details. A magnifying glass follows your mouse, and Expand opens the whole thing. Expand sits above the picture, never on it. Only use it when the picture is sharp enough to be worth a closer look.", {}, function () { return h(A.CloserLook, { src: "assets/map-case/line.webp", width: 1800, height: 1113, label: "Lay of the Land", alt: "The Lay of the Land demo. A coral line joins a name in the chat to its place on the map" }); }, 1],
   ["GrainPanel", "Panels", "A quiet panel with paper grain, for a prompt or a workshop note.", {}, function () { return h(A.GrainPanel, { label: "What I asked for" }, h("p", null, "I want a cat to follow you around, based on Ora.")); }, 1],
   ["NavyPanel", "Panels", "The dark, lit ground behind one lead picture. It’s the only place a gradient is allowed.", {}, function () { return h(A.NavyPanel, null, h("p", { className: "dsw-onnavy" }, "One question, one answer")); }, 1],
   ["Navbar", "Finding your way", "The same on every page: logo, four links and one button.", { Screen: ["computer", "phone"] }, function (o) { return h(A.Navbar, { key: o.Screen, logoSrc: "assets/logo-mark.svg", logoEarsSrc: "assets/logo-ears.svg", links: LINKS, current: "Work", compact: o.Screen === "phone" }, h(A.Button, { href: "#" }, "Let’s Connect →")); }, 1],
