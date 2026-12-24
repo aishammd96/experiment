@@ -38,7 +38,7 @@
 .more-art{display:block;width:100%;height:auto;margin-bottom:24px;overflow:hidden}.more-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;padding:36px 0;border-top:1px solid var(--border-divider)}.more-row:first-child{border-top:0;padding-top:0}.more-row:last-child{border-bottom:1px solid var(--border-divider)}.more-row .more-art{margin:0}
 .more-row h3{margin:0;font:var(--text-display-md);color:var(--navy-900);text-wrap:balance}.more-row h3 em{display:block;color:var(--text-accent-on-light)}.more-story{margin:0 0 16px;max-width:60ch;font:var(--text-body-md);color:var(--text-body)}.more-name span{color:var(--text-muted,#62748e)}
 @media (max-width:767px){.more-row{grid-template-columns:1fr;gap:20px;padding:36px 0}}
-.more-name{margin:8px 0 12px;font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--navy-900)}.more-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;text-decoration:none}.more-link:hover{color:var(--text-accent-on-light)}.more-art g[class]{transform-box:fill-box;transform-origin:center}
+.more-name{margin:8px 0 12px;font:var(--text-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--navy-900)}.more-link{min-height:44px;margin-top:8px;text-decoration:none}.more-art g[class]{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
 .more-art .sc-drive{animation:sc-drive 1.9s cubic-bezier(.3,.5,.3,1) both}.more-art .sc-spin{animation:sc-spin 1.9s cubic-bezier(.3,.5,.3,1) both}.more-art .sc-bump{animation:sc-bump .32s 5 ease-in-out}.more-art .sc-whoosh{animation:sc-whoosh 1.9s both}
 .more-art .sc-pop{animation:sc-pop 480ms calc(150ms + var(--i)*150ms) cubic-bezier(.2,1.5,.4,1) both}.more-art .sc-rise{animation:sc-rise 1.7s cubic-bezier(.35,0,.25,1) both}
@@ -88,7 +88,9 @@
 .story-lead{grid-template-columns:minmax(0,8fr) minmax(0,3.6fr);grid-template-rows:1fr auto;gap:16px 48px}
 .story-lead .work-media{grid-area:1/1/3/2}.story-lead .work-title{grid-area:1/2;align-self:end}
 .story-lead .story-words{grid-area:2/2;gap:20px}
-.story-more{font:var(--text-body-md);font-weight:700;color:var(--navy-900)}
+/* every "go there" line on this page looks and reacts the same, inside a card or on its own */
+.story-more{display:inline-flex;align-items:center;gap:6px;font:var(--text-body-md);font-weight:700;color:var(--navy-900);transition:color var(--duration-fast) var(--ease-out)}
+.work-card:is(:active,:focus-visible) .story-more,.more-link:is(:active,:focus-visible){color:var(--text-accent-on-light)}@media (hover:hover){.work-card:hover .story-more,.more-link:hover{color:var(--text-accent-on-light)}}
 .story-flip{grid-template-columns:minmax(0,3.6fr) minmax(0,8fr)}.story-flip .work-media{grid-area:1/2/3/3}.story-flip .work-title{grid-area:1/1}.story-flip .story-words{grid-area:2/1}
 .rule{height:1px;margin:56px 0;border:0;background:var(--border-divider)}
 .front-pair{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:20px 40px}
@@ -269,6 +271,8 @@ function Hero({ mobile }) {
 
 const lineOf = p => { const t = p.title.split(" — ")[1]; return t.charAt(0).toUpperCase()+t.slice(1); };
 
+const ReadIt = () => <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>;
+
 function WorkCard({ p }) {
   return (
     <a href={p.href} className="work-card" style={{display:"grid",gap:16,textDecoration:"none"}}>
@@ -277,6 +281,7 @@ function WorkCard({ p }) {
         <h3 className="work-title" style={{font:"var(--text-display-md)",letterSpacing:"var(--track-display)",margin:0}}>{p.title.split(" — ")[0]}</h3>
         <span style={{font:"var(--text-body-md)",color:"var(--text-body)"}}>{lineOf(p)}</span>
         <div className="tag-pop" style={{display:"flex",gap:12,flexWrap:"wrap"}}>{p.tags.map((t,j)=><Tag key={j}>{t}</Tag>)}</div>
+        <ReadIt />
       </div>
     </a>
   );
@@ -296,7 +301,7 @@ function Story({ p, kind }) {
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
         <div className="story-tags">{p.tags.map(t=><Tag key={t}>{t}</Tag>)}</div>
-        <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>
+        <ReadIt />
       </div>
     </a>
   );
