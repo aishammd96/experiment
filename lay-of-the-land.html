@@ -633,10 +633,10 @@ function App() {
             change="Tapping a place now gives the number for whatever the map is showing. If you’re looking at new buildings, you see how fast that place is growing. You can get the same fact from the map or the chat."
             before={["Before: the map shows building activity, but the card for Weir End only says High flood risk.","The map is coloured by new buildings, but the card only gives flood risk."]}
             after={["After: the card for Weir End says High flood risk and Buildings grew 16%.","The card also says how fast Weir End is growing: 16%."]} />
-          <Change n={2} name="words" title="Let people describe a place in their own words"
-            rule={<React.Fragment>a design should understand the words people already use. Nielsen calls this a match between the system and the real world (<Cite to="heuristics">1994</Cite>).</React.Fragment>}
-            problem="The junior planner and the manager both asked which area is building fastest “where the river meets the bay”. The AI only noticed the word “river”. It listed all eight areas along the river and asked them to pick one, when they wanted it to compare the ones by the bay."
-            change="The AI now uses more of the description. Here, only two areas fit, so it marks both on the map and answers the question. If a description is still too vague, it asks which place you mean."
+          <Change n={2} name="words" title="Use everything people say about a place"
+            rule={<React.Fragment>people describe a place by what’s around it, so the whole description matters, not one word of it. Nielsen calls this a match between the system and the real world (<Cite to="heuristics">1994</Cite>).</React.Fragment>}
+            problem="The junior planner and the manager both asked which area is building fastest “where the river meets the bay”. The demo’s answers are scripted, and my script only looked for the word “river”. It listed all eight areas along the river, when they wanted to compare the ones by the bay."
+            change="The script now uses “river” and “bay” together. Two areas fit, so the map marks both and the chat answers. This was a gap in my script, not proof that a real AI would do the same. But it shows what a real one should do: use the whole description and what’s on the map, and ask only if it’s still unclear."
             before={["Before: asked which area where the river meets the bay is building fastest, the chat replies Which one do you mean? and lists eight places.","Eight places to choose from, and no answer yet."]}
             after={["After: the same question gets the answer Weir End is growing fastest of these. Weir End and Saltmarket are outlined on the map.","An answer, with both places outlined on the map."]} />
           <Change n={3} name="marked" title="Show what the AI is talking about"
@@ -649,13 +649,13 @@ function App() {
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:32}}>
             <p style={bodyStyle}>Both groups got all three answers right, but the second group needed less work to get there: {strong("57 steps instead of 85")}, adding up all five people. A step is one tap, scroll or bit of typing.</p>
             <p style={bodyStyle}>The three who prefer the map finished without typing anything. The two who described the place by the river and the bay got their answer on the first try.</p>
-            <p style={bodyStyle}>One thing still didn’t work. When the junior planner asked about the “bottom left” of the city, the AI ignored that part. I’ve fixed it since. I also cut the demo down to a short tour and one task, so it’s easier to follow. No new users have tried these changes, or the one from the third insight.</p>
+            <p style={bodyStyle}>One thing still didn’t work. When the junior planner asked about the “bottom left” of the city, my script ignored that part. I’ve fixed it since. I also cut the demo down to a short tour and one task, so it’s easier to follow. No new users have tried these changes, or the one from the third insight.</p>
           </div>
           <div className="evidence" style={{marginTop:0}}>
             <h3 style={{...cardTitleStyle,margin:"0 0 12px"}}>What simulated users can’t tell me</h3>
             <div style={{display:"flex",flexDirection:"column",gap:16}}>
               <p style={bodyStyle}>They can show where the design breaks, but not how real people would use it. In a 2026 study, simulated users were more cooperative than real people and showed less frustration (<Cite to="sims">Zhou et al., 2026</Cite>). Nielsen Norman Group says they can suggest ideas to test, but shouldn’t replace research with people (<Cite to="nng">NN/g</Cite>).</p>
-              <p style={bodyStyle}>This test had its own limits too. Five users is a small group, so 85 and 57 don’t prove the new version is faster. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
+              <p style={bodyStyle}>This test had its own limits too. Ora’s answers are scripted, so it tested how the map and chat work together, not how well an AI understands people. Five users is a small group, so 85 and 57 don’t prove the new version is faster. The AI that played the users also helped build the demo and could see notes about it. I treat the results as things to check with people.</p>
             </div>
           </div>
           {hr}
