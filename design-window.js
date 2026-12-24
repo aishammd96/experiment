@@ -35,6 +35,7 @@ function Reveal(p){var ref=R.useRef(null),st=R.useState(false),on=st[0],set=st[1
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(true);io.disconnect();}});},{rootMargin:"0px 0px -10% 0px"});io.observe(n);return function(){io.disconnect();};},[]);
   return h("div",{ref:ref,className:cx("am-reveal",on&&"am-in",p.className),style:{transitionDelay:(p.delay||0)+"ms"}},p.children);}
 
+function Settle(p){return el("img",p,[],"am-settle",{alt:p.alt||""});}
 function Link(p){return el("a",p,["active"],"am-link",{href:p.href||"#","aria-current":p.active?"page":undefined},p.children);}
 function MenuIcon(){return h("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round","aria-hidden":true},[7,12,17].map(function(y){return h("line",{key:y,x1:4,y1:y,x2:20,y2:y});}));}
 function Navbar(p){var st=R.useState(!!p.defaultOpen),open=st[0],set=st[1];
@@ -88,7 +89,7 @@ function ResumeEntry(p){return el("section",p,["role","org","dates","points"],"a
   h("div",{className:"am-entry-head"},h("div",null,h("strong",null,p.role),h("br"),h("span",{className:"am-entry-org"},p.org)),h("span",{className:"am-entry-meta"},p.dates)),
   h("ul",null,(p.points||[]).map(function(t,i){return h("li",{key:i},t);})));}
 
-window.AishaMomand={Logo:Logo,AccentWord:AccentWord,Button:Button,Tag:Tag,NumBadge:NumBadge,SectionHeading:SectionHeading,MetaField:MetaField,ProjectCard:ProjectCard,StageCard:StageCard,LetteredRow:LetteredRow,Quote:Quote,FramedPhoto:FramedPhoto,DeviceShot:DeviceShot,GrainPanel:GrainPanel,NavyPanel:NavyPanel,Lightbox:Lightbox,Reveal:Reveal,Navbar:Navbar,Link:Link,Breadcrumb:Breadcrumb,ReadingBar:ReadingBar,ContentsIndex:ContentsIndex,ContactForm:ContactForm,Footer:Footer,ResumeSheet:ResumeSheet,ResumeEntry:ResumeEntry};
+window.AishaMomand={Logo:Logo,AccentWord:AccentWord,Button:Button,Tag:Tag,NumBadge:NumBadge,SectionHeading:SectionHeading,MetaField:MetaField,ProjectCard:ProjectCard,StageCard:StageCard,LetteredRow:LetteredRow,Quote:Quote,FramedPhoto:FramedPhoto,DeviceShot:DeviceShot,GrainPanel:GrainPanel,NavyPanel:NavyPanel,Lightbox:Lightbox,Reveal:Reveal,Settle:Settle,Navbar:Navbar,Link:Link,Breadcrumb:Breadcrumb,ReadingBar:ReadingBar,ContentsIndex:ContentsIndex,ContactForm:ContactForm,Footer:Footer,ResumeSheet:ResumeSheet,ResumeEntry:ResumeEntry};
 })();
 
 /* ── the window ── */
@@ -112,7 +113,7 @@ function Head(p) { return h("header", { className: "dsw-head" }, h("h4", { tabIn
 /* ── start ── */
 var RULES = [["One page colour", "Everything sits on the same warm off-white. Navy gives structure, butter marks things, and coral is for what you press."], ["Hard shadows mean “press me”", "Buttons get one, and so do a few framed things. Nothing else does."], ["Two fonts", "Cormorant Garamond for headings. Inter for everything you read or use."], ["One coral word a page", "In the headline. If everything is special, nothing is."], ["Readable first", "Text has to pass a contrast check, and anything you tap is at least 44 pixels tall."]];
 function Start(p) {
-  var live = Object.keys(A).length, n = DATA.color.length + DATA.space.length + DATA.radius.length + DATA.shadow.length + DATA.type.length + MOTION.length;
+  var live = Object.keys(A).length, n = DATA.color.length + DATA.space.length + DATA.radius.length + DATA.shadow.length + DATA.type.length + MOTION.length + SCROLL.length;
   return h(F, null, h(Head, { title: "The whole system" }, "These are the real parts this site is made from: " + n + " tokens and " + live + " components. Have a wander. Ora already has."),
     h("div", { className: "dsw-tiles" }, NAV.slice(1).map(function (x) { return h("button", { key: x[0], type: "button", onClick: function () { p.go(x[0]); } }, h("span", { className: "dsw-tile-art", "aria-hidden": true }, x[4]()), h("b", null, x[1]), h("span", null, x[3])); })),
     h("h5", null, "The five rules"), h("ol", { className: "dsw-rules" }, RULES.map(function (r, i) { return h("li", { key: i }, h(A.NumBadge, { size: "sm" }, String(i + 1)), h("div", null, h("b", null, r[0]), h("p", null, r[1]))); })));
@@ -150,9 +151,24 @@ function Corners() {
     h("h5", null, "Shadows"), h("div", { className: "dsw-shapes" }, DATA.shadow.map(function (x) { return h("figure", { key: x[0] }, h("i", { className: /^offset/.test(x[0]) ? "" : "soft", style: { boxShadow: "var(--" + x[0] + ")", borderRadius: "var(--radius-button)" } }), h("figcaption", null, h("b", null, x[0]), h("span", null, /^offset/.test(x[0]) ? "Hard" : "Soft"), x[2])); })));
 }
 var MOTION = [["duration-fast", "120ms", "ease-out", "A colour change when you point at something."], ["duration-press", "220ms", "ease-expo", "A button lifting, or dropping when it’s pressed."], ["duration-base", "240ms", "ease-out", "A menu opening."], ["duration-slow", "480ms", "ease-in-out", "A picture rising on hover."], ["ease-expo", "480ms", "ease-expo", "Fast, then a soft landing. The one I use most."], ["ease-out", "480ms", "ease-out", "The same idea, but calmer."], ["ease-in-out", "480ms", "ease-in-out", "Slow at both ends."]];
+var SCROLL = [["settle-from", "88%", "The size a big picture starts at. It’s full size by the time it reaches the middle of the screen."], ["rise", "12px", "How far words lift as they fade in. Just enough to notice."]];
+/* a small page to scroll, with the real effect in it. The number is read from the picture itself. */
+var SCENES = [["assets/map-cover.webp", "Lay of the Land", 1920, 1168], ["assets/vibe-cover.webp", "How I Vibe Coded This Site", 2560, 1558], ["assets/kindex-cover-small.webp", "Kindex", 1120, 682]];
+function ScrollDemo() {
+  var box = R.useRef(null), s = useState([]), size = s[0], set = s[1], works = window.CSS && CSS.supports("animation-timeline:view()") && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var read = function () { set([].map.call(box.current.querySelectorAll(".am-settle"), function (i) { return Math.round((parseFloat(getComputedStyle(i).scale) || 1) * 100); })); };
+  R.useEffect(function () { var t = setTimeout(read, 60); return function () { clearTimeout(t); }; }, []);
+  return h("div", { ref: box, className: "dsw-scroll", tabIndex: 0, role: "region", "aria-label": "Scroll effect demo", onScroll: works ? read : undefined },
+    h("p", null, works ? "Scroll in here, slowly." : "Your browser or device keeps these pictures still, so here they are at full size."),
+    SCENES.map(function (x, i) { return h("figure", { key: x[0] }, h(A.Settle, { src: x[0], width: x[2], height: x[3], onLoad: read }), h("figcaption", null, h("span", null, x[1]), h("b", { "aria-hidden": true }, (size[i] || 100) + "%"))); }),
+    works ? h("p", { className: "dsw-end" }, "Now go back up. You’re the one moving them.") : null);
+}
 function Motion() {
   var s = useState({}), on = s[0], set = s[1]; var run = function (k) { set(function (o) { var n = Object.assign({}, o); n[k] = !o[k]; return n; }); };
-  return h(F, null, h(Head, { title: "Motion" }, "Things move to answer you or to explain something, once, and then they stop. If your device asks for less motion, they don’t move at all."),
+  return h(F, null, h(Head, { title: "Motion" }, "Things move to answer you or to explain something, and then they stop. If your device asks for less motion, they don’t move at all."),
+    h("h5", null, "Scrolling"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "Big pictures grow gently into place, and your scroll is what moves them. Stop and they stop. They’re never hidden, so nobody waits to see the work. Lines stay still, and words just fade in."),
+    h(ScrollDemo), h("dl", { className: "dsw-list" }, SCROLL.map(function (x) { return h("div", { key: x[0] }, h("dt", null, x[0], h("span", null, x[1])), h("dd", null, x[2])); })),
+    h("h5", null, "Timing"),
     h("ul", { className: "dsw-motion" }, MOTION.map(function (m) { return h("li", { key: m[0] }, h("div", null, h("b", null, m[0]), h("span", null, m[1]), h("p", null, m[3])), h("div", { className: "dsw-track" + (on[m[0]] ? " on" : "") }, h("i", { style: { transition: "transform " + m[1] + " var(--" + m[2] + ")" } })), h(A.Button, { variant: "secondary", size: "sm", onClick: function () { run(m[0]); }, "aria-label": "Play " + m[0] }, "Play")); })),
     h("button", { type: "button", className: "dsw-link", onClick: function () { MOTION.forEach(function (m) { run(m[0]); }); } }, "Race them all"));
 }
@@ -173,7 +189,8 @@ var PARTS = [
   ["SectionHeading", "Words", "A number and a title, so you always know which chapter you’re in.", {}, function () { return h(A.SectionHeading, { number: "03", as: "h5" }, "Arguments With Myself"); }],
   ["LetteredRow", "Words", "Findings, marked A, B and C, because numbers already mean sections.", {}, function () { return h("div", null, h(A.LetteredRow, { letter: "A", title: "Portraits don’t shrink" }, "At the size of a browser tab, my hair was a scribble."), h(A.LetteredRow, { letter: "B", title: "One line can do two jobs" }, "A curl can also be the letter “a”.")); }, 1],
   ["Quote", "Words", "Someone else’s words. A coral line shows where they start and stop.", {}, function () { return h(A.Quote, { name: "Ora", role: "Cat" }, "I’m not in any of the first designs. I noticed."); }, 1],
-  ["Reveal", "Words", "Content rises into place once as you reach it, and never hides again.", {}, function (o, k) { return h(A.Reveal, { key: k }, h("p", { className: "dsw-big" }, "Hello again.")); }, 0, "Play it again"],
+  ["Reveal", "Words", "Words fade in with a tiny lift as you reach them, once, and never hide again.", {}, function (o, k) { return h(A.Reveal, { key: k }, h("p", { className: "dsw-big" }, "Hello again.")); }, 0, "Play it again"],
+  ["Settle", "Cards and pictures", "A big picture that grows into place as you scroll. For pictures you look at, never for things you drag or play with.", {}, function () { return h(ScrollDemo); }],
   ["ProjectCard", "Cards and pictures", "The way into a case study: picture, title and one line that makes you want to know the rest.", { Side: ["picture first", "words first"] }, function (o) { return h(A.ProjectCard, { title: "Kindex", line: "An AI assistant that helps you meet the right people at an event.", href: "#", image: "assets/kindex-preview.png", tags: ["UX/UI", "AI"], flip: o.Side !== "picture first" }); }, 1],
   ["StageCard", "Cards and pictures", "One moment in a journey. It has no shadow, because you read it and don’t press it.", {}, function () { return h(A.StageCard, { stage: "Before", title: "Too many choices", image: "assets/ds/wanda.webp", imageAlt: "Drawing of Wanda, who has a straight bob and a navy blazer" }, "Wanda has a full schedule and no idea who to talk to."); }, 1],
   ["FramedPhoto", "Cards and pictures", "Every photo gets a navy outline and a coral shadow, like it’s been stuck on the page.", {}, function () { return h(A.FramedPhoto, { src: "assets/case-ora.webp", alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", width: 240, height: 300 }); }],
@@ -221,7 +238,7 @@ var NAV = [["start", "Start here", "", "", null, Start],
   ["type", "Type", "", "2 fonts", function () { return h("span", { className: "dsw-aa" }, "A", h("em", null, "a")); }, Type],
   ["spacing", "Spacing", "", "9 steps", function () { return h("span", { className: "dsw-bars" }, [8, 16, 24, 40].map(function (n) { return h("i", { key: n, style: { height: n } }); })); }, Spacing],
   ["corners", "Corners and shadows", "", DATA.radius.length + " and " + DATA.shadow.length, function () { return h("i", { style: { borderRadius: "var(--radius-button)", boxShadow: "var(--offset-coral)", background: "var(--white)" } }); }, Corners],
-  ["motion", "Motion", "", "3 curves", function () { return h("svg", { viewBox: "0 0 60 40", width: 60 }, h("path", { d: "M4 36C10 4 20 4 56 4", fill: "none", stroke: "var(--coral-500)", strokeWidth: 4, strokeLinecap: "round" })); }, Motion],
+  ["motion", "Motion", "", "Scroll and 3 curves", function () { return h("svg", { viewBox: "0 0 60 40", width: 60 }, h("path", { d: "M4 36C10 4 20 4 56 4", fill: "none", stroke: "var(--coral-500)", strokeWidth: 4, strokeLinecap: "round" })); }, Motion],
   ["parts", "Components", "", PARTS.length + " parts", function () { return h("span", { className: "am-button am-button-primary am-button-sm" }, "Press"); }, Parts],
   ["drawings", "Drawings", "", ART.length + " of them", function () { return h("img", { src: "assets/ds/ora-sit.webp", alt: "" }); }, Drawings],
   ["words", "Words", "", "The voice", function () { return h("span", { className: "dsw-aa" }, "“ ”"); }, Words]];
