@@ -101,8 +101,17 @@ function tap(i){
 /* every picture opens big in one window; arrows go through all of them. Ora says something new each time. id: [file, description, caption] */
 const BIG={me:["aisha-portrait-2","Portrait of Aisha Momand","Hi, that’s me"],ora:["case-ora","Ora, Aisha’s cat, slouched on a navy sofa like a person"]};[1,2,3,4].forEach(n=>BIG["art"+n]=[`desk-art-${n}-large`,`Digital artwork ${n} of 4 by Aisha Momand`,"My digital artwork"]);
 const KEYS=Object.keys(BIG),big=document.createElement("dialog");big.className="desk-big";big.setAttribute("aria-label","Pictures from my desk");big.innerHTML='<img alt=""><p aria-live="polite"></p><div><button type="button" aria-label="Previous picture">←</button><button type="button">Close</button><button type="button" aria-label="Next picture">→</button></div>';host.append(big);let at=0;
-const turn=n=>{at=(n+KEYS.length)%KEYS.length;const k=KEYS[at],[src,alt,cap]=BIG[k],img=big.firstChild;img.src=`assets/${src}.webp`;img.alt=alt;img.nextSibling.textContent=cap||`Ora: “${LINES[pets++%LINES.length]}”`},enlarge=k=>{hush();turn(KEYS.indexOf(k));big.showModal()};
-{const [a,b,c]=big.querySelectorAll("button");a.onclick=()=>turn(at-1);c.onclick=()=>turn(at+1);b.onclick=()=>big.close();big.onclick=v=>{if(v.target===big)big.close()};big.onkeydown=v=>{if(v.key==="ArrowLeft")turn(at-1);if(v.key==="ArrowRight")turn(at+1)}}
+const fresh=k=>{const i=new Image();i.src=`assets/${BIG[k][0]}.webp`;return i},reach=n=>(n+KEYS.length)%KEYS.length;
+/* put a picture in the window. way: 1 or -1 slides it in from that side while the last one leaves; the frame itself stays still */
+const turn=(n,way=0)=>{at=reach(n);const k=KEYS[at],[src,alt,cap]=BIG[k],img=big.querySelector("img:not(.old)");big.querySelectorAll(".old").forEach(o=>o.remove());
+  if(way){const old=img.cloneNode();old.className="old";old.alt="";old.setAttribute("aria-hidden","true");old.style.cssText=`position:absolute;left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px`;img.after(old);
+    const x=calm?0:24,css=getComputedStyle(document.documentElement),o={duration:parseFloat(css.getPropertyValue("--duration-base")),easing:css.getPropertyValue("--ease-out").trim(),fill:"both"};
+    old.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-x*way}px)`}],o).onfinish=()=>old.remove();img.getAnimations().forEach(a=>a.cancel());img.animate([{opacity:0,transform:`translateX(${x*way}px)`},{opacity:1,transform:"none"}],o)}
+  img.src=`assets/${src}.webp`;img.alt=alt;big.querySelector("p").textContent=cap||`Ora: “${LINES[pets++%LINES.length]}”`;fresh(KEYS[reach(at+1)]);fresh(KEYS[reach(at-1)])};
+/* it grows out of the picture on the desk, and goes back to whichever one is showing */
+const enlarge=k=>{if(big.open)return;hush();turn(KEYS.indexOf(k));openDialog(big,()=>by(KEYS[at]).e)};
+KEYS.forEach(k=>by(k).e.addEventListener("pointerdown",()=>fresh(k),{once:true}));
+{const [a,b,c]=big.querySelectorAll("button");a.onclick=()=>turn(at-1,-1);c.onclick=()=>turn(at+1,1);b.onclick=()=>big.leave();big.onclick=v=>{if(v.target===big)big.leave()};big.onkeydown=v=>{if(v.key==="ArrowLeft")turn(at-1,-1);if(v.key==="ArrowRight")turn(at+1,1)}}
 /* dragging */
 items.forEach(i=>{const e=i.e;let sx,sy,far;
   e.addEventListener("dragstart",v=>v.preventDefault());

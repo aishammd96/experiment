@@ -41,7 +41,7 @@ Important files:
 - `tokens/spacing.css`
 - `tokens/motion.css`
 - `styles.css`
-- `effects.css` and `effects.js` — the custom cursor, scroll motion, reduced motion and case study type sizes, loaded by every page. Mark a container with `data-motion-root` and its words fade in once on scroll. Nobody ever waits for words: the first screen, and whatever is on screen after a jump or a very fast scroll, is simply there. Times and curves come from `tokens/motion.css`, never by hand, and hover lifts go inside `@media (hover:hover)`. Mark a big, still picture with `data-settle` and it grows gently into place, moved by the scroll itself: it is never hidden, so nobody waits to see it. Leave `data-settle` off anything people drag or play with, and off charts, whose own motion explains the data. See the notes at the top of `effects.js`. The live demo is under Motion in the design system window (`design-window.js`): keep the two the same. Raise `?v=` on every page when either file changes.
+- `effects.css` and `effects.js` — the custom cursor, scroll motion, reduced motion and case study type sizes, loaded by every page. Mark a container with `data-motion-root` and its words fade in once on scroll. Nobody ever waits for words: the first screen, and whatever is on screen after a jump or a very fast scroll, is simply there. Times and curves come from `tokens/motion.css`, never by hand, and hover lifts go inside `@media (hover:hover)`. Mark a big, still picture with `data-settle` and it grows gently into place, moved by the scroll itself: it is never hidden, so nobody waits to see it. Leave `data-settle` off anything people drag or play with, and off charts, whose own motion explains the data. Menus, windows and same-page links also live here. A menu uses `useMenu()`, stays in the page while closed, and closes with Escape. A picture or window opens with `openDialog(dialog, whatWasPressed)` and closes with `dialog.leave()`, never `close()`, so it goes back to where it came from. Same-page links glide when close and jump when far. See the notes at the top of `effects.js`. The live demo is under Motion in the design system window (`design-window.js`): keep the two the same. Raise `?v=` on every page when either file changes.
 - `_ds_bundle.js` for the shared React components used by the pages
 
 Visual direction:
@@ -69,7 +69,7 @@ The form asks for name, email and message. It is one shared component, `ContactF
 
 - Recipient: `aisha.momand1@gmail.com`
 - Service: Web3Forms, with a hidden spam trap and a 15 second limit. The access key in `_ds_bundle.js` is public by design. FormSubmit was dropped because it stopped answering.
-- Errors appear beside each field. If sending fails, the message stays in the form and the page offers the email address.
+- Errors appear beside each field and fade in, never shake. The Send button never changes width, and the thank-you keeps the form’s height so the page doesn’t jump. If sending fails, the message stays in the form and the page offers the email address.
 
 ## AI-sha (paused)
 

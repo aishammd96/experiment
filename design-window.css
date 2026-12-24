@@ -50,7 +50,7 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-button-primary:active{background:var(--action-primary-active)}
 .am-button-secondary{background:var(--surface-badge);color:var(--text-on-badge);box-shadow:var(--offset-coral)}
 @media (hover:hover){.am-button-primary:hover,.am-button-secondary:hover{transform:translate(-2px,-2px);box-shadow:var(--offset-coral-lift)}}
-.am-button-primary:active,.am-button-secondary:active{transition-duration:var(--duration-press);transform:none;box-shadow:1px 1px 0 var(--coral-600)}
+.am-button-primary:active,.am-button-secondary:active{transition-duration:var(--duration-press);transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral-600)}
 .am-button-ghost{background:none;border-color:rgba(0,0,0,0);color:var(--text-heading)}
 .am-button-ghost:hover{background:var(--action-secondary-hover)}
 .am-button-ghost:active{background:var(--action-secondary-active)}
@@ -118,10 +118,6 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-panel-body p{margin:0}
 .am-panel-body em{font-family:var(--font-body);color:var(--text-body)}
 
-.am-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(20,20,24,.92)}
-.am-lightbox img{max-width:92vw;max-height:88vh;border-radius:var(--radius-card);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.am-lightbox button{position:absolute;top:24px;right:28px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:var(--white);font:400 22px/1 var(--font-body);cursor:pointer}
-.am-lightbox button:focus-visible{outline:2px solid var(--text-accent-on-dark);outline-offset:2px}
 .am-reveal{opacity:0;transform:translateY(var(--rise));transition:opacity var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out)}
 .am-reveal.am-in{opacity:1;transform:none}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.am-settle{animation:am-settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}}
@@ -137,7 +133,8 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-nav-links{display:flex;align-items:center;gap:var(--space-7)}
 .am-menubtn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--radius-button);background:none;color:var(--text-heading);cursor:pointer}
 .am-nav-mobile .am-nav-bar{padding:12px var(--page-gutter-mobile)}
-.am-nav-sheet{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 20px 16px}
+.am-nav-sheet{align-items:flex-start}
+.dsw-stage:has(.menu-sheet,.toc-menu){position:relative;z-index:1;overflow:visible}
 .am-crumbs{display:flex;align-items:center;gap:10px;color:var(--text-muted);font:var(--text-small)}
 .am-crumbs a{color:inherit;text-decoration:none}.am-crumbs a:hover{color:var(--text-accent-on-light)}
 .am-crumbs [aria-current]{color:var(--text-heading);font-weight:700}
@@ -212,6 +209,7 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .am-cfield [aria-invalid="true"]{border-color:var(--status-error)}
 .am-contact .am-cfield-hint{margin:0;color:var(--text-muted);font:var(--text-small)}
 .am-contact .am-cfield-error{margin:0;color:var(--status-error);font:var(--text-small);font-weight:700}
+.am-cfield-error{animation:say var(--duration-base) var(--ease-out)}.am-contact-sent{animation:arrive var(--duration-base) var(--ease-out)}
 .am-contact-sent h2,.am-contact-sent h3{margin:0 0 12px;font:var(--text-display-md);color:var(--text-heading)}
 .am-contact-sent h2:focus,.am-contact-sent h3:focus{outline:none}
 .am-contact-sent p{margin:0 0 24px;color:var(--text-body);font:var(--text-body-md)}
@@ -269,8 +267,7 @@ a.am-logo:active .am-logo-mark{transform:scale(.98)}
 .dsw .am-footer{border-radius:var(--radius-card)}.dsw .am-nav-bar{--page-gutter:20px;gap:16px}.dsw .am-nav-links{gap:clamp(12px,3cqw,40px)}.dsw .am-readbar-in{--page-gutter:20px}.dsw-stage .am-stage{max-width:420px;margin:0 auto}
 @container dsw (max-width:640px){.dsw .am-nav:not(.am-nav-mobile){zoom:.35}.dsw .am-nav-mobile .am-nav-bar{--page-gutter-mobile:10px;gap:4px}.dsw .am-toc{grid-template-columns:minmax(0,1fr)}.dsw .am-toc a{min-width:0}.dsw .am-toc a>span:last-child{min-width:0;overflow-wrap:anywhere}.dsw-shapes{grid-template-columns:repeat(2,minmax(0,1fr))}.dsw-tools{grid-template-columns:minmax(0,1fr)}.dsw-list>div{grid-template-columns:minmax(0,1fr)}.dsw-motion li{grid-template-columns:minmax(0,1fr) auto}.dsw-track{grid-row:2;grid-column:1/-1}.dsw-big{font-size:44px}}
 @media (max-width:768px){.dsw{height:calc(100vh - 140px);height:calc(100svh - 140px);box-shadow:6px 6px 0 var(--coral-500)}.dsw-main{display:flex;flex-direction:column}.dsw nav[aria-label="Design system"]{flex:none;padding:10px 14px;border-right:0;border-bottom:2px solid var(--navy-900)}.dsw-main>nav ul{display:none}.dsw-jump{display:flex;align-items:center;gap:12px;font:var(--text-small);font-weight:700;color:var(--navy-900);white-space:nowrap}.dsw-jump select{flex:1;min-width:0;height:44px;padding:0 12px;border:2px solid var(--navy-900);border-radius:var(--radius-button);background:var(--white);color:var(--navy-900);font:var(--text-body-md);font-weight:700}.dsw-body{flex:1;min-height:0;padding:22px 16px 28px}.dsw-dots{display:none}.dsw-bar button{padding:0 12px}.dsw-stage{padding:28px 14px}.dsw-stage.wide{padding:14px}.dsw-swatches{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.dsw-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dsw-detail>i{width:56px;min-height:56px}}
-@media (prefers-reduced-motion:reduce){.dsw,.dsw *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.dsw,.dsw *{transition:none!important}.am-button:active{transform:none!important}}
 @media (max-width:768px){.dsw.big{height:100dvh;box-shadow:none}}
-.am-lightbox[popover]{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box}
 /* the coral cursor lives on the page, so full screen uses the normal one */
-.dsw.big,.dsw.big *,.am-lightbox[popover]{cursor:auto!important}.dsw.big button,.dsw.big a,.dsw.big select,.am-lightbox[popover] button{cursor:pointer!important}
+.dsw.big,.dsw.big *{cursor:auto!important}.dsw.big button,.dsw.big a,.dsw.big select{cursor:pointer!important}

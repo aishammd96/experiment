@@ -55,15 +55,42 @@ body:has(button[aria-label="Menu"][aria-expanded="true"]) .ora:not(.still){z-ind
 .cta-chip{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 24px;border:2px solid var(--navy-900);border-radius:var(--radius-button,10px);background:var(--butter-100);color:var(--navy-900);font:var(--text-small);font-weight:700;line-height:1.43;text-decoration:none;box-shadow:4px 4px 0 var(--coral-500);transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out)}
 .cta-lg{padding:16px 32px;font:var(--text-body-md);font-weight:700;line-height:1.43}
 @media (hover:hover){.cta-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral-600);color:var(--navy-900)}}
-.cta-chip:active{transition-duration:var(--duration-press);transform:translate(0,0);box-shadow:1px 1px 0 var(--coral-500)}
+.cta-chip:active{transition-duration:var(--duration-press);transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral-500)}
 .cta-chip :is(.arrow,.arrow-back){display:inline-block;transition:transform var(--duration-fast) var(--ease-out)}
 @media (hover:hover){.cta-chip:hover .arrow{transform:translateX(4px)}}@media (hover:hover){.cta-chip:hover .arrow-back{transform:translateX(-4px)}}
 /* The second choice beside a yellow button */
 .cta-quiet,.cta-quiet:hover,.cta-quiet:active{border-color:transparent;background:transparent;box-shadow:none;transform:none}
 .cta-quiet:hover{background:var(--action-secondary-hover)}.cta-quiet:active{background:var(--action-secondary-active)}
 
+/* Menus. Both stay in the page and are only hidden, so opening and closing can turn around halfway (useMenu in effects.js).
+   .menu-sheet drops from the phone header, over the page, so nothing below it moves. */
+.menu-row{position:relative}
+.menu-sheet{position:absolute;left:0;right:0;top:100%;z-index:30;display:flex;flex-direction:column;gap:4px;padding:0 20px 16px;background:var(--surface-page);border-bottom:1px solid var(--border-divider);box-shadow:0 18px 24px -12px rgba(20,30,50,.18);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path var(--duration-fast) var(--ease-exit),visibility 0s var(--duration-fast)}
+.menu-sheet>*{opacity:0;transition:opacity var(--duration-fast)}
+.menu-sheet[data-open="true"]{visibility:visible;clip-path:inset(0 0 -40px 0);transition:clip-path var(--duration-base) var(--ease-out),visibility 0s}
+.menu-sheet[data-open="true"]>*{opacity:1;transition-duration:var(--duration-base)}
+.toc-menu{visibility:hidden;opacity:0;transform:scale(.96);transform-origin:0 0;transition:transform var(--duration-press) var(--ease-exit),opacity var(--duration-press),visibility 0s var(--duration-press)}
+.toc-menu[data-open="true"]{visibility:visible;opacity:1;transform:none;transition:transform var(--duration-fast) var(--ease-out),opacity var(--duration-fast),visibility 0s}
+/* the section number rolls up when the section changes */
+.toc-bar-num{overflow:hidden;overflow:clip}.toc-bar-num .roll{animation:roll var(--duration-base) var(--ease-out)}.toc-bar-num>span{display:inline-block}
+@keyframes roll{from{transform:translateY(130%)}}
+
+/* A picture on its own, over a dark page (openDialog in effects.js) */
+.picture-dialog{box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}
+.picture-dialog[open]{display:grid;place-items:center}.picture-dialog::backdrop{background:rgba(20,20,24,.92)}
+.picture-dialog>img{display:block;height:auto;border-radius:var(--radius-card);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.picture-dialog>button{position:absolute;top:24px;right:28px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
+.picture-dialog>button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+dialog,dialog *{cursor:auto!important}dialog :is(a,button),dialog :is(a,button) *{cursor:pointer!important}
+
+/* Form messages arrive gently and never shake */
+.field-error,.form-error{animation:say var(--duration-base) var(--ease-out)}.contact-sent{animation:arrive var(--duration-base) var(--ease-out)}
+@keyframes say{from{opacity:0;translate:0 4px}}@keyframes arrive{from{opacity:0}}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+
 /* Less motion: nothing slides, grows or bounces. Colours, shadows and short fades stay, so everything still answers. */
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{transition-property:color,background-color,border-color,box-shadow,opacity,fill,stroke,text-decoration-color!important}
-.cta-chip:hover,.cta-chip:hover :is(.arrow,.arrow-back),.ds-footer .ds-footer-link:hover,.work-card:is(:hover,:active,:focus-visible) .work-media,a:hover .tag-pop,.logo-link:is(:hover,:active) :is(.logo-mark,img),.toc-index-link:hover span,.toc-inline-link:hover span,:is(.toc-menu-item,.toc-bar-trigger):hover .num-badge-sm{transform:none!important}
+.cta-chip:is(:hover,:active),.cta-chip:hover :is(.arrow,.arrow-back),.ds-footer .ds-footer-link:hover,.work-card:is(:hover,:active,:focus-visible) .work-media,a:hover .tag-pop,.logo-link:is(:hover,:active) :is(.logo-mark,img),.toc-index-link:hover span,.toc-inline-link:hover span,:is(.toc-menu-item,.toc-bar-trigger):hover .num-badge-sm{transform:none!important}
+.toc-bar-num .roll,.field-error,.form-error{animation-name:arrive}.toc-menu{transform:none}
 }

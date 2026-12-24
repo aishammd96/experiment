@@ -126,7 +126,7 @@ function Button({
       opacity: disabled ? 0.6 : 1,
       transition: active ? "transform var(--duration-press) var(--ease-out), box-shadow var(--duration-press) var(--ease-out)" : "transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background var(--duration-fast) ease, border-color var(--duration-fast) ease",
       boxShadow: isOffset ? `${offset}px ${offset}px 0 ${shadowColor}` : "none",
-      transform: matchMedia("(prefers-reduced-motion:reduce)").matches ? "none" : isOffset ? (active ? "translate(0,0)" : hovered ? "translate(-2px,-2px)" : "translate(0,0)") : (active && !disabled ? "scale(0.98)" : hovered && !disabled ? "translateY(-1px)" : "none"),
+      transform: matchMedia("(prefers-reduced-motion:reduce)").matches ? "none" : isOffset ? (active ? "translate(3px,3px)" : hovered ? "translate(-2px,-2px)" : "translate(0,0)") : (active && !disabled ? "scale(0.98)" : hovered && !disabled ? "translateY(-1px)" : "none"),
       outline: focused ? "2px solid var(--focus-ring)" : "none",
       outlineOffset: 2,
       minHeight: 44,
@@ -259,6 +259,8 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
   const [status, setStatus] = React.useState("idle");
   const trapRef = React.useRef(null);
   const sentRef = React.useRef(null);
+  const formRef = React.useRef(null);
+  const [tall, setTall] = React.useState(0);
   const nameRef = React.useRef(null);
   const emailRef = React.useRef(null);
   const messageRef = React.useRef(null);
@@ -292,6 +294,12 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message);
+      /* the form fades out, and the thank-you keeps its height so the page never jumps */
+      const form = formRef.current;
+      if (form) {
+        setTall(form.offsetHeight);
+        if (form.animate) await form.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).finished.catch(() => {});
+      }
       setValues(EMPTY);
       setStatus("sent");
     } catch (error) {
@@ -326,18 +334,19 @@ function ContactForm({ onDark = false, sentHeading = "h2" }) {
 
   const dark = onDark ? " on-dark" : "";
   if (status === "sent") {
-    return h("div", { className: "contact-sent" + dark },
+    return h("div", { className: "contact-sent" + dark, style: { boxSizing: "border-box", minHeight: tall || undefined } },
       h(sentHeading, { ref: sentRef, tabIndex: -1 }, "It\u2019s on its way to me."),
       h("p", null, "Thanks for reaching out. I\u2019ll reply to the email you shared."),
       h(__ds_scope.Button, { variant: "secondary", onClick: () => setStatus("idle") }, "Write another message"));
   }
-  return h("form", { className: "contact-form" + dark, onSubmit, noValidate: true, "aria-label": "Contact Aisha" },
+  return h("form", { ref: formRef, className: "contact-form" + dark, onSubmit, noValidate: true, "aria-label": "Contact Aisha" },
     field("name", "Your name", { autoComplete: "name", maxLength: 160 }),
     field("email", "Your email", { type: "email", autoComplete: "email", maxLength: 160 }),
     field("message", "Message", { multiline: true, maxLength: 4000, hint: "A line or two about the role or project is plenty." }),
     h("div", { className: "contact-trap", "aria-hidden": "true" }, h("input", { ref: trapRef, type: "text", name: "_honey", tabIndex: -1, autoComplete: "off" })),
     h("div", { role: "alert" }, status === "failed" && h("p", { className: "form-error" }, "That didn\u2019t send. Your message is still here, so try once more, or email me at ", h("a", { href: "mailto:" + EMAIL }, EMAIL), ".")),
-    h("div", null, h(__ds_scope.Button, { variant: onDark ? "secondary" : "primary", size: "lg", type: "submit" }, status === "sending" ? "Sending\u2026" : "Send message")));
+    h("div", null, h(__ds_scope.Button, { variant: onDark ? "secondary" : "primary", size: "lg", type: "submit" }, /* both words are always there, so the button never changes width */
+      h("span", { style: { display: "inline-grid", textAlign: "center" } }, ["Send message", "Sending\u2026"].map((word, i) => h("span", { key: word, style: { gridArea: "1/1", visibility: (status === "sending") === !!i ? "visible" : "hidden" } }, word))))));
 }
 Object.assign(__ds_scope, { ContactForm });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/ContactForm.jsx", error: String((e && e.message) || e) }); }

@@ -27,13 +27,12 @@ function DeviceShot(p){return el("figure",p,["src","alt"],"am-device",null,h("im
 function GrainPanel(p){return el("section",p,["label"],"am-panel",null,p.label?h("span",{className:"am-kicker"},p.label):null,h("div",{className:"am-panel-body"},p.children));}
 function NavyPanel(p){return el("div",p,[],"am-navypanel",null,p.children);}
 
-function Lightbox(p){var ref=R.useRef(null),close=R.useRef(p.onClose);close.current=p.onClose;
-  R.useEffect(function(){if(!p.open)return;var was=document.activeElement;if(ref.current)ref.current.focus();
-    function key(e){if(e.key==="Escape"&&close.current)close.current();if(e.key==="Tab"){e.preventDefault();if(ref.current)ref.current.focus();}}
-    document.addEventListener("keydown",key);return function(){document.removeEventListener("keydown",key);if(was&&was.focus)was.focus();};},[p.open]);
+/* opens from whatever was pressed, and goes back to it */
+function Lightbox(p){var ref=R.useRef(null);
+  R.useEffect(function(){var d=ref.current;if(p.open&&d)window.openDialog(d,document.activeElement,d.querySelector("img"));},[p.open]);
   if(!p.open)return null;
-  return window.ReactDOM.createPortal(h("div",{className:"am-lightbox",role:"dialog","aria-modal":"true","aria-label":p.label||"Artifact viewer",onClick:p.onClose},
-    h("button",{ref:ref,type:"button","aria-label":"Close",onClick:p.onClose},"×"),h("img",{src:p.src,alt:p.alt||"",onClick:function(e){e.stopPropagation();}})),document.body);}
+  return window.ReactDOM.createPortal(h("dialog",{ref:ref,className:"am-lightbox picture-dialog","aria-label":p.label||"Artifact viewer",onClose:p.onClose,onClick:function(e){if(e.target.tagName!=="IMG")ref.current.leave();}},
+    h("button",{type:"button","aria-label":"Close"},"×"),h("img",{src:p.src,alt:p.alt||"",width:p.width,height:p.height,style:p.width?{width:"min(92vw, 88vh * "+p.width+" / "+p.height+")"}:null})),document.body);}
 function Reveal(p){var ref=R.useRef(null),st=R.useState(false),on=st[0],set=st[1];
   R.useEffect(function(){var n=ref.current;if(!n)return;if(!window.IntersectionObserver){set(true);return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(true);io.disconnect();}});},{rootMargin:"0px 0px -10% 0px"});io.observe(n);return function(){io.disconnect();};},[]);
@@ -42,20 +41,20 @@ function Reveal(p){var ref=R.useRef(null),st=R.useState(false),on=st[0],set=st[1
 function Settle(p){return el("img",p,[],"am-settle",{alt:p.alt||""});}
 function Link(p){return el("a",p,["active"],"am-link",{href:p.href||"#","aria-current":p.active?"page":undefined},p.children);}
 function MenuIcon(){return h("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round","aria-hidden":true},[7,12,17].map(function(y){return h("line",{key:y,x1:4,y1:y,x2:20,y2:y});}));}
-function Navbar(p){var st=R.useState(!!p.defaultOpen),open=st[0],set=st[1];
+function Navbar(p){var st=window.useMenu(),open=st[0],set=st[1];
   var links=(p.links||[]).map(function(l){return h(Link,{key:l.label,href:l.href,active:l.label===p.current},l.label);});
-  if(p.compact)return el("header",p,["links","current","logoSrc","logoEarsSrc","compact","defaultOpen"],"am-nav am-nav-mobile",null,
+  if(p.compact)return el("header",p,["links","current","logoSrc","logoEarsSrc","compact","defaultOpen"],"am-nav am-nav-mobile",{ref:st[2]},
     h("div",{className:"am-nav-bar"},h(Logo,{src:p.logoSrc,earsSrc:p.logoEarsSrc,size:36,href:"#"}),h("button",{type:"button",className:"am-menubtn","aria-label":"Menu","aria-expanded":open,onClick:function(){set(!open);}},h(MenuIcon))),
-    open?h("nav",{className:"am-nav-sheet"},links,p.children):null);
+    h("nav",{className:"am-nav-sheet menu-sheet","data-open":open},links,p.children));
   return el("header",p,["links","current","logoSrc","logoEarsSrc","compact","defaultOpen"],"am-nav",null,
     h("div",{className:"am-nav-bar"},h(Logo,{src:p.logoSrc,earsSrc:p.logoEarsSrc,size:46,href:"#"}),h("nav",{className:"am-nav-links"},links,p.children)));}
 function Breadcrumb(p){var n=p.items.length;return el("nav",p,["items"],"am-crumbs",{"aria-label":"Breadcrumb"},p.items.map(function(x,i){return h(F,{key:i},i?h("span",{"aria-hidden":true},"/"):null,i===n-1?h("span",{"aria-current":"page"},x.label):h("a",{href:x.href||"#"},x.label));}));}
-function ReadingBar(p){var st=R.useState(!!p.defaultOpen),open=st[0],set=st[1],a=p.active||0,s=p.sections,pc=Math.round((p.progress||0)*100);
+function ReadingBar(p){var st=window.useMenu(),open=st[0],set=st[1],a=p.active||0,s=p.sections,pc=Math.round((p.progress||0)*100);
   return el("div",p,["sections","active","progress","defaultOpen"],"am-readbar",null,
-    h("div",{className:"am-readbar-in"},
+    h("div",{className:"am-readbar-in",ref:st[2]},
       h("button",{type:"button","aria-expanded":open,onClick:function(){set(!open);}},h(NumBadge,{size:"sm"},s[a].number),h("span",null,s[a].label),h("span",{className:"am-chev","aria-hidden":true})),
       h("span",{className:"am-count"},(a+1)+"/"+s.length),
-      open?h("nav",{className:"am-menu","aria-label":"Sections"},s.map(function(x,i){return h("a",{key:i,href:x.href||"#","aria-current":i===a?"true":undefined,onClick:function(){set(false);}},h(NumBadge,{size:"sm"},x.number),h("span",null,x.label));})):null),
+      h("nav",{className:"am-menu toc-menu","aria-label":"Sections","data-open":open},s.map(function(x,i){return h("a",{key:i,href:x.href||"#","aria-current":i===a?"true":undefined,onClick:function(){set(false);}},h(NumBadge,{size:"sm"},x.number),h("span",null,x.label));}))),
     h("div",{className:"am-track",role:"progressbar","aria-label":"Reading progress","aria-valuenow":pc,"aria-valuemin":0,"aria-valuemax":100},h("div",{style:{transform:"scaleX("+pc/100+")"}})));}
 function ContentsIndex(p){return el("nav",p,["sections"],"am-toc",{"aria-label":"Table of contents"},p.sections.map(function(x,i){return h("a",{key:i,href:x.href||"#"},h(NumBadge,{size:"sm"},x.number),h("span",null,x.label));}));}
 var EMPTY={name:"",email:"",message:""};
@@ -63,20 +62,20 @@ function checkContact(v){var e={};
   if(!v.name.trim())e.name="Add your name";
   if(!v.email.trim())e.email="Add your email so I can reply";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))e.email="Enter a full email address, like name@example.com";
   if(!v.message.trim())e.message="Write a short message";return e;}
-function ContactForm(p){var uid=R.useId(),a=R.useState(EMPTY),v=a[0],setV=a[1],b=R.useState({}),err=b[0],setErr=b[1],c=R.useState("idle"),st=c[0],setSt=c[1],form=R.useRef(null),done=R.useRef(null);
+function ContactForm(p){var uid=R.useId(),a=R.useState(EMPTY),v=a[0],setV=a[1],b=R.useState({}),err=b[0],setErr=b[1],c=R.useState("idle"),st=c[0],setSt=c[1],form=R.useRef(null),done=R.useRef(null),t=R.useState(0);
   R.useEffect(function(){if(st==="sent"&&done.current)done.current.focus();},[st]);
   function submit(e){e.preventDefault();if(st==="sending")return;var found=checkContact(v);setErr(found);var first=Object.keys(EMPTY).find(function(k){return found[k];});
     if(first){form.current.elements[first].focus();return;}
-    if(!p.onSend)return;setSt("sending");Promise.resolve().then(function(){return p.onSend(v);}).then(function(){setV(EMPTY);setSt("sent");},function(){setSt("failed");});}
+    if(!p.onSend)return;setSt("sending");Promise.resolve().then(function(){return p.onSend(v);}).then(function(){var f=form.current;t[1](f.offsetHeight);return f.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"}).finished.catch(function(){});}).then(function(){setV(EMPTY);setSt("sent");},function(){setSt("failed");});}
   function field(k,label,x){var id=uid+k,ds=[x.hint&&id+"-h",err[k]&&id+"-e"].filter(Boolean).join(" ")||undefined;
     return h("div",{className:"am-cfield"},h("label",{htmlFor:id},label),
       h(x.multiline?"textarea":"input",{id:id,name:k,type:x.multiline?undefined:x.type||"text",value:v[k],autoComplete:x.auto,maxLength:x.max||160,"aria-required":"true","aria-invalid":err[k]?"true":undefined,"aria-describedby":ds,onChange:function(e){var val=e.target.value;setV(function(o){var n=Object.assign({},o);n[k]=val;return n;});setErr(function(o){var n=Object.assign({},o);delete n[k];return n;});}}),
       x.hint?h("p",{className:"am-cfield-hint",id:id+"-h"},x.hint):null,err[k]?h("p",{className:"am-cfield-error",id:id+"-e"},err[k]):null);}
-  if(st==="sent")return h("div",{className:cx("am-contact-sent",p.onDark&&"am-on-dark",p.className)},h(p.sentHeading||"h2",{ref:done,tabIndex:-1},"It’s on its way to me."),h("p",null,"Thanks for reaching out. I’ll reply to the email you shared."),h(Button,{variant:"secondary",onClick:function(){setSt("idle");}},"Write another message"));
+  if(st==="sent")return h("div",{className:cx("am-contact-sent",p.onDark&&"am-on-dark",p.className),style:{boxSizing:"border-box",minHeight:t[0]||undefined}},h(p.sentHeading||"h2",{ref:done,tabIndex:-1},"It’s on its way to me."),h("p",null,"Thanks for reaching out. I’ll reply to the email you shared."),h(Button,{variant:"secondary",onClick:function(){setSt("idle");}},"Write another message"));
   return h("form",{ref:form,className:cx("am-contact",p.onDark&&"am-on-dark",p.className),onSubmit:submit,noValidate:true,"aria-label":"Contact Aisha"},
     field("name","Your name",{auto:"name"}),field("email","Your email",{type:"email",auto:"email"}),field("message","Message",{multiline:true,max:4000,hint:"A line or two about the role or project is plenty."}),
     h("div",{role:"alert"},st==="failed"?h("p",{className:"am-cfield-error"},"That didn’t send. Your message is still here, so try once more."):null),
-    h("div",null,h(Button,{variant:p.onDark?"secondary":"primary",size:"lg",type:"submit"},st==="sending"?"Sending…":"Send message")));}
+    h("div",null,h(Button,{variant:p.onDark?"secondary":"primary",size:"lg",type:"submit"},h("span",{style:{display:"inline-grid",textAlign:"center"}},["Send message","Sending…"].map(function(w,i){return h("span",{key:w,style:{gridArea:"1/1",visibility:(st==="sending")===!!i?"visible":"hidden"}},w);})))));}
 var LINKEDIN="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z";
 function Glyph(p){return h("svg",{width:22,height:22,viewBox:"0 0 256 256",fill:"currentColor","aria-hidden":true},h("path",{d:p.d}));}
 function Footer(p){var form=p.showForm!==false;return el("footer",p,["heading","body","showForm","onSend","linkedinHref","year","signoff"],"am-footer",null,h("div",{className:"am-footer-in"},
@@ -154,10 +153,10 @@ function Corners() {
     h("h5", null, "Corners"), h("div", { className: "dsw-shapes" }, DATA.radius.map(function (x) { return h("figure", { key: x[0] }, h("i", { style: { borderRadius: "var(--" + x[0] + ")" } }), h("figcaption", null, h("b", null, x[0]), h("span", null, x[1]), x[2])); })),
     h("h5", null, "Shadows"), h("div", { className: "dsw-shapes" }, DATA.shadow.map(function (x) { return h("figure", { key: x[0] }, h("i", { className: /^offset/.test(x[0]) ? "" : "soft", style: { boxShadow: "var(--" + x[0] + ")", borderRadius: "var(--radius-button)" } }), h("figcaption", null, h("b", null, x[0]), h("span", null, /^offset/.test(x[0]) ? "Hard" : "Soft"), x[2])); })));
 }
-var MOTION = [["duration-press", "100ms", "ease-out", "A button going down when you press it."], ["duration-fast", "160ms", "ease-out", "Pointing at something, letting go, or leaving."], ["duration-base", "240ms", "ease-out", "A small change, like a menu arrow turning."], ["duration-slow", "400ms", "ease-out", "Words fading in, or a picture lifting."]];
+var MOTION = [["duration-press", "100ms", "ease-out", "A button going down when you press it."], ["duration-fast", "160ms", "ease-out", "Pointing at something, letting go, or leaving."], ["duration-base", "240ms", "ease-out", "A menu opening, or the form telling you something."], ["duration-slow", "400ms", "ease-out", "Words fading in, or a picture opening."]];
 /* the same distance and time for all four, so only the feel is different */
 var EASES = [["ease-out", "800ms", "ease-out", "Fast, then a soft landing. The one I use for almost everything."], ["ease-in-out", "800ms", "ease-in-out", "Slow at both ends, for something going from one place to another."], ["ease-exit", "800ms", "ease-exit", "Slow, then gone. For leaving."], ["ease-play", "800ms", "ease-play", "A little bounce. Only Ora, her ears and my drawings get this one."]];
-var MANNERS = [["Nobody waits", "The first screen is just there. If you jump to a section, the words are already in it."], ["It answers you first", "A button goes down the moment you press it, with a finger or a mouse."], ["Then it stops", "Only Ora keeps moving, and you can send her away."], ["Less motion is a real choice", "If your device asks for less, nothing slides, grows or bounces. Colours still change, so you know it heard you."]];
+var MANNERS = [["Nobody waits", "The first screen is just there. If you jump to a section, the words are already in it."], ["It answers you first", "A button goes down the moment you press it, with a finger or a mouse."], ["Things keep their place", "A picture opens from the spot you pressed, and goes back there after."], ["You can change your mind", "Close something while it’s still opening and it just turns around."], ["Then it stops", "Only Ora keeps moving, and you can send her away."], ["Less motion is a real choice", "If your device asks for less, nothing slides, grows or bounces. Colours still change, so you know it heard you."]];
 var SCROLL = [["settle-from", "88%", "The size a big picture starts at. It’s full size by the time it reaches the middle of the screen."], ["rise", "12px", "How far words lift as they fade in. Just enough to notice."], ["stagger", "40ms", "The gap between one block of words and the next, so they arrive in reading order."]];
 /* a small page to scroll, with the real effect in it. The number is read from the picture itself. */
 var SCENES = [["assets/map-cover.webp", "Lay of the Land", 1920, 1168], ["assets/vibe-cover.webp", "How I Vibe Coded This Site", 2560, 1558], ["assets/kindex-cover-small.webp", "Kindex", 1120, 682]];
@@ -206,7 +205,7 @@ var PARTS = [
   ["StageCard", "Cards and pictures", "One moment in a journey. It has no shadow, because you read it and don’t press it.", {}, function () { return h(A.StageCard, { stage: "Before", title: "Too many choices", image: "assets/ds/wanda.webp", imageAlt: "Drawing of Wanda, who has a straight bob and a navy blazer" }, "Wanda has a full schedule and no idea who to talk to."); }, 1],
   ["FramedPhoto", "Cards and pictures", "Every photo gets a navy outline and a coral shadow, like it’s been stuck on the page.", {}, function () { return h(A.FramedPhoto, { src: "assets/case-ora.webp", alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", width: 240, height: 300 }); }],
   ["DeviceShot", "Cards and pictures", "A phone screen with a caption. It keeps the product’s own colours.", {}, function () { return h(A.DeviceShot, { src: "assets/kindex-screens/map.webp", alt: "A Kindex screen with a map of an event and its booths" }, "Kindex helps you find your way around"); }],
-  ["Lightbox", "Cards and pictures", "Makes a picture bigger. Escape or a tap closes it, and you go back to where you were.", {}, function () { return h(LightboxDemo); }],
+  ["Lightbox", "Cards and pictures", "Makes a picture bigger. It opens from what you pressed. Escape or a tap sends it back there.", {}, function () { return h(LightboxDemo); }],
   ["GrainPanel", "Panels", "A quiet panel with paper grain, for a prompt or a workshop note.", {}, function () { return h(A.GrainPanel, { label: "What I asked for" }, h("p", null, "I want a cat to follow you around, based on Ora.")); }, 1],
   ["NavyPanel", "Panels", "The dark, lit ground behind one lead picture. It’s the only place a gradient is allowed.", {}, function () { return h(A.NavyPanel, null, h("p", { className: "dsw-onnavy" }, "One question, one answer")); }, 1],
   ["Navbar", "Finding your way", "The same on every page: logo, four links and one button.", { Screen: ["computer", "phone"] }, function (o) { return h(A.Navbar, { key: o.Screen, logoSrc: "assets/logo-mark.svg", logoEarsSrc: "assets/logo-ears.svg", links: LINKS, current: "Work", compact: o.Screen === "phone" }, h(A.Button, { href: "#" }, "Let’s Connect →")); }, 1],
@@ -218,7 +217,7 @@ var PARTS = [
   ["ResumeSheet", "The resume", "My resume as a sheet of paper. It has the biggest shadow in the system, and it’s used once.", {}, function () { return h(A.ResumeSheet, { logoSrc: "assets/logo-mark.svg", name: "Ora", role: "Senior cat, available for naps" }, h(A.ResumeEntry, { role: "Quality tester", org: "This website", dates: "2026 to now", points: ["Found that most things can be knocked off a desk.", "Sat on every button at least once."] })); }, 1],
   ["ResumeEntry", "The resume", "One job: role, place, dates and what I did there.", {}, function () { return h(A.ResumeEntry, { role: "Creative director", org: "The sofa", dates: "Mornings", points: ["Set the direction by lying on it."] }); }, 1],
 ];
-function LightboxDemo() { var s = useState(false); R.useEffect(function () { if (!s[0]) return; var el = document.querySelector(".am-lightbox"); /* above the window, even in full screen */ el.setAttribute("popover", "manual"); if (el.showPopover) el.showPopover(); el.querySelector("button").focus(); }, [s[0]]); return h(F, null, h(A.Button, { variant: "secondary", onClick: function () { s[1](true); } }, "Open the picture"), h(A.Lightbox, { open: s[0], onClose: function () { s[1](false); }, src: "assets/case-ora.webp", alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", label: "Ora, larger" })); }
+function LightboxDemo() { var s = useState(false); return h(F, null, h(A.Button, { variant: "secondary", onClick: function () { s[1](true); } }, "Open the picture"), h(A.Lightbox, { open: s[0], onClose: function () { s[1](false); }, src: "assets/case-ora.webp", width: 1120, height: 1400, alt: "Ora, a fluffy brown and white cat, slouched on a navy sofa", label: "Ora, larger" })); }
 /* the usual version first, then every other one */
 function versions(d) { var keys = Object.keys(d[3]), usual = {}, out = []; keys.forEach(function (k) { usual[k] = d[3][k][k === "Size" && d[3][k].length === 3 ? 1 : 0]; }); if (!keys.length) return [["", {}]]; keys.forEach(function (k, n) { d[3][k].forEach(function (v) { if (n && v === usual[k]) return; var o = Object.assign({}, usual); o[k] = v; out.push([k === "Size" ? ({ sm: "small", md: "medium", lg: "large" }[v] || v + " pixels") : v, o]); }); }); return out; }
 function Part(p) {
@@ -255,12 +254,14 @@ var NAV = [["start", "Start here", "", "", null, Start],
   ["words", "Words", "", "The voice", function () { return h("span", { className: "dsw-aa" }, "“ ”"); }, Words]];
 
 function Window() {
-  var a = useState("start"), at = a[0], e = useState(false), big = e[0], setBig = e[1], root = R.useRef(null), body = R.useRef(null), moved = R.useRef(false);
+  var a = useState("start"), at = a[0], e = useState(false), big = e[0], setBig = e[1], root = R.useRef(null), body = R.useRef(null), moved = R.useRef(false), spot = R.useRef(null), win = R.useRef(null);
+  /* full screen grows from where the window sits on the page; pressing again halfway turns it around */
+  var toggle = function () { if (big) return win.current.toggle(); spot.current = root.current.getBoundingClientRect(); setBig(true); };
   var go = function (id) { moved.current = true; a[1](id); }, page = NAV.find(function (x) { return x[0] === at; });
   R.useEffect(function () { if (!moved.current) return; body.current.scrollTop = 0; var t = body.current.querySelector("h4"); if (t) t.focus({ preventScroll: true }); }, [at]);
-  R.useEffect(function () { var el = root.current; if (!big) return; var key = function (ev) { if (document.querySelector(".am-lightbox")) return; if (ev.key === "Escape") setBig(false); if (ev.key === "Tab") { var f = [].filter.call(el.querySelectorAll("button:not(:disabled),a[href],input,select,textarea,[tabindex='0']"), function (x) { return x.offsetParent; }), a = document.activeElement, end = ev.shiftKey ? f[0] : f[f.length - 1]; if (a === end || !el.contains(a)) { ev.preventDefault(); (ev.shiftKey ? f[f.length - 1] : f[0]).focus(); } } }; el.setAttribute("popover", "manual"); if (el.showPopover) el.showPopover(); document.documentElement.style.overflow = "hidden"; document.addEventListener("keydown", key); return function () { document.removeEventListener("keydown", key); document.documentElement.style.overflow = ""; if (el.hidePopover) try { el.hidePopover(); } catch (x) {} el.removeAttribute("popover"); }; }, [big]);
+  R.useEffect(function () { var el = root.current; if (!big) return; var key = function (ev) { if (document.querySelector(".am-lightbox")) return; if (ev.key === "Escape" && !ev.defaultPrevented) win.current.close(); if (ev.key === "Tab") { var f = [].filter.call(el.querySelectorAll("button:not(:disabled),a[href],input,select,textarea,[tabindex='0']"), function (x) { return x.offsetParent; }), a = document.activeElement, end = ev.shiftKey ? f[0] : f[f.length - 1]; if (a === end || !el.contains(a)) { ev.preventDefault(); (ev.shiftKey ? f[f.length - 1] : f[0]).focus(); } } }; el.setAttribute("popover", "manual"); if (el.showPopover) el.showPopover(); win.current = window.grow(el, spot.current, { solid: true, closed: function () { setBig(false); } }); document.documentElement.style.overflow = "hidden"; document.addEventListener("keydown", key); return function () { win.current.end(); document.removeEventListener("keydown", key); document.documentElement.style.overflow = ""; if (el.hidePopover) try { el.hidePopover(); } catch (x) {} el.removeAttribute("popover"); }; }, [big]);
   return h("section", { ref: root, className: "dsw" + (big ? " big" : ""), "aria-label": "My design system, a window you can explore" },
-    h("div", { className: "dsw-bar" }, h("span", { className: "dsw-dots", "aria-hidden": true }, h("i"), h("i"), h("i")), h("b", null, "Aisha’s design system"), h("button", { type: "button", "aria-pressed": big, onClick: function () { setBig(!big); } }, big ? "Make it small" : "Full screen")),
+    h("div", { className: "dsw-bar" }, h("span", { className: "dsw-dots", "aria-hidden": true }, h("i"), h("i"), h("i")), h("b", null, "Aisha’s design system"), h("button", { type: "button", "aria-pressed": big, onClick: toggle }, big ? "Make it small" : "Full screen")),
     h("div", { className: "dsw-main" },
       h("nav", { "aria-label": "Design system" }, h("label", { className: "dsw-jump" }, h("span", null, "Go to"), h("select", { value: at, onChange: function (ev) { go(ev.target.value); } }, NAV.map(function (x) { return h("option", { key: x[0], value: x[0] }, x[1]); }))), h("ul", null, NAV.map(function (x) { return h("li", { key: x[0] }, h("button", { type: "button", "aria-current": at === x[0] ? "true" : undefined, onClick: function () { go(x[0]); } }, x[1])); }))),
       h("div", { className: "dsw-body", ref: body, tabIndex: 0, role: "region", "aria-label": page[1] }, h(page[5], { key: at, go: go }))));

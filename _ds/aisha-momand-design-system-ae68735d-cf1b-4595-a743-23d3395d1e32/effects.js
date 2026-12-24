@@ -84,3 +84,61 @@ window.initMotion=function(){
 
 /* Safari on a phone only shows pressed states once something listens for touches */
 addEventListener("touchstart",()=>{},{passive:true});
+
+/* A menu that opens from its button: const [open,setOpen,box]=useMenu(). Put box on the element that holds the button and the menu.
+   Escape, a tap elsewhere or tabbing past the end closes it. The movement is CSS (.menu-sheet and .toc-menu in effects.css),
+   so closing it halfway simply turns it around. */
+window.useMenu=function(){
+  const [open,setOpen]=React.useState(false),box=React.useRef(null);
+  React.useEffect(()=>{
+    if(!open)return;
+    const outside=e=>{if(box.current&&!box.current.contains(e.target))setOpen(false)};
+    const key=e=>{if(e.key!=="Escape")return;e.preventDefault();setOpen(false);box.current?.querySelector("[aria-expanded]")?.focus()};
+    document.addEventListener("pointerdown",outside);document.addEventListener("focusin",outside);document.addEventListener("keydown",key,true); /* before a window the menu sits in, so Escape closes one thing at a time */
+    return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("focusin",outside);document.removeEventListener("keydown",key,true)};
+  },[open]);
+  return[open,setOpen,box];
+};
+
+/* Windows open from the thing that was pressed and go back to it. grow() moves an element that is already in its final place.
+   from: the pressed element, its rectangle, or a function that returns either, asked again on the way back.
+   Closing halfway turns it around. closed() runs once it is back; solid skips the fade. */
+window.grow=function(el,from,{closed,backdrop,solid}={}){
+  const css=getComputedStyle(document.documentElement),ms=n=>parseFloat(css.getPropertyValue("--duration-"+n)),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const time=calm?ms("fast"):ms("slow"),back=calm?1:time/ms("base"),timing={duration:time,easing:css.getPropertyValue("--ease-out").trim()||"ease-out",fill:"both"};
+  const frames=()=>{
+    const fade={opacity:solid&&!calm?1:0},src=typeof from==="function"?from():from,a=src&&(src.getBoundingClientRect?src.getBoundingClientRect():src),b=el.getBoundingClientRect();
+    if(calm)return[fade,{opacity:1}];
+    if(!a||!a.width||!b.width||a.bottom<0||a.top>innerHeight)return[{...fade,transform:"scale(.96)"},{opacity:1,transform:"none"}];
+    let turn=0;if(src.nodeType){const m=new DOMMatrix(getComputedStyle(src).transform);turn=Math.atan2(m.b,m.a)}
+    return[{...fade,transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) rotate(${turn}rad) scale(${(src.offsetWidth||a.width)/b.width})`},{opacity:1,offset:.25},{opacity:1,transform:"none"}];
+  };
+  const main=el.animate(frames(),timing),all=[main];let leaving=false;
+  if(backdrop)try{all.push(backdrop.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:"::backdrop"}))}catch(e){}
+  const go=out=>{leaving=out;all.forEach(a=>{a.playbackRate=out?-back:1;a.play()})};
+  main.onfinish=()=>{if(leaving){leaving=false;closed&&closed()}};
+  return{
+    close(){if(leaving)return;if(main.playState==="finished")main.effect.setKeyframes(frames());if(!main.currentTime){closed&&closed();return}go(true)},
+    toggle(){leaving?go(false):this.close()},
+    end(){main.onfinish=null;all.forEach(a=>a.cancel())}
+  };
+};
+/* A <dialog> that opens this way. Close it with dialog.leave(). picture: the part that grows, if it isn't the whole dialog. */
+window.openDialog=function(dialog,from,picture){
+  if(dialog.open)return;
+  const off=new AbortController(),win=(dialog.showModal(),grow(picture||dialog,from,{backdrop:dialog,closed:()=>dialog.close()}));
+  dialog.leave=()=>win.close();
+  dialog.addEventListener("cancel",e=>{e.preventDefault();win.close()},{signal:off.signal});
+  dialog.addEventListener("close",()=>{off.abort();win.end();const src=typeof from==="function"?from():from;src&&src.focus&&src.focus({preventScroll:true})},{signal:off.signal});
+};
+
+/* Links to a place on the same page glide there when it is close, and jump when it is far, or with reduced motion */
+document.addEventListener("click",e=>{
+  const link=e.target.closest&&e.target.closest('a[href^="#"]:not(.skip-link)');
+  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const to=document.getElementById(link.hash.slice(1));
+  if(!to||matchMedia("(prefers-reduced-motion:reduce)").matches||Math.abs(to.getBoundingClientRect().top)>innerHeight*1.5)return;
+  e.preventDefault();if(location.hash!==link.hash)history.pushState(null,"",link.hash);
+  if(!to.hasAttribute("tabindex"))to.tabIndex=-1;
+  to.focus({preventScroll:true});to.scrollIntoView({behavior:"smooth",block:"start"});
+});

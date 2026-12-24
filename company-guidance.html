@@ -23,12 +23,12 @@
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/tokens/motion.css?v=2">
 <link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/styles.css?v=lean-3">
-<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=10">
+<link rel="stylesheet" href="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.css?v=11">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-3"></script>
-<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=4"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
+<script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=5"></script>
 <script defer src="ora.js?v=10" data-stay></script>
 <script src="da-drawings.js?v=31"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
@@ -116,23 +116,21 @@ function MenuIcon() {
 
 function Navbar() {
   const mobile = useIsMobile();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen, box] = useMenu();
   if (mobile) {
     return (
       <div style={{position:"sticky",top:0,zIndex:10,background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)"}} className="navbar-noise">
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 20px"}}>
+        <div ref={box} className="menu-row" style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 20px"}}>
           <a href="index.html" className="logo-link"><SiteLogo size={36} /></a>
           <button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)} style={{background:"none",border:"none",padding:10,cursor:"pointer",minHeight:44,minWidth:44,display:"inline-flex",alignItems:"center",justifyContent:"center"}}><MenuIcon /></button>
-        </div>
-        {open && (
-          <nav style={{display:"flex",flexDirection:"column",padding:"0 20px 16px",gap:4}}>
+          <nav className="menu-sheet" data-open={open}>
             <Link href="index.html" active>Work</Link>
             <Link href="about.html">About</Link>
             <Link href="resume.html">Resume</Link>
             <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
             <div style={{paddingTop:8}}><Button variant="primary" size="sm" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button></div>
           </nav>
-        )}
+        </div>
         <TableOfContents />
       </div>
     );
@@ -180,8 +178,10 @@ function TableOfContents() {
   const [hoverIdx, setHoverIdx] = React.useState(null);
   const [progress, setProgress] = React.useState(0);
   const [segFill, setSegFill] = React.useState(0);
-  const [open, setOpen] = React.useState(false);
-  React.useEffect(()=>{const onDoc=e=>{if(!e.target.closest(".toc-bar-inner"))setOpen(false);};document.addEventListener("click",onDoc);return()=>document.removeEventListener("click",onDoc);},[]);
+  const [open, setOpen, box] = useMenu();
+  /* true once the section has changed, so the number doesn’t roll as the page opens */
+  const rolls = React.useRef(false);
+  if (activeIdx) rolls.current = true;
   React.useEffect(() => {
     const onScroll = () => {
       const doc = document.documentElement;
@@ -207,22 +207,20 @@ function TableOfContents() {
   }, []);
   return (
     <div className="toc-bar">
-      <div className="toc-bar-inner">
+      <div className="toc-bar-inner" ref={box}>
         <button className="toc-bar-trigger" aria-expanded={open} aria-haspopup="true" onClick={()=>setOpen(o=>!o)}>
-          <span className="toc-bar-num num-badge-sm">{SECTIONS[activeIdx][0]}</span>
+          <span className="toc-bar-num num-badge-sm"><span key={activeIdx} className={rolls.current ? "roll" : undefined}>{SECTIONS[activeIdx][0]}</span></span>
           <span className="toc-bar-label">{SECTIONS[activeIdx][1]}</span>
           <span className="toc-bar-chev" aria-hidden="true"></span>
         </button>
         <span className="toc-bar-count">{activeIdx+1}/{SECTIONS.length}</span>
-        {open && (
-          <div className="toc-menu" role="menu">
+          <div className="toc-menu" role="menu" data-open={open}>
             {SECTIONS.map(([num,label,id],i)=>(
               <a key={id} href={`#${id}`} role="menuitem" className={`toc-menu-item${i===activeIdx?" active":""}`} onClick={()=>setOpen(false)}>
                 <span className="toc-menu-num num-badge-sm">{num}</span><span>{label}</span>
               </a>
             ))}
           </div>
-        )}
       </div>
       <div className="toc-bar-track" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(progress*100)} aria-valuemin={0} aria-valuemax={100}><div className="toc-bar-fill" style={{transform:`scaleX(${progress})`}}></div></div>
     </div>
