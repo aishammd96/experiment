@@ -184,8 +184,7 @@ const SECTIONS = [
   ["01","That Area Near the Highway","sec-01"],
   ["02","Where It Started","sec-02"],
   ["03","Four Decisions","sec-03"],
-  ["04","What I Changed","sec-04"],
-  ["05","The Outcome","sec-05"],
+  ["04","The Outcome","sec-04"],
 ];
 
 function TableOfContents() {
@@ -350,19 +349,6 @@ function Decision({ n, title, children, evidence, img, alt, flip }) {
   );
 }
 
-function Change({ title, before, after, altBefore, altAfter, w, h, children }) {
-  return (
-    <div style={{marginBottom:"var(--space-block)"}}>
-      <h3 style={h3Style}>{title}</h3>
-      <p style={{...bodyStyle,marginBottom:28}}>{children}</p>
-      <div className="ba">
-        <figure><figcaption style={labelStyle}>Before</figcaption><Shot name={before} alt={altBefore} w={w} h={h} /></figure>
-        <figure><figcaption style={labelStyle}>After</figcaption><Shot name={after} alt={altAfter} w={w} h={h} /></figure>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
@@ -469,21 +455,7 @@ function App() {
           </div>
           {hr}
 
-          <SectionHeading n="04" id="sec-04">What I Changed</SectionHeading>
-          <p style={{...introStyle,marginBottom:"var(--space-block)"}}>I found these four problems by using the demo myself.</p>
-          <Change title="Brand colours hid the controls" before="land-before" after="land-after" w="1280" h="920" altBefore="The map with a navy river and butter yellow fields." altAfter="The map with a soft blue river and green fields.">
-            I first coloured the land to match my site, with navy water and yellow fields. The yellow “Hide chat” button was hard to see against them. Land and water are now natural colours, and my brand colours are kept for the interface.
-          </Change>
-          <Change title="The card covered the place" before="card-before" after="card-after" w="1224" h="880" altBefore="A large card with three questions covers most of Heron Park." altAfter="Heron Park is fully visible, with a small name tag beside it and two questions around it.">
-            Tapping a place opened a large card on top of it. The selection was also coral and yellow, the same colours as high and moderate flood risk, so it looked like a risk rating. A selected place now has a navy outline, with a small name tag and two suggested questions beside it.
-          </Change>
-          <div style={grid(320,48)}>
-            <div><h3 style={h3Style}>There were too many suggestions</h3><p style={bodyStyle}>Suggested questions appeared in the chat, on the map and above the text box at the same time. After the welcome message, there are now at most two, in one spot.</p></div>
-            <div><h3 style={h3Style}>Different questions got the same answer</h3><p style={bodyStyle}>“Who lives here?” and “Is it growing?” both returned the same summary, and Ora kept suggesting questions she had already answered. Each question now has its own answer, and each suggestion moves on to something new.</p></div>
-          </div>
-          {hr}
-
-          <SectionHeading n="05" id="sec-05">The Outcome</SectionHeading>
+          <SectionHeading n="04" id="sec-04">The Outcome</SectionHeading>
           <p style={{...leadStyle,marginBottom:"var(--space-block)",maxWidth:"26em"}}>My exploration at work was added to our design system.</p>
           <div style={{...grid(260,32),marginBottom:"var(--space-block)"}}>
             {[["At work","Reusable patterns","It was an exploratory exercise, so there are no usage numbers to share. Being in the design system means other designers can reuse the patterns."],["This project","A demo you can try","It runs on computers and phones and includes a guided tour of the four decisions."],["Still unknown","Whether it works for people","I haven’t tested it. The studies support the ideas behind it, but they didn’t test this design."]].map(([l,h,x])=>(
