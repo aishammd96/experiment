@@ -65,9 +65,10 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .hero-panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 2.6 0 0 -.8 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .short-version{border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--white);box-shadow:8px 8px 0 var(--coral-500);padding:clamp(24px,3vw,40px)}
 .shot{display:block;width:100%;height:auto;border:2px solid var(--navy-900);border-radius:var(--radius-badge);box-sizing:border-box}
+.hero-shot.hero-panel{background:var(--coral-500)}.hero-shot img:first-child{box-shadow:0 0 0 2px var(--navy-900)}
 .hero-shot{display:flex;align-items:flex-end;padding:clamp(20px,4vw,56px);gap:0}
 .hero-shot img:first-child{flex:1;min-width:0}
-.hero-shot img:last-child{width:22%;margin-left:-13%;margin-bottom:-2%;position:relative;z-index:1;box-shadow:8px 8px 0 var(--coral-500)}
+.hero-shot img:last-child{width:22%;margin-left:-13%;margin-bottom:-2%;position:relative;z-index:1;box-shadow:8px 8px 0 var(--navy-900)}
 .guess{position:relative;border:2px solid var(--navy-900);border-radius:var(--radius-badge);overflow:hidden;background:#d9e6cc}
 .guess img{display:block;width:100%;height:auto}.guess svg{position:absolute;inset:0;width:100%;height:100%}
 .guess polygon{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;cursor:pointer;outline:none}
@@ -99,7 +100,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .way-row{display:flex;align-items:center;gap:14px}.way-row span{flex:none;padding:10px 16px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--butter-100);color:var(--navy-900);font:700 15px Inter,sans-serif}
 .way-row svg{flex:1;min-width:0;max-width:150px;height:44px;fill:none;stroke:var(--navy-900);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.way-row .back{stroke:var(--coral-500)}
 @media (max-width:900px){.decision,.decision.flip{grid-template-columns:minmax(0,1fr)}.decision.flip>figure{order:0}}
-@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}.marked .mark{width:21px;height:21px;font-size:11px;border-width:1.5px}.marked .ring{stroke-width:2}}
+@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--navy-900)}.shot{border-width:1.5px}.marked .mark{width:21px;height:21px;font-size:11px;border-width:1.5px}.marked .ring{stroke-width:2}}
 </style>
 </head>
 <body>
@@ -353,7 +354,7 @@ function Guess() {
 
 /* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
    "line" is the coral line, which stays bright too. If a picture is taken again, measure these again. */
-const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"281,933 304,933 327,933 349,933 372,933 395,933 418,933 440,933 463,933 486,933 509,933 531,933 554,933 577,933 600,933 622,933 645,933 667,928 689,920 708,909 728,896 746,883 764,869 781,854 798,839 815,824 832,809 849,794 866,779 883,764 900,749 918,734 935,720 953,706 972,692 991,680 1010,668 1031,658 1052,649 1074,644 1096,642"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,561,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[576,1013,501,90]],"line":""}};
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"281,933 304,933 327,933 349,933 372,933 395,933 418,933 440,933 463,933 486,933 509,933 531,933 554,933 577,933 600,933 622,933 645,933 667,928 689,920 708,909 728,896 746,883 764,869 781,854 798,839 815,824 832,809 849,794 866,779 883,764 900,749 918,734 935,720 953,706 972,692 991,680 1010,668 1031,658 1052,649 1074,644 1096,642"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[576,1013,501,90]],"line":""}};
 
 function Marked({ name, alt, notes }) {
   const { boxes, line } = MARKS[name];
