@@ -80,10 +80,11 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 /* The magnifying glass (magnify), and the button that opens the picture bigger */
 .look{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;background:none;border-radius:var(--radius-badge)}.look:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
 .look-sign{position:absolute;right:8px;bottom:8px;box-sizing:border-box;width:32px;height:32px;padding:4px;border:2px solid var(--navy-900);border-radius:8px;background:var(--butter-100);fill:none;stroke:var(--navy-900);stroke-width:2;stroke-linecap:round;transition:opacity var(--duration-fast)}
-.glass{position:absolute;left:-100px;top:-100px;box-sizing:border-box;width:200px;height:200px;border:4px solid var(--navy-900);border-radius:50%;background:var(--surface-page) no-repeat;box-shadow:0 0 0 2px #fff,0 12px 28px rgba(15,31,76,.35);opacity:0;scale:.9;pointer-events:none;transition:opacity var(--duration-fast),scale var(--duration-fast) var(--ease-out)}
+.glass{position:absolute;left:-100px;top:-100px;box-sizing:border-box;width:200px;height:200px;border:4px solid var(--navy-900);border-radius:50%;background:var(--surface-page);box-shadow:0 0 0 2px #fff,0 12px 28px rgba(15,31,76,.35);opacity:0;scale:.9;pointer-events:none;transition:opacity var(--duration-fast),scale var(--duration-fast) var(--ease-out)}
+.glass>span{position:absolute;inset:0;overflow:hidden;border-radius:50%}.glass>span>span{position:absolute;left:0;top:0;transform-origin:0 0}.glass svg{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-badge)}
 .glass::after{content:"";position:absolute;left:calc(85.4% + 2px);top:calc(85.4% + 2px);width:62px;height:14px;border-radius:7px;background:var(--navy-900);box-shadow:0 0 0 2px #fff;transform-origin:0 50%;transform:translateY(-50%) rotate(45deg)}
 .is-looking .glass{opacity:1;scale:1}.is-looking .look-sign{opacity:0}body:has(.is-looking) :is(.cursor-ring,.cursor-dot){opacity:0!important}
-.picture-dialog.wide{overflow:auto;place-items:safe center}.picture-dialog.wide>img{width:max(min(94vw,90dvh*1800/1113),min(900px,72dvh*1800/1113))}.picture-dialog.wide>button{position:fixed}
+.picture-dialog.wide{overflow:auto;place-items:safe center}.picture-dialog.wide>figure{margin:0;width:max(min(92vw,84dvh*1800/1113),min(900px,72dvh*1800/1113))}.picture-dialog.wide figcaption{position:sticky;left:20px;width:fit-content;max-width:calc(100vw - 40px)}.picture-dialog.wide .notes,.picture-dialog.wide .notes li{color:#fff}.picture-dialog.wide>button{position:fixed}
 /* Each picture is shown whole first. Then the rest dims, A appears, the coral line lights up from A, and B appears (initMotion in effects.js). Once. */
 .m-marks.m-wait :is(.dim,.ring,.mark){opacity:0}.m-marks.m-wait .mark{scale:var(--settle-from)}.m-marks .lit{stroke-dasharray:1}.m-marks.m-wait .lit{stroke-dashoffset:1}
 .m-marks:not(.m-wait) :is(.dim,.ring,.mark){transition:opacity var(--duration-slow) var(--ease-out),scale var(--duration-slow) var(--ease-out);transition-delay:var(--at,0ms)}.m-marks:not(.m-wait) .lit{transition:stroke-dashoffset 600ms var(--ease-in-out) 500ms}
@@ -361,53 +362,66 @@ function Guess() {
    "line" is the coral line, from A to B, which stays bright too. If a picture is taken again, measure these again. */
 const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"1096,642 1074,644 1052,649 1031,658 1010,668 991,680 972,692 953,706 935,720 918,734 900,749 883,764 866,779 849,794 832,809 815,824 798,839 781,854 764,869 746,883 728,896 708,909 689,920 667,928 645,933 622,933 600,933 577,933 554,933 531,933 509,933 486,933 463,933 440,933 418,933 395,933 372,933 349,933 327,933 304,933 281,933"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,560,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[582,1008,501,90]],"line":""}};
 
-/* A magnifying glass that follows the mouse over a picture. button: covers the picture. Touch and keyboard press the button instead. */
-function magnify(button, src) {
-  const ZOOM = 2.2, glass = document.createElement("span"); glass.className = "glass"; button.append(glass);
+/* A magnifying glass that follows the mouse over a picture. It holds a copy of the picture with its shading, outlines and letters, so it shows just what is on the page. button: covers the picture. Touch and keyboard press the button instead. */
+function magnify(button) {
+  const ZOOM = 1.6, glass = document.createElement("span"); glass.className = "glass"; glass.innerHTML = "<span><span></span></span>"; button.append(glass);
+  const sheet = glass.firstChild.firstChild; [...button.parentNode.children].forEach(el => { if (el !== button) { const copy = el.cloneNode(true); if (copy.alt) copy.alt = ""; sheet.append(copy); } });
   let x = 0, y = 0;
   const move = () => {
     const q = button.getBoundingClientRect(), k = q.width / button.offsetWidth, w = button.offsetWidth, h = button.offsetHeight, r = glass.clientWidth / 2;
     const a = Math.min(w, Math.max(0, (x - q.left) / k)), b = Math.min(h, Math.max(0, (y - q.top) / k));
-    glass.style.translate = `${a}px ${b}px`; glass.style.backgroundSize = `${w * ZOOM}px ${h * ZOOM}px`; glass.style.backgroundPosition = `${r - a * ZOOM}px ${r - b * ZOOM}px`;
+    glass.style.translate = `${a}px ${b}px`; sheet.style.cssText = `width:${w}px;height:${h}px;transform:translate(${r - a * ZOOM}px,${r - b * ZOOM}px) scale(${ZOOM})`;
   };
-  const on = e => { if (e.pointerType === "touch") return; x = e.clientX; y = e.clientY; if (!glass.style.backgroundImage) glass.style.backgroundImage = `url(${src})`; move(); button.classList.add("is-looking"); addEventListener("scroll", move, { passive: true }); };
+  const on = e => { if (e.pointerType === "touch") return; x = e.clientX; y = e.clientY; move(); button.classList.add("is-looking"); addEventListener("scroll", move, { passive: true }); };
   const off = () => { button.classList.remove("is-looking"); removeEventListener("scroll", move); };
   button.addEventListener("pointerenter", on); button.addEventListener("pointermove", on); button.addEventListener("pointerleave", off); button.addEventListener("click", off);
   return () => { off(); glass.remove(); button.removeEventListener("pointerenter", on); button.removeEventListener("pointermove", on); button.removeEventListener("pointerleave", off); button.removeEventListener("click", off); };
 }
 
-function Marked({ name, title, alt, notes }) {
-  const look = React.useRef(null), big = React.useRef(null), [open, setOpen] = React.useState(false), src = `assets/map-case/${name}.webp`;
-  React.useEffect(() => magnify(look.current, src), []);
-  /* on a phone the big picture is wider than the screen, so it opens at the spot that was tapped */
-  const spot = React.useRef(.5);
-  React.useEffect(() => {
-    const d = big.current; if (!d) return; let first = true;
-    openDialog(d, () => { if (first) { first = false; d.scrollLeft = d.scrollWidth * spot.current - d.clientWidth / 2; } return look.current; }, d.querySelector("img"));
-  }, [open]);
+/* The shading, outlines, line and letters over a picture */
+function Marks({ name, id = "m-" + name }) {
   const { boxes, line } = MARKS[name], at = i => ({"--at":`${300 + i * (line ? 650 : 200)}ms`});
   return (
-    <figure>
-      <div data-settle data-motion="marks" className="marked">
-        <Shot name={name} alt={alt} w="1800" h="1113" />
+    <React.Fragment>
         <svg viewBox="0 0 1800 1113" preserveAspectRatio="none" aria-hidden="true">
-          <mask id={`m-${name}`}>
+          <mask id={`${id}`}>
             <rect width="1800" height="1113" fill="#fff" />
             {line && <polyline className="lit" pathLength="1" points={line} fill="none" stroke="#000" strokeWidth="22" strokeLinecap="round" />}
             {boxes.map(([x,y,w,h]) => <rect key={x+y} x={x} y={y} width={w} height={h} rx="16" fill="#000" />)}
           </mask>
-          <rect className="dim" width="1800" height="1113" fill="#0f1f4c" fillOpacity=".5" mask={`url(#m-${name})`} />
+          <rect className="dim" width="1800" height="1113" fill="#0f1f4c" fillOpacity=".5" mask={`url(#${id})`} />
           {boxes.map(([x,y,w,h], i) => <rect key={x+y} style={at(i)} className="ring" x={x} y={y} width={w} height={h} rx="16" />)}
         </svg>
         {boxes.map(([x,y,w], i) => <b key={i} className="mark" aria-hidden="true" style={{...at(i),left:`${(x+w)/18}%`,top:`${y/11.13}%`}}>{"ABC"[i]}</b>)}
+    </React.Fragment>
+  );
+}
+
+function Marked({ name, title, alt, notes }) {
+  const look = React.useRef(null), big = React.useRef(null), [open, setOpen] = React.useState(false);
+  React.useEffect(() => magnify(look.current), []);
+  /* on a phone the big picture is wider than the screen, so it opens at the spot that was tapped */
+  const spot = React.useRef(.5);
+  React.useEffect(() => {
+    const d = big.current; if (!d) return; let first = true;
+    openDialog(d, () => { if (first) { first = false; d.scrollLeft = d.scrollWidth * spot.current - d.clientWidth / 2; } return look.current; }, d.querySelector(".marked"));
+  }, [open]);
+  return (
+    <figure>
+      <div data-settle data-motion="marks" className="marked">
+        <Shot name={name} alt={alt} w="1800" h="1113" />
+        <Marks name={name} />
         <button type="button" ref={look} className="look" aria-label={`See the picture bigger: ${title}`} onClick={e => { const q = e.currentTarget.getBoundingClientRect(); spot.current = e.detail ? (e.clientX - q.left) / q.width : .5; setOpen(true); }}>
           <svg className="look-sign" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
         </button>
       </div>
       {open && ReactDOM.createPortal(
-        <dialog ref={big} className="picture-dialog wide" aria-label={title} onClose={() => setOpen(false)} onClick={e => { if (e.target.tagName !== "IMG") big.current.leave(); }}>
+        <dialog ref={big} className="picture-dialog wide" aria-label={title} onClose={() => setOpen(false)} onClick={e => { if (!e.target.closest("figure")) big.current.leave(); }}>
           <button type="button" aria-label="Close">×</button>
-          <img src={src} alt={alt} width="1800" height="1113" />
+          <figure>
+            <div className="marked"><Shot name={name} alt={alt} w="1800" h="1113" /><Marks name={name} id={"big-" + name} /></div>
+            <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
+          </figure>
         </dialog>, document.body)}
       <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
     </figure>
