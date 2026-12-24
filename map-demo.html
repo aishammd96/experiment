@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font:15px/1.55 var(--body);overflow:hidden}
+body{margin:0;height:var(--tall,100dvh);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font:15px/1.55 var(--body);overflow:hidden}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -136,7 +136,7 @@ form:focus-within{box-shadow:3px 3px 0 var(--glow)}
 #panel{position:relative;display:grid;place-items:center;width:44px;padding:0;margin-right:4px;border-color:var(--line)}#panel:hover{border-color:var(--navy)}#panel svg{width:22px;height:22px}#panel .p{fill:currentColor;stroke:none}.solo #panel .p{fill:none}.solo #panel{background:var(--butter);border-color:var(--navy)}
 #panel::after{content:"Hide chat";position:absolute;left:0;top:calc(100% + 6px);z-index:20;padding:6px 10px;border-radius:6px;background:var(--navy);color:#fff;font-weight:600;font-size:13px;line-height:1.3;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}.solo #panel::after{content:"Open chat"}
 @media(hover:hover){#panel:hover::after{opacity:1;visibility:visible}}#panel:focus-visible::after{opacity:1;visibility:visible}
-#bar,#fold{display:none}
+#bar{display:none}
 #zoom .card{justify-self:start}
 #see .open{display:block;margin:4px 0 -4px;padding:6px 0;border:0;background:none;color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .solo #see{white-space:normal;max-width:min(340px,calc(100% - 40px))}
@@ -169,15 +169,31 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
 
 @media(max-width:860px){
  header{padding:6px 12px;gap:7px}h1{font-size:23px}header p{display:none}header div{gap:4px}.tool{padding:0 10px}
- main{grid-template-columns:minmax(0,1fr);grid-template-rows:47% minmax(0,1fr)}
- #map{order:-1;border-bottom:2px solid var(--navy)}#chat{border:0}
+ #chat{border:0}
  #log{padding:14px 16px 6px}form{margin:0 12px}.fine{margin:6px 14px 8px}
  #zoom{left:10px;top:10px;gap:8px}#zoom .z{display:none}
  #right{position:static;display:block}#find{position:absolute;right:10px;top:10px;width:min(220px,calc(100% - 78px))}
  #legend{position:absolute;left:10px;bottom:10px;max-width:220px;max-height:calc(100% - 20px);overflow:auto;z-index:4}#legend summary{padding:9px 13px}
  #see{left:auto;right:12px;bottom:12px;padding:7px 11px;font-size:13px;max-width:calc(100% - 165px);white-space:normal}#ora{width:68px;height:52px}
  #pop{padding:6px 38px 7px 11px}#pop h2{font-size:19px}#sugg{margin:0 12px 8px;padding:2px 0 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sugg .chip{min-height:42px;flex:none}#sats .chip{min-height:42px}body:not(.solo) .picked #see{display:none}
- main{grid-template-rows:45% minmax(0,1fr)}#chat{border-top:2px solid var(--navy)}#panel{display:none}#bar{display:block;flex:none}#hide{display:grid;place-items:center;width:140px;margin:0 auto;height:30px;padding:0;border:0;background:none}#hide::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--navy);opacity:.45}.solo main{grid-template-rows:minmax(0,1fr) auto}#map,.solo #map{grid-area:1/1;border-bottom:0}.solo #fold{grid-area:2/1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0;border:0;border-top:2px solid var(--navy);background:var(--butter);color:var(--navy);font-weight:700;font-size:14px}#fold svg{transform:rotate(90deg)}#chat{grid-area:2/1}.solo #see{max-width:calc(100% - 165px)}.touring form{display:none}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
+ #panel{display:none}.solo #see{max-width:calc(100% - 165px)}
+ /* the chat is a sheet over the map with three stops: low (just the question box), half, and full. The script sets --sheet (its height) and --lift
+    (how much of the map it covers). Below half the map grows to fill the space; above half the sheet slides over a map that stays still. */
+ html,body{overscroll-behavior:none}main,.solo main{display:block;overflow:hidden}
+ #map,.solo #map{position:absolute;inset:0 0 var(--lift,55%);z-index:0;border:0;transition:bottom .36s cubic-bezier(.32,.72,0,1)}
+ #chat,.solo #chat{display:flex;position:absolute;inset:auto 0 0;height:var(--sheet,55%);z-index:1;overflow:hidden;border-top:2px solid var(--navy);transition:height .36s cubic-bezier(.32,.72,0,1)}
+ #thread{z-index:2}.drag #chat,.drag #map,.now #chat,.now #map{transition:none!important}.drag{-webkit-user-select:none;user-select:none}
+ #log{overscroll-behavior:contain;padding-top:0}#log>:first-child{margin-top:2px}
+ #bar,#tour,form,.fine{touch-action:none}#sugg{touch-action:pan-x}
+ #bar{display:block;position:relative;flex:none;height:44px;cursor:grab}
+ #hide{display:grid;place-items:center;width:100%;height:44px;padding:0;border:0;background:none;touch-action:none;cursor:grab}#hide:focus-visible{outline-offset:-4px}
+ #hide::before{content:"";width:48px;height:5px;border-radius:3px;background:var(--navy);opacity:.45;transition:width .2s,opacity .2s}.drag #hide::before{width:64px;opacity:1}
+ #full{position:absolute;right:6px;top:0;display:flex;align-items:center;gap:6px;min-width:44px;height:44px;justify-content:center;padding:0 10px;border:0;background:none;color:var(--navy);font-weight:700;font-size:14px;touch-action:none}
+ #full span,.solo #full,.full #full svg{display:none}.full #full span{display:inline;text-decoration:underline;text-underline-offset:3px}
+ .fine{flex:none;overflow:hidden;white-space:nowrap;height:20px;transition:height .25s,margin .25s,opacity .2s}.solo .fine,.typing .fine{height:0;margin:0 14px 12px;opacity:0}.solo #sugg,.typing :is(#sugg,#sats,#find,#zoom,#legend,#see){display:none}
+ #log{transition:opacity .2s}.solo #log{opacity:0;visibility:hidden}.full #chat{border-top-color:transparent}
+ form,#tour{flex:none}
+ .touring form{display:none}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
  .lab{font-size:15px}.rep{padding:24px 18px}.rep h2{font-size:31px}.rep svg.mini{height:200px}.figs dd{font-size:30px}
 }
 @media(max-width:860px) and (max-height:720px){body:not(.solo) .picked #find,body:not(.solo) .picked #zoom{display:none}#pop:not([hidden])+#ora{display:none}}
@@ -199,7 +215,7 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
 </header>
 <main>
   <section id="chat" aria-label="Conversation">
-    <div id="bar"><button id="hide" aria-expanded="true" aria-controls="chat" aria-label="Hide chat"></button></div>
+    <div id="bar"><button id="hide" aria-expanded="true" aria-controls="chat" aria-label="Hide chat"></button><button id="full" aria-pressed="false" aria-label="Full view of the chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.500 6.500M10 20H4v-6M4 20l6.500-6.500"/></svg><span>See map</span></button></div>
     <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
     <div id="tour" role="status" hidden></div>
     <div id="sugg"></div>
@@ -209,7 +225,6 @@ dialog::backdrop{background:rgba(13,26,58,.62)}
     </form>
     <p class="fine">Personal project. City, data and answers are made up.</p>
   </section>
-  <button id="fold" aria-expanded="false" aria-controls="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Open chat</span></button>
   <section id="map" aria-label="Map">
     <svg id="svg" role="img" aria-label="Ink-drawn map of Port Linden. Use the search box to choose a neighbourhood by name."><g id="world"></g><g id="over"></g><g id="labs"></g><path id="loop"/></svg>
     <div id="see" class="card" aria-live="off"></div>
@@ -333,7 +348,7 @@ const draw=()=>{const[w,h]=size,k=view.k,tx=w/2-view.x*k,ty=h/2-view.y*k,t=`tran
   $('nums').innerHTML=cands.map((z,i)=>{const q=screen(z.lab);return`<g transform="translate(${q[0]} ${q[1]})"><circle r="15" fill="#fbeec3" stroke="#4a6bbd" stroke-width="1.8"/><text y="5" text-anchor="middle" fill="${N}" style="font:700 15px var(--body)">${i+1}</text></g>`}).join('');$('nums').style.pointerEvents='none';
   if(picked){const p=$('pop'),head=$('ora').offsetHeight,mr=$('map').getBoundingClientRect(),pt=picked.pts.map(screen),X=pt.map(q=>q[0]),Y=pt.map(q=>q[1]),L=Math.min(...X),R=Math.max(...X),A=Math.min(...Y),B=Math.max(...Y);
     /* the tag and the questions sit around the place, never on it: each takes the free spot that covers least, then stays there */
-    const taken=[[L,A,R,B,5],...['fold','see','find','legend'].map($).concat($('zoom')).filter(n=>n.offsetWidth).map(n=>{const c=n.getBoundingClientRect();return[c.left-mr.left,c.top-mr.top,c.right-mr.left,c.bottom-mr.top,4]})];
+    const taken=[[L,A,R,B,5],...['see','find','legend'].map($).concat($('zoom')).filter(n=>n.offsetWidth).map(n=>{const c=n.getBoundingClientRect();return[c.left-mr.left,c.top-mr.top,c.right-mr.left,c.bottom-mr.top,4]})];
     [p,...($('map').classList.contains('flying')?[]:$('sats').children)].forEach((el,n)=>{const W=el.offsetWidth,H=el.offsetHeight,up=n?0:head,cx=(L+R)/2-W/2,cy=(A+B)/2-H/2,g=n?12:14;
       const cost=([x,y])=>taken.reduce((t,q)=>t+q[4]*Math.max(0,Math.min(x+W+7,q[2])-Math.max(x-7,q[0]))*Math.max(0,Math.min(y+H+7,q[3])-Math.max(y-up-7,q[1])),0);
       const all=n?[[cx,A-H-g],[cx,B+g],[L-W-g,cy],[R+g,cy],[R+g,B-H],[L-W-g,A],[L-W-g,B-H],[R+g,A],[R-20,B+g],[L-W+20,B+g],[R-20,A-H-g],[L-W+20,A-H-g],[cx,B+g+H+10],[R+g,B+g+H+10]]:[[R+g,cy+14],[L-W-g,cy+14],[R+g,A+head],[R+g,B-H],[L-W-g,A+head],[L-W-g,B-H],[cx,B+head+4],[cx,A-H-g]];
@@ -383,12 +398,12 @@ const tie=()=>{const T=$('thread'),b=$('chat').parentNode.getBoundingClientRect(
   /* the line leaves the words by the chat's margin, then steers around anything sitting on the map */
   const flat=small.matches,ctx=tied.el.id==='ctx',rel=r=>[r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top],mt=m.top-b.top,ml=m.left-b.left,mb=m.bottom-b.top,end=[X,Y];
   const x0=(ctx?e.right+4:flat?(e.left+e.right)/2:e.right-1)-b.left,y=(ctx?(e.top+e.bottom)/2:e.bottom+1)-b.top,o=target(),ora=$('ora');
-  let boxes=[$('fold'),$('see'),$('find'),$('legend'),...document.querySelectorAll('#zoom>.card'),...($('pop').hidden?[]:[$('pop')]),...$('sats').children].filter(n=>n.offsetWidth&&!(flat&&n.id==='fold')).map(n=>rel(n.getBoundingClientRect()));
+  let boxes=[$('see'),$('find'),$('legend'),...document.querySelectorAll('#zoom>.card'),...($('pop').hidden?[]:[$('pop')]),...$('sats').children].filter(n=>n.offsetWidth).map(n=>rel(n.getBoundingClientRect()));
   if(ora.offsetWidth)boxes.push([ml+o[0],mt+o[1],ml+o[0]+ora.offsetWidth,mt+o[1]+ora.offsetHeight-6]);
   const raw=boxes;boxes=boxes.map(r=>[r[0]-12,r[1]-12,r[2]+15,r[3]+15]).filter(r=>!inBox(end,r));
   let lead,start;
   if(flat){const gx=X>size[0]/2?size[0]-6:6;let top=mb;raw.filter(r=>r[0]<gx+22&&r[2]>gx-22).sort((p,q)=>q[3]-p[3]).forEach(r=>{if(r[3]>top-46)top=Math.min(top,r[1])});lead=[[x0,y],[gx,y]];start=[gx,Math.max(mt+20,top-16)]}
-  else{const E=g.right-b.left,f=rel($('fold').getBoundingClientRect());let out=y;if(y>f[1]-14&&y<f[3]+17){const up=f[1]-15,dn=f[3]+18;out=Math.abs(up-y)+Math.abs(up-Y)<Math.abs(dn-y)+Math.abs(dn-Y)?up:dn}
+  else{const E=g.right-b.left;let out=y;
     lead=out===y?[[x0,y]]:[[x0,y],[E-9,y],[E-9,out]];start=[E+4,out]}
   const S=start,c1=flat?[S[0],S[1]-50]:[S[0]+70,S[1]],c2=flat?[X,Y+60]:[X-90,Y],bez=t=>[0,1].map(i=>(1-t)**3*S[i]+3*(1-t)**2*t*c1[i]+3*(1-t)*t*t*c2[i]+t**3*end[i]);
   let clear=true;for(let t=0;t<=1&&clear;t+=.02)clear=!boxes.some(r=>inBox(bez(t),r));
@@ -557,7 +572,7 @@ log.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.
   if('tour'in d)startTour();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
   else if('copy'in d){const c=b.closest('.acts').parentNode,t=[...c.querySelectorAll('h2,p,tr')].map(x=>[...(x.tagName==='TR'?x.children:[x])].map(y=>y.textContent).join('  ')).join('\n');copy(t,b)}};
 const copy=async(t,b)=>{if(b.dataset.busy)return;let ok=true;b.dataset.busy=1;try{await navigator.clipboard.writeText(t)}catch{ok=false}const o=b.innerHTML,w=b.classList.contains('btn');b.innerHTML=w?ok?'Copied':'Couldn’t copy':icon(ok?'M5 13l4 4L19 7':'M6 6l12 12M18 6L6 18');setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1500)};
-$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();$('q').value='';ask(q)};
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();$('q').value='';if(small.matches&&stop==='low')stopAt('half');ask(q)};
 
 const shut=D=>D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-x]'))D.close()});shut($('rep'));shut($('ideas'));
 const report=()=>{setLayer('flood');setCands([]);const p=sum(high,z=>z.pop),D=$('rep');
@@ -580,11 +595,57 @@ $('why').onclick=()=>{const D=$('ideas');D.innerHTML=`<div class="rep"><h2>Why i
   D.onclick=e=>{const b=e.target.closest('[data-i]');if(b){D.close();IDEAS[b.dataset.i][5]()}};D.showModal();D.scrollTop=0};
 
 /* ---------- Hide or show the chat ---------- */
-const solo=v=>{document.body.classList.toggle('solo',v);$('panel').setAttribute('aria-expanded',!v);untie();if(!v){spoken='';seen='';const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14}
+const solo=v=>{if(small.matches)return stopAt(v?'low':'half');
+  document.body.classList.toggle('solo',v);$('panel').setAttribute('aria-expanded',!v);untie();if(!v)opened();
   requestAnimationFrame(()=>{size=[$('map').clientWidth,$('map').clientHeight];see();picked?draw():whole();if(!walk)seat()})};
+const opened=()=>{spoken='';seen='';const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14};
+
+/* Phones: the chat is a sheet you swipe between three stops. Drag it by anything that doesn't scroll, or pull the messages down once they are at the top.
+   Every stop can also be reached by a tap (the handle and the button beside it) or the arrow keys, so nobody has to swipe. */
+const ROOM=$('chat').parentNode,STOPS=['low','half','full'];let stop='half',tall=0,home=true;
+const outer=n=>{const c=getComputedStyle(n);return c.display==='none'?0:n.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)};
+const heights=()=>{const H=ROOM.clientHeight,low=Math.min(H*.5,$('bar').offsetHeight+14+(step>=0?outer($('tour')):outer($('f'))));return{low,half:Math.max(H*.55,Math.min(250,H*.7)),full:H}};
+const atWhole=()=>{const f=fit(zones);return!picked&&Math.abs(view.k/f.k-1)<.03&&Math.abs(view.x-f.x)<30&&Math.abs(view.y-f.y)<30};
+const setTall=h=>{const{half}=heights();tall=h;ROOM.style.setProperty('--sheet',h+'px');ROOM.style.setProperty('--lift',Math.min(h,half)+'px')};
+const place=now=>{if(!small.matches||drag?.on)return;if(now){ROOM.classList.add('now');setTimeout(()=>ROOM.classList.remove('now'),40)}setTall(heights()[stop])};
+const stopAt=to=>{const was=stop,B=document.body.classList;if(!drag?.on)home=atWhole();stop=to;B.toggle('solo',to==='low');B.toggle('full',to==='full');untie();
+  if(was==='low'&&to!=='low')opened();
+  $('hide').setAttribute('aria-expanded',to!=='low');$('hide').setAttribute('aria-label',{low:'Open chat',half:'Hide chat',full:'Make chat smaller'}[to]);
+  $('full').setAttribute('aria-pressed',to==='full');$('full').setAttribute('aria-label',to==='full'?'See the map':'Full view of the chat');
+  if(to==='full')$('q').blur();place();clearTimeout(settled);settled=setTimeout(()=>{see();if(to!=='full'&&home&&!picked&&!cands.length)whole();else draw()},still?0:380)};
+let drag=null,settled=0,ate=0;
+const grab=(y,x)=>{drag={y,x,h:$('chat').offsetHeight,on:false,past:[[performance.now(),y]]}};
+const pull=(y,x)=>{const d=drag;if(!d)return false;
+  if(!d.on){const dy=Math.abs(y-d.y),dx=Math.abs(x-d.x);if(Math.max(dx,dy)<6)return false;if(dx>dy){drag=null;return false}d.on=true;d.y=y;d.h=$('chat').offsetHeight;home=atWhole();clearTimeout(settled);untie();ROOM.classList.add('drag');if($('q')===document.activeElement)$('q').blur()}
+  const{low,half,full}=heights();let h=d.h+d.y-y;if(h>full)h=full;if(h<low)h=low-(low-h)*.25; /* it gives a little past the lowest stop, so the end can be felt */
+  d.past.push([performance.now(),y]);if(d.past.length>6)d.past.shift();document.body.classList.toggle('solo',h<low+50);document.body.classList.toggle('full',h>half+(full-half)*.6);setTall(h);return true};
+const drop=()=>{const d=drag;drag=null;if(!d?.on)return;ate=performance.now();ROOM.classList.remove('drag');
+  const a=d.past.find(p=>performance.now()-p[0]<120),z=d.past.at(-1),v=a&&z[0]>a[0]?(a[1]-z[1])/(z[0]-a[0]):0,H=heights(),aim=tall+v*160; /* px a ms, up is positive */
+  let to=STOPS.reduce((m,k)=>Math.abs(H[k]-aim)<Math.abs(H[m]-aim)?k:m);
+  if(Math.abs(v)>.35&&(H[to]-tall)*v<0)to=STOPS[Math.max(0,Math.min(2,STOPS.indexOf(to)+Math.sign(v)))]; /* a quick flick always goes the way it was thrown */
+  const far=tall-H[stop];if(to===stop&&Math.abs(far)>48&&far*v>=0)to=STOPS[Math.max(0,Math.min(2,STOPS.indexOf(stop)+Math.sign(far)))]; /* a slow swipe counts too: past a thumb's width it moves on */
+  void ROOM.offsetHeight;stopAt(to)};
+$('chat').addEventListener('pointerdown',e=>{if(small.matches&&!e.button&&!e.target.closest('#log'))grab(e.clientY,e.clientX)});
+addEventListener('pointermove',e=>{if(drag&&!drag.log&&pull(e.clientY,e.clientX))e.preventDefault()});
+/* Android drops the click of a tap that follows a fast swipe, so the two buttons answer to the finger lifting; a click after that is the same tap */
+let lifted=0;const press=(id,go)=>$(id).onclick=()=>{if(performance.now()-lifted>500)go()};
+const flip={hide:()=>stopAt(stop==='half'?'low':'half'),full:()=>stopAt(stop==='full'?'half':'full')};
+addEventListener('pointerup',e=>{if(!drag||drag.log)return;const b=e.pointerType!=='mouse'&&!drag.on&&e.target.closest?.('#hide,#full');drop();if(b){lifted=performance.now();flip[b.id]()}});addEventListener('pointercancel',()=>drag&&!drag.log&&drop());
+log.addEventListener('touchstart',e=>{if(small.matches&&e.touches.length===1&&log.scrollTop<=0){grab(e.touches[0].clientY,e.touches[0].clientX);drag.log=true}},{passive:true});
+log.addEventListener('touchmove',e=>{if(!drag?.log)return;const t=e.touches[0];if(!drag.on&&t.clientY<drag.y){drag=null;return}if(pull(t.clientY,t.clientX)&&e.cancelable)e.preventDefault()},{passive:false});
+for(const k of['touchend','touchcancel'])log.addEventListener(k,()=>drag?.log&&drop());
+$('chat').addEventListener('click',e=>{if(performance.now()-ate<80){e.stopPropagation();e.preventDefault()}},true); /* the end of a swipe is not a tap */
+$('chat').addEventListener('dragstart',e=>e.preventDefault());
+log.addEventListener('click',e=>{if(small.matches&&stop==='full'&&e.target.closest('[data-go]'))stopAt('half')},true); /* choosing a place shows it */
+press('full',flip.full);press('hide',flip.hide);
+$('hide').onkeydown=e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d&&small.matches){e.preventDefault();stopAt(STOPS[Math.max(0,Math.min(2,STOPS.indexOf(stop)+d))])}};
+/* the keyboard covers the bottom of a phone screen, so the page shrinks to the part that can still be seen */
+const vv=visualViewport,fitKeys=()=>{if(!vv||!small.matches||vv.scale>1.05)return;const on=document.activeElement===$('q')&&innerHeight-vv.height>120,E=document.documentElement;
+  if(on===document.body.classList.contains('typing')&&!on)return;document.body.classList.toggle('typing',on);if(on){E.style.setProperty('--tall',vv.height+'px');scrollTo(0,0)}else E.style.removeProperty('--tall');place(true)};
+vv?.addEventListener('resize',fitKeys);$('q').addEventListener('blur',()=>setTimeout(fitKeys,60));
+small.addEventListener('change',()=>{document.body.classList.remove('solo','full');stop='half';place(true)});
+new ResizeObserver(()=>place(true)).observe(ROOM);for(const n of['f','tour'])new ResizeObserver(()=>stop!=='half'&&place()).observe($(n));
 $('panel').onclick=()=>{const v=!document.body.classList.contains('solo');if(v&&step>=0)endTour();solo(v)};
-$('hide').onclick=()=>{if(step>=0)endTour();solo(true);$('fold').focus()};
-$('fold').onclick=()=>{solo(false);$('hide').focus()};
 $('see').onclick=e=>{if(e.target.closest('.open'))solo(false)};
 
 /* ---------- Guided tour: people do each step themselves, or let Ora show them ---------- */
@@ -605,6 +666,7 @@ const unaim=()=>{document.querySelectorAll('.aim').forEach(e=>e.classList.remove
 const showStep=i=>{step=i;unaim();const t=TOUR[i],n=TOUR.length-1;t.in?.();$('tour').hidden=false;document.body.classList.add('touring');document.body.classList.toggle('asking',i===1);
   $('tour').innerHTML=`<div class="steps" aria-hidden="true">${TOUR.slice(0,n).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><h2>${t.h}</h2><p>${t.p}</p><div class="row">${t.end?'<button class="chip start" data-t="end">Explore on my own</button><button class="chip" data-t="why">Why it works</button>':`<button class="chip" data-t="show">${t.label||'Show me'}</button><button class="skip" data-t="end">Skip the tour</button>`}</div>`;
   if(t.zone!==undefined)$('aim').setAttribute('d',zones[t.zone].d);t.aim?.()?.classList.add('aim');
+  if(small.matches){if(stop==='full'||stop==='low'&&t.on==='follow')stopAt('half');else place()}
   const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14;
   if(t.on==='follow'){const e=t.aim(),L=log.getBoundingClientRect(),q=e?.getBoundingClientRect();if(q&&q.bottom>L.bottom-12)log.scrollTop+=q.bottom-L.bottom+40}};
 const emit=k=>{if(step<0||moving||TOUR[step].on!==k)return;unaim();const at=step;moving=setTimeout(()=>{moving=0;if(step===at)showStep(at+1)},k==='follow'?1700:k==='loop'?1500:step===4?2600:900)};
