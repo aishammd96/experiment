@@ -56,7 +56,7 @@ function ReadingBar(p){var st=R.useState(!!p.defaultOpen),open=st[0],set=st[1],a
       h("button",{type:"button","aria-expanded":open,onClick:function(){set(!open);}},h(NumBadge,{size:"sm"},s[a].number),h("span",null,s[a].label),h("span",{className:"am-chev","aria-hidden":true})),
       h("span",{className:"am-count"},(a+1)+"/"+s.length),
       open?h("nav",{className:"am-menu","aria-label":"Sections"},s.map(function(x,i){return h("a",{key:i,href:x.href||"#","aria-current":i===a?"true":undefined,onClick:function(){set(false);}},h(NumBadge,{size:"sm"},x.number),h("span",null,x.label));})):null),
-    h("div",{className:"am-track",role:"progressbar","aria-label":"Reading progress","aria-valuenow":pc,"aria-valuemin":0,"aria-valuemax":100},h("div",{style:{width:pc+"%"}})));}
+    h("div",{className:"am-track",role:"progressbar","aria-label":"Reading progress","aria-valuenow":pc,"aria-valuemin":0,"aria-valuemax":100},h("div",{style:{transform:"scaleX("+pc/100+")"}})));}
 function ContentsIndex(p){return el("nav",p,["sections"],"am-toc",{"aria-label":"Table of contents"},p.sections.map(function(x,i){return h("a",{key:i,href:x.href||"#"},h(NumBadge,{size:"sm"},x.number),h("span",null,x.label));}));}
 var EMPTY={name:"",email:"",message:""};
 function checkContact(v){var e={};
@@ -117,7 +117,7 @@ function Head(p) { return h("header", { className: "dsw-head" }, h("h4", { tabIn
 /* ── start ── */
 var RULES = [["One page colour", "Everything sits on the same warm off-white. Navy gives structure, butter marks things, and coral is for what you press."], ["Hard shadows mean “press me”", "Buttons get one, and so do a few framed things. Nothing else does."], ["Two fonts", "Cormorant Garamond for headings. Inter for everything you read or use."], ["One coral word a page", "In the headline. If everything is special, nothing is."], ["Readable first", "Text has to pass a contrast check, and anything you tap is at least 44 pixels tall."]];
 function Start(p) {
-  var live = Object.keys(A).length, n = DATA.color.length + DATA.space.length + DATA.radius.length + DATA.shadow.length + DATA.type.length + MOTION.length + SCROLL.length;
+  var live = Object.keys(A).length, n = DATA.color.length + DATA.space.length + DATA.radius.length + DATA.shadow.length + DATA.type.length + MOTION.length + EASES.length + SCROLL.length;
   return h(F, null, h(Head, { title: "The whole system" }, "These are the real parts this site is made from: " + n + " tokens and " + live + " components. Have a wander. Ora already has."),
     h("div", { className: "dsw-tiles" }, NAV.slice(1).map(function (x) { return h("button", { key: x[0], type: "button", onClick: function () { p.go(x[0]); } }, h("span", { className: "dsw-tile-art", "aria-hidden": true }, x[4]()), h("b", null, x[1]), h("span", null, x[3])); })),
     h("h5", null, "The five rules"), h("ol", { className: "dsw-rules" }, RULES.map(function (r, i) { return h("li", { key: i }, h(A.NumBadge, { size: "sm" }, String(i + 1)), h("div", null, h("b", null, r[0]), h("p", null, r[1]))); })));
@@ -154,8 +154,11 @@ function Corners() {
     h("h5", null, "Corners"), h("div", { className: "dsw-shapes" }, DATA.radius.map(function (x) { return h("figure", { key: x[0] }, h("i", { style: { borderRadius: "var(--" + x[0] + ")" } }), h("figcaption", null, h("b", null, x[0]), h("span", null, x[1]), x[2])); })),
     h("h5", null, "Shadows"), h("div", { className: "dsw-shapes" }, DATA.shadow.map(function (x) { return h("figure", { key: x[0] }, h("i", { className: /^offset/.test(x[0]) ? "" : "soft", style: { boxShadow: "var(--" + x[0] + ")", borderRadius: "var(--radius-button)" } }), h("figcaption", null, h("b", null, x[0]), h("span", null, /^offset/.test(x[0]) ? "Hard" : "Soft"), x[2])); })));
 }
-var MOTION = [["duration-fast", "120ms", "ease-out", "A colour change when you point at something."], ["duration-press", "220ms", "ease-expo", "A button lifting, or dropping when it’s pressed."], ["duration-base", "240ms", "ease-out", "A menu opening."], ["duration-slow", "480ms", "ease-in-out", "A picture rising on hover."], ["ease-expo", "480ms", "ease-expo", "Fast, then a soft landing. The one I use most."], ["ease-out", "480ms", "ease-out", "The same idea, but calmer."], ["ease-in-out", "480ms", "ease-in-out", "Slow at both ends."]];
-var SCROLL = [["settle-from", "88%", "The size a big picture starts at. It’s full size by the time it reaches the middle of the screen."], ["rise", "12px", "How far words lift as they fade in. Just enough to notice."]];
+var MOTION = [["duration-press", "100ms", "ease-out", "A button going down when you press it."], ["duration-fast", "160ms", "ease-out", "Pointing at something, letting go, or leaving."], ["duration-base", "240ms", "ease-out", "A small change, like a menu arrow turning."], ["duration-slow", "400ms", "ease-out", "Words fading in, or a picture lifting."]];
+/* the same distance and time for all four, so only the feel is different */
+var EASES = [["ease-out", "800ms", "ease-out", "Fast, then a soft landing. The one I use for almost everything."], ["ease-in-out", "800ms", "ease-in-out", "Slow at both ends, for something going from one place to another."], ["ease-exit", "800ms", "ease-exit", "Slow, then gone. For leaving."], ["ease-play", "800ms", "ease-play", "A little bounce. Only Ora, her ears and my drawings get this one."]];
+var MANNERS = [["Nobody waits", "The first screen is just there. If you jump to a section, the words are already in it."], ["It answers you first", "A button goes down the moment you press it, with a finger or a mouse."], ["Then it stops", "Only Ora keeps moving, and you can send her away."], ["Less motion is a real choice", "If your device asks for less, nothing slides, grows or bounces. Colours still change, so you know it heard you."]];
+var SCROLL = [["settle-from", "88%", "The size a big picture starts at. It’s full size by the time it reaches the middle of the screen."], ["rise", "12px", "How far words lift as they fade in. Just enough to notice."], ["stagger", "40ms", "The gap between one block of words and the next, so they arrive in reading order."]];
 /* a small page to scroll, with the real effect in it. The number is read from the picture itself. */
 var SCENES = [["assets/map-cover.webp", "Lay of the Land", 1920, 1168], ["assets/vibe-cover.webp", "How I Vibe Coded This Site", 2560, 1558], ["assets/kindex-cover-small.webp", "Kindex", 1120, 682]];
 function ScrollDemo() {
@@ -167,14 +170,18 @@ function ScrollDemo() {
     SCENES.map(function (x, i) { return h("figure", { key: x[0] }, h(A.Settle, { src: x[0], width: x[2], height: x[3], onLoad: read }), h("figcaption", null, h("span", null, x[1]), h("b", { "aria-hidden": true }, (size[i] || 100) + "%"))); }),
     works ? h("p", { className: "dsw-end" }, "Now go back up. You’re the one moving them.") : null);
 }
-function Motion() {
+function Races(p) {
   var s = useState({}), on = s[0], set = s[1]; var run = function (k) { set(function (o) { var n = Object.assign({}, o); n[k] = !o[k]; return n; }); };
-  return h(F, null, h(Head, { title: "Motion" }, "Things move to answer you or to explain something, and then they stop. If your device asks for less motion, they don’t move at all."),
+  return h(F, null, h("ul", { className: "dsw-motion" }, p.of.map(function (m) { return h("li", { key: m[0] }, h("div", null, h("b", null, m[0]), p.times ? h("span", null, m[1]) : null, h("p", null, m[3])), h("div", { className: "dsw-track" + (on[m[0]] ? " on" : "") }, h("i", { style: { transition: "transform " + (p.times ? "var(--" + m[0] + ")" : m[1]) + " var(--" + m[2] + ")" } })), h(A.Button, { variant: "secondary", size: "sm", onClick: function () { run(m[0]); }, "aria-label": "Play " + m[0] }, "Play")); })),
+    h("button", { type: "button", className: "dsw-link", onClick: function () { p.of.forEach(function (m) { run(m[0]); }); } }, "Race them all"));
+}
+function Motion() {
+  return h(F, null, h(Head, { title: "Motion" }, "Things move to answer you or to explain something, and then they stop."),
     h("h5", null, "Scrolling"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "Big pictures grow gently into place, and your scroll is what moves them. Stop and they stop. They’re never hidden, so nobody waits to see the work. Lines stay still, and words just fade in."),
     h(ScrollDemo), h("dl", { className: "dsw-list" }, SCROLL.map(function (x) { return h("div", { key: x[0] }, h("dt", null, x[0], h("span", null, x[1])), h("dd", null, x[2])); })),
-    h("h5", null, "Timing"),
-    h("ul", { className: "dsw-motion" }, MOTION.map(function (m) { return h("li", { key: m[0] }, h("div", null, h("b", null, m[0]), h("span", null, m[1]), h("p", null, m[3])), h("div", { className: "dsw-track" + (on[m[0]] ? " on" : "") }, h("i", { style: { transition: "transform " + m[1] + " var(--" + m[2] + ")" } })), h(A.Button, { variant: "secondary", size: "sm", onClick: function () { run(m[0]); }, "aria-label": "Play " + m[0] }, "Play")); })),
-    h("button", { type: "button", className: "dsw-link", onClick: function () { MOTION.forEach(function (m) { run(m[0]); }); } }, "Race them all"));
+    h("h5", null, "How it behaves"), h("dl", { className: "dsw-list" }, MANNERS.map(function (x) { return h("div", { key: x[0] }, h("dt", null, x[0]), h("dd", null, x[1])); })),
+    h("h5", null, "How long"), h(Races, { of: MOTION, times: true }),
+    h("h5", null, "How it feels"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "These all run at the same slow speed, so you can see the difference. On the site they’re much quicker."), h(Races, { of: EASES }));
 }
 
 /* ── every component, live ── */
@@ -242,7 +249,7 @@ var NAV = [["start", "Start here", "", "", null, Start],
   ["type", "Type", "", "2 fonts", function () { return h("span", { className: "dsw-aa" }, "A", h("em", null, "a")); }, Type],
   ["spacing", "Spacing", "", "9 steps", function () { return h("span", { className: "dsw-bars" }, [8, 16, 24, 40].map(function (n) { return h("i", { key: n, style: { height: n } }); })); }, Spacing],
   ["corners", "Corners and shadows", "", DATA.radius.length + " and " + DATA.shadow.length, function () { return h("i", { style: { borderRadius: "var(--radius-button)", boxShadow: "var(--offset-coral)", background: "var(--white)" } }); }, Corners],
-  ["motion", "Motion", "", "Scroll and 3 curves", function () { return h("svg", { viewBox: "0 0 60 40", width: 60 }, h("path", { d: "M4 36C10 4 20 4 56 4", fill: "none", stroke: "var(--coral-500)", strokeWidth: 4, strokeLinecap: "round" })); }, Motion],
+  ["motion", "Motion", "", "Scroll, speed and 4 curves", function () { return h("svg", { viewBox: "0 0 60 40", width: 60 }, h("path", { d: "M4 36C10 4 20 4 56 4", fill: "none", stroke: "var(--coral-500)", strokeWidth: 4, strokeLinecap: "round" })); }, Motion],
   ["parts", "Components", "", PARTS.length + " parts", function () { return h("span", { className: "am-button am-button-primary am-button-sm" }, "Press"); }, Parts],
   ["drawings", "Drawings", "", ART.length + " of them", function () { return h("img", { src: "assets/ds/ora-sit.webp", alt: "" }); }, Drawings],
   ["words", "Words", "", "The voice", function () { return h("span", { className: "dsw-aa" }, "“ ”"); }, Words]];
