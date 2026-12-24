@@ -78,6 +78,9 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .decision{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
 .decision.flip>figure{order:-1}.decision.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .decision figure{margin:0}
+.marked{position:relative}.marked>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-badge)}.marked .ring{fill:none;stroke:var(--coral-500);stroke-width:3;vector-effect:non-scaling-stroke}
+.mark{display:grid;place-items:center;flex:none;width:28px;height:28px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:var(--coral-700);color:#fff;font:700 14px/1 Inter,sans-serif}.marked .mark{position:absolute;transform:translate(-12%,-78%)}
+.notes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}.notes li{display:flex;align-items:center;gap:8px;color:var(--navy-900);font:600 15px/1.4 Inter,sans-serif}
 .evidence{margin-top:24px;padding:16px 20px;background:var(--butter-100);border-radius:var(--radius-badge)}
 .sources{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px;font:var(--text-small);color:var(--text-body)}
 .demo-box{width:min(1440px,100vw - 56px);height:min(980px,100vh - 32px);max-width:none;max-height:none;padding:0 8px 8px 0;border:0;background:none;overflow:visible}
@@ -96,7 +99,7 @@ h2[id^="sec-"]{scroll-margin-top:165px;text-wrap:balance}h3{text-wrap:balance}p{
 .way-row{display:flex;align-items:center;gap:14px}.way-row span{flex:none;padding:10px 16px;border:2px solid var(--navy-900);border-radius:var(--radius-badge);background:var(--butter-100);color:var(--navy-900);font:700 15px Inter,sans-serif}
 .way-row svg{flex:1;min-width:0;max-width:150px;height:44px;fill:none;stroke:var(--navy-900);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.way-row .back{stroke:var(--coral-500)}
 @media (max-width:900px){.decision,.decision.flip{grid-template-columns:minmax(0,1fr)}.decision.flip>figure{order:0}}
-@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}}
+@media (max-width:600px){.hero-shot{padding:14px 14px 22px}.hero-shot img:last-child{width:30%;margin-left:-18%;box-shadow:4px 4px 0 var(--coral-500)}.shot{border-width:1.5px}.marked .mark{width:21px;height:21px;font-size:11px;border-width:1.5px}.marked .ring{stroke-width:2}}
 </style>
 </head>
 <body>
@@ -348,7 +351,33 @@ function Guess() {
   );
 }
 
-function Decision({ n, title, children, evidence, img, alt, flip }) {
+/* What to look at in each picture, in the picture's own units (1800 by 1113). Everything else is dimmed.
+   "line" is the coral line, which stays bright too. If a picture is taken again, measure these again. */
+const MARKS = {"point":{"boxes":[[972,453,286,335],[41,895,242,75]],"line":"281,933 304,933 327,933 349,933 372,933 395,933 418,933 440,933 463,933 486,933 509,933 531,933 554,933 577,933 600,933 622,933 645,933 667,928 689,920 708,909 728,896 746,883 764,869 781,854 798,839 815,824 832,809 849,794 866,779 883,764 900,749 918,734 935,720 953,706 972,692 991,680 1010,668 1031,658 1052,649 1074,644 1096,642"},"line":{"boxes":[[70,599,133,58],[1056,706,159,184]],"line":"192,648 216,648 240,648 265,648 289,648 313,648 338,648 362,648 386,648 411,648 435,648 459,648 484,648 508,648 532,648 556,648 581,648 605,648 629,648 654,649 678,653 701,660 724,668 746,678 768,688 790,699 812,710 833,721 855,732 876,744 898,755 920,766 941,777 963,787 986,797 1008,807 1031,815 1054,823 1078,829 1101,833 1126,834"},"ask":{"boxes":[[18,561,502,362],[713,387,580,476]],"line":""},"see":{"boxes":[[19,218,525,253],[19,725,525,79],[576,1013,501,90]],"line":""}};
+
+function Marked({ name, alt, notes }) {
+  const { boxes, line } = MARKS[name];
+  return (
+    <figure>
+      <div className="marked">
+        <Shot name={name} alt={alt} w="1800" h="1113" />
+        <svg viewBox="0 0 1800 1113" preserveAspectRatio="none" aria-hidden="true">
+          <mask id={`m-${name}`}>
+            <rect width="1800" height="1113" fill="#fff" />
+            {line && <polyline points={line} fill="none" stroke="#000" strokeWidth="22" strokeLinecap="round" />}
+            {boxes.map(([x,y,w,h]) => <rect key={x+y} x={x} y={y} width={w} height={h} rx="16" fill="#000" />)}
+          </mask>
+          <rect width="1800" height="1113" fill="#0f1f4c" fillOpacity=".5" mask={`url(#m-${name})`} />
+          {boxes.map(([x,y,w,h]) => <rect key={x+y} className="ring" x={x} y={y} width={w} height={h} rx="16" />)}
+        </svg>
+        {boxes.map(([x,y,w], i) => <b key={i} className="mark" aria-hidden="true" style={{left:`${(x+w)/18}%`,top:`${y/11.13}%`}}>{"ABC"[i]}</b>)}
+      </div>
+      <figcaption><ul className="notes">{notes.map((t, i) => <li key={t}><b className="mark">{"ABC"[i]}</b>{t}</li>)}</ul></figcaption>
+    </figure>
+  );
+}
+
+function Decision({ n, title, children, evidence, img, alt, flip, notes }) {
   return (
     <div className={`decision${flip ? " flip" : ""}`} style={{marginBottom:"var(--space-block)"}}>
       <div>
@@ -357,7 +386,7 @@ function Decision({ n, title, children, evidence, img, alt, flip }) {
         <div style={{display:"flex",flexDirection:"column",gap:16}}>{children}</div>
         <div className="evidence"><span style={{...labelStyle,display:"block",marginBottom:6}}>What backs it up</span><p style={bodyStyle}>{evidence}</p></div>
       </div>
-      <figure><Shot name={img} alt={alt} w="1800" h="1113" /></figure>
+      <Marked name={img} alt={alt} notes={notes} />
     </div>
   );
 }
@@ -493,20 +522,20 @@ function App() {
 
           <SectionHeading n="03" id="sec-03">Four Decisions</SectionHeading>
           <p style={{...introStyle,marginBottom:"var(--space-block)"}}>The first and third help the AI find the right place. The second and fourth help the person check that it did.</p>
-          <Decision n={1} title="Let people point" img="point" alt="Heron Park is outlined on the map, and its name sits in the question box."
+          <Decision n={1} title="Let people point" img="point" notes={["Tap a place on the map.", "Its name joins your question."]} alt="Heron Park is outlined on the map, and its name sits in the question box."
             evidence={<React.Fragment>In the 1996 study, 48% of mistakes were about location, and letting people use a pen nearly removed them (<Cite to="johnston">Johnston et al., 1997</Cite>). The study compared pointing with speaking, not typing, so the exact numbers may not carry over.</React.Fragment>}>
             <p style={bodyStyle}>Tap a neighbourhood and its name is added to your question. You can also draw a circle around several. After that, “What’s happening here?” is a clear question, because the assistant knows where “here” is.</p>
           </Decision>
-          <Decision n={2} flip title="Link each name to its place" img="line" alt="A coral line runs from the name Weir End in the chat to Weir End on the map."
+          <Decision n={2} flip title="Link each name to its place" img="line" notes={["Point at a name in the answer.", "The line shows you where it is."]} alt="A coral line runs from the name Weir End in the chat to Weir End on the map."
             evidence={<React.Fragment>In an experiment with linked maps, people found information as efficiently with lines as with colour highlights. The authors note that lines leave colour free to show data (<Cite to="lines">Griffin and Robinson, 2015</Cite>).</React.Fragment>}>
             <p style={bodyStyle}>An answer can name six neighbourhoods. Point at any name and a line runs to that place on the map, so you don’t have to search for it. I used a line because the map’s colours already show flood risk, and a highlight colour could be mistaken for a risk level.</p>
           </Decision>
-          <Decision n={3} title="Ask before guessing" img="ask" alt="Ora asks which one do you mean. Eight numbered places appear in the chat and on the map, over soft shading along the highway."
+          <Decision n={3} title="Ask before guessing" img="ask" notes={["Ora asks which place you mean.", "The same numbers are on the map."]} alt="Ora asks which one do you mean. Eight numbered places appear in the chat and on the map, over soft shading along the highway."
             evidence={<React.Fragment>In one study, AI models could often recognize an unclear question when asked to check it. In normal use, they still answered over 95% of them without asking what the person meant (<Cite to="ask">Su and Cardie, 2026, a preprint</Cite>).</React.Fragment>}>
             <p style={bodyStyle}>If you ask about “that area near the highway,” Ora numbers the eight places it could be, in the chat and on the map, and asks which one you mean. This adds a step, but it’s quicker than finding out later that the answer was about somewhere else.</p>
             <p style={bodyStyle}>The shading along the highway fades out because “near” has no exact border. A solid edge would suggest one.</p>
           </Decision>
-          <Decision n={4} flip title="Show the AI’s sources and thinking" img="see" alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer, with the source below it."
+          <Decision n={4} flip title="Show the AI’s sources and thinking" img="see" notes={["The steps the AI took.", "Where the data came from.", "What the AI is looking at."]} alt="A card on the map says Ora can see Heron Park, and flood risk is on. In the chat, How I got this is open and lists the steps behind the answer, with the source below it."
             evidence={<React.Fragment>In a 2025 study of 308 people, seeing an AI’s explanation made them rely more on its answers, right or wrong. Seeing its sources made them rely less on the wrong ones (<Cite to="trust">Kim et al., 2025</Cite>). That’s a good reason to show both.</React.Fragment>}>
             <p style={bodyStyle}>The card at the bottom of the map always says which places and data the assistant is using. Here it reads “Ora can see Heron Park, and flood risk is on.” In the chat, “How I got this” opens the AI’s steps, and answers about the data name their source.</p>
             <p style={bodyStyle}>If an answer looks wrong, you can check whether it used the wrong place or the wrong data.</p>
