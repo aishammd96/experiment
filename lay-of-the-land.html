@@ -686,7 +686,7 @@ function App() {
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
             <p style={bodyStyle}>I learned to design the chat and the map as one conversation that goes both ways. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
-            <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. My own demo had this problem at first. The chat named a place, but you couldn’t see where it was unless you pointed at the name. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
+            <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. My own demo had this problem at first. The chat named a place, but you couldn’t see where it was unless you pointed at the name.</p>
             <p style={bodyStyle}>I also learned that showing how the AI thinks isn’t enough by itself. A neat list of steps can make a wrong answer sound right. People need to see the source too, so they can check the answer for themselves.</p>
           </div>
           {demoLink}
