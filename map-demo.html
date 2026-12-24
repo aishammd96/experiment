@@ -5,159 +5,184 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Lay of the Land</title>
-<meta name="claude:search" content="A working prototype of a conversational map. Ask a question in the chat and an illustrated map of a made-up city responds; tap the map and the place becomes part of the chat. It shows flood risk, building activity and residents. Also: geospatial chat, map assistant, AI map UI.">
+<meta name="claude:search" content="A working prototype of a conversational map by Aisha Momand. Ask Ora the cat a question and an ink-drawn map of a made-up city responds; tap a place or circle an area and it becomes part of the chat. Shows flood risk, building activity and residents, with notes on the research behind it. Also: geospatial chat, map assistant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--navy:#1b3374;--ink:#3a4250;--mute:#5c6470;--page:#fbfaf7;--sand:#ede9df;--line:#ddd8cb;--butter:#fbeec3;--coral:#c14538;--glow:#ee6a5c;--shadow:3px 3px 0 var(--navy);--body:Inter,system-ui,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+/* Colours, corners and offset shadows follow the portfolio's design system. Coral is kept for whatever needs attention. */
+:root{color-scheme:light;--navy-900:#1b3374;--surface-page:#fbfaf7;--coral-500:#ee6a5c;--butter-100:#fbeec3;
+--navy:var(--navy-900);--ink:#3a4250;--mute:#5c6470;--page:var(--surface-page);--line:#ddd8cb;--butter:var(--butter-100);--coral:#c14538;--glow:var(--coral-500);--r:10px;--body:Inter,system-ui,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font:15px/1.55 var(--body);overflow:hidden}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-header{display:flex;align-items:center;gap:8px 16px;padding:8px 20px;border-bottom:2px solid var(--navy);color:var(--navy);background:var(--page)}
-h1{margin:0;font:700 27px/1.1 var(--display);letter-spacing:-.02em}
-header p{margin:0;font-size:14px;color:var(--mute)}
-header div{margin-left:auto;display:flex;gap:8px}
-.tool{min-height:44px;padding:0 14px;border:2px solid transparent;background:none;font-weight:600;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:7px}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:2px solid var(--navy);color:var(--navy)}
+.logo{display:grid;place-items:center;width:44px;height:44px;margin:-4px 0;border-radius:var(--r)}.logo svg{width:38px;height:auto;display:block}
+h1{margin:0;font:700 29px/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+h1 em{color:var(--coral);background:linear-gradient(var(--butter),var(--butter)) 0 88%/100% .2em no-repeat}
+header p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+header div{margin-left:auto;display:flex;gap:10px}
+.tool{min-height:44px;padding:0 15px;border:2px solid transparent;border-radius:var(--r);background:none;font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap}
 .tool:hover{border-color:var(--navy)}
-.tool[aria-pressed=true]{background:var(--butter);border-color:var(--navy)}
+#why{background:var(--butter);border-color:var(--navy);box-shadow:3px 3px 0 var(--glow)}#why:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--glow)}
 
-main{display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr);min-height:0}
-#chat{display:flex;flex-direction:column;min-height:0;border-right:2px solid var(--navy)}
-#log{flex:1;overflow-y:auto;padding:22px 20px 10px;overscroll-behavior:contain}
-.me{margin:22px 0 22px auto;width:fit-content;max-width:88%;padding:9px 14px;background:var(--navy);color:#fff}
-.me small{display:flex;gap:5px;align-items:center;font-size:13px;color:#ffc4bd}
+main{position:relative;display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr);min-height:0}
+#chat{display:flex;flex-direction:column;min-height:0;border-right:2px solid var(--navy);background:var(--page)}
+#log{flex:1;overflow-y:auto;padding:22px 20px 12px;overscroll-behavior:contain;position:relative}
+.me{margin:24px 0 18px auto;width:fit-content;max-width:88%;padding:9px 15px;background:var(--navy);color:#fff;border-radius:14px 14px 3px 14px}
+.me small{display:flex;gap:5px;align-items:center;font-size:13px;color:#ffc4bd;font-weight:600}
 .me small svg{width:14px;height:14px}
-.bot{margin:0 0 20px}
-.bot p{margin:0 0 10px}
-.bot h2{margin:0 0 8px;font:600 25px/1.12 var(--display);color:var(--navy);letter-spacing:-.01em}
-.place{display:inline;border:0;padding:0;background:none;color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--glow);text-decoration-thickness:2px;text-underline-offset:3px;text-align:left}
-.place:hover{background:var(--butter)}
+.bot{margin:0 0 20px}.bot p{margin:0 0 10px}
+.bot h2{margin:0 0 8px;font:700 26px/1.12 var(--display);color:var(--navy);letter-spacing:-.015em;text-wrap:balance}
+.place{display:inline;border:0;padding:0 2px;margin:0 -2px;border-radius:4px;background:none;color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--glow);text-decoration-thickness:2px;text-underline-offset:3px;text-align:left}
+.place:hover,.place.lit{background:var(--butter);box-shadow:0 0 0 2px var(--navy);text-decoration-color:transparent}
 .src{font-size:13px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{min-height:44px;padding:6px 13px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;line-height:1.25;text-align:left}
-.chip:hover{background:var(--butter);box-shadow:var(--shadow);transform:translate(-1px,-1px)}
-.think{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.chip{min-height:44px;padding:6px 14px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:600;font-size:14px;line-height:1.25;text-align:left}
+.chip.lit{background:var(--butter);box-shadow:3px 3px 0 var(--glow)}@media(hover:hover){.chip:hover{background:var(--butter);box-shadow:3px 3px 0 var(--glow);transform:translate(-1px,-1px)}}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/1 var(--body)}
+.think{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .think summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
 .think summary::-webkit-details-marker{display:none}
 .think summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 .think[open] summary::after{transform:rotate(225deg);margin-top:4px}
-.think ol{list-style:none;margin:2px 0 8px;padding:0 0 0 14px;border-left:2px solid var(--line)}
-.think li{padding:3px 0}
-.think b{display:block;color:var(--navy);font-weight:600}
-.dot{width:9px;height:9px;background:var(--glow);flex:none}
-.busy .dot{animation:pulse .8s infinite alternate}
-@keyframes pulse{to{transform:scale(.4) rotate(90deg)}}
-.acts{display:flex;gap:2px;margin-left:-11px;color:var(--mute)}
-.acts button{width:44px;height:40px;border:0;background:none;display:grid;place-items:center}
-.acts button:hover{color:var(--coral)}
-.acts [aria-pressed=true]{color:var(--coral)}
-.acts [aria-pressed=true] svg{fill:#ffc4bd}
+.think ol{list-style:none;margin:2px 0 8px;padding:0 0 0 14px;border-left:2px solid var(--navy)}
+.think li{padding:3px 0}.think b{display:block;color:var(--navy);font-weight:600}
+.busy .think summary{color:var(--coral)}
+.acts{display:flex;align-items:center;margin-left:-11px;color:var(--mute)}
+.acts button{min-width:42px;height:40px;border:0;border-radius:var(--r);background:none;display:grid;place-items:center}
+.acts button:hover{color:var(--coral);background:var(--butter)}
+.acts [aria-pressed=true]{color:var(--coral)}.acts [aria-pressed=true] svg{fill:#ffc4bd}
+.acts .back{display:flex;gap:7px;align-items:center;margin-left:auto;padding:0 10px;font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap}
 table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{color:var(--navy);border-bottom:2px solid var(--navy)}
-tbody th{font-weight:500}
-.key{display:inline-block;width:11px;height:11px;margin-right:7px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--navy);border-bottom:2px solid var(--navy)}tbody th{font-weight:500}
+.key{display:inline-block;width:14px;height:14px;margin-right:8px;border:1.5px solid var(--navy);border-radius:4px;flex:none;vertical-align:-2px}
 
-form{margin:0 20px;border:2px solid var(--navy);background:#fff}
-form:focus-within{box-shadow:var(--shadow)}
-#ctx{margin:8px 8px 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:calc(100% - 16px);background:var(--butter);color:var(--navy);font-weight:600;font-size:14px;padding-left:10px}
-#ctx button{width:44px;height:36px;border:0;background:none;font-size:20px;line-height:1}
+form{margin:0 20px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;overflow:hidden}
+form:focus-within{box-shadow:3px 3px 0 var(--glow)}
+#ctx{margin:8px 8px 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:calc(100% - 16px);background:var(--butter);color:var(--navy);border:1.5px solid var(--navy);border-radius:7px;font-weight:700;font-size:14px;padding-left:10px}
+#ctx button{width:44px;height:34px;border:0;background:none;font-size:20px;line-height:1}
+#ctx.new{animation:land .5s}@keyframes land{40%{transform:scale(1.08);background:#ffc4bd}}
 .ask{display:flex}
-#q{flex:1;height:50px;border:0;padding:0 12px;background:none;font-size:16px;outline:0}
+#q{flex:1;height:50px;border:0;padding:0 13px;background:none;font-size:16px;outline:0}
 #q::placeholder{color:var(--mute)}
-#send{width:50px;border:0;background:var(--coral);color:#fff;display:grid;place-items:center}
-#send:hover{background:#b03c30}
+#send{width:52px;border:0;background:var(--coral);color:#fff;display:grid;place-items:center}#send:hover{background:#b03c30}
 .fine{margin:8px 20px 12px;font-size:13px;color:var(--mute)}
 
-#map{position:relative;overflow:hidden;background:#8fae78}
+#map{-webkit-user-select:none;user-select:none;position:relative;overflow:hidden;background:#f3efe4}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
-#svg.drag{cursor:grabbing}
-.zone{fill:transparent;cursor:pointer}
-.zone:hover{fill:rgba(255,255,255,.35)}
-.tint{transition:fill .5s,fill-opacity .5s}
-.lab{font:600 12px var(--body);fill:#14234f;stroke:#fffdf6;stroke-width:3.5px;paint-order:stroke;text-anchor:middle;pointer-events:none}
-#sel{fill:none;stroke:#ff6a4d;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linejoin:round;filter:drop-shadow(0 0 5px #ff9c4d);pointer-events:none}
-.cand{fill:rgba(255,250,230,.5);stroke:var(--navy);stroke-width:3;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
-.card{background:var(--page);border:2px solid var(--navy)}
-#zoom{position:absolute;left:16px;top:16px;display:grid}
+#svg.drag{cursor:grabbing}.lasso #svg{cursor:crosshair}
+.zone{fill:transparent;cursor:pointer}.lasso .zone{pointer-events:none}
+#hov{fill:none;stroke:var(--navy);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.tint{transition:fill .5s}
+#bld{transition:opacity .5s}.data #bld{opacity:.5}
+.lab{font:700 17px var(--display);fill:var(--navy);stroke:#fffdf6;stroke-width:4.5px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}
+.sel{pointer-events:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cand{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+#loop{fill:rgba(238,106,92,.16);stroke:var(--glow);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.card{background:var(--page);border:2px solid var(--navy);border-radius:var(--r)}
+#zoom{position:absolute;left:16px;top:16px;display:grid;gap:10px}
+#zoom .card{display:grid;overflow:hidden}
 #zoom button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--navy)}
-#zoom button+button{border-top:1px solid var(--line)}
-#zoom button:hover{background:var(--butter)}
-#right{position:absolute;right:16px;top:16px;width:244px;display:grid;gap:10px}
+#zoom button+button{border-top:1px solid var(--line)}#zoom button:hover{background:var(--butter)}
+#draw[aria-pressed=true]{background:var(--glow)!important}
+#right{position:absolute;right:16px;top:16px;width:236px;display:grid;gap:10px}
 #find{position:relative}
-#find input{width:100%;height:46px;border:0;background:none;padding:0 12px 0 40px;font-size:16px}
-#find>svg{position:absolute;left:12px;top:14px;color:var(--navy);pointer-events:none}
-#hits{position:absolute;z-index:3;left:-2px;right:-2px;top:46px;max-height:230px;overflow:auto}
+#find input{width:100%;height:44px;border:0;border-radius:var(--r);background:none;padding:0 12px 0 40px;font-size:16px}
+#find>svg{position:absolute;left:12px;top:13px;color:var(--navy);pointer-events:none}
+#hits{position:absolute;z-index:5;left:-2px;right:-2px;top:46px;max-height:230px;overflow:auto}
 #hits button{display:block;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:0 14px}
-#hits button:hover,#hits button:focus{background:var(--butter)}
-#hits p{margin:0;padding:12px 14px;font-size:14px}
+#hits button:hover,#hits button:focus{background:var(--butter)}#hits p{margin:0;padding:12px 14px;font-size:14px}
 #legend summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy)}
 #layers{padding:0 6px 6px}
-#layers label{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 8px;font-size:14px;font-weight:500;cursor:pointer}
-#layers label:hover{background:var(--butter)}
-#layers input{accent-color:var(--coral);width:17px;height:17px;margin:0}
-#keys{border-top:1px solid var(--line);margin:0 14px;padding:9px 0 11px;font-size:14px}
-#keys div{display:flex;align-items:center;padding:2px 0}
-#pop{position:absolute;z-index:2;left:0;top:0;width:226px;padding:12px;background:var(--page);border:2px solid var(--navy);box-shadow:4px 4px 0 var(--navy);will-change:transform}
-#pop h2{margin:0;padding-right:28px;font:700 22px/1.1 var(--display);color:var(--navy)}
-#pop p{margin:4px 0 8px;font-size:14px}
-#pop .chip{display:block;width:100%;min-height:40px;margin-top:6px}
-#pop .x{position:absolute;right:0;top:0;width:44px;height:40px;border:0;background:none;font-size:20px;color:var(--navy)}
+#layers label{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 8px;font-size:14px;font-weight:500;border-radius:7px;cursor:pointer}
+#layers label:hover{background:var(--butter)}#layers input{accent-color:var(--coral);width:17px;height:17px;margin:0}
+#keys{border-top:1px solid var(--line);margin:0 14px;padding:9px 0 11px;font-size:14px}#keys div{display:flex;align-items:center;padding:2px 0}
+#see{position:absolute;left:16px;bottom:16px;padding:9px 15px;font-size:14px;color:var(--navy);white-space:nowrap;box-shadow:3px 3px 0 var(--glow)}#see b{font-weight:700}
+#pop{position:absolute;z-index:2;left:0;top:0;width:232px;padding:13px;border:2px solid var(--navy);border-radius:14px;background:var(--page);box-shadow:5px 5px 0 var(--glow)}
+#pop h2{margin:0;padding-right:28px;font:700 24px/1.1 var(--display);color:var(--navy);letter-spacing:-.01em}
+#pop p{margin:5px 0 9px;font-size:14px}
+#pop .chip{display:block;width:100%;min-height:40px;margin-top:7px}
+#pop .x{position:absolute;right:0;top:0;width:44px;height:42px;border:0;background:none;font-size:20px;color:var(--navy)}
+#ora{position:absolute;z-index:3;left:0;top:0;width:92px;height:70px;border:0;padding:0;background:none}
+#ora svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round;display:none}
+#ora.sit .o-sit,#ora.walk .o-walk,#ora.nap .o-nap{display:block}#ora.left .o-walk{transform:scaleX(-1)}
+#ora:hover svg{scale:1.06;transform-origin:50% 100%}
+.o-walk [data-hip="76 112"],.o-walk [data-hip="122 112"]{transform-origin:76px 112px;animation:leg .26s infinite alternate ease-in-out}
+.o-walk [data-hip="134 112"],.o-walk [data-hip="62 112"]{transform-origin:134px 112px;animation:leg .26s infinite alternate-reverse ease-in-out}
+.o-walk [data-hip="62 112"]{transform-origin:62px 112px}.o-walk [data-hip="122 112"]{transform-origin:122px 112px}
+@keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.o-sit .ora-tail{transform-origin:140px 146px;animation:tail 2s infinite alternate ease-in-out}@keyframes tail{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+#thread path{fill:none;stroke-linecap:round}
 
-.note{display:none;margin:12px 0;padding:12px 14px;background:#ffe88f;color:#27304a;font-size:14px;line-height:1.5}
-.note b{display:block;color:var(--navy)}
-.notes .note{display:block}
-#map>.note{position:absolute;left:76px;bottom:16px;width:min(310px,calc(100% - 340px));margin:0;box-shadow:var(--shadow)}
+/* chat hidden */
+.solo main{grid-template-columns:minmax(0,1fr)}.solo #chat{display:none}
+#zoom #fold{width:auto;display:flex;align-items:center;gap:8px;padding:0 14px 0 11px;font-weight:700;font-size:14px}
+#zoom .card{justify-self:start}
+#see .open{display:block;margin:4px 0 -4px;padding:6px 0;border:0;background:none;color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.solo #see{white-space:normal;max-width:min(340px,calc(100% - 32px))}
+/* guided tour */
+#tour{margin:0 20px 14px;padding:14px 16px;background:var(--butter);border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--glow);color:var(--navy)}
+#tour h2{margin:0 0 3px;font:700 23px/1.12 var(--display);letter-spacing:-.01em}#tour p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+#tour .steps{display:flex;gap:5px;margin:0 0 9px}#tour .steps i{height:5px;flex:1;border-radius:3px;background:#fff;border:1px solid var(--navy)}#tour .steps i.on{background:var(--glow)}
+#tour .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px}#tour .skip{min-height:44px;border:0;background:none;padding:0 6px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.aim{animation:aim 1s infinite alternate!important}@keyframes aim{from{box-shadow:0 0 0 2px var(--glow)}to{box-shadow:0 0 0 7px rgba(238,106,92,.45)}}
+#aim{fill:rgba(238,106,92,.25);stroke:var(--glow);stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;animation:blink .8s infinite alternate}@keyframes blink{to{fill-opacity:.2;stroke-opacity:.45}}
+.touring .fine{display:none}.touring form{margin-bottom:14px}
+.chip.start{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--navy)}
 
-dialog{width:min(720px,calc(100% - 32px));max-height:90dvh;padding:0;border:2px solid var(--navy);background:#fff;color:var(--ink);box-shadow:7px 7px 0 var(--navy)}
-dialog::backdrop{background:rgba(13,26,58,.6)}
-.rep{padding:28px 30px}
-.rep h2{margin:0 0 6px;font:700 36px/1.05 var(--display);color:var(--navy);letter-spacing:-.02em}
-.rep svg.mini{display:block;width:100%;height:260px;margin:18px 0;background:#8fae78}
+dialog{width:min(720px,calc(100% - 32px));max-height:88dvh;padding:0;border:2px solid var(--navy);border-radius:14px;background:var(--page);color:var(--ink);box-shadow:7px 7px 0 var(--glow)}
+dialog::backdrop{background:rgba(13,26,58,.62)}
+.rep{padding:30px 32px}
+.rep h2{margin:0 0 8px;font:700 38px/1.04 var(--display);color:var(--navy);letter-spacing:-.025em;text-wrap:balance}
+.rep>p{margin:0;max-width:60ch}
+.rep svg.mini{display:block;width:100%;height:270px;margin:18px 0;border:2px solid var(--navy);border-radius:var(--r)}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}
-.figs dt{font-size:14px}.figs dd{margin:0;font:700 38px/1 var(--display);color:var(--navy);font-variant-numeric:lining-nums}
+.figs dt{font-size:14px}.figs dd{margin:0;font:700 40px/1 var(--display);color:var(--navy);font-variant-numeric:lining-nums}
 .figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{min-height:46px;padding:0 20px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700}
-.btn.go{background:var(--coral);color:#fff;box-shadow:var(--shadow)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{min-height:46px;padding:0 20px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:700}
+.btn.go{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--navy)}.btn.go:hover{background:#b03c30}
+.idea{padding:20px 0;border-top:2px solid var(--navy);margin-top:20px}.idea+.idea{margin-top:0}
+.idea h3{margin:0 0 6px;font:700 25px/1.15 var(--display);color:var(--navy)}.idea p{margin:0 0 8px}
+.idea a{color:var(--coral);text-underline-offset:3px}.idea .say{font-size:14px;color:var(--mute)}
 
 @media(max-width:860px){
- header{padding:6px 14px;gap:8px}h1{font-size:23px}header p{display:none}.tool{padding:0 10px}
- main{grid-template-columns:minmax(0,1fr);grid-template-rows:46% minmax(0,1fr)}
+ header{padding:6px 12px;gap:7px}h1{font-size:23px}header p{display:none}header div{gap:4px}.tool{padding:0 10px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:47% minmax(0,1fr)}
  #map{order:-1;border-bottom:2px solid var(--navy)}#chat{border:0}
  #log{padding:14px 16px 6px}form{margin:0 12px}.fine{margin:6px 14px 8px}
- #zoom{left:10px;top:10px}#zoom #home{display:none}
- #right{position:static;display:block}
- #find{position:absolute;right:10px;top:10px;width:min(230px,calc(100% - 78px))}
- #legend{position:absolute;left:10px;bottom:10px;max-width:220px;max-height:calc(100% - 20px);overflow:auto;z-index:2}
- #legend summary{padding:9px 14px}
- #pop{width:200px;padding:9px 10px}#pop p{margin:2px 0 4px;font-size:13px}#pop h2{font-size:20px}
- #pop .chip{min-height:44px;margin-top:5px;font-size:13px;padding:4px 10px}#pop .extra{display:none}
- #map>.note{display:none}.notes .mob{display:block}
- .rep{padding:22px 18px}.rep h2{font-size:29px}.rep svg.mini{height:190px}.figs dd{font-size:29px}
+ #zoom{left:10px;top:10px;gap:8px}#zoom .z{display:none}
+ #right{position:static;display:block}#find{position:absolute;right:10px;top:10px;width:min(220px,calc(100% - 78px))}
+ #legend{position:absolute;left:10px;bottom:10px;max-width:220px;max-height:calc(100% - 20px);overflow:auto;z-index:4}#legend summary{padding:9px 13px}
+ #see{left:auto;right:12px;bottom:12px;padding:7px 11px;font-size:13px;max-width:calc(100% - 165px);white-space:normal}#ora{width:68px;height:52px}
+ #pop{width:196px;padding:9px 10px}#pop p{margin:2px 0 4px;font-size:13px}#pop h2{font-size:21px}
+ #pop .chip{min-height:42px;margin-top:5px;font-size:13px;padding:4px 10px}#pop .extra{display:none}
+ main{grid-template-rows:47% minmax(0,1fr)}.solo main{grid-template-rows:minmax(0,1fr)}body:not(.solo) #zoom #fold{width:44px;display:grid;padding:0}body:not(.solo) #fold span{display:none}.solo #map{border-bottom:0}.solo #see{max-width:calc(100% - 165px)}.solo #find{width:min(220px,calc(100% - 158px))}.touring form{display:none}#tour{margin:0 12px 10px;padding:10px 13px}#tour h2{font-size:21px}#tour .row{margin-top:7px}
+ .lab{font-size:15px}.rep{padding:24px 18px}.rep h2{font-size:31px}.rep svg.mini{height:200px}.figs dd{font-size:30px}
 }
-@media(max-width:385px){h1{font-size:20px}.tool{padding:0 6px;font-size:13px}header div{gap:0}header{gap:6px}.tool,h1{white-space:nowrap}#pop{width:180px}}
-@media(min-width:861px){.notes .mob{display:none}}
+@media(max-width:860px) and (max-height:720px){#pop:not([hidden])+#ora{display:none}}
+@media(max-width:430px){.logo{display:none}}
+@media(max-width:385px){h1{font-size:20px}.tool{padding:0 7px;font-size:13px}.logo{display:none}#pop{width:180px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Lay of the Land</h1><p>Port Linden, a made-up city</p>
-  <div>
-    <button class="tool" id="notes" aria-pressed="false">Design notes</button>
-    <button class="tool" id="reset">Start over</button>
-  </div>
+  <a class="logo" href="https://www.aishamomand.com/" aria-label="Aisha Momand’s portfolio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-168 -163 395 326" width="395" height="326"><path fill="#1b3374" fill-rule="evenodd" d="M-41.7 -43.4L-42.6 -43.0L-43.5 -42.5L-44.4 -42.0L-45.3 -41.4L-46.1 -40.8L-46.8 -40.1L-47.5 -39.4L-48.2 -38.6L-48.8 -37.8L-49.3 -36.9L-49.8 -36.0L-50.2 -35.2L-50.6 -34.2L-50.8 -33.3L-51.1 -32.2L-51.2 -31.2L-51.3 -30.3L-51.4 -29.3L-51.3 -28.4L-51.2 -27.4L-51.1 -26.4L-50.8 -25.4L-50.6 -24.5L-50.1 -23.5L-49.7 -22.6L-49.3 -21.7L-48.7 -20.9L-48.2 -20.1L-47.5 -19.3L-46.8 -18.6L-46.1 -17.9L-45.2 -17.2L-44.4 -16.7L-43.6 -16.2L-42.6 -15.7L-41.7 -15.3L-40.8 -15.0L-39.7 -14.7L-37.8 -14.4L-36.9 -14.4L-35.8 -14.4L-34.0 -14.5L-33.0 -14.7L-32.0 -15.0L-30.9 -15.4L-26.2 -17.1L-22.3 -18.2L-21.3 -18.4L-19.4 -18.7L-17.5 -18.9L-16.4 -19.0L-15.4 -18.9L-13.6 -18.8L-12.5 -18.6L-10.6 -18.2L-8.8 -17.7L-5.8 -16.5L-4.9 -16.0L-2.2 -14.3L-0.0 -12.6L2.0 -10.6L2.7 -9.8L4.6 -7.4L6.7 -4.2L7.2 -3.3L8.1 -1.4L8.8 0.2L9.2 1.3L9.8 3.3L10.7 6.8L11.1 10.1L11.1 11.1L11.2 14.9L11.0 17.9L10.5 20.9L10.0 22.8L8.9 26.7L8.6 27.6L7.3 30.5L6.4 32.3L4.9 34.8L3.8 36.5L2.8 38.1L1.4 39.7L-0.4 41.9L-2.5 44.0L-4.1 45.4L-4.9 46.0L-8.9 49.0L-10.5 50.0L-11.4 50.4L-15.9 52.6L-18.8 53.8L-22.5 54.9L-25.4 55.6L-26.5 55.8L-30.4 56.4L-33.5 56.6L-36.3 56.7L-41.3 56.3L-42.3 56.2L-45.4 55.7L-48.1 55.1L-49.3 54.7L-51.2 54.2L-54.0 53.2L-56.7 52.1L-58.6 51.2L-61.3 49.8L-64.5 47.9L-68.6 45.0L-71.0 42.9L-71.8 42.2L-75.2 38.8L-75.9 37.9L-77.2 36.6L-77.8 35.8L-79.6 33.3L-81.8 30.0L-82.4 29.0L-84.3 25.7L-86.1 21.9L-87.4 18.3L-88.1 16.3L-88.4 15.4L-89.8 9.5L-90.6 4.6L-90.8 1.7L-91.0 -1.4L-90.9 -5.2L-90.8 -7.2L-90.6 -9.3L-90.3 -11.2L-90.2 -12.3L-89.9 -14.2L-89.3 -17.2L-88.6 -20.1L-87.8 -23.0L-86.5 -26.6L-85.0 -30.3L-84.5 -31.3L-83.6 -33.1L-83.2 -34.0L-80.8 -38.3L-79.1 -40.9L-77.4 -43.3L-75.6 -45.8L-73.8 -48.0L-72.4 -49.7L-71.8 -50.3L-69.0 -53.1L-66.7 -55.3L-64.5 -57.1L-62.9 -58.4L-59.8 -60.7L-58.1 -61.8L-55.4 -63.4L-51.9 -65.2L-48.4 -66.9L-46.5 -67.7L-43.6 -68.8L-39.0 -70.3L-33.1 -71.6L-32.0 -71.9L-27.2 -72.6L-21.2 -73.0L-17.0 -73.0L-14.1 -72.9L-10.3 -72.6L-4.2 -71.7L-3.2 -71.5L1.6 -70.4L4.4 -69.6L6.4 -69.0L9.2 -68.0L12.7 -66.5L15.6 -65.2L17.3 -64.4L20.1 -62.9L22.5 -61.5L23.5 -60.8L25.9 -59.3L28.5 -57.6L31.6 -55.2L33.2 -53.9L34.7 -52.7L36.2 -51.3L38.5 -49.1L40.5 -47.0L43.1 -44.1L45.0 -41.8L46.3 -40.2L48.0 -37.8L49.7 -35.5L50.3 -34.4L51.5 -32.7L53.4 -29.4L54.8 -26.8L56.9 -22.3L58.2 -19.4L59.2 -16.7L60.2 -13.9L61.9 -8.0L62.8 -4.1L63.4 -1.2L63.9 1.5L64.0 75.9L64.0 78.9L64.2 83.9L64.6 88.9L65.2 93.8L65.9 97.8L66.7 101.7L67.4 104.6L68.3 107.5L69.2 110.3L70.2 113.2L71.3 116.0L72.5 118.7L73.8 121.4L75.2 124.1L76.7 126.6L78.4 129.2L80.1 131.6L81.9 134.0L83.9 136.3L85.9 138.5L88.0 140.6L89.5 141.9L91.0 143.2L92.6 144.5L94.2 145.7L95.8 146.8L97.5 147.9L100.9 150.0L104.4 151.9L108.1 153.6L111.8 155.0L113.7 155.7L116.6 156.6L120.4 157.6L122.4 158.0L125.3 158.6L129.3 159.2L131.3 159.4L134.3 159.7L139.2 159.9L142.2 160.0L144.2 159.9L147.2 159.8L149.2 159.6L153.2 159.2L157.1 158.5L161.0 157.6L164.9 156.5L168.7 155.2L172.4 153.7L176.0 152.0L179.5 150.1L182.9 147.9L186.2 145.7L189.3 143.2L192.4 140.6L194.5 138.6L195.9 137.1L198.7 134.2L200.0 132.7L201.9 130.4L204.4 127.2L207.2 123.2L209.9 118.9L212.4 114.6L214.7 110.1L216.8 105.6L218.8 101.0L219.8 98.2L220.9 95.4L222.8 89.7L223.7 86.9L223.9 85.9L202.0 72.0L199.7 75.2L197.9 77.7L195.5 80.8L193.4 83.0L191.3 85.1L189.1 87.2L186.7 89.0L184.3 90.8L181.7 92.3L179.0 93.7L176.3 94.8L173.5 95.8L170.6 96.5L167.6 97.0L166.5 97.1L164.7 97.2L162.7 97.1L161.5 97.0L159.7 96.6L158.6 96.2L156.9 95.6L155.9 95.0L154.3 94.1L153.4 93.3L152.1 92.1L151.3 91.2L150.2 89.7L149.6 88.8L148.6 87.1L147.8 85.4L147.0 83.5L146.4 81.6L145.8 79.6L145.4 77.7L145.0 75.7L144.7 73.8L144.5 71.8L144.1 67.8L144.0 65.8L144.0 62.8L144.0 -133.0L143.8 -134.0L64.0 -160.0L63.9 -132.6L63.7 -131.7L63.4 -131.2L63.1 -130.8L62.3 -130.2L61.8 -130.0L61.2 -129.9L60.3 -130.0L59.7 -130.1L56.9 -131.7L50.7 -134.9L43.4 -138.2L38.8 -140.1L31.3 -142.8L26.5 -144.4L18.8 -146.5L13.0 -147.9L8.0 -148.8L3.1 -149.5L1.1 -149.8L-4.8 -150.5L-9.7 -150.8L-14.7 -151.0L-20.7 -151.1L-28.7 -150.8L-31.7 -150.5L-38.7 -149.7L-44.6 -148.9L-49.5 -147.9L-57.3 -146.1L-60.2 -145.3L-67.8 -143.0L-72.6 -141.3L-78.1 -139.0L-82.7 -137.0L-89.8 -133.4L-92.5 -132.0L-95.1 -130.5L-99.3 -127.9L-106.0 -123.5L-110.0 -120.5L-114.8 -116.8L-118.5 -113.6L-120.7 -111.6L-124.4 -108.1L-128.6 -103.8L-131.9 -100.1L-133.9 -97.8L-135.7 -95.5L-137.0 -93.8L-138.8 -91.5L-140.0 -89.9L-140.6 -89.1L-144.9 -82.4L-148.0 -77.2L-150.4 -72.8L-152.6 -68.4L-155.0 -62.8L-155.7 -61.0L-156.8 -58.1L-157.9 -55.3L-160.2 -47.8L-160.9 -44.9L-162.7 -37.0L-163.3 -34.1L-164.0 -29.2L-164.4 -25.2L-164.9 -18.2L-165.0 -15.2L-165.1 -10.2L-165.0 -7.2L-164.4 0.7L-164.1 3.7L-163.7 6.6L-163.1 9.6L-162.8 11.6L-161.6 17.5L-159.5 25.1L-159.2 26.1L-157.6 30.8L-155.8 35.5L-152.6 42.9L-151.3 45.6L-148.4 50.8L-145.8 55.1L-144.7 56.8L-141.4 61.7L-139.6 64.1L-136.5 68.0L-134.5 70.3L-130.4 74.8L-126.9 78.3L-124.7 80.3L-122.5 82.3L-119.4 84.9L-116.3 87.3L-112.2 90.2L-108.0 93.0L-105.5 94.6L-101.1 97.0L-98.4 98.4L-93.9 100.5L-91.1 101.7L-88.4 102.8L-83.7 104.5L-78.9 106.0L-73.1 107.5L-65.3 109.0L-63.2 109.3L-59.3 109.7L-55.3 110.0L-52.3 110.1L-46.3 110.1L-41.3 109.9L-38.3 109.7L-35.4 109.3L-30.4 108.6L-25.5 107.6L-20.6 106.3L-15.9 104.9L-11.2 103.1L-8.4 102.0L-3.8 99.9L-1.2 98.6L3.1 96.1L5.6 94.6L9.8 91.8L12.2 90.0L13.8 88.8L16.1 86.9L19.9 83.6L23.4 80.1L25.5 77.9L28.7 74.0L30.5 71.7L32.3 69.3L35.0 65.1L37.6 60.8L38.5 59.0L39.8 56.3L41.8 51.8L43.5 47.1L44.5 44.2L45.0 42.3L46.2 37.4L46.4 36.4L47.2 31.5L47.8 26.6L48.0 21.6L47.9 18.6L47.9 16.6L47.6 13.5L47.0 8.6L46.1 3.7L45.4 0.8L44.5 -2.0L44.0 -3.9L43.3 -5.8L42.2 -8.7L40.1 -13.2L37.8 -17.5L34.5 -22.6L33.3 -24.2L32.1 -25.8L30.1 -28.1L28.8 -29.6L28.1 -30.3L25.2 -33.0L23.0 -35.1L20.6 -37.0L16.5 -39.8L12.3 -42.3L9.5 -43.8L5.0 -45.6L2.1 -46.7L-2.6 -47.9L-5.6 -48.5L-8.5 -48.9L-10.5 -49.1L-15.5 -49.3L-16.5 -49.3L-18.5 -49.3L-23.5 -48.7L-28.4 -47.7L-33.1 -46.4L-37.9 -44.8L-39.8 -44.0Z"/></svg></a>
+  <h1>Lay of the <em>Land</em></h1><p>Port Linden, a made-up city</p>
+  <div><button class="tool" id="reset">Start over</button><button class="tool" id="why">Why it works</button></div>
 </header>
 <main>
   <section id="chat" aria-label="Conversation">
     <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+    <div id="tour" role="status" hidden></div>
     <form id="f">
       <div id="ctx" hidden><span></span><button type="button" aria-label="Remove this place">×</button></div>
       <div class="ask"><input id="q" autocomplete="off" maxlength="200" aria-label="Ask about the map" placeholder="Ask, or tap the map"><button id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -165,28 +190,32 @@ dialog::backdrop{background:rgba(13,26,58,.6)}
     <p class="fine">Prototype with scripted answers and made-up data.</p>
   </section>
   <section id="map" aria-label="Map">
-    <svg id="svg" role="img" aria-label="Illustrated map of Port Linden. Use the search box to choose a neighbourhood by name."><g id="world"></g><g id="over"></g><g id="labs"></g></svg>
+    <svg id="svg" role="img" aria-label="Ink-drawn map of Port Linden. Use the search box to choose a neighbourhood by name."><g id="world"></g><g id="over"></g><g id="labs"></g><path id="loop"/></svg>
+    <div id="see" class="card" aria-live="off"></div>
     <div id="pop" hidden></div>
-    <div id="zoom" class="card">
-      <button id="in" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button id="out" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <button id="home" aria-label="Show the whole city"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="ora" class="sit" aria-label="Ora the cat"><svg class="o-walk" viewBox="0 0 210 160"><g class="ora-l2" data-hip="76 112"><path d="M68 112C67 133 69 142 69 150Q69 154 74 154H87Q91 145 83 143C84 137.2 85 124.6 85 112" fill="#d5d9e6" stroke="var(--navy-900)" stroke-width="3"/></g><g class="ora-l3" data-hip="134 112"><path d="M126 112C125 133 127 142 127 150Q127 154 132 154H145Q149 145 141 143C142 137.2 143 124.6 143 112" fill="#d5d9e6" stroke="var(--navy-900)" stroke-width="3"/></g><g class="ora-bob"><g class="ora-tail" data-hip="54 84"><path d="M60 92Q51.1 94.8 51.3 88.4Q40.3 86.5 42 80Q30.9 76.3 33.3 69.9Q22.7 64.1 26 58Q16.9 50.2 21.4 44.9Q14.4 35.9 20 32Q17 21.6 23.6 20.6Q23.6 10.6 30 12Q40.5 3.2 46 8Q54.6 7.5 52.3 13.4Q60.6 17.5 56 22Q60.5 31.1 54.1 32.8Q58.4 42.3 52 44Q60 49.3 55 53.5Q63.9 56.8 60 62Q69.6 63.1 67.3 69.1Q75.7 70.9 72 76Q74.4 85.6 67.9 85.6Q65.7 95.1 60 92Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/></g><path d="M46 94Q42 84.7 47.3 82.3Q48.1 71.8 54 72Q57.7 64.2 62.2 67.3Q68.7 60.1 72.9 64Q80.3 57.6 84 62Q92.3 56.6 95.4 61.5Q104.6 57.1 107.3 62.3Q116.1 58.6 118 64Q129.7 61.9 131.9 67.6Q142.1 68.2 142 74Q150.1 80.8 146.6 85.5Q151.2 95.1 146 98Q145.3 108.4 139.5 108.3Q133.7 118.2 128 116Q121.1 122.9 117.2 118.7Q108 124.5 104.4 119.8Q95.2 124.9 92 120Q83.2 124.9 80.4 119.9Q71.6 124.2 69.2 119Q60.8 121.5 60 116Q49.3 112.1 50.5 106.1Q42.4 98.8 46 94Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><path d="M58 112Q61 106.3 64.1 109.3Q72.4 103.8 76.1 107.2Q84.6 102.3 88 106Q95.8 102.2 98.3 106.3Q106.5 103.2 108.6 107.5Q115.9 103.9 118 108Q127 102.1 131 105.4Q137.1 100.4 140 104Q142.4 113.7 138 116Q131.1 122.9 126.9 120.3Q116.4 126.2 112 123Q104.4 127.7 101.4 123.9Q93 128 90.1 124.1Q82.1 127.2 80 123Q67.5 122.9 65.1 117.9Q57.2 116.6 58 112Z" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/></g><g class="ora-l1" data-hip="62 112"><path d="M54 112C53 133 55 142 55 150Q55 154 60 154H73Q77 145 69 143C70 137.2 71 124.6 71 112" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/></g><g class="ora-l4" data-hip="122 112"><path d="M114 112C113 133 115 142 115 150Q115 154 120 154H133Q137 145 129 143C130 137.2 131 124.6 131 112" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/></g><g class="ora-bob"><path d="M54 92Q60 85.3 64 88Q74 90.9 74 96Q76.4 105.7 72 108Q60.5 113.5 56 110Q50.2 104.7 53.4 101.4Q49.9 94.1 54 92Z" fill="var(--navy-900)"/><path d="M112 90Q121.4 83.2 126 86Q136.3 90.7 136 96Q135.2 108.1 130 110Q117.5 112.5 114 108Q108 102.6 111.1 99.1Q107.8 91.9 112 90Z" fill="var(--surface-page)"/><path d="M126 72Q125.5 62.2 131.3 62Q135 53.4 140 56Q149.1 50.9 152.3 55.9Q162.7 54.3 164 60Q173 62.4 171.1 67.8Q178.1 74.1 174 78Q176.4 88.6 170.8 90.4Q170 101.6 164 102Q161 111.9 155.4 110.4Q150.1 117.8 146 114Q137.1 115.1 137.1 109.5Q127.8 105.4 130 100Q123.1 95 127.1 91.3Q121 84.3 125.6 81Q120.9 74 126 72Z" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/><g class="ora-head" transform="translate(156 50) scale(1)"><path d="M-29 -8L-31 -43Q-16 -39 -6 -25ZM29 -8L31 -43Q16 -39 6 -25Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="6" paint-order="stroke"/><path d="M0 -29Q-8.1 -25.3 -11.1 -28.1Q-17.4 -22.2 -21 -24Q-23.7 -15.2 -27.9 -14.7Q-28.2 -5.6 -32 -4Q-29.9 2.7 -33.1 4.4Q-28.6 9.3 -31 12Q-23.8 15.5 -24.4 19.3Q-16.4 21.1 -16 25Q-9.1 24 -8.1 27.5Q-1.8 24.9 0 28Q5.9 24.6 8.1 27.5Q13.1 22.8 16 25Q20.7 18.2 24.4 19.3Q27.1 11.8 31 12Q29.7 5.5 33.1 4.4Q29.3 -1.5 32 -4Q26.1 -10.9 27.9 -14.7Q20.3 -19.9 21 -24Q12.5 -24.3 11.1 -28.1Q2.5 -25.8 0 -29Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><path d="M-25 -20L-26 -34L-14 -26ZM25 -20L26 -34L14 -26Z" fill="var(--coral-500)"/><path d="M0 -25C4 -14 6 -5 10 1C22 3 28 13 22 21C13 31 -13 31 -22 21C-28 13 -22 3 -10 1C-6 -5 -4 -14 0 -25Z" fill="var(--surface-page)"/><g transform="scale(-1 1)"><path d="M7 -1C10 -8 21 -10 26 -5C24 3 12 6 7 -1Z" fill="#8fb6ea"/></g><g transform="scale(1 1)"><path d="M7 -1C10 -8 21 -10 26 -5C24 3 12 6 7 -1Z" fill="#8fb6ea"/></g><g class="ora-look"><ellipse cx="-16" cy="-2.5" rx="2.6" ry="4" fill="var(--navy-900)"/><ellipse cx="16" cy="-2.5" rx="2.6" ry="4" fill="var(--navy-900)"/></g><path transform="scale(-1 1)" d="M4 -3L28 -7V-13L6 -10Z" fill="var(--navy-900)"/><path transform="scale(1 1)" d="M4 -3L28 -7V-13L6 -10Z" fill="var(--navy-900)"/><path d="M-5 7H5L0 12Z" fill="var(--coral-500)" stroke="var(--coral-500)" stroke-width="2"/><path d="M0 12V16M0 16Q-5 21 -10 17M0 16Q5 21 10 17" fill="none" stroke="var(--navy-900)" stroke-width="2.4"/><path d="M-30 10L-46 6M-30 15L-45 17M30 10L46 6M30 15L45 17" fill="none" stroke="var(--navy-900)" stroke-width="2"/></g></g></svg>
+<svg class="o-sit" viewBox="0 0 210 160"><g class="ora-tail" data-hip="140 146"><path d="M128 136Q134.6 130.8 137 135.8Q145.4 130.9 148 136Q153.2 127.9 157.9 131.1Q160.7 122 166 124Q163.6 115.3 169.1 114.5Q166.5 106.5 172 106Q182.8 98.1 188 102Q196.3 105.4 193.6 110.3Q200.3 118.1 196 122Q198.9 132.5 193.4 134.7Q192 145.9 186 146Q182 153.8 177.5 150.6Q170.7 157.6 166.7 153.4Q159.4 159.6 156 155Q147.8 160.3 144.8 155.4Q136 159.6 133.6 154.4Q126.4 157.4 126 152Q122.5 139.4 128 136Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/></g><path d="M105 64Q112.8 60.2 114.3 65.6Q123.4 64.2 123.7 69.8Q132.9 70.4 132 76Q141.2 79.1 139.2 84.4Q148.1 89.7 145.4 94.9Q153.5 101.3 150 106Q157.3 114.1 153.3 118.4Q159.5 127.6 155 131.6Q159.2 139.8 154 142Q153.4 151.2 147.9 150.3Q138.8 157.9 134 154Q127.2 159.7 124.2 155Q115 160.3 111.7 155.4Q101.6 160.4 98.3 155.4Q88.7 160.1 85.8 155Q78 159.2 76 154Q64.3 156 62.1 150.3Q53.5 147 56 142Q50.3 134.6 55 131.6Q51.4 121.1 56.7 118.4Q54.3 107.8 60 106Q58.9 95.7 64.6 94.9Q65 84.5 70.8 84.4Q72.4 74.9 78 76Q81.3 67.3 86.3 69.8Q91.3 62.1 95.7 65.6Q101.8 59.5 105 64Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><g class="" data-hip="94 116"><path d="M86 116C85 135 87 142 87 150Q87 154 92 154H105Q109 145 101 143C102 138.8 103 127.4 103 116" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/></g><g class="" data-hip="113 116"><path d="M105 116C104 135 106 142 106 150Q106 154 111 154H124Q128 145 120 143C121 138.8 122 127.4 122 116" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/></g><path d="M105 72Q114.7 66.4 117.6 72.5Q127.3 69.4 128 76Q137.1 79.6 133.2 84.9Q139.8 92.8 134 96Q136.2 107 129.4 107.8Q128.7 119 122 118Q119.4 127.3 113.8 123.9Q108.6 131.3 105 126Q97 130.2 96.2 123.9Q86.5 124.3 88 118Q77.6 113.8 80.6 107.8Q71.5 101.1 76 96Q70.6 87.2 76.8 84.9Q75.5 75.2 82 76Q87.9 67.7 92.4 72.5Q101.6 66.1 105 72Z" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/><g class="ora-head" transform="translate(105 48) scale(1.08)"><path d="M-29 -8L-31 -43Q-16 -39 -6 -25ZM29 -8L31 -43Q16 -39 6 -25Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="6" paint-order="stroke"/><path d="M0 -29Q-8.1 -25.3 -11.1 -28.1Q-17.4 -22.2 -21 -24Q-23.7 -15.2 -27.9 -14.7Q-28.2 -5.6 -32 -4Q-29.9 2.7 -33.1 4.4Q-28.6 9.3 -31 12Q-23.8 15.5 -24.4 19.3Q-16.4 21.1 -16 25Q-9.1 24 -8.1 27.5Q-1.8 24.9 0 28Q5.9 24.6 8.1 27.5Q13.1 22.8 16 25Q20.7 18.2 24.4 19.3Q27.1 11.8 31 12Q29.7 5.5 33.1 4.4Q29.3 -1.5 32 -4Q26.1 -10.9 27.9 -14.7Q20.3 -19.9 21 -24Q12.5 -24.3 11.1 -28.1Q2.5 -25.8 0 -29Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><path d="M-25 -20L-26 -34L-14 -26ZM25 -20L26 -34L14 -26Z" fill="var(--coral-500)"/><path d="M0 -25C4 -14 6 -5 10 1C22 3 28 13 22 21C13 31 -13 31 -22 21C-28 13 -22 3 -10 1C-6 -5 -4 -14 0 -25Z" fill="var(--surface-page)"/><g transform="scale(-1 1)"><path d="M7 -1C10 -8 21 -10 26 -5C24 3 12 6 7 -1Z" fill="#8fb6ea"/></g><g transform="scale(1 1)"><path d="M7 -1C10 -8 21 -10 26 -5C24 3 12 6 7 -1Z" fill="#8fb6ea"/></g><g class="ora-look"><ellipse cx="-16" cy="-2.5" rx="2.6" ry="4" fill="var(--navy-900)"/><ellipse cx="16" cy="-2.5" rx="2.6" ry="4" fill="var(--navy-900)"/></g><path transform="scale(-1 1)" d="M4 -3L28 -7V-13L6 -10Z" fill="var(--navy-900)"/><path transform="scale(1 1)" d="M4 -3L28 -7V-13L6 -10Z" fill="var(--navy-900)"/><path d="M-5 7H5L0 12Z" fill="var(--coral-500)" stroke="var(--coral-500)" stroke-width="2"/><path d="M0 12V16M0 16Q-5 21 -10 17M0 16Q5 21 10 17" fill="none" stroke="var(--navy-900)" stroke-width="2.4"/><path d="M-30 10L-46 6M-30 15L-45 17M30 10L46 6M30 15L45 17" fill="none" stroke="var(--navy-900)" stroke-width="2"/></g></svg>
+<svg class="o-nap" viewBox="0 0 210 160"><path d="M26 132Q22.6 122.8 28.1 121Q27.7 109.7 33.7 108.6Q36 97.6 42 98Q45.1 89.4 50.2 91.8Q55.3 83.4 60.1 86.5Q66.5 78.8 71 82.4Q78.2 75.7 82 80Q90.2 74.6 93.3 79.4Q102.7 75.3 105.3 80.5Q115.1 77.3 117.1 82.8Q126.7 80.4 128 86Q137.6 84.6 138.3 90.2Q148.1 89.9 148.1 95.6Q157.6 96.1 156.9 101.7Q165.6 102.7 164 108Q173.1 112.1 170.8 117.3Q178.5 122.9 175 127.3Q180.7 133.2 176 136Q178.1 144.9 172.5 145.6Q165.4 154.8 160 152Q153.9 158.1 150.8 153.5Q142.4 159.1 139.1 154.4Q129.4 159.7 126 154.8Q116 159.9 112.6 154.9Q103.2 160 100 155Q90.8 160.2 87.6 155.2Q78 160.4 74.6 155.5Q65.2 160.4 62.1 155.4Q53.4 159.9 50.9 154.7Q43.3 158.3 42 153Q29.7 150.8 29.4 144.5Q22 136.4 26 132Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><path d="M56 152Q50.2 145.2 53.5 141.6Q54.9 131 60 130Q64.2 121.6 68.9 123Q76.2 116.9 80 120Q89.9 118.4 91.9 123Q101.7 125 102 130Q111.1 136.5 109.6 141.6Q112.4 150 108 152Q103.2 157.2 100.4 153.8Q91.9 158.4 88.7 154.6Q78.8 158.6 75.6 154.6Q66.4 158 63.7 153.8Q57 156.3 56 152Z" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/><path d="M120 126Q128 126.8 127.6 131.4Q139.2 134.6 140 140Q149 136.1 151.9 140.1Q161.7 134.8 165.6 138.4Q173.3 134.1 176 138Q183.9 143.4 182 148Q177.4 154.4 173.8 151.6Q164.1 157.3 160 154Q150.8 159.1 147.2 155.5Q136.5 160.1 132.6 156.3Q123.8 158.5 122 154Q115.3 149.1 117.9 145.2Q113.7 136.3 117.7 133.3Q115.6 126.6 120 126Z" fill="var(--surface-page)" stroke="var(--navy-900)" stroke-width="3"/><g class="ora-head" transform="translate(150 118) scale(0.98)"><path d="M-29 -8L-31 -43Q-16 -39 -6 -25ZM29 -8L31 -43Q16 -39 6 -25Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="6" paint-order="stroke"/><path d="M0 -29Q-8.1 -25.3 -11.1 -28.1Q-17.4 -22.2 -21 -24Q-23.7 -15.2 -27.9 -14.7Q-28.2 -5.6 -32 -4Q-29.9 2.7 -33.1 4.4Q-28.6 9.3 -31 12Q-23.8 15.5 -24.4 19.3Q-16.4 21.1 -16 25Q-9.1 24 -8.1 27.5Q-1.8 24.9 0 28Q5.9 24.6 8.1 27.5Q13.1 22.8 16 25Q20.7 18.2 24.4 19.3Q27.1 11.8 31 12Q29.7 5.5 33.1 4.4Q29.3 -1.5 32 -4Q26.1 -10.9 27.9 -14.7Q20.3 -19.9 21 -24Q12.5 -24.3 11.1 -28.1Q2.5 -25.8 0 -29Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/><path d="M-25 -20L-26 -34L-14 -26ZM25 -20L26 -34L14 -26Z" fill="var(--coral-500)"/><path d="M0 -25C4 -14 6 -5 10 1C22 3 28 13 22 21C13 31 -13 31 -22 21C-28 13 -22 3 -10 1C-6 -5 -4 -14 0 -25Z" fill="var(--surface-page)"/><path d="M-23 -3Q-16 3 -9 -1M23 -3Q16 3 9 -1" fill="none" stroke="var(--surface-page)" stroke-width="3"/><path d="M-5 7H5L0 12Z" fill="var(--coral-500)" stroke="var(--coral-500)" stroke-width="2"/><path d="M0 12V16M0 16Q-5 21 -10 17M0 16Q5 21 10 17" fill="none" stroke="var(--navy-900)" stroke-width="2.4"/><path d="M-30 10L-46 6M-30 15L-45 17M30 10L46 6M30 15L45 17" fill="none" stroke="var(--navy-900)" stroke-width="2"/></g><g class="ora-tail" data-hip="34 148"><path d="M26 136Q32.7 135.2 30.6 140Q40.4 140.3 40 146Q46.4 140.7 48.8 145.6Q55.9 139.3 59.4 143.7Q66.6 137.5 70 142Q77.3 136.2 80.4 140.9Q87.9 135.2 90.9 140Q97.7 135 100 140Q109.5 136.8 111.4 142.3Q118.8 140.7 118 146Q115.7 156.1 110 155Q104.8 160.8 102.2 156.1Q94.6 161.5 91.8 156.6Q83.4 161.8 80.5 156.9Q72.7 162 70 157Q60.2 162.4 56.7 157.6Q47.1 162.8 43.8 157.9Q35.5 161.4 34 156Q24.5 150.8 26.9 145.3Q21.2 138.8 26 136Z" fill="var(--navy-900)" stroke="var(--surface-page)" stroke-width="7" paint-order="stroke"/></g></svg></button>
+    <div id="zoom">
+      <div class="card"><button id="fold" aria-expanded="true" aria-controls="chat" aria-label="Hide the chat" title="Hide the chat"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path id="slash" d="M3 3l18 18"/></svg><span>Hide chat</span></button></div>
+      <div class="card"><button id="draw" aria-pressed="false" aria-label="Circle an area" title="Circle an area"><svg class="i" style="width:24px;height:24px" viewBox="0 0 24 24"><path d="M12 5c5 0 9 2.300 9 5.500S17 16 12 16s-9-2.300-9-5.500S7 5 12 5M7 15.500c-1.500 1.500-1 4 1.500 4.500"/></svg></button></div>
+      <div class="card z"><button id="in" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="out" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="home" aria-label="Show the whole city"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
     </div>
     <div id="right">
       <div id="find" class="card"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="s" autocomplete="off" aria-label="Find a neighbourhood" placeholder="Find a place"><div id="hits" class="card" hidden></div></div>
       <details id="legend" class="card" open><summary>Map layer</summary><div id="layers"></div><div id="keys"></div></details>
     </div>
-    <div class="note"><b>The map talks back</b>Tap any neighbourhood and it goes into the chat. Place is visual, so describing it in words always loses something.</div>
   </section>
+  <svg id="thread" aria-hidden="true"></svg>
 </main>
 <dialog id="rep" aria-label="Summary report"></dialog>
+<dialog id="ideas" aria-label="Why it works"></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:860px)');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), num=n=>n.toLocaleString('en-CA');
-const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
-const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).map((x,i)=>i<a.length-2?`${x[0]==='<'?`<span style="white-space:nowrap">${x},</span>`:x+','}`:x).join(' ')+' and '+a.at(-1), plural=(n,w)=>n+' '+w+(n===1?'':'s');
 
 /* ---------- The city. Everything is generated from one fixed seed, so it is the same every time. ---------- */
 const hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7+7.3)*43758.5453;return s-Math.floor(s)};
@@ -212,98 +241,161 @@ const cells=seeds.map(s=>{
   for(const o of seeds){if(o===s||dist(o,s)>420)continue;
     const n=[o[0]-s[0],o[1]-s[1]],m=[(o[0]+s[0])/2,(o[1]+s[1])/2],f=q=>(q[0]-m[0])*n[0]+(q[1]-m[1])*n[1],r=[];
     p.forEach((a,i)=>{const b=p[(i+1)%p.length],fa=f(a),fb=f(b);if(fa<=0)r.push(a);if(fa*fb<0){const t=fa/(fa-fb);r.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});p=r}
-  p=p.map(q=>q.map(v=>Math.round(v*10)/10));
-  const pts=p.flatMap((a,i)=>wobble(a,p[(i+1)%p.length]));
+  p=p.map(q=>q.map(v=>Math.round(v*10)/10));const pts=p.flatMap((a,i)=>wobble(a,p[(i+1)%p.length]));
   return{s,pts,d:path(pts,'Z')}});
 const mid=[540,410], zones=cells.filter(c=>c.s[1]<shoreY(c.s[0])-34).sort((a,b)=>dist(a.s,mid)-dist(b.s,mid)).slice(0,24);
-const country=cells.filter(c=>!zones.includes(c));
+const country=cells.filter(c=>!zones.includes(c)&&c.s[1]<shoreY(c.s[0])+150);
 
 /* Risk follows the water: the closer a neighbourhood is, the higher it sits on the list. */
 zones.forEach(z=>z.water=Math.min(near(z.s,river),near(z.s,creek)+22,near(z.s,shore)));
 zones.sort((a,b)=>a.water-b.water);
-const names=['Tannery Flats','Millrace','Ferry Landing','Reedbank','Lower Quay','Weir End','Saltmarket','Ropewalk','Heron Park','Cannery Row West','Willowbrook','Old Exchange','Chandler Square','Birchmount','Foundry Lane','Larkfield','Clocktower','Orchard Hill','Stonegate','Northmoor','Beacon Heights','Pinecrest','Highfield','Ridgeway'];
+const names=['Tannery Flats','Millrace','Ferry Landing','Reedbank','Lower Quay','Weir End','Saltmarket','Ropewalk','Heron Park','Cannery Row','Willowbrook','Old Exchange','Chandler Square','Birchmount','Foundry Lane','Larkfield','Clocktower','Orchard Hill','Stonegate','Northmoor','Beacon Heights','Pinecrest','Highfield','Ridgeway'];
 const RISK=['High','Moderate','Low'];
 zones.forEach((z,i)=>{z.id=i;z.name=names[i];z.flood=i<6?0:i<15?1:2;
   z.pop=Math.round((2400+hash(i,3)*6800)/10)*10;z.old=Math.round(9+hash(i,9)*20);
-  z.grow=Math.round(1+hash(i,21)*17);z.dev=z.grow>=12?0:z.grow>=6?1:2;z.dens=z.pop>=7000?0:z.pop>=4500?1:2;
-  z.road=near(z.s,road)<72;z.river=near(z.s,river)<72;z.bay=near(z.s,shore)<110});
-const LAYERS={none:{n:'None'},flood:{n:'Flood risk',k:['High risk','Moderate risk','Low risk'],c:['#d9402f','#f5b92e','#2f8f7a']},
-  dev:{n:'Building activity',k:['12% growth or more','6 to 11% growth','Under 6% growth'],c:['#1b3374','#6f8bd0','#cfdaf5']},
-  dens:{n:'Residents',k:['7,000 or more','4,500 to 6,999','Under 4,500'],c:['#7a2f6b','#c47fb2','#f0d5e8']}};
+  z.grow=Math.round(1+hash(i,21)*17);z.dev=z.grow>=12?0:z.grow>=6?1:2;
+  z.road=near(z.s,road)<72;z.river=near(z.s,river)<72;z.bay=near(z.s,shore)<110;
+  /* the label goes where it is clear of the water and the highway */
+  let best=-1;for(let x=-24;x<=24;x+=12)for(let y=-48;y<=48;y+=8){const q=[z.s[0]+x,z.s[1]+y];if(!inside(q,z.pts))continue;const v=Math.min(near(q,river),near(q,creek)+6,near(q,road)+8,46)-Math.hypot(x,y)*.12;if(v>best){best=v;z.lab=q}}});
+const LAYERS={none:{n:'None'},flood:{n:'Flood risk',k:['High risk','Moderate risk','Low risk'],c:['#ee6a5c','#f8dc84','#dfe7f7'],see:'flood risk is on'},
+  dev:{n:'Building activity',k:['12% growth or more','6 to 11% growth','Under 6% growth'],c:['#7f97d6','#bccaed','#eef2fb'],see:'building activity is on'},
+  people:{n:'Residents',k:['One dot is 100 people'],see:'residents are on'}};
 
-const greens=['#93b27b','#a6bf88','#c3c78f','#7fa36d','#b4c796','#d2cd98'];
-let fields='',trees='';
-country.forEach((c,i)=>{const h=hash(i,77);fields+=`<path d="${c.d}" fill="${greens[h*6|0]}" stroke="#dfe3c0" stroke-width="2"/>`;
-  if(h>.45&&h<.68)for(let j=0;j<26;j++){const q=[c.s[0]+(hash(i,j)-.5)*120,c.s[1]+(hash(j,i)-.5)*120];if(inside(q,c.pts))trees+=`M${q[0].toFixed()} ${q[1].toFixed()}h.1`}});
-const tones=['','',''];let grass='',cityTrees='';
-zones.forEach((z,i)=>{const a=(hash(i,5)-.5)*1.5,co=Math.cos(a),si=Math.sin(a);
-  for(let u=-120;u<120;u+=19)for(let v=-120;v<120;v+=14){
+const P=(d,s,w,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, N='#1b3374', PG='#fffdf8';
+/* countryside: field lines, furrows and little ink trees */
+let fields='',furrow='',trunk='',crown='';const tree=(x,y,r)=>{trunk+=`M${x.toFixed(1)} ${(y+r*.6).toFixed(1)}v${(r*1.1).toFixed(1)}`;crown+=`M${(x-r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`};
+country.forEach((c,i)=>{const h=hash(i,77);fields+=`<path d="${c.d}" fill="${h<.16?'#fbeec3':h<.3?'#f7ecd0':'#f6f2e7'}"/>`;
+  if(h>.42&&h<.62){const pts=[];for(let j=0;j<16;j++){const q=[c.s[0]+(hash(i,j)-.5)*104,c.s[1]+(hash(j,i)-.5)*104];if(inside(q,c.pts)&&q[1]<shoreY(q[0])-30&&near(q,river)>36&&near(q,road)>26&&near(q,creek)>24&&pts.every(p=>dist(p,q)>17))pts.push(q)}pts.sort((a,b)=>a[1]-b[1]).forEach(q=>tree(q[0],q[1],7))}
+  else if(h<.3||h>.82){const a=hash(i,31)*3.1,co=Math.cos(a),si=Math.sin(a);for(let v=-50;v<=50;v+=10){let run=null;for(let u=-60;u<=62;u+=5){const q=[c.s[0]+u*co-v*si,c.s[1]+u*si+v*co],ok=u<=60&&inside(q,c.pts)&&dist(q,c.s)<54&&q[1]<shoreY(q[0])-16;if(ok&&!run)run=q;if(!ok&&run){const e=[c.s[0]+(u-5)*co-v*si,c.s[1]+(u-5)*si+v*co];if(dist(e,run)>8)furrow+=path([run,e]);run=null}}}}});
+/* the city: every block has the same offset shadow as the buttons on my site */
+let blocks='',solid='',grass='',dots='';const marks={Clocktower:'M-7 14V-16L0 -28L7 -16V14ZM-3.500 -9a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0 -7 0M-2 14V5H2V14',['Beacon Heights']:'M-8 14L-5 -12H5L8 14ZM-7 -12H7V-20H-7ZM-5 -20L0 -27L5 -20M-6.500 0H6.500',Stonegate:'M-17 14V-12H-8V-5H8V-12H17V14H6V6A6 6 0 0 0 -6 6V14Z',['Old Exchange']:'M-18 14V9H18V14ZM-15 9V-6M-5 9V-6M5 9V-6M15 9V-6M-19 -6H19L0 -20Z'};let icons='';
+zones.forEach((z,i)=>{const a=(hash(i,5)-.5)*1.5,co=Math.cos(a),si=Math.sin(a),m=marks[z.name];let spot=null;
+  if(m){let b=-1;for(let x=-40;x<=40;x+=10)for(let y=-36;y<=36;y+=9){const q=[z.s[0]+x,z.s[1]+y];if(!inside(q,z.pts))continue;const v=Math.min(near(q,river),near(q,creek),near(q,road),near(q,z.pts),Math.abs(q[1]-z.lab[1])>22?60:0);if(v>b){b=v;spot=q}}icons+=`<path transform="translate(${spot[0]} ${spot[1]})" d="${m}"/>`}
+  for(let u=-120;u<120;u+=22)for(let v=-120;v<120;v+=17){
     const at=(x,y)=>[z.s[0]+x*co-y*si,z.s[1]+x*si+y*co],q=at(u,v),r=hash(u+i*7,v);
-    if(!inside(q,z.pts)||z.pts.some(p=>dist(p,q)<11))continue;
-    const park=dist(q,z.s)<26&&hash(i,61)>.45, w=5+r*3.2,h=3.5+hash(v,u+i)*2;
-    const box=path([at(u-w,v-h),at(u+w,v-h),at(u+w,v+h),at(u-w,v+h)],'Z');
-    if(park){grass+=path([at(u-10,v-7.5),at(u+10,v-7.5),at(u+10,v+7.5),at(u-10,v+7.5)],'Z');cityTrees+=`M${q[0].toFixed()} ${q[1].toFixed()}h.1`}
-    else if(near(q,river)>25&&near(q,creek)>14&&near(q,road)>15&&q[1]<shoreY(q[0])-14)tones[r>.9?2:r>.45?1:0]+=box}});
-const rd=path(river),cd=path(creek),hd=path(road),bay=path([...shore,[2300,3000],[-900,3000]],'Z');
-const P=(d,s,w,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
-$('world').innerHTML=`<defs><pattern id="hat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#8d1d12" stroke-width="2.4" stroke-opacity=".55"/></pattern></defs>
-<rect x="-1200" y="-1000" width="3800" height="3600" fill="#93b27b"/>${fields}${P(trees,'#587f52',11)}
-<g fill="#f0eadd" stroke="#fffdf6" stroke-width="5">${zones.map(z=>`<path d="${z.d}"/>`).join('')}</g>
-<path d="${grass}" fill="#a9c78e"/>${P(cityTrees,'#6a9660',6)}<path d="${tones[0]}" fill="#d9cfbd"/><path d="${tones[1]}" fill="#c9bca5"/><path d="${tones[2]}" fill="#dda091"/>
-<g>${zones.map(z=>`<path class="tint" data-t="${z.id}" d="${z.d}" fill="#fff" fill-opacity="0"/>`).join('')}</g><g id="hatch"></g>
-${P(cd,'#e4e6c4',17)}${P(rd,'#f3e6bd',38)}<path d="${bay}" fill="none" stroke="#f3e6bd" stroke-width="12"/>${P(cd,'#2f6f9f',10)}${P(rd,'#2f6f9f',29)}${P(rd,'#6fa9cc',3,'stroke-dasharray="26 44" opacity=".6"')}<path d="${bay}" fill="#2f6f9f"/><path d="${bay}" fill="none" stroke="#6fa9cc" stroke-width="16" transform="translate(9 13)" opacity=".55"/><path d="${bay}" fill="none" stroke="#6fa9cc" stroke-width="5" transform="translate(28 40)" opacity=".5"/>
-${P(hd,'#8a5a3a',17)}${P(hd,'#fff4d6',12)}${P(hd,'#e0913f',2,'stroke-dasharray="9 8"')}`;
-$('labs').innerHTML=zones.map(z=>`<text class="lab" data-l="${z.id}">${z.name}</text>`).join('')+'<text class="lab" id="lbay" style="fill:#eaf5ff;stroke:none;font:600 20px var(--display)">Linden Bay</text>';
-$('over').innerHTML=`<g id="hit">${zones.map(z=>`<path class="zone" data-z="${z.id}" d="${z.d}"/>`).join('')}</g><g id="cands"></g><path id="sel" d=""/>`;
+    if(!inside(q,z.pts)||z.pts.some(p=>dist(p,q)<13.5)||spot&&Math.abs(q[0]-spot[0])<27&&Math.abs(q[1]-spot[1]+4)<29)continue;
+    if(near(q,river)<29||near(q,creek)<18||near(q,road)<20||q[1]>shoreY(q[0])-20)continue;
+    if(dist(q,z.s)<27&&!m&&hash(i,61)>.5){grass+=path([at(u-11,v-8.5),at(u+11,v-8.5),at(u+11,v+8.5),at(u-11,v+8.5)],'Z');tree(q[0],q[1]-3,5);continue}
+    if(Math.abs(q[0]-z.lab[0])<z.name.length*4+8&&Math.abs(q[1]-z.lab[1])<16)continue;const w=5.5+r*3,h=3.8+hash(v,u+i)*2.2,box=path([at(u-w,v-h),at(u+w,v-h),at(u+w,v+h),at(u-w,v+h)],'Z');r>.93?solid+=box:blocks+=box}
+  /* residents: one speckle for every 100 people */
+  const want=Math.round(z.pop/100);let got=0;for(let j=0;j<4000&&got<want;j++){const q=[z.s[0]+(hash(i+3,j)-.5)*190,z.s[1]+(hash(j,i+3)-.5)*190];if(inside(q,z.pts)&&near(q,river)>20&&near(q,road)>13&&near(q,creek)>11){dots+=`M${q[0].toFixed(1)} ${q[1].toFixed(1)}h.1`;got++}}});
+let waves='';for(let i=0;i<90;i++){const x=200+hash(i,8)*1500,y=300+hash(8,i)*1200;if(y>shoreY(x)+75&&!(x>770&&x<1130&&y>650&&y<900))waves+=`M${x.toFixed()} ${y.toFixed()}q6 -7 12 0t12 0`}
+const boat=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="${N}" stroke-width="2" stroke-linejoin="round"><path d="M-22 6H22L15 18H-15Z" fill="#ee6a5c"/><path d="M-2 2V-34L-20 2Z" fill="${PG}"/><path d="M3 2V-26L17 2Z" fill="#fbeec3"/></g><path d="M${x-34*k} ${y+22*k}q8 -6 16 0t16 0t16 0t16 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+const rd=path(river),cd=path(creek),hd=path(road),coast=(o)=>path(shore.map(p=>[p[0]+o*.58,p[1]+o*.81])),bay=path([...shore,[2300,3000],[-900,3000]],'Z');
+$('world').innerHTML=`<rect x="-1200" y="-1000" width="3800" height="3600" fill="#f6f2e7"/><g stroke="${N}" stroke-opacity=".16" stroke-width="1.4">${fields}</g>${P(furrow,N,1.1,'opacity=".2"')}
+<g stroke="${N}" stroke-width="13" stroke-linejoin="round">${zones.map(z=>`<path d="${z.d}"/>`).join('')}</g>
+<g fill="#f4eee0" stroke="#fffdf8" stroke-width="7" stroke-linejoin="round">${zones.map(z=>`<path class="tint" data-t="${z.id}" d="${z.d}"/>`).join('')}</g>
+<path d="${grass}" fill="#fbe9ae"/>${P(trunk,N,1.6)}<path d="${crown}" fill="${PG}" stroke="${N}" stroke-width="1.6"/>
+<g id="bld"><path d="${blocks+solid}" fill="${N}" transform="translate(2.2 2.4)"/><path d="${blocks}" fill="${PG}" stroke="${N}" stroke-width="1.1"/><path d="${solid}" fill="${N}" stroke="${N}" stroke-width="1.1"/></g>
+<path id="dots" d="${dots}" fill="none" stroke="#c14538" stroke-width="3.6" stroke-linecap="round" visibility="hidden"/>
+<g fill="${PG}" stroke="${N}" stroke-width="2.2" stroke-linejoin="round">${icons}</g>
+${P(cd,PG,19)}${P(rd,PG,40)}${P(coast(0),PG,16)}${P(cd,N,11)}${P(rd,N,29)}${P(rd,'#8ea4dc',2,'stroke-dasharray="16 40" opacity=".8"')}
+<path d="${bay}" fill="${N}"/>${[13,29,49].map((o,i)=>P(coast(o),'#8ea4dc',2-i*.4,`opacity="${.75-i*.2}"`)).join('')}${P(waves,'#8ea4dc',1.8,'opacity=".55"')}${boat(985,640,1)}${boat(735,895,.7)}
+<g id="soft"></g>${P(hd,N,18)}${P(hd,PG,13)}${P(hd,N,1.8,'stroke-dasharray="9 9"')}`;
+$('labs').innerHTML=zones.map(z=>`<text class="lab" data-l="${z.id}">${z.name}</text>`).join('')+'<text class="lab" id="lbay" style="fill:#fffdf8;stroke:none;font:italic 600 27px var(--display)">Linden Bay</text><g id="nums"></g>';
+$('over').innerHTML=`<g id="hit">${zones.map(z=>`<path class="zone" data-z="${z.id}" d="${z.d}"/>`).join('')}</g><g id="cands"></g><path id="hov"/><path id="aim"/><g id="sel"></g>`;
 
 /* ---------- Map view ---------- */
-let view={x:540,y:400,k:1},picked=null,layer='none',anim=0,cands=[],size=[800,600];
-const tints=[...document.querySelectorAll('[data-t]')],labs=[...document.querySelectorAll('[data-l]')];
+let view={x:540,y:400,k:1},picked=null,layer='none',anim=0,cands=[],size=[800,600],linked=null;
+const tints=[...document.querySelectorAll('[data-t]')],labs=[...document.querySelectorAll('#labs [data-l]')];
+const screen=q=>[size[0]/2+(q[0]-view.x)*view.k,size[1]/2+(q[1]-view.y)*view.k];
+const world=q=>[view.x+(q[0]-size[0]/2)/view.k,view.y+(q[1]-size[1]/2)/view.k];
+const showing=()=>zones.filter(z=>Math.abs(z.s[0]-view.x)*view.k<size[0]/2&&Math.abs(z.s[1]-view.y)*view.k<size[1]/2);
+let spoken='',seen='';
+const see=()=>{const n=showing().length,what=picked?`<b>${picked.name}</b>`:n?`<b>${n===24?'the whole city':plural(n,'neighbourhood')}</b>`:'<b>open country</b>';const t=spoken||`Ora can see ${what}${LAYERS[layer].see&&!small.matches?', and '+LAYERS[layer].see:''}`;if(t!==seen)$('see').innerHTML=seen=t};
 const draw=()=>{const[w,h]=size,k=view.k,tx=w/2-view.x*k,ty=h/2-view.y*k,t=`translate(${tx} ${ty}) scale(${k})`;
   $('world').setAttribute('transform',t);$('over').setAttribute('transform',t);
-  labs.forEach((l,i)=>{const z=zones[i],on=k>.85||picked===z||cands.includes(z);l.style.display=on&&picked!==z?'':'none';l.setAttribute('x',tx+z.s[0]*k);l.setAttribute('y',ty+z.s[1]*k+4)});
-  $('lbay').setAttribute('x',tx+850*k);$('lbay').setAttribute('y',ty+800*k);
-  if(picked){const p=$('pop'),pw=p.offsetWidth,ph=p.offsetHeight,sx=tx+picked.s[0]*k,sy=ty+picked.s[1]*k,r=(Math.max(...picked.pts.map(q=>q[0]))-picked.s[0])*k+12;
-    let x=sx+r,y=sy-ph/2;const lim=small.matches?w-10:w-276;if(x+pw>lim)x=small.matches?lim-pw:sx-r-pw;if(x<68)x=Math.max(10,Math.min(lim-pw,sx-pw/2)),y=sy+20;
-    p.style.transform=`translate(${x}px,${Math.max(10,Math.min(h-ph-14,y))}px)`}};
+  labs.forEach((l,i)=>{const z=zones[i],q=screen(z.lab);l.style.display=!cands.length&&(k>.8||linked===z)&&(picked!==z||small.matches)?'':'none';l.setAttribute('x',q[0]);l.setAttribute('y',q[1]+5)});
+  const b=screen([985,775]);$('lbay').setAttribute('x',b[0]);$('lbay').setAttribute('y',b[1]);
+  $('nums').innerHTML=cands.map((z,i)=>{const q=screen(z.lab);return`<g transform="translate(${q[0]} ${q[1]})"><circle r="15" fill="${N}" stroke="#fffdf8" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" style="font:700 15px var(--body)">${i+1}</text></g>`}).join('');$('nums').style.pointerEvents='none';
+  if(picked){const p=$('pop'),pw=p.offsetWidth,ph=p.offsetHeight,[sx,sy]=screen(picked.s),r=(Math.max(...picked.pts.map(q=>q[0]))-picked.s[0])*k+14;
+    let x=sx+r,y=sy-ph/2+20;const lim=small.matches?w-14:w-268;if(x+pw>lim)x=small.matches?lim-pw:sx-(picked.s[0]-Math.min(...picked.pts.map(q=>q[0])))*k-18-pw;if(x<72)x=Math.max(10,Math.min(lim-pw,sx-pw/2)),y=sy+24;
+    p.style.transform=`translate(${pop.x=x}px,${pop.y=Math.max(small.matches?64:80,Math.min(h-ph-18,y))}px)`}
+  see();if(!walk)seat();if(tied)tie()};
+const pop={x:0,y:0};
 const clamp=v=>({x:Math.max(-250,Math.min(1350,v.x)),y:Math.max(-200,Math.min(1050,v.y)),k:Math.max(.3,Math.min(4,v.k))});
 const fly=to=>{to=clamp(to);cancelAnimationFrame(anim);if(still){view=to;return draw()}const from=view,t0=performance.now();
-  const step=t=>{const p=Math.min(1,(t-t0)/650),e=1-(1-p)**3;view={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,k:from.k*(to.k/from.k)**e};draw();if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
-const fit=(zs,pad=1)=>{const pts=zs.flatMap(z=>z.pts),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
-  const side=small.matches?0:250,k=Math.min((size[0]-side-30)/(b-a),(size[1]-40)/(d-c),1.9)*pad;return{x:(a+b)/2+side/2/k,y:(c+d)/2,k}};
+  const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-p)**3;view={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,k:from.k*(to.k/from.k)**e};draw();if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+const fit=(zs,pad=1,room=0)=>{const pts=zs.flatMap(z=>z.pts),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const side=(small.matches?0:250)+room,k=Math.min((size[0]-side-30)/(b-a),(size[1]-40)/(d-c),1.9)*pad;return{x:(a+b)/2+side/2/k,y:(c+d)/2,k}};
 const whole=()=>fly(fit(zones));
-const zoomAt=(f,px=size[0]/2,py=size[1]/2)=>{const k=Math.max(.3,Math.min(4,view.k*f)),wx=view.x+(px-size[0]/2)/view.k,wy=view.y+(py-size[1]/2)/view.k;return{x:wx-(px-size[0]/2)/k,y:wy-(py-size[1]/2)/k,k}};
-let first=true;const watch=new ResizeObserver(()=>{size=[$('map').clientWidth,$('map').clientHeight];if(first){view=clamp(fit(zones));first=false}draw()});watch.observe($('map'));
-const showing=()=>zones.filter(z=>Math.abs(z.s[0]-view.x)*view.k<size[0]/2&&Math.abs(z.s[1]-view.y)*view.k<size[1]/2);
+const zoomAt=(f,px=size[0]/2,py=size[1]/2)=>{const k=Math.max(.3,Math.min(4,view.k*f)),[wx,wy]=world([px,py]);return{x:wx-(px-size[0]/2)/k,y:wy-(py-size[1]/2)/k,k}};
+let first=true;
 
-const setLayer=n=>{layer=n;const L=LAYERS[n];tints.forEach((t,i)=>{if(L.c)t.style.fill=L.c[zones[i][n]];t.style.fillOpacity=L.c?.66:0});
-  $('hatch').innerHTML=n==='flood'?zones.filter(z=>!z.flood).map(z=>`<path d="${z.d}" fill="url(#hat)"/>`).join(''):'';
-  $('keys').hidden=!L.c;$('keys').innerHTML=L.c?L.k.map((k,i)=>`<div><span class="key" style="background:${L.c[i]}"></span>${k}</div>`).join(''):'';
-  document.querySelectorAll('[name=layer]').forEach(r=>r.checked=r.value===n)};
+/* ---------- Ora sits on whichever card the conversation is about, and walks there when it changes ---------- */
+let walk=null,here=[0,0],napAt=0;
+const target=()=>{const o=$('ora'),m=$('map').getBoundingClientRect(),c=(picked?$('pop'):$('see')),H=o.offsetHeight;
+  if(picked)return[pop.x+c.offsetWidth-o.offsetWidth-(small.matches?34:40),pop.y-H+3];const b=c.getBoundingClientRect();return[b.left-m.left+(small.matches?b.width-o.offsetWidth-8:12),b.top-m.top-H+3]};
+const seat=()=>{const t=target();$('ora').style.transform=`translate(${(here=t)[0]}px,${t[1]}px)`};
+const pose=p=>{$('ora').classList.remove('sit','walk','nap');$('ora').classList.add(p)};
+const stroll=()=>{napAt=performance.now()+25000;const from=here,t=target();if(still||dist(from,t)<30){walk=null;pose('sit');return seat()}
+  cancelAnimationFrame(walk);const t0=performance.now(),ms=Math.min(1100,350+dist(from,t)*1.4);pose('walk');
+  const step=n=>{const p=Math.min(1,Math.max(0,(n-t0)/ms)),e=p*p*(3-2*p),g=target();$('ora').classList.toggle('left',g[0]<from[0]);here=[from[0]+(g[0]-from[0])*e,from[1]+(g[1]-from[1])*e-Math.sin(Math.PI*p)*14];$('ora').style.transform=`translate(${here[0]}px,${here[1]}px)`;if(p<1)walk=requestAnimationFrame(step);else{walk=null;pose('sit');seat()}};walk=requestAnimationFrame(step)};
+setInterval(()=>{if(!walk&&!busy&&performance.now()>napAt&&$('ora').classList.contains('sit')){pose('nap');seat()}},3000);
+let hush=0,quip=0;const say=t=>{spoken=t;see();if(!walk)seat();clearTimeout(hush);hush=setTimeout(()=>{spoken='';see();if(!walk)seat()},2600)};
+$('ora').onclick=()=>{pose('sit');napAt=performance.now()+25000;if(picked)return;say(['I know every street. I’ve napped on most of them.','Tap a place. I’ll walk over.','I don’t guess. I ask.'][quip++%3])};
+
+/* ---------- The line between a word in the chat and its place on the map ---------- */
+let tied=null,tieEnd=0;
+const tie=()=>{const T=$('thread'),b=$('chat').parentNode.getBoundingClientRect(),m=$('map').getBoundingClientRect(),g=$('log').getBoundingClientRect(),e=tied.el.getClientRects()[0];
+  if(!e||!tied.el.isConnected||(tied.el.closest('#log')&&(e.bottom<g.top+4||e.top>g.bottom-4))){T.innerHTML='';return}
+  const q=screen(tied.z.lab||tied.z.s),X=m.left-b.left+q[0],Y=m.top-b.top+q[1]+(tied.z.lab?19:0);if(q[0]<0||q[1]<0||q[0]>size[0]||q[1]>size[1]){T.innerHTML='';return}
+  const flat=small.matches,x=(flat?(e.left+e.right)/2:e.right)-b.left+(flat?0:4),y=(flat?e.top-3:tied.el.id==='ctx'?(e.top+e.bottom)/2:e.bottom+1)-b.top,E=g.right-b.left,d=flat?`M${x} ${y}C${x} ${y-50} ${X} ${Y+60} ${X} ${Y}`:`M${x-(tied.el.id==='ctx'?0:5)} ${y}L${E-4} ${y}C${E+70} ${y} ${X-90} ${Y} ${X} ${Y}`;
+  T.innerHTML=`<path d="${flat?d:`M${E+3} ${y}C${E+70} ${y} ${X-90} ${Y} ${X} ${Y}`}" stroke="#fffdf8" stroke-width="8"/><path class="run" d="${d}" stroke="#ee6a5c" stroke-width="3.500"/><circle cx="${X}" cy="${Y}" r="8" fill="#ee6a5c" stroke="${N}" stroke-width="2.500"/>`;
+  if(tied.fresh&&!still){tied.fresh=false;T.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength();p.animate([{strokeDasharray:L,strokeDashoffset:tied.back?-L:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:320,easing:'ease-out'})})}};
+const link=(el,z,ms,back)=>{untie();tied={el,z,fresh:true,back};linked=z;if(el.matches('.place,.chip'))el.classList.add('lit');if(z.d)$('hov').setAttribute('d',z.d);draw();if(ms)tieEnd=setTimeout(untie,ms)};
+const untie=()=>{clearTimeout(tieEnd);tied=linked=null;$('thread').innerHTML='';$('hov').setAttribute('d','');$('log').querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));};
+$('log').addEventListener('scroll',()=>tied&&tie());
+/* chat → map: point at a name. map → chat: point at a place that has been mentioned */
+const over=e=>{const b=e.target.closest?.('[data-go]');if(b){if(!tied||tied.el!==b)link(b,zones[b.dataset.go]);if(b.matches('.place'))emit('follow')}},out=e=>{if(e.target.closest?.('[data-go]')&&!e.relatedTarget?.closest?.('[data-go]')){untie();draw()}};
+if(matchMedia('(hover:hover)').matches){$('log').addEventListener('mouseover',over);$('log').addEventListener('mouseout',out)}
+$('log').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))over(e)});$('log').addEventListener('focusout',out);
+$('hit').addEventListener('mouseover',e=>{const z=zones[e.target.dataset.z];if(!z||down||tied?.el.id==='ctx')return;const g=$('log').getBoundingClientRect(),el=[...$('log').querySelectorAll(`[data-go="${z.id}"]`)].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>g.top+8&&r.top<g.bottom-8}).at(-1);if(el&&picked!==z)link(el,z,0,true);else{untie();$('hov').setAttribute('d',z.d);linked=z;draw()}});
+$('hit').addEventListener('mouseout',()=>{if(tied?.el.id==='ctx')return;untie();draw()});
+
+const paint=()=>{const c=LAYERS[layer].c,m=members(picked);tints.forEach((t,i)=>t.style.fill=c?c[zones[i][layer]]:m.includes(zones[i])?'#fbe39a':'')};
+const setLayer=n=>{layer=n;const L=LAYERS[n];paint();$('map').classList.toggle('data',n!=='none');$('dots').setAttribute('visibility',n==='people'?'visible':'hidden');
+  $('keys').hidden=!L.k;$('keys').innerHTML=L.k?L.k.map((k,i)=>`<div><span class="key" style="${L.c?'background:'+L.c[i]:'border:0;width:8px;height:8px;border-radius:50%;background:#c14538'}"></span>${k}</div>`).join(''):'';
+  document.querySelectorAll('[name=layer]').forEach(r=>r.checked=r.value===n);see();if(!walk)seat()};
 $('layers').innerHTML=Object.entries(LAYERS).map(([k,l])=>`<label><input type="radio" name="layer" value="${k}">${l.n}</label>`).join('');
 $('layers').onchange=e=>setLayer(e.target.value);
-const setCands=a=>{cands=a;$('cands').innerHTML=a.map(z=>`<path class="cand" d="${z.d}"/>`).join('');draw()};
+/* "near" has no hard edge, so neither does its shape */
+const setCands=(a,line)=>{cands=a;$('cands').innerHTML=a.map(z=>`<path class="cand" d="${z.d}"/>`).join('');$('soft').innerHTML=line?[190,168,146,124,102,80].map(w=>P(path(line),'#6f8bdc',w,'opacity=".13"')).join(''):'';draw()};
 
-const pick=(z,go=true)=>{picked=z;$('sel').setAttribute('d',z?z.d:'');$('pop').hidden=!z;$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+z.name:'Ask, or tap the map';
+const bundle=a=>a.length<2?a[0]||null:{all:a,name:plural(a.length,'place'),pts:a.flatMap(z=>z.pts),d:a.map(z=>z.d).join(''),s:[a.reduce((t,z)=>t+z.s[0],0)/a.length,a.reduce((t,z)=>t+z.s[1],0)/a.length],flood:Math.min(...a.map(z=>z.flood)),pop:a.reduce((t,z)=>t+z.pop,0)};
+const members=z=>z?z.all||[z]:[];
+const pick=(z,go=true)=>{const was=picked;picked=z;untie();paint();
+  $('sel').innerHTML=z?`<path class="sel" d="${z.d}" transform="translate(5 5)" fill="none" stroke="#ee6a5c" stroke-width="7"/><path class="sel" d="${z.d}" fill="none" stroke="#fffdf8" stroke-width="9"/><path class="sel" d="${z.d}" fill="none" stroke="${N}" stroke-width="4"/>`:'';
+  $('pop').hidden=!z;$('ctx').hidden=!z;$('q').placeholder=z?'Ask about '+(z.all?'these places':z.name):'Ask, or tap the map';
   if(z){$('ctx').firstElementChild.textContent=z.name;
-    $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p><span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk</p><button class="chip" data-ask="What’s happening here?">What’s happening here?</button><button class="chip" data-ask="What should I watch for?">What should I watch for?</button><button class="chip extra" data-ask="What can I do next?">What can I do next?</button>`;
-    if(go)fly({x:z.s[0]+(small.matches?(size[0]/2-95)/.9:60/Math.max(view.k,1.25)),y:z.s[1],k:small.matches?.9:Math.max(view.k,1.25)})}draw()};
-const tap=z=>{ // map → chat
-  const waiting=pending;if(waiting&&cands.includes(z)){pending=null;setCands([]);pick(z);ask(waiting,z,'I meant '+z.name)}else pick(z)};
+    const h=members(z).filter(m=>!m.flood).length;
+    $('pop').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${z.name}</h2><p>${z.all?(h?`${h} at high flood risk`:'None at high flood risk'):`<span class="key" style="background:${LAYERS.flood.c[z.flood]}"></span>${RISK[z.flood]} flood risk`}</p><button class="chip" data-ask="What’s happening here?">What’s happening here?</button>${z.all?'<button class="chip" data-ask="Compare these places">Compare these places</button>':'<button class="chip" data-ask="What should I watch for?">What should I watch for?</button>'}<button class="chip extra" data-ask="What can I do next?">What can I do next?</button>`;
+    if(go){if(z.all){const f=fit(z.all,small.matches?.8:.9,small.matches?170:300);fly({...f,k:Math.min(f.k,1.5)})}else fly({x:z.s[0]+(small.matches?(size[0]/2-95)/.9:60/Math.max(view.k,1.25)),y:z.s[1]-(small.matches?20:0),k:small.matches?.9:Math.max(view.k,1.25)})}}
+  draw();if(was!==z)stroll();if(z)emit('pick');
+  if(z&&was!==z){$('ctx').classList.remove('new');void $('ctx').offsetWidth;$('ctx').classList.add('new');if(!small.matches)link($('ctx'),z.all?{s:z.s}:z,1500,true)}};
+const tap=(z,add)=>{ // map → chat
+  if(pending&&cands.includes(z)){const q=pending;pending=null;setCands([]);pick(z);return ask(q,z,'I meant '+z.name)}
+  if(cands.length)setCands([]);
+  if(add&&picked){const m=members(picked);return pick(bundle(m.includes(z)?m.filter(o=>o!==z):[...m,z]))}pick(z)};
 
-/* Drag, pinch, wheel and tap */
-{const pt=new Map();let moved=0,start=null;const s=$('svg');
- s.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);s.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)moved=0;start=[e.clientX,e.clientY]});
- s.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
-  if(pt.size===2){const other=[...pt].find(p=>p[0]!==e.pointerId)[1],b=$('map').getBoundingClientRect();view=clamp(zoomAt(dist(n,other)/(dist(o,other)||1),(n[0]+other[0])/2-b.left,(n[1]+other[1])/2-b.top));moved=99}
+/* Drag, pinch, wheel, tap, and circle an area */
+let lasso=false,down=false;const setLasso=v=>{lasso=v;$('map').classList.toggle('lasso',v);$('draw').setAttribute('aria-pressed',v);if(v){pick(null);say('Draw around the places you mean.')}};$('draw').onclick=()=>setLasso(!lasso);
+{const pt=new Map();let moved=0,start=null,loop=[];const s=$('svg'),at=e=>{const b=$('map').getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ s.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);s.setPointerCapture(e.pointerId);const q=at(e);pt.set(e.pointerId,q);if(pt.size===1)moved=0;start=q;loop=[q];down=true});
+ s.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=at(e);
+  if(pt.size===2){const other=[...pt].find(p=>p[0]!==e.pointerId)[1];view=clamp(zoomAt(dist(n,other)/(dist(o,other)||1),(n[0]+other[0])/2,(n[1]+other[1])/2));moved=99}
+  else if(lasso){loop.push(n);moved=99;$('loop').setAttribute('d',path(loop));return}
   else{moved=Math.max(moved,dist(n,start));if(moved>6){s.classList.add('drag');view=clamp({...view,x:view.x-(n[0]-o[0])/view.k,y:view.y-(n[1]-o[1])/view.k})}}
   pt.set(e.pointerId,n);draw()});
- const up=e=>{if(!pt.delete(e.pointerId))return;s.classList.remove('drag');if(e.type==='pointerup'&&moved<=6&&!pt.size){const z=document.elementFromPoint(e.clientX,e.clientY)?.dataset?.z;z?tap(zones[z]):pick(null)}};
+ const up=e=>{if(!pt.delete(e.pointerId))return;s.classList.remove('drag');if(!pt.size)down=false;
+  if(lasso&&loop.length>3){const w=loop.map(world),a=zones.filter(z=>inside(z.s,w)||inside(z.lab,w));$('loop').setAttribute('d','');loop=[];if(a.length){setLasso(false);pick(bundle(a));emit('loop')}else say('That loop missed every place. Try a bigger one.');return}
+  if(!lasso&&e.type==='pointerup'&&moved<=6&&!pt.size){const z=document.elementFromPoint(e.clientX,e.clientY)?.dataset?.z;z?tap(zones[z],e.shiftKey):(setCands([]),pending=null,pick(null))}};
  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
- s.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const b=$('map').getBoundingClientRect();view=clamp(zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-b.left,e.clientY-b.top));draw()},{passive:false})}
+ s.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);view=clamp(zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...at(e)));draw()},{passive:false})}
 $('in').onclick=()=>fly(zoomAt(1.5));$('out').onclick=()=>fly(zoomAt(1/1.5));$('home').onclick=whole;
 $('pop').onclick=e=>{if(e.target.closest('.x'))return pick(null);const b=e.target.closest('[data-ask]');if(b)ask(b.dataset.ask)};
 $('ctx').querySelector('button').onclick=()=>{pick(null);$('q').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(lasso)setLasso(false);else if(picked)pick(null)}});
 
 /* Search */
 const hits=()=>{const t=$('s').value.trim().toLowerCase(),m=zones.filter(z=>z.name.toLowerCase().includes(t)).sort((a,b)=>a.name.localeCompare(b.name));
@@ -315,91 +407,138 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#find'))$('hit
 $('find').addEventListener('focusout',e=>{if(!$('find').contains(e.relatedTarget))$('hits').hidden=true});
 
 /* ---------- Conversation. Each answer: the steps shown while thinking, the reply, what the map does, and what to ask next. ---------- */
-const link=z=>`<button class="place" data-go="${z.id}">${z.name}</button>`, sum=(a,f)=>a.reduce((t,z)=>t+f(z),0);
+const go=z=>`<button class="place" data-go="${z.id}">${z.name}</button>`, sum=(a,f)=>a.reduce((t,z)=>t+f(z),0);
 const elders=a=>sum(a,z=>Math.round(z.pop*z.old/100)), by=k=>[...zones].sort((a,b)=>b[k]-a[k]);
-const high=zones.filter(z=>!z.flood),mod=zones.filter(z=>z.flood===1),SRC={flood:'Sample flood survey, 2025',dev:'Sample building permits, 2025',dens:'Sample census, 2025'};
+const high=zones.filter(z=>!z.flood),mod=zones.filter(z=>z.flood===1),SRC={flood:'Sample flood survey, 2025',dev:'Sample building permits, 2025',people:'Sample census, 2025'};
 const why=z=>z.flood===0?'It sits right at the water’s edge, on low ground.':z.flood===1?'It’s a short way from the water, so heavy rain could reach the lower streets.':'It’s well back from the water.';
-const near3=z=>zones.filter(o=>o!==z).sort((a,b)=>dist(a.s,z.s)-dist(b.s,z.s)).slice(0,4);
+const near3=z=>zones.filter(o=>o!==z).sort((a,b)=>dist(a.s,z.s)-dist(b.s,z.s));
 const answers={
- here(z){ if(z)return{steps:[['Reading the location',`You picked ${z.name}, so I don’t need to guess the place.`],['Checking the map layers','Flood risk, building permits and residents.']],
-    html:`<h2>${z.name} has ${RISK[z.flood].toLowerCase()} flood risk</h2><p>${why(z)} About ${num(z.pop)} people live here, and ${z.old}% are over 65. The building stock grew ${z.grow}% last year.</p>`,src:[SRC.flood,SRC.dev,SRC.dens],
-    next:['What should I watch for?','Compare it with its neighbours','What can I do next?']};
+ here(z){
+   if(z?.all){const a=z.all,h=a.filter(m=>!m.flood);return{steps:[['Reading the location',`You marked ${a.length} places on the map, so I’m using exactly those.`],['Checking the map layers','Adding up flood risk and residents.']],
+    html:`<h2>${h.length?`${h.length} of these ${a.length} ${h.length>1?'are':'is'} at high flood risk`:'None of these are at high flood risk'}</h2><p>${h.length?`Start with ${list(h.slice(0,3).map(go))}. `:''}About ${num(z.pop)} people live across all ${a.length}, and ${num(elders(a))} are over 65.</p>`,src:[SRC.flood,SRC.people],next:['Compare these places','What can I do next?']}}
+   if(z)return{steps:[['Reading the location',`You picked ${z.name}, so I don’t need to guess.`],['Checking the map layers','Flood risk, building permits and residents.']],
+    html:`<h2>${z.name} has ${RISK[z.flood].toLowerCase()} flood risk</h2><p>${why(z)} About ${num(z.pop)} people live in ${go(z)}, and ${z.old}% are over 65. The building stock grew ${z.grow}% last year.</p>`,src:[SRC.flood,SRC.dev,SRC.people],next:['What should I watch for?','Compare it with its neighbours']};
    const v=showing(),h=v.filter(z=>!z.flood);
-   if(!v.length)return{steps:[['Reading the location','The map is showing countryside.']],html:'<p>You’re looking at open country, and my data stops at the city’s edge. Want to go back to the city?</p>',next:['Show the whole city']};
+   if(!v.length)return{steps:[['Reading the location','The map is showing countryside.']],html:'<p>You’re looking at open country, and my data stops at the city’s edge. Want to go back?</p>',next:['Show the whole city']};
    return{steps:[['Reading the location',`No place picked, so I’m using what’s on your screen: ${plural(v.length,'neighbourhood')}.`],['Checking the map layers','Comparing flood risk across each one.']],
-    html:h.length?`<h2>Flood risk is the thing to know</h2><p>${h.length} of the ${plural(v.length,'neighbourhood')} in view ${h.length>1?'are':'is'} at high risk, including ${list(h.slice(0,2).map(link))}. Would you like me to highlight the zones?</p>`:`<h2>This part of the city is fairly dry</h2><p>None of the ${plural(v.length,'neighbourhood')} in view ${v.length>1?'are':'is'} at high flood risk. The nearest trouble is along the river.</p>`,src:[SRC.flood],next:['Highlight the zones','View building activity']}},
- zones(){return{steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Comparing the ground near the river, the creek and the bay.'],['Drawing the zones','One colour for each risk level, with stripes on the highest.']],act(){setLayer('flood');pick(null);whole()},
-    html:`<h2>${high.length} neighbourhoods are at high risk</h2><p>They all follow the water. The closest are ${list(high.slice(0,3).map(link))}. Another ${mod.length} are at moderate risk.</p><p>Tap any zone to ask about it. Would you like to see who lives there?</p>`,src:[SRC.flood],next:['Who lives in these areas?','Export a summary report']}},
- watch(z){if(!z)return{steps:[['Reading the location','No place picked, so I’m looking at the whole city.'],['Checking the map layers','Finding where flood risk and new building overlap.']],act(){setLayer('flood');whole()},...(()=>{const a=zones.filter(z=>!z.flood).sort((a,b)=>b.grow-a.grow);return{html:`<h2>Watch for new building on low ground</h2><p>${link(a[0])} is at high flood risk and still grew ${a[0].grow}% last year. ${link(a[1])} is next, at ${a[1].grow}%.</p>`}})(),src:[SRC.flood,SRC.dev],next:['View building activity','Export a summary report']};
+    html:h.length?`<h2>Flood risk is the thing to know</h2><p>${h.length} of the ${plural(v.length,'neighbourhood')} in view ${h.length>1?'are':'is'} at high risk, including ${list(h.slice(0,2).map(go))}. Would you like me to highlight the zones?</p>`:`<h2>This part of the city is fairly dry</h2><p>None of the ${plural(v.length,'neighbourhood')} in view ${v.length>1?'are':'is'} at high flood risk.</p>`,src:[SRC.flood],next:['Highlight the zones','View building activity']}},
+ zones(){return{steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Comparing the ground near the river, the creek and the bay.']],act(){setLayer('flood');pick(null);whole()},
+    html:`<h2>${high.length} neighbourhoods are at high risk</h2><p>They all follow the water: ${list(high.map(go))}. Another ${mod.length} are at moderate risk.</p><p>Would you like to see who lives there?</p>`,src:[SRC.flood],next:['Who lives in these areas?','Export a summary report']}},
+ watch(z){if(!z||z.all){const pool=z?z.all:zones,a=[...pool].filter(z=>!z.flood).sort((a,b)=>b.grow-a.grow);
+    return{steps:[['Reading the location',z?`Staying on your ${z.all.length} places.`:'No place picked, so I’m looking at the whole city.'],['Checking the map layers','Finding where flood risk and new building overlap.']],act(){setLayer('flood');if(!z)whole()},html:a.length?`<h2>Watch for new building on low ground</h2><p>${go(a[0])} is at high flood risk and still grew ${a[0].grow}% last year.${a[1]?` ${go(a[1])} is next, at ${a[1].grow}%.`:''}</p>`:'<h2>Nothing urgent here</h2><p>None of these places are at high flood risk.</p>',src:[SRC.flood,SRC.dev],next:['View building activity','Export a summary report']}}
    const e=elders([z]);return{steps:[['Reading the location',`Staying on ${z.name}.`],['Checking the map layers','Looking for anything that makes the flood risk worse.']],
-    html:`<h2>${z.flood===2?'Nothing urgent here':'Heavy rain, and who it would reach first'}</h2><p>${z.flood===2?`Flood risk is low in ${z.name}. Keep an eye on drainage if building carries on at ${z.grow}% a year.`:`About ${num(e)} people over 65 live in ${z.name}, and they may need more time and help to leave.${z.dev===0?` It’s also growing quickly, at ${z.grow}% a year, which leaves less open ground to soak up rain.`:''}`}</p>`,src:[SRC.flood,SRC.dens],next:['What can I do next?','Compare it with its neighbours']}},
- dev(){const a=by('grow');return{steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Ranking them by growth in building stock.']],act(){setLayer('dev');pick(null);whole()},html:`<h2>${a[0].name} is growing fastest</h2><p>${link(a[0])} grew ${a[0].grow}% last year, followed by ${link(a[1])} at ${a[1].grow}%. ${plural(a.filter(z=>z.dev===0&&!z.flood).length,'fast-growing neighbourhood')} also ${a.filter(z=>z.dev===0&&!z.flood).length===1?'has':'have'} high flood risk.</p>`,src:[SRC.dev],next:['What should I watch for?','Highlight the zones']}},
- people(){const p=sum(high,z=>z.pop);return{steps:[['Reading the location',`Using the ${high.length} high-risk neighbourhoods.`],['Checking the map layers','Adding up residents, then those over 65.']],act(){setLayer('dens');pick(null);whole()},html:`<h2>${num(p)} people live in the high-risk areas</h2><p>About ${num(elders(high))} of them are over 65. ${link([...high].sort((a,b)=>b.pop-a.pop)[0])} has the most residents.</p>`,src:[SRC.dens,SRC.flood],next:['Highlight the zones','Export a summary report']}},
- next(z){return{steps:[['Reading the location',z?`Staying on ${z.name}.`:'Looking at the whole city.'],['Weighing the options','Matching the next step to the risk level.']],html:`<h2>${z&&z.flood===2?'A light touch is enough':'Start with a site check'}</h2><p>${z&&z.flood===2?`${z.name} can wait. Look at the higher-risk areas by the water first.`:`I’d confirm the drains and low streets${z?' in '+z.name:' in '+link(high[0])} on site before anyone acts on this map. Then share a summary with whoever makes the call.`}</p>`,src:[SRC.flood],next:['Export a summary report',...(z?['Compare it with its neighbours']:['Highlight the zones'])]}},
- compare(z,two){const a=two||(z?[z,...near3(z).slice(0,2)]:null);if(!a)return answers.unsure();return{steps:[['Reading the location',`Comparing ${list(a.map(z=>z.name))}.`],['Checking the map layers','Lining up risk, residents and growth.']],act(){setLayer('flood');pick(null);fly(fit(a,.8))},html:`<table><thead><tr><th>Place</th><th>Flood risk</th><th>People</th><th>Growth</th></tr></thead><tbody>${a.map(z=>`<tr><th>${link(z)}</th><td>${RISK[z.flood]}</td><td>${num(z.pop)}</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table><p>${(b=>a.every(z=>z.flood===a[0].flood)?`All ${a.length} have ${RISK[b.flood].toLowerCase()} flood risk, so residents and growth are what set them apart.`:`${b.name} needs attention first.`)([...a].sort((x,y)=>x.flood-y.flood||y.pop-x.pop)[0])}</p>`,src:[SRC.flood,SRC.dens,SRC.dev],next:['Highlight the zones','Export a summary report']}},
+    html:`<h2>${z.flood===2?'Nothing urgent here':'Heavy rain, and who it would reach first'}</h2><p>${z.flood===2?`Flood risk is low in ${go(z)}. Keep an eye on drainage if building carries on at ${z.grow}% a year.`:`About ${num(e)} people over 65 live in ${go(z)}, and they may need more time and help to leave.${z.dev===0?` It’s also growing quickly, at ${z.grow}% a year, which leaves less open ground to soak up rain.`:''}`}</p>`,src:[SRC.flood,SRC.people],next:['What can I do next?','Compare it with its neighbours']}},
+ dev(){const a=by('grow'),n=a.filter(z=>z.dev===0&&!z.flood).length;return{steps:[['Reading the location','Looking at all 24 neighbourhoods.'],['Checking the map layers','Ranking them by growth in building stock.']],act(){setLayer('dev');pick(null);whole()},html:`<h2>${a[0].name} is growing fastest</h2><p>${go(a[0])} grew ${a[0].grow}% last year, followed by ${go(a[1])} at ${a[1].grow}%. ${plural(n,'fast-growing neighbourhood')} also ${n===1?'has':'have'} high flood risk.</p>`,src:[SRC.dev],next:['What should I watch for?','Highlight the zones']}},
+ people(){const p=sum(high,z=>z.pop);return{steps:[['Reading the location',`Using the ${high.length} high-risk neighbourhoods.`],['Checking the map layers','Adding up residents, then those over 65.']],act(){setLayer('people');pick(null);whole()},html:`<h2>${num(p)} people live in the high-risk areas</h2><p>About ${num(elders(high))} of them are over 65. ${go([...high].sort((a,b)=>b.pop-a.pop)[0])} has the most residents.</p>`,src:[SRC.people,SRC.flood],next:['Highlight the zones','Export a summary report']}},
+ next(z){const low=z&&z.flood===2;return{steps:[['Reading the location',z?`Staying on ${z.name}.`:'Looking at the whole city.'],['Weighing the options','Matching the next step to the risk level.']],html:`<h2>${low?'A light touch is enough':'Start with a site check'}</h2><p>${low?`${z.all?'These places':z.name} can wait. Look at the higher-risk areas by the water first.`:`I’d confirm the drains and low streets in ${go(z?[...members(z)].sort((a,b)=>a.flood-b.flood)[0]:high[0])} on site before anyone acts on this map. Then share a summary with whoever makes the call.`}</p>`,src:[SRC.flood],next:['Export a summary report',z?z.all?'Compare these places':'Compare it with its neighbours':'Highlight the zones']}},
+ compare(z,two){const a=two||(z?z.all?z.all.slice(0,6):[z,...near3(z).slice(0,2)]:null);if(!a)return answers.unsure();const b=[...a].sort((x,y)=>x.flood-y.flood||y.pop-x.pop)[0];
+   return{steps:[['Reading the location',`Comparing ${list(a.map(z=>z.name))}.`],['Checking the map layers','Lining up risk, residents and growth.']],act(){setLayer('flood');pick(bundle(a))},html:`<table><thead><tr><th>Place</th><th>Risk</th><th>People</th><th>Growth</th></tr></thead><tbody>${a.map(z=>`<tr><th>${go(z)}</th><td>${RISK[z.flood]}</td><td>${num(z.pop)}</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table><p>${a.every(z=>z.flood===a[0].flood)?`All ${a.length} have ${RISK[b.flood].toLowerCase()} flood risk, so residents and growth are what set them apart.`:`I’d look at ${b.name} first.`}</p>`,src:[SRC.flood,SRC.people,SRC.dev],next:['What can I do next?','Export a summary report']}},
  report(){return{steps:[['Gathering the findings','Risk zones, residents and building activity.'],['Laying out the page','One map, three figures and a table.']],html:'<p>Done. Here’s a one-page summary you can check before you share it.</p><button class="btn go" data-report>Open the report</button>',next:['Who lives in these areas?']}},
  home(){return{steps:[['Reading the location','Zooming out to all 24 neighbourhoods.']],act(){pick(null);whole()},html:'<p>Here’s the whole city again. Tap a neighbourhood, or ask me about all of it.</p>',next:['What’s happening here?','Highlight the zones']}},
- vague(what,set,q){return{steps:[['Reading the location',`“${what}” isn’t one place. ${set.length} neighbourhoods fit.`],['Choosing not to guess','A wrong place would mean a wrong answer.']],act(){pick(null);pending=q;setCands(set);fly(fit(set,.9))},html:`<h2>Which one do you mean?</h2><p>${set.length} neighbourhoods are ${what}. I’ve outlined them, so just tap the right one on the map.</p>`,next:[]}},
+ vague(what,set,q,line){return{steps:[['Reading the location',`“${what[0].toUpperCase()+what.slice(1)}” isn’t one place. ${set.length} neighbourhoods fit.`],['Choosing not to guess','A wrong place would mean a wrong answer.']],act(){pick(null);pending=q;setCands(set,line);fly(fit(set,.88))},html:`<h2>Which one do you mean?</h2><p>${line?`“${what[0].toUpperCase()+what.slice(1)}” has no hard edge, so I’ve shaded it softly. `:''}Tap a number on the map, or choose here.</p><div class="chips">${set.map((z,i)=>`<button class="chip" data-go="${z.id}"><span class="num">${i+1}</span>${z.name}</button>`).join('')}</div>`,next:[]}},
  unsure(){return{steps:[['Reading the question','I couldn’t match this to the data I have.']],html:'<p>Hmm, I can’t answer that one. In this prototype I know about flood risk, building activity and residents. You can also tap a neighbourhood and ask about it.</p>',next:['What’s happening here?','Highlight the zones','View building activity']}}
 };
 const route=(q,z)=>{const t=q.toLowerCase().replace(/[’']/g,'');
-  const named=zones.filter(z=>t.includes(z.name.toLowerCase()));if(named.length>1)return answers.compare(null,named.slice(0,4));
+  const named=zones.filter(z=>t.includes(z.name.toLowerCase()));if(named.length>1)return answers.compare(null,named.slice(0,6));
   if(named[0]){z=named[0];pick(z)}
-  if(!z){for(const[re,w,k]of[[/highway|motorway|main road|bridge/,'near the highway','road'],[/\briver/,'by the river','river'],[/\bbay\b|harbou?r|waterfront|shore|coast/,'by the bay','bay']])if(re.test(t)&&!/bridges\b/.test(t))return answers.vague(w,zones.filter(z=>z[k]),q);
-   if(/that (area|place|spot|part|bit)|over there|near the|around the/.test(t))return answers.vague('possible matches',zones.slice(0,12),q)}
+  if(!z){for(const[re,w,k,l]of[[/highway|motorway|main road|bridge/,'near the highway','road',road],[/\briver/,'by the river','river',river],[/\bbay\b|harbou?r|waterfront|shore|coast/,'by the bay','bay',shore]])if(re.test(t)&&!/bridges\b/.test(t))return answers.vague(w,zones.filter(z=>z[k]),q,l);
+   if(/that (area|place|spot|part|bit)|over there|near the|around the/.test(t))return answers.vague('that area',[...zones].sort((a,b)=>dist(a.s,[view.x,view.y])-dist(b.s,[view.x,view.y])).slice(0,6),q)}
   if(/report|export|pdf|summar|share/.test(t))return answers.report();
   if(/whole city|zoom out|reset the map/.test(t))return answers.home();
   if(/compar|neighbours|versus|\bvs\b/.test(t))return answers.compare(z);
   if(/next|do about|should i do|recommend|action/.test(t))return answers.next(z);
   if(/watch|worr|careful|concern/.test(t))return answers.watch(z);
   if(/people|who lives|live|demograph|resident|population|senior|65/.test(t))return z?answers.here(z):answers.people();
-  if(/build|develop|grow|permit|construct|trend/.test(t))return z?answers.here(z):answers.dev();
+  if(/build|develop|grow|permit|construct|trend/.test(t))return z&&!/view|show/.test(t)?answers.here(z):answers.dev();
   if(/risk|flood|zone|highlight|danger|safe|environment|water|rain/.test(t))return z&&!/highlight|zones/.test(t)?answers.here(z):answers.zones();
   if(z&&/what|area|place|near|spot|part/.test(t)||/happen|here|this area|tell me|about|going on|overview/.test(t)||named[0])return answers.here(z);
-  if(/^(hi|hello|hey)\b/.test(t))return{steps:[['Reading the question','Just a hello.']],html:'<p>Hello! Tap a neighbourhood, or try one of these.</p>',next:['What’s happening here?','Highlight the zones']};
+  if(/^(hi|hello|hey|meow)\b/.test(t))return{steps:[['Reading the question','Just a hello.']],html:'<p>Hello. Tap a neighbourhood, or try one of these.</p>',next:['What’s happening here?','Highlight the zones']};
   if(/^(yes|yeah|sure|ok|please|yep)\b/.test(t)&&lastNext)return route(lastNext,z);
   return answers.unsure()};
 
-const log=$('log');let run=0,pending=null,lastNext='',seenThink=false;
+const log=$('log');let run=0,pending=null,lastNext='',busy=false;const places=[];
 const wait=ms=>new Promise(r=>setTimeout(r,still?ms/3:ms)), chips=a=>a?.length?`<div class="chips">${a.map(c=>`<button class="chip" data-ask="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:'';
-const icon=(p)=>`<svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg>`,PIN='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11zM12 8v4';
+const icon=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,PIN='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11zM12 8v4';
 const thumb='M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h5.500c1 0 2 1 1.700 2.200l-1.500 6.300c-.2.900-1 1.500-2 1.500H7';
-const intro=()=>{log.innerHTML=`<div class="bot"><h2>Hi, I’m Juniper.</h2><p>I know this city’s flood risk, building activity and residents. Ask me something, or tap the map and I’ll know where you mean.</p>${chips(['What’s happening here?','What should I watch for?','Show flood risk','View building activity','What’s that area near the highway?'])}<div class="note"><b>Suggested questions</b>People can see what they’re able to ask, so nobody has to invent a query. (Nielsen’s 6th heuristic: recognition over recall)</div><div class="note mob"><b>The map talks back</b>Tap any neighbourhood and it goes into the chat. Place is visual, so describing it in words always loses something. (Nielsen’s 7th: flexibility and efficiency of use)</div></div>`;log.scrollTop=0};
+const intro=()=>{log.innerHTML=`<div class="bot"><h2>Hi, I’m Ora. I know the area.</h2><p>Ask me about flood risk, building activity or who lives where. Or tap the map, and I’ll know exactly which place you mean.</p><div class="chips"><button class="chip start" data-tour>Show me around</button></div>${chips(['What’s happening here?','What’s that area near the highway?','Show flood risk','View building activity'])}</div>`;log.scrollTop=0};
 async function ask(q,z=picked,shown=q){
-  const id=++run;setCands([]);if(shown===q)pending=null;
+  const id=++run;busy=true;untie();setCands([]);if(shown===q)pending=null;pose('sit');
   log.querySelectorAll('.busy').forEach(b=>{b.classList.remove('busy');b.querySelector('summary span').textContent='Stopped'});
   const me=document.createElement('div');me.className='me';me.textContent=shown;
   const a=route(q,z);z=picked||z;
   if(z&&shown===q&&!zones.some(n=>q.toLowerCase().includes(n.name.toLowerCase()))){const s=document.createElement('small');s.innerHTML=icon(PIN)+z.name;me.prepend(s)}
-  const b=document.createElement('div');b.className='bot busy';
-  b.innerHTML=`<details class="think" open><summary><i class="dot"></i><span>Thinking</span></summary><ol></ol></details>`+(seenThink?'':'<div class="note"><b>Visible reasoning</b>These answers can have real consequences, so people can check the logic instead of just trusting the verdict. (Nielsen’s 1st: visibility of system status)</div>');seenThink=true;
-  log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-log.offsetTop-14,behavior:still?'auto':'smooth'});down();
+  const b=document.createElement('div');b.className='bot busy';b.innerHTML='<details class="think" open><summary><span>Thinking</span></summary><ol></ol></details>';
+  log.append(me,b);const down=()=>log.scrollTo({top:me.offsetTop-14,behavior:still?'auto':'smooth'});down();
   for(const[h,t]of a.steps){b.querySelector('summary span').textContent=h;const li=document.createElement('li');li.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;b.querySelector('ol').append(li);down();await wait(850);if(id!==run)return}
-  a.act?.();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
-  const r=document.createElement('div');lastNext=a.next?.[0]||'';
-  r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button><button data-rate aria-pressed="false" aria-label="Good answer">${icon(thumb)}</button><button data-rate aria-pressed="false" aria-label="Poor answer"><svg class="i" viewBox="0 0 24 24"><path transform="rotate(180 12 12)" d="${thumb}"/></svg></button><button data-redo aria-label="Ask again">${icon('M4 12a8 8 0 1 0 3-6.200L4 8M4 3v5h5')}</button></div>`+chips(a.next);
-  r.querySelector('[data-redo]').onclick=()=>{if(z&&z!==picked)pick(z);ask(q,z)};
-  b.append(r);down()}
+  busy=false;a.act?.();b.classList.remove('busy');b.querySelector('details').open=false;b.querySelector('summary span').textContent='How I got this';
+  const r=document.createElement('div');lastNext=a.next?.[0]||'';const kept=places.push({q,layer,picked,cands:!!cands.length})-1;
+  r.innerHTML=a.html+(a.src?`<p class="src">Source: ${a.src.join('; ')}</p>`:'')+(a.src?`<div class="acts"><button data-copy aria-label="Copy answer">${icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button><button data-rate aria-pressed="false" aria-label="Good answer">${icon(thumb)}</button><button data-rate aria-pressed="false" aria-label="Poor answer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(180 12 12)" d="${thumb}"/></svg></button><button data-redo aria-label="Ask again">${icon('M4 12a8 8 0 1 0 3-6.200L4 8M4 3v5h5')}</button><button class="back" data-back="${kept}">${icon('M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14')}Show this map</button></div>`:'')+chips(a.next);
+  const redo=r.querySelector('[data-redo]');if(redo)redo.onclick=()=>{if(z&&z!==picked)pick(z);ask(q,z)};
+  b.append(r);down();if(document.body.classList.contains('solo')){const h=r.querySelector('h2,p').textContent;clearTimeout(hush);spoken=`<b>${esc(h)}</b><button class="open">Read the full answer</button>`;see();if(!walk)seat()}
+  emit(cands.length?'which':'answer');setTimeout(()=>{if(id===run&&!tied){const f=r.querySelector('.place');if(f&&!small.matches)link(f,zones[f.dataset.go],1900)}},still?50:800)}
 
 log.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.ask)ask(d.ask);else if(d.go)tap(zones[d.go]);else if('report'in d)report();
+  if('tour'in d)startTour();else if(d.ask)ask(d.ask);else if(d.go){const z=zones[d.go];tap(z);if(b.matches('.place'))emit('follow');if(small.matches&&b.isConnected)link(b,z,1500)}else if('report'in d)report();
+  else if(d.back){const v=places[d.back];setCands([]);pending=null;setLayer(v.layer);if(v.picked)pick(v.picked);else{pick(null);whole()}}
   else if('rate'in d){const on=b.getAttribute('aria-pressed')==='true';b.parentNode.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b&&!on))}
   else if('copy'in d){const c=b.closest('.acts').parentNode,t=[...c.querySelectorAll('h2,p,tr')].map(x=>[...(x.tagName==='TR'?x.children:[x])].map(y=>y.textContent).join('  ')).join('\n');copy(t,b)}};
-const copy=async(t,b)=>{let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}const o=b.innerHTML;if(b.dataset.busy)return;b.dataset.busy=1;b.innerHTML=ok?(b.classList.contains('btn')?'Copied':icon('M5 13l4 4L19 7')):(b.classList.contains('btn')?'Couldn’t copy':icon('M6 6l12 12M18 6L6 18'));setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1500)};
+const copy=async(t,b)=>{if(b.dataset.busy)return;let ok=true;b.dataset.busy=1;try{await navigator.clipboard.writeText(t)}catch{ok=false}const o=b.innerHTML,w=b.classList.contains('btn');b.innerHTML=w?ok?'Copied':'Couldn’t copy':icon(ok?'M5 13l4 4L19 7':'M6 6l12 12M18 6L6 18');setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1500)};
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();$('q').value='';ask(q)};
 
-const report=()=>{setLayer('flood');const p=sum(high,z=>z.pop),D=$('rep');
-  D.innerHTML=`<div class="rep"><h2>${high.length} neighbourhoods in Port Linden are at high flood risk</h2><p style="margin:0">They follow the river, the creek and the bay.</p>
-  <svg class="mini" viewBox="60 40 960 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of flood risk in Port Linden">${$('world').innerHTML.replace(/id="hatch"/,'').replace(/ id="hat"/,' id="hat2"').replaceAll('url(#hat)','url(#hat2)')}</svg>
+const shut=D=>D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-x]'))D.close()});shut($('rep'));shut($('ideas'));
+const report=()=>{setLayer('flood');setCands([]);const p=sum(high,z=>z.pop),D=$('rep');
+  D.innerHTML=`<div class="rep"><h2>${high.length} neighbourhoods in Port Linden are at high flood risk</h2><p>They follow the river, the creek and the bay.</p>
+  <svg class="mini" viewBox="60 40 960 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of flood risk in Port Linden">${$('world').innerHTML.replace(/ id="\w+"/g,'')}</svg>
   <dl class="figs"><div><dt>high-risk areas</dt><dd>${high.length}</dd></div><div><dt>people living in them</dt><dd>${num(p)}</dd></div><div><dt>of those, over 65</dt><dd>${num(elders(high))}</dd></div></dl>
   <table><thead><tr><th>Neighbourhood</th><th>People</th><th>Over 65</th><th>Growth</th></tr></thead><tbody>${high.map(z=>`<tr><th>${z.name}</th><td>${num(z.pop)}</td><td>${z.old}%</td><td>${z.grow}%</td></tr>`).join('')}</tbody></table>
   <p class="src">Sample data, 2025. Port Linden is a made-up city.</p><div class="btns"><button class="btn go" data-c>Copy the summary</button><button class="btn" data-x>Close</button></div></div>`;
-  D.onclick=e=>{if(e.target===D||e.target.closest('[data-x]'))D.close();const c=e.target.closest('[data-c]');if(c)copy(`${high.length} neighbourhoods in Port Linden are at high flood risk. ${num(p)} people live in them, and ${num(elders(high))} are over 65.\n`+high.map(z=>`${z.name}: ${num(z.pop)} people, ${z.old}% over 65, ${z.grow}% growth`).join('\n'),c)};
+  D.querySelector('[data-c]').onclick=e=>copy(`${high.length} neighbourhoods in Port Linden are at high flood risk. ${num(p)} people live in them, and ${num(elders(high))} are over 65.\n`+high.map(z=>`${z.name}: ${num(z.pop)} people, ${z.old}% over 65, ${z.grow}% growth`).join('\n'),e.currentTarget);
   D.showModal();D.scrollTop=0};
 
-$('notes').onclick=()=>{const on=document.body.classList.toggle('notes');$('notes').setAttribute('aria-pressed',on);if(on)log.querySelector('.note')?.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})};
-const reset=()=>{run++;pending=null;lastNext='';seenThink=false;setCands([]);pick(null);setLayer('none');intro();if(!first)whole()};
+/* Why it works: each decision, the research behind it, and a button that shows it */
+const IDEAS=[
+ ['Point at it, don’t describe it','Tap a place or circle a few, and they go straight into the question.','People using only speech with a map made more mistakes, largely because places are hard to put into words.',[['Oviatt, CHI 1996','https://doi.org/10.1145/238386.238438']],'Pick a place',()=>pick(zones[8])],
+ ['A line joins the word to the place','Point at a name in the chat and a line runs to it on the map. It works from the map back to the chat too.','In one experiment, people found linked items faster with drawn lines than with highlighting alone. Another found lines worked about as well as colour, which leaves colour free for the data.',[['Steinberger et al., InfoVis 2011','https://vdl.sci.utah.edu/publications/2011_infovis_context-preserving-links'],['Griffin and Robinson, TVCG 2015','https://doi.org/10.1109/TVCG.2014.2371858']],'Draw the line',()=>ask('What’s happening here?')],
+ ['Ask when it isn’t clear','If a question could mean several places, Ora numbers them and asks. The same numbers show in the chat and on the map.','AI models can often tell that a question is unclear, but still tend to answer it without asking.',[['Su and Cardie, 2026 preprint','https://arxiv.org/abs/2605.25284'],['Conversational map search, SIGSPATIAL 2024','https://doi.org/10.1145/3678717.3691220']],'Ask something vague',()=>{pick(null);ask('What’s that area near the highway?')}],
+ ['Soft edges for soft words','“Near the highway” has no border, so it gets a soft shape. Real boundaries stay crisp.','Fuzziness was one of the clearest ways to show uncertainty. That study tested point symbols, so using it for an area is my own step.',[['MacEachren et al., TVCG 2012','https://pure.psu.edu/en/publications/visual-semiotics-amp-uncertainty-visualization-an-empirical-study/']],'',null],
+ ['Both sides share one memory','The card on the map says what Ora can see right now. “Show this map” brings back the map behind any earlier answer.','This one follows Nielsen’s first heuristic, keeping the system’s status visible.',[['Nielsen Norman Group','https://www.nngroup.com/articles/ten-usability-heuristics/']],'',null]];
+$('why').onclick=()=>{const D=$('ideas');D.innerHTML=`<div class="rep"><h2>Why it works this way</h2><p>Most map assistants only go one way: you type, and the map moves. I wanted the map to be able to answer back.</p>${IDEAS.map((d,i)=>`<section class="idea"><h3>${d[0]}</h3><p>${d[1]}</p><p class="say">${d[2]} ${d[3].map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join(', ')}</p>${d[5]?`<button class="chip" data-i="${i}">${d[4]}</button>`:''}</section>`).join('')}<div class="btns" style="margin-top:0"><button class="btn" data-x>Close</button></div></div>`;
+  D.onclick=e=>{const b=e.target.closest('[data-i]');if(b){D.close();IDEAS[b.dataset.i][5]()}};D.showModal();D.scrollTop=0};
+
+/* ---------- Hide or show the chat ---------- */
+const solo=v=>{document.body.classList.toggle('solo',v);const t=v?'Open the chat':'Hide the chat';$('fold').setAttribute('aria-expanded',!v);$('fold').setAttribute('aria-label',t);$('fold').title=t;$('fold').querySelector('span').textContent=v?'Open chat':'Hide chat';$('slash').style.display=v?'none':'';untie();if(!v){spoken='';seen='';const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14}
+  requestAnimationFrame(()=>{size=[$('map').clientWidth,$('map').clientHeight];see();picked?draw():whole();if(!walk)seat()})};
+$('fold').onclick=()=>{if(!document.body.classList.contains('solo')&&step>=0)endTour();solo(!document.body.classList.contains('solo'))};
+$('see').onclick=e=>{if(e.target.closest('.open'))solo(false)};
+
+/* ---------- Guided tour: people do each step themselves, or let Ora show them ---------- */
+let step=-1,moving=0;
+const circle=()=>{const c=screen(zones[8].s),R=Math.min(size[0],size[1])*.14,pts=[];if(still){pick(bundle(near3(zones[8]).slice(0,3)));return emit('loop')}
+  const t0=performance.now(),go=n=>{if(step<0)return;const p=Math.min(1,Math.max(0,(n-t0)/1000)),a=p*6.3-1.5;pts.push([c[0]+R*Math.cos(a),c[1]+R*Math.sin(a)]);$('loop').setAttribute('d',path(pts));if(p<1)return requestAnimationFrame(go);
+    $('loop').setAttribute('d','');const w=pts.map(world),a2=zones.filter(z=>inside(z.s,w));setLasso(false);pick(bundle(a2.length>1?a2:near3(zones[8]).slice(0,3)));emit('loop')};requestAnimationFrame(go)};
+const VAGUE='What’s that area near the highway?';
+const TOUR=[
+ {h:'Tap a place',p:'Try Heron Park, the one that’s glowing. No need to describe it.',on:'pick',show:()=>pick(zones[8]),zone:8,in(){pick(null);setLayer('none');whole()}},
+ {h:'Now ask about it',p:small.matches?'I already know which place you mean. Tap a question on the map.':'The place is already in your question. Pick one on the map, or type your own.',on:'answer',show:()=>ask('What’s happening here?'),aim:()=>$('pop').querySelector('.chip')},
+ {h:'Follow the line',p:small.matches?'Tap the underlined name. It’s tied to its spot on the map.':'Point at the underlined name in the answer. A line runs to its spot on the map.',on:'follow',show(){const e=[...log.querySelectorAll('.place')].at(-1);if(e)link(e,zones[e.dataset.go],1800);emit('follow')},aim:()=>[...log.querySelectorAll('.place')].at(-1)},
+ {h:'Be vague on purpose',p:'Ask about “that area near the highway”. I won’t guess.',on:'which',show:()=>ask(VAGUE),label:'Ask it',in(){pick(null)}},
+ {h:'Pick a number',p:'Eight places fit. Choose one on the map or in the chat, and I’ll finish the answer.',on:'answer',show:()=>cands[0]&&tap(cands[0])},
+ {h:'Circle a few places',p:'Press the loop button on the map, then draw around the places you want.',on:'loop',show:circle,aim:()=>$('draw'),in(){pick(null);whole()}},
+ {h:'That’s everything',p:'The chat and the map always know the same things, so use whichever is easier.',end:true}];
+const unaim=()=>{document.querySelectorAll('.aim').forEach(e=>e.classList.remove('aim'));$('aim').setAttribute('d','')};
+const showStep=i=>{step=i;unaim();const t=TOUR[i],n=TOUR.length-1;t.in?.();$('tour').hidden=false;document.body.classList.add('touring');
+  $('tour').innerHTML=`<div class="steps" aria-hidden="true">${TOUR.slice(0,n).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><h2>${t.h}</h2><p>${t.p}</p><div class="row">${t.end?'<button class="chip start" data-t="end">Explore on my own</button><button class="chip" data-t="why">Why it works</button>':`<button class="chip" data-t="show">${t.label||'Show me'}</button><button class="skip" data-t="end">Skip the tour</button>`}</div>`;
+  if(t.zone!==undefined)$('aim').setAttribute('d',zones[t.zone].d);t.aim?.()?.classList.add('aim');
+  const m=[...log.querySelectorAll('.me')].at(-1);if(m)log.scrollTop=m.offsetTop-14;
+  if(t.on==='follow'){const e=t.aim(),L=log.getBoundingClientRect(),q=e?.getBoundingClientRect();if(q&&q.bottom>L.bottom-12)log.scrollTop+=q.bottom-L.bottom+40}};
+const emit=k=>{if(step<0||moving||TOUR[step].on!==k)return;unaim();const at=step;moving=setTimeout(()=>{moving=0;if(step===at)showStep(at+1)},k==='follow'?1700:k==='loop'?1500:900)};
+const endTour=()=>{clearTimeout(moving);moving=0;step=-1;unaim();$('tour').hidden=true;$('loop').setAttribute('d','');document.body.classList.remove('touring')};
+const startTour=()=>{reset();showStep(0)};
+$('tour').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;if(k==='show'){b.disabled=true;TOUR[step].show();setTimeout(()=>b.disabled=false,2500)}else{endTour();$('q').focus({preventScroll:true});if(k==='why')$('why').click()}};
+
+const reset=()=>{run++;endTour();solo(false);busy=false;pending=null;lastNext='';if(lasso)setLasso(false);setCands([]);pick(null);setLayer('none');intro();napAt=performance.now()+25000;if(!first)whole()};
 $('reset').onclick=reset;if(small.matches)$('legend').open=false;reset();
+const watch=new ResizeObserver(()=>{size=[$('map').clientWidth,$('map').clientHeight];if(first){view=clamp(fit(zones));first=false}draw()});watch.observe($('map'));
 }
 </script>
 </body>
