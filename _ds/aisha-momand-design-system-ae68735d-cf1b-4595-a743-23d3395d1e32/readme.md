@@ -60,7 +60,7 @@ This will not change unless the other Figma pages are attached — do not re-fla
 4. **Never** hand-edit `_ds_bundle.js` / `_ds_manifest.json` (generated), or reference primitives from components.
 
 ## Content fundamentals
-First-person, direct, quietly confident — never salesy. Short declaratives: *"I cut the complexity."* Work described plainly (*"I designed an end-to-end interface for a solar farm design tool"*), backed by real numbers (*"$50 billion,"* *"80% of business cards"*). Labels are terse lowercase eyebrows (*role, team, timeline*) rendered uppercase via CSS. The footer signs off with dry humor: *"Created with love, coffee, and the occasional existential crisis about button placement."* No emoji. Sentence case for prose; uppercase only for small labels.
+First-person, direct, quietly confident — never salesy. Short declaratives: *"I cut the complexity."* Work described plainly (*"I designed an end-to-end interface for a solar farm design tool"*), backed by real numbers (*"Only 5 of the 18 started by searching."*), with a linked source when the number isn’t mine. Labels are terse lowercase eyebrows (*role, team, timeline*) rendered uppercase via CSS. The footer signs off with dry humor: *"Created with love, coffee, and the occasional existential crisis about button placement."* No emoji. Sentence case for prose; uppercase only for small labels.
 
 ## Visual foundations
 - **Color:** warm cream page (`--surface-page`), deep navy as the single brand anchor (headings, nav, footer), coral as the lone accent — always via the AA-safe `--text-accent-on-*` pair for text. Slate/navy-700 body copy, never pure black. Sand stands in for unloaded media.
