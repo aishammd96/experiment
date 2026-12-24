@@ -624,8 +624,8 @@ function App() {
           <h3 style={{...h3Style,marginBottom:12}}>What I found</h3>
           <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Three problems stood out. The most serious comes first. I judged that by what each one could cost a person, and whether they’d notice something was wrong. Nobody in the test ended up with the wrong place, so the order is my judgement about risk, not a test result.</p>
           <Change n={1} name="marked" title="Show which place the answer is about" rank="first"
-            saw="In a separate round, five other simulated users had to find where a flood would affect the most people. The chat answered with a name, “Reedbank”, but the map didn’t show where Reedbank is unless you pointed at its name. Three of the five users mentioned this."
-            change="The map now outlines Reedbank and draws a line to it from the chat, without anyone having to point. You can see right away which place the answer is about."
+            saw="In a separate round, five other simulated users had to find where a flood would affect the most people. The chat answered “Reedbank”, but the map didn’t show where that is. You had to point at the name first (Decision 2). Three of the five users mentioned this."
+            change="Now you don’t have to point. When the answer appears, the map outlines Reedbank and draws the line for you."
             why="An answer about the wrong place still looks right. You could make plans using another neighbourhood’s flood risk and never know."
             rule="visibility of system status"
             before={["Before: the chat names Reedbank, and nothing on the map marks it.",["The chat says Reedbank","The map doesn’t mark it"]]}
@@ -680,11 +680,13 @@ function App() {
           </ol>
           <h4 style={{...cardTitleStyle,margin:"0 0 16px"}}>What I’d compare</h4>
           <ul className="measures"><li>Did they get the right place?</li><li>How many tries did it take?</li><li>How long did it take?</li></ul>
-          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>Half the group would point first and half would type first, so practice doesn’t favour either one. I’d also show one answer about the wrong place on purpose, to see if anyone notices. That was the most serious risk I found, and simulated users can’t tell me how real people would react.</p>
+          <p style={{...bodyStyle,marginBottom:28}}>Half the group would point first and half would type first, so practice doesn’t favour either one.</p>
+          <h4 style={{...cardTitleStyle,margin:"0 0 8px"}}>Would they notice a mistake?</h4>
+          <p style={{...bodyStyle,marginBottom:"var(--space-block)"}}>For one question, the AI would answer about the wrong place on purpose. I’d watch whether people notice, then tell them what I did. This was the most serious risk I found, and simulated users can’t show me how real people would react.</p>
           <h3 style={h3Style}>What I learned</h3>
           <div style={{display:"flex",flexDirection:"column",gap:20,marginBottom:40}}>
             <p style={bodyStyle}>I learned to design the chat and the map as one conversation that goes both ways. A tap on the map lets people say “here” instead of describing a place. A link from the answer back to the map lets them check that the AI understood.</p>
-            <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. The test showed me how easy this is to miss: the chat named a place, and nothing on the map marked it. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
+            <p style={bodyStyle}>That check matters. If the AI looks up the wrong place, the answer is wrong, even when its data is right. My own demo had this problem at first. The chat named a place, but you couldn’t see where it was unless you pointed at the name. Next time, I’d start with one question: how will people know which place the AI is looking at? I’d design that first, and the answers after.</p>
             <p style={bodyStyle}>I also learned that showing how the AI thinks isn’t enough by itself. A neat list of steps can make a wrong answer sound right. People need to see the source too, so they can check the answer for themselves.</p>
           </div>
           {demoLink}
