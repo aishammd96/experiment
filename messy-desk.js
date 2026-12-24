@@ -14,9 +14,9 @@ const ART={
 };
 /* id: [width, height, what it looks like, name if it can be tapped] */
 const THINGS={
-  me:[190,218,photo("desk-aisha","Portrait of Aisha Momand","Hi, that’s me")],
+  me:[190,218,photo("desk-aisha","Portrait of Aisha Momand","Hi, that’s me"),"See my portrait bigger"],
   hello:[130,112,`<div class="desk-note" style="--c:var(--coral-200)">Structure first. Then screens.</div>`],
-  ora:[172,234,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora-sofa","Ora, Aisha’s cat, slouched on a navy sofa like a person","Ora, project manager"),"Pet Ora the cat"],
+  ora:[172,234,ART.ears.replace("<svg",'<svg class="desk-ears"')+photo("desk-ora-sofa","Ora, Aisha’s cat, slouched on a navy sofa like a person","Ora, project manager"),"See Ora the cat bigger"],
   art1:[126,126,photo("desk-art-1","Digital artwork by Aisha Momand"),"See my digital artwork 1 bigger"],art2:[126,152,photo("desk-art-2","Digital artwork by Aisha Momand"),"See my digital artwork 2 bigger"],art3:[156,122,photo("desk-art-3","Digital artwork by Aisha Momand"),"See my digital artwork 3 bigger"],art4:[122,156,photo("desk-art-4","Digital artwork by Aisha Momand"),"See my digital artwork 4 bigger"],
   pad:[142,94,ART.pad,"Game controller"],bell:[158,70,ART.bell,"Dumbbell"],mug:[94,91,ART.mug,"Mug of coffee"],book:[114,88,ART.book,"Book"],
   red:[116,116,`<div class="desk-red">Do not press</div>`,"Do not press. No really, press me"],
@@ -91,18 +91,18 @@ const speak=(i,t)=>{talk=i;say.textContent=live.textContent=t;place();say.classL
 const LINES=["Needs more naps.","Approved. I was asleep.","Have you tried snacks?","I moved your meeting. It’s under the couch.","Circle back after dinner.","This is my desk now.","Fine. You’re hired. Keep petting."];let pets=0;
 const shove=(f)=>{if(tidy||calm)return;wake();items.forEach(i=>M.Body.setVelocity(i.body,f(i)));run()};
 function tap(i){
-  if(i.k==="ora"){speak(i,LINES[pets++%LINES.length]);if(!calm)for(let n=0;n<4;n++){const h=document.createElement("span");h.className="desk-heart";h.textContent="♥";desk.append(h);const x=i.x-10+(Math.random()-.5)*i.w*.8,y=i.y-i.h*.3;h.animate([{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:1},{transform:`translate(${x+(Math.random()-.5)*50}px,${y-70-Math.random()*50}px) scale(1.2)`,opacity:0}],{duration:900+n*140,easing:"ease-out"}).onfinish=()=>h.remove()}}
   if(i.k==="pad"){speak(i,tidy||calm?"Mess up the desk first. Then press me.":"Cheat code: no gravity.");if(!tidy&&!calm){engine.gravity.y=-.12;shove(()=>({x:(Math.random()-.5)*7,y:-2-Math.random()*6}));setTimeout(()=>{engine.gravity.y=1;wake();run()},4200)}}
   if(i.k==="bell"){speak(i,"One more rep.");shove(o=>o===i?{x:0,y:-17}:{x:(Math.random()-.5)*6,y:-5-Math.random()*7})}
   if(i.k==="mug"){speak(i,"Too much coffee.");if(!tidy&&!calm){jitter=performance.now()+1900;wake();run()}}
   if(i.k==="book")speak(i,"Five more pages. (It’s 2 a.m.)");
   if(i.k==="red")y2k();
-  if(i.k.startsWith("art"))enlarge(+i.k[3]);
+  if(BIG[i.k])enlarge(i.k);
 }
-/* artwork opens big; arrows go through all four */
-const big=document.createElement("dialog");big.className="desk-big";big.setAttribute("aria-label","My digital artwork");big.innerHTML='<img alt="Digital artwork by Aisha Momand"><div><button type="button" aria-label="Previous artwork">←</button><button type="button">Close</button><button type="button" aria-label="Next artwork">→</button></div>';host.append(big);let art=1;
-const turn=n=>{art=(n+3)%4+1;big.firstChild.src=`assets/desk-art-${art}-large.webp`;big.firstChild.alt=`Digital artwork ${art} of 4 by Aisha Momand`},enlarge=n=>{turn(n);big.showModal()};
-{const [a,b,c]=big.querySelectorAll("button");a.onclick=()=>turn(art-1);c.onclick=()=>turn(art+1);b.onclick=()=>big.close();big.onclick=v=>{if(v.target===big)big.close()};big.onkeydown=v=>{if(v.key==="ArrowLeft")turn(art-1);if(v.key==="ArrowRight")turn(art+1)}}
+/* every picture opens big in one window; arrows go through all of them. Ora says something new each time. id: [file, description, caption] */
+const BIG={me:["aisha-portrait-2","Portrait of Aisha Momand","Hi, that’s me"],ora:["case-ora","Ora, Aisha’s cat, slouched on a navy sofa like a person"]};[1,2,3,4].forEach(n=>BIG["art"+n]=[`desk-art-${n}-large`,`Digital artwork ${n} of 4 by Aisha Momand`,"My digital artwork"]);
+const KEYS=Object.keys(BIG),big=document.createElement("dialog");big.className="desk-big";big.setAttribute("aria-label","Pictures from my desk");big.innerHTML='<img alt=""><p aria-live="polite"></p><div><button type="button" aria-label="Previous picture">←</button><button type="button">Close</button><button type="button" aria-label="Next picture">→</button></div>';host.append(big);let at=0;
+const turn=n=>{at=(n+KEYS.length)%KEYS.length;const k=KEYS[at],[src,alt,cap]=BIG[k],img=big.firstChild;img.src=`assets/${src}.webp`;img.alt=alt;img.nextSibling.textContent=cap||`Ora: “${LINES[pets++%LINES.length]}”`},enlarge=k=>{hush();turn(KEYS.indexOf(k));big.showModal()};
+{const [a,b,c]=big.querySelectorAll("button");a.onclick=()=>turn(at-1);c.onclick=()=>turn(at+1);b.onclick=()=>big.close();big.onclick=v=>{if(v.target===big)big.close()};big.onkeydown=v=>{if(v.key==="ArrowLeft")turn(at-1);if(v.key==="ArrowRight")turn(at+1)}}
 /* dragging */
 items.forEach(i=>{const e=i.e;let sx,sy,far;
   e.addEventListener("dragstart",v=>v.preventDefault());
