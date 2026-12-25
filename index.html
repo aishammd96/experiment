@@ -322,7 +322,7 @@ function Story({ p, kind }) {
   );
 }
 
-/* The word the thread ends under. It waits in a knot and pulls straight (pullThread): on a computer when the long thread reaches it (runThread), on a phone when it is scrolled to. Both are in cut-the-tangle.js */
+/* The word the thread ends under. On a computer the long thread arrives here (runThread), loops into a knot and pulls straight. On a phone the knot is already there and pulls straight when it is scrolled to (pullThread). Both are in cut-the-tangle.js */
 function LastThread({ mobile }) {
   const svg = React.useRef(null);
   React.useLayoutEffect(() => window.pullThread(svg.current), []);

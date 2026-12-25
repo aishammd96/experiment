@@ -75,7 +75,7 @@ return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wak
 };
 
 /* On a computer the coral line doesn't stop at Selected Works. It runs down the left margin, hooks around each section number and
-   ends at the last word of the footer heading, where a knot is waiting: the thread reaches it, tugs, and it pulls straight (pullThread). The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
+   ends at the last word of the footer heading, where it loops into a knot and pulls straight (pullThread). The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
    The only line on this page that moves. badges: the section numbers. from: the hero, whose own line has to reach the first number before this one leaves it. word: the last word of the footer heading. Reduced motion gets the whole line. */
 window.runThread=function({badges,word,from}){
 const NS="http://www.w3.org/2000/svg",still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -93,7 +93,9 @@ function build(){
 }
 /* how far the line should be: level with a spot a little below the middle of the screen, and all the way at the end of the page */
 function want(){
-  const left=document.documentElement.scrollHeight-innerHeight-scrollY,k=.62+.38*Math.max(0,1-left/(innerHeight*.6)),y=scrollY+innerHeight*k;let to=0;
+  const left=document.documentElement.scrollHeight-innerHeight-scrollY,k=.62+.38*Math.max(0,1-left/(innerHeight*.6)),at=scrollY+innerHeight*k,e=bits[bits.length-1];let to=0;
+  /* the last stretch runs a little ahead, so the knot has time to tie and pull while the heading is still well in view */
+  const y=at+innerHeight*.26*Math.min(1,Math.max(0,(at-e.a)/(e.z-e.a)/.7));
   for(const s of bits){if(y<s.a)break;to=s.from+(y>=s.z?s.len:s.len*Math.min(1,(y-s.a)/(s.z-s.a))*(1-60/s.len))}
   return left<4?total:to;
 }
@@ -112,8 +114,8 @@ const size=new ResizeObserver(redo);size.observe(document.body);addEventListener
 return()=>{size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()};
 };
 
-/* The end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
-   svg: sits inside the word, and waits for a "motion" event. On a computer runThread sends it when the long thread arrives. On phones it has data-motion="thread" and initMotion does. Once. A jump, reduced motion or print gets the straight line. */
+/* The end of the page: the thread is knotted beside the footer heading, then pulls straight and becomes the line under "clarity".
+   svg: sits inside the word, and waits for a "motion" event. On a computer runThread sends it when the long thread arrives, and the thread draws the knot first, as one line. On phones the knot is already there, it has data-motion="thread" and initMotion does. Once. A jump, reduced motion or print gets the straight line. */
 window.pullThread=function(svg){
   const path=svg.firstChild,word=svg.parentNode,N=150,TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t;let loose=0,id=0;
   /* loose: 1 hanging in a tangle, 0 straight. Everything is measured from the word, so it fits at any size. */
@@ -127,8 +129,11 @@ window.pullThread=function(svg){
     }
     path.setAttribute("d",d);
   };
-  const straight=()=>{cancelAnimationFrame(id);loose=0;draw()};
+  const inked=n=>{path.style.visibility=n?"":"hidden";path.style.strokeDasharray=n<1?n+" 2":""};
+  const straight=()=>{cancelAnimationFrame(id);loose=0;inked(1);draw()};
+  /* the long thread runs on into the knot, rests a moment, then pulls */
+  const tie=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/620);inked(t<1?1-Math.pow(1-t,1.8):1);id=t<1?requestAnimationFrame(go):0;if(t===1)setTimeout(pull,140)};id=requestAnimationFrame(go)};
   const pull=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/600);loose=t<1?(t<.5?1-4*t*t*t:4*Math.pow(1-t,3)):0;draw();if(t<1)id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
-  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;svg.addEventListener("motion",e=>e.detail.now?straight():setTimeout(pull,svg.dataset.motion?300:90),{once:true});addEventListener("beforeprint",straight,{once:true})}
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;if(!svg.dataset.motion){path.setAttribute("pathLength",1);inked(0)}svg.addEventListener("motion",e=>e.detail.now?straight():svg.dataset.motion?setTimeout(pull,300):tie(),{once:true});addEventListener("beforeprint",straight,{once:true})}
   draw();new ResizeObserver(draw).observe(word);
 };
