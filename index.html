@@ -30,7 +30,7 @@
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=7"></script>
 <script src="da-drawings.js?v=32"></script>
-<script src="cut-the-tangle.js?v=5"></script>
+<script src="cut-the-tangle.js?v=6"></script>
 <script src="live-covers.js?v=1"></script>
 <script defer src="ora.js?v=10"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
@@ -203,15 +203,17 @@ function Hero({ mobile }) {
   const figure = React.useRef(null);
   const tangle = React.useRef(null);
   const [phase, setPhase] = React.useState(window.matchMedia("(prefers-reduced-motion: reduce)").matches || seenCut() ? "is-still" : "");
-  /* The cut plays once per visit. Scrolling or pressing a key first goes straight to the finished headline. */
+  /* The cut plays once per visit. Scrolling or pressing a key makes it happen right away, a little faster: the tangle never just vanishes. Only a jump down the page skips it. */
   React.useEffect(() => {
     if (phase) return;
-    const stop = () => { clearTimeout(timer); clearTimeout(end); removeEventListener("scroll", scrolled); removeEventListener("keydown", skip); };
+    const stop = () => { clearTimeout(timer); clearTimeout(end); removeEventListener("scroll", scrolled); removeEventListener("keydown", now); };
     const skip = () => { stop(); seenCut(true); tangle.current && tangle.current.skip(); setPhase("is-still"); };
-    const scrolled = () => { if (window.scrollY > 8) skip(); };
-    const timer = setTimeout(() => { seenCut(true); tangle.current && tangle.current.cut(); setPhase("is-cut"); }, 900), end = setTimeout(stop, 2100);
+    const cut = () => { seenCut(true); tangle.current && tangle.current.cut(); setPhase("is-cut"); };
+    const now = () => { stop(); cut(); tangle.current && tangle.current.hurry(); };
+    const scrolled = () => { if (window.scrollY > window.innerHeight * .5) skip(); else if (window.scrollY > 8) now(); };
+    const timer = setTimeout(cut, 900), end = setTimeout(stop, 2100);
     addEventListener("scroll", scrolled, { passive: true });
-    addEventListener("keydown", skip);
+    addEventListener("keydown", now);
     return stop;
   }, []);
   React.useEffect(() => {

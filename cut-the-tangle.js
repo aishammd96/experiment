@@ -2,9 +2,9 @@
    rows, starting at the blades. The coral row then turns down the page and leads to Selected Works as people scroll.
    root: positioned element to draw in. figure: the cropped drawing. target: where the coral line ends.
    onCut: called as the cut starts, so the scissors can snip. With reduced motion, only the finished rows are shown.
-   finished: start with the rows already straight. skip() goes straight there. */
+   finished: start with the rows already straight. skip() goes straight there. hurry() plays the rest of the cut faster, for someone already scrolling. */
 window.cutTheTangle=function({root,figure,target,onCut,finished}){
-const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.3,PACE=1.4;
+const NS="http://www.w3.org/2000/svg",TAU=Math.PI*2,CUT=2.3;let PACE=1.4;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3);
@@ -44,9 +44,9 @@ function draw(now){
     r.el.setAttribute("d",d)}
   for(const b of bits){const a=t-b.t,on=a>0&&a<.85;b.el.style.display=on?"":"none";if(!on)continue;
     b.el.setAttribute("transform",`translate(${(b.x+b.vx*a).toFixed(1)} ${(b.y+b.vy*a+430*a*a).toFixed(1)}) rotate(${(b.r+b.vr*a).toFixed(0)})`);b.el.style.opacity=clamp((.85-a)*3.5)}
-  /* the coral line: a first stretch once the cut is done, the rest as the page scrolls */
+  /* the coral line: a first stretch once every row is straight, never before, then the rest as the page scrolls. It has a top speed, so it runs down and never shoots */
   const box=root.getBoundingClientRect(),reach=clamp((innerHeight*.72-box.top-geo.last)/(geo.end-geo.last));
-  const want=t<1.5?0:still?1:Math.max(.12,reach);shown=Math.max(shown,shown+(want-shown)*(still?1:.09));if(want-shown>.002)busy=true;else shown=Math.max(shown,want);
+  const want=t<1.9?0:still?1:Math.max(.12,reach);shown=Math.max(shown,shown+(still?want-shown:Math.min((want-shown)*.09,15/geo.len)));if(want-shown>.002)busy=true;else shown=Math.max(shown,want);
   lead.style.strokeDashoffset=geo.len*(1-shown);lead.style.opacity=shown>0?1:0;root.arrived=shown>.985;
   if(t>CUT+.4)gone=true;
   return busy;
@@ -70,7 +70,7 @@ const move=e=>{
 const tap=e=>{if(still||!gone||e.pointerType==="mouse"||e.target.closest("a,button"))return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   if(x>geo.tip)return;const r=rows.reduce((m,o)=>Math.abs(o.Y-y)<Math.abs(m.Y-y)?o:m);if(Math.abs(r.Y-y)<24){ring(r,x,PULL(geo.small)*.8);wake()}};
 addEventListener("pointermove",move,{passive:true});addEventListener("click",tap);
-return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);removeEventListener("pointermove",move);removeEventListener("click",tap);clearTimeout(idle);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
+return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);removeEventListener("pointermove",move);removeEventListener("click",tap);clearTimeout(idle);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},hurry(){if(t0===null||gone)return;const n=performance.now();t0=n-(n-t0)*PACE/2.1;PACE=2.1;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
   onCut&&onCut()}};
 };
 
