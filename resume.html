@@ -71,8 +71,9 @@ h2.section-title{font:700 9.5px/1 Inter,sans-serif;letter-spacing:1.3px;text-tra
 .tag-list{display:flex;flex-direction:column;gap:3px;font:400 11px/1.4 Inter,sans-serif;color:var(--text-body,#334155);margin:0;padding:0}
 .tag-list li{list-style:none}
 doc-page{display:none}
-/* keeps the PDF to one page */
-doc-page .skills-group-list{line-height:1.38}
+/* keeps the PDF to one page, with room to spare for browsers that print with wider margins */
+doc-page .main-col section{break-inside:auto}doc-page .resume-body{grid-template-columns:184px 1px 1fr;column-gap:18px}doc-page .contact{line-height:1.45}
+doc-page .skills-group-list{line-height:1.34}doc-page .summary{line-height:1.42}doc-page section{margin-bottom:9px}doc-page .entry{margin-bottom:7px}doc-page .entry li{line-height:1.34;margin-bottom:1px}
 doc-page .sidebar{gap:10px}
 doc-page .entry-head{flex-wrap:nowrap;column-gap:8px}doc-page .entry-meta{white-space:nowrap}
 .screen-resume{max-width:900px;margin:0 auto;padding:56px 80px 96px}
@@ -355,7 +356,7 @@ Greater Toronto Area, Canada<br>
 <script type="text/babel" data-presets="react">
 const { Link, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
 /* the file is made from this page by tools/make-resume-pdf.js: run it again, and raise the ?v=, when the resume changes */
-function savePdf(){const a=document.createElement("a");a.href="assets/Aisha-Momand-Resume.pdf?v=1";a.download="Aisha-Momand-Resume.pdf";document.body.append(a);a.click();a.remove();}
+function savePdf(){const a=document.createElement("a");a.href="assets/Aisha-Momand-Resume.pdf?v=2";a.download="Aisha-Momand-Resume.pdf";document.body.append(a);a.click();a.remove();}
 function SiteLogo({ size = 40 }) {
   return (
     <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
