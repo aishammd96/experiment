@@ -26,7 +26,7 @@ This file is the working context for future Claude sessions. Read it before chan
 - `contact.html` — contact form that emails Aisha
 - `play.html` — redirects old links to `contact.html`
 
-The navigation button, “Let’s Connect,” opens `contact.html`. Every other page has the same contact form in its footer.
+The navigation button, “Let’s Connect,” opens `contact.html`. It is left out on `contact.html` itself, because people are already there. Every other page has the same contact form in its footer.
 
 ## Design system
 

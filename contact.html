@@ -67,7 +67,7 @@ a:hover{color:var(--coral-800)}
 <div class="cursor-dot"></div>
 <div class="cursor-ring"></div>
 <script type="text/babel" data-presets="react">
-const { Link, Button, ContactForm, Footer } = window.AishaMomandDesignSystem_ae6873;
+const { Link, ContactForm, Footer } = window.AishaMomandDesignSystem_ae6873;
 
 function SiteLogo({ size = 40 }) {
   return (
@@ -108,7 +108,6 @@ function Navbar({ mobile }) {
             <Link href="about.html">About</Link>
             <Link href="resume.html">Resume</Link>
             <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
-            <div style={{paddingTop:8}}><Button variant="primary" size="sm" onClick={()=>setOpen(false)}>Let’s Connect →</Button></div>
           </nav>
         </div>
       </div>
@@ -117,14 +116,13 @@ function Navbar({ mobile }) {
   return (
     <div style={{position:"sticky",top:0,zIndex:10}}>
       <div className="navbar-noise" style={{position:"relative",background:"color-mix(in oklch, var(--surface-page) 70%, transparent)",backdropFilter:"blur(16px) saturate(160%)",WebkitBackdropFilter:"blur(16px) saturate(160%)",boxShadow:"var(--shadow-navbar)",display:"flex",justifyContent:"center",padding:"20px 80px",overflow:"hidden"}}>
-        <div style={{maxWidth:"var(--container-max)",width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <div style={{maxWidth:"var(--container-max)",width:"100%",minHeight:48,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           <a href="index.html" className="logo-link"><SiteLogo size={46} /></a>
           <nav style={{display:"flex",gap:40,alignItems:"center"}}>
             <Link href="index.html">Work</Link>
             <Link href="about.html">About</Link>
             <Link href="resume.html">Resume</Link>
             <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
-            <Button variant="primary">Let’s Connect →</Button>
           </nav>
         </div>
       </div>
