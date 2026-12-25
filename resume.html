@@ -74,6 +74,7 @@ doc-page{display:none}
 /* keeps the PDF to one page */
 doc-page .skills-group-list{line-height:1.38}
 doc-page .sidebar{gap:10px}
+doc-page .entry-head{flex-wrap:nowrap;column-gap:8px}doc-page .entry-meta{white-space:nowrap}
 .screen-resume{max-width:900px;margin:0 auto;padding:56px 80px 96px}
 @media (min-width:701px) and (max-width:1000px){.screen-resume{padding:40px 32px 100px}.screen-resume .resume-body{grid-template-columns:150px 1px 1fr;column-gap:24px}}
 @media (min-width:1080px){.screen-resume{border:2.5px solid var(--navy-900);outline:none;box-shadow:10px 10px 0 var(--coral-500);margin:56px auto 120px}}
@@ -353,6 +354,8 @@ Greater Toronto Area, Canada<br>
 <script src="doc-page.js"></script>
 <script type="text/babel" data-presets="react">
 const { Link, Button, Footer } = window.AishaMomandDesignSystem_ae6873;
+/* the file is made from this page by tools/make-resume-pdf.js: run it again, and raise the ?v=, when the resume changes */
+function savePdf(){const a=document.createElement("a");a.href="assets/Aisha-Momand-Resume.pdf?v=1";a.download="Aisha-Momand-Resume.pdf";document.body.append(a);a.click();a.remove();}
 function SiteLogo({ size = 40 }) {
   return (
     <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 10 }}>
@@ -387,7 +390,7 @@ function Navbar(){
           <Link href="about.html">About</Link>
           <Link href="resume.html" active>Resume</Link>
           <Link href="https://www.linkedin.com/in/aisha-momand/" target="_blank" rel="noopener">LinkedIn</Link>
-          <Button variant="secondary" onClick={()=>window.print()}><span style={{whiteSpace:"nowrap"}}>Download PDF</span></Button>
+          <Button variant="secondary" onClick={savePdf}><span style={{whiteSpace:"nowrap"}}>Download PDF</span></Button>
           <Button variant="primary" onClick={()=>{window.location.href="contact.html"}}>Let’s Connect →</Button>
         </nav>
       </div>
@@ -396,7 +399,7 @@ function Navbar(){
   </div>);
 }
 ReactDOM.createRoot(document.getElementById("site-nav")).render(<Navbar />);
-ReactDOM.createRoot(document.getElementById("resume-save")).render(<Button variant="secondary" size="sm" onClick={()=>window.print()}>Download PDF</Button>);
+ReactDOM.createRoot(document.getElementById("resume-save")).render(<Button variant="secondary" size="sm" onClick={savePdf}>Download PDF</Button>);
 ReactDOM.createRoot(document.getElementById("site-footer")).render(<Footer />);
 
 </script>
