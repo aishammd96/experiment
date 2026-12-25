@@ -322,14 +322,11 @@ function Story({ p, kind }) {
   );
 }
 
-/* The word the thread ends under. On a computer the long thread arrives here (runThread); on a phone a last loose one pulls straight (pullThread). Both are in cut-the-tangle.js */
+/* The word the thread ends under. It waits in a knot and pulls straight (pullThread): on a computer when the long thread reaches it (runThread), on a phone when it is scrolled to. Both are in cut-the-tangle.js */
 function LastThread({ mobile }) {
-  return mobile ? <LooseThread /> : <span className="thread-word">clarity.</span>;
-}
-function LooseThread() {
   const svg = React.useRef(null);
   React.useLayoutEffect(() => window.pullThread(svg.current), []);
-  return <span className="thread-word">clarity.<svg ref={svg} data-motion="thread" aria-hidden="true"><path /></svg></span>;
+  return <span className="thread-word">clarity.<svg ref={svg} data-motion={mobile ? "thread" : undefined} aria-hidden="true"><path /></svg></span>;
 }
 function FrontPage() {
   const rows = [];
@@ -457,7 +454,7 @@ function App() {
         <MoreWork mobile={mobile} />
         <Testimonials mobile={mobile} />
       </main>
-      <Footer heading={<>Let’s build <LastThread mobile={mobile} /></>} />
+      <Footer heading={<>Let’s build <LastThread key={mobile} mobile={mobile} /></>} />
     </React.Fragment>
   );
 }

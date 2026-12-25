@@ -75,18 +75,18 @@ return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wak
 };
 
 /* On a computer the coral line doesn't stop at Selected Works. It runs down the left margin, hooks around each section number and
-   ends as the line under the footer heading. The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
+   ends at the last word of the footer heading, where a knot is waiting: the thread reaches it, tugs, and it pulls straight (pullThread). The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
    The only line on this page that moves. badges: the section numbers. from: the hero, whose own line has to reach the first number before this one leaves it. word: the last word of the footer heading. Reduced motion gets the whole line. */
 window.runThread=function({badges,word,from}){
 const NS="http://www.w3.org/2000/svg",still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");svg.setAttribute("class","long-thread");document.body.append(svg);
-let bits=[],total=0,shown=still?1e9:0,id=0,last=0,first=true;
+let bits=[],total=0,shown=still?1e9:0,id=0,last=0,first=true,tied=false;
 const at=el=>{let x=0,y=0,e=el;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 function build(){
   const b=badges.map(at),w=at(word),R=16,g=Math.round(b[0].x-40),end=w.y+w.h+parseFloat(getComputedStyle(word).fontSize)*.13;
   /* each stretch leaves one number and hooks into the next */
   const paths=b.map((p,i)=>{const out=p.y+p.h*(i?.72:.5),n=b[i+1],to=n?n.y+n.h*.28:end;
-    return`M${p.x-4} ${out}H${g+R}Q${g} ${out} ${g} ${out+R}V${to-R}Q${g} ${to} ${g+R} ${to}H${n?n.x-4:w.x+w.w}`});
+    return`M${p.x-4} ${out}H${g+R}Q${g} ${out} ${g} ${out+R}V${to-R}Q${g} ${to} ${g+R} ${to}H${n?n.x-4:w.x}`});
   svg.textContent="";total=0;
   bits=paths.map(d=>{const el=document.createElementNS(NS,"path");el.setAttribute("d",d);svg.append(el);const len=el.getTotalLength(),from=total;total+=len;el.style.strokeDasharray=len+" "+(len+9);
     const a=+d.match(/ ([\d.]+)H/)[1],z=+d.match(/ ([\d.]+)H[\d.]+$/)[1];return{el,len,from,a,z}});
@@ -99,9 +99,10 @@ function want(){
 }
 function draw(now){
   id=0;if(!svg.isConnected)return;const to=want(),dt=Math.min(50,now-last);last=now;
-  const wait=!first&&!shown&&!from.arrived;
-  if(!still&&to>shown&&!wait)shown=first||to-shown>innerHeight*1.2?to:Math.min(to,shown+Math.max(1,(to-shown)*(1-Math.exp(-dt*.008))));first=false;
+  const jump=first||to-shown>innerHeight*1.2,wait=!jump&&!shown&&!from.arrived;
+  if(!still&&to>shown&&!wait)shown=jump?to:Math.min(to,shown+Math.max(1,(to-shown)*(1-Math.exp(-dt*.008))));first=false;
   for(const s of bits){const n=Math.min(s.len,Math.max(0,shown-s.from));s.el.style.strokeDashoffset=s.len-n;s.el.style.visibility=n?"visible":"hidden"}
+  if(!tied&&shown>=total-.5){tied=true;word.querySelector("svg")?.dispatchEvent(new CustomEvent("motion",{detail:{now:jump}}))}
   if(!still&&to-shown>.5)id=requestAnimationFrame(draw);
 }
 const wake=()=>{if(!id){last=performance.now()-16;id=requestAnimationFrame(draw)}};
@@ -111,8 +112,8 @@ const size=new ResizeObserver(redo);size.observe(document.body);addEventListener
 return()=>{size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()};
 };
 
-/* On phones and small windows, the end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
-   svg: sits inside the word, with data-motion="thread" (initMotion says when). Once. A jump, reduced motion or print gets the straight line. */
+/* The end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
+   svg: sits inside the word, and waits for a "motion" event. On a computer runThread sends it when the long thread arrives. On phones it has data-motion="thread" and initMotion does. Once. A jump, reduced motion or print gets the straight line. */
 window.pullThread=function(svg){
   const path=svg.firstChild,word=svg.parentNode,N=150,TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t;let loose=0,id=0;
   /* loose: 1 hanging in a tangle, 0 straight. Everything is measured from the word, so it fits at any size. */
@@ -128,6 +129,6 @@ window.pullThread=function(svg){
   };
   const straight=()=>{cancelAnimationFrame(id);loose=0;draw()};
   const pull=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/600);loose=t<1?(t<.5?1-4*t*t*t:4*Math.pow(1-t,3)):0;draw();if(t<1)id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
-  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;svg.addEventListener("motion",e=>e.detail.now?straight():setTimeout(pull,300),{once:true});addEventListener("beforeprint",straight,{once:true})}
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;svg.addEventListener("motion",e=>e.detail.now?straight():setTimeout(pull,svg.dataset.motion?300:90),{once:true});addEventListener("beforeprint",straight,{once:true})}
   draw();new ResizeObserver(draw).observe(word);
 };
