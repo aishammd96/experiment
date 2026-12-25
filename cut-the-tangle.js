@@ -32,12 +32,13 @@ function build(){
 
 function draw(now){
   const t=still||gone?99:t0===null?-1:(now-t0)/1000*PACE,w=now/1000;let busy=t<CUT+.4;
-  for(const r of rows){let d="";const p=r.pluck,a=p?w-p.t:9;if(a>1.4)r.pluck=null;else busy=true;
+  for(const r of rows){let d="";const p=r.pluck,a=p?w-p.t:9;if(a>1.8)r.pluck=null;else busy=true;
     for(const q of r.pts){
       const e=t-(.24+q.d*1.15),m=e<=0?0:out(clamp(e/.5));
-      let y=mix(q.ty,q.Y,m)+(1-m)*3*Math.sin(w*2.4+q.X*.012+r.k);
+      const g=r.held?Math.exp(-Math.abs(q.X-r.held.x)/120)*clamp((geo.tip-q.X)/60)*(r.hot?clamp((q.X-geo.turn-geo.R)/60):1):0;
+      let y=mix(q.ty,q.Y,m)+g*(r.held?r.held.y:0)+(1-m)*3*Math.sin(w*2.4+q.X*.012+r.k);
       if(e>0&&e<1.4)y+=(geo.small?7:15)*Math.exp(-4.6*e)*Math.sin(25*e+r.k)*clamp(e*7)*clamp((geo.tip-q.X)/60);
-      if(p)y+=p.a*Math.exp(-3.4*a)*Math.sin(34*a+Math.PI/2)*Math.exp(-Math.pow((q.X-p.x)/150,2))*clamp((geo.tip-q.X)/60)*(r.hot?clamp((q.X-geo.turn-geo.R)/60):1);
+      if(p)y+=p.a*Math.exp(-3*a)*Math.cos(30*a)*mix(Math.exp(-Math.abs(q.X-p.x)/120),Math.exp(-Math.pow((q.X-p.x)/420,2)),clamp(a*5))*clamp((geo.tip-q.X)/60)*(r.hot?clamp((q.X-geo.turn-geo.R)/60):1);
       d+=(d?"L":"M")+mix(q.tx,q.X,m).toFixed(1)+" "+y.toFixed(1);
     }
     r.el.setAttribute("d",d)}
@@ -46,7 +47,7 @@ function draw(now){
   /* the coral line: a first stretch once the cut is done, the rest as the page scrolls */
   const box=root.getBoundingClientRect(),reach=clamp((innerHeight*.72-box.top-geo.last)/(geo.end-geo.last));
   const want=t<1.5?0:still?1:Math.max(.12,reach);shown=Math.max(shown,shown+(want-shown)*(still?1:.09));if(want-shown>.002)busy=true;else shown=Math.max(shown,want);
-  lead.style.strokeDashoffset=geo.len*(1-shown);lead.style.opacity=shown>0?1:0;
+  lead.style.strokeDashoffset=geo.len*(1-shown);lead.style.opacity=shown>0?1:0;root.arrived=shown>.985;
   if(t>CUT+.4)gone=true;
   return busy;
 }
@@ -54,16 +55,63 @@ const tick=n=>{id=0;if(!svg.isConnected)return;if(draw(n))wake()},wake=()=>{if(!
 const redo=()=>{if(!figure.isConnected)return;build();draw(performance.now());wake()};redo();
 const size=new ResizeObserver(redo);size.observe(root);addEventListener("scroll",wake,{passive:true});
 if(document.fonts)document.fonts.ready.then(redo);
-/* once straight, the rows ring like strings when the cursor crosses them */
-let py=null;
-addEventListener("pointermove",e=>{if(still||!gone||e.pointerType!=="mouse")return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
-  if(py!==null&&x<geo.tip&&!e.target.closest("a,button"))for(const r of rows)if((py-r.Y)*(y-r.Y)<=0&&py!==y&&(!r.hot||x>geo.turn))r.pluck={x,t:performance.now()/1000,a:clamp((y-py)*.8,-13,13)};
-  py=y;wake()},{passive:true});
-return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
+/* once straight, the rows are strings: the cursor catches one, pulls it a little way, and it slips off and rings. A tap plucks the nearest one. */
+const PULL=small=>small?14:24;let py=null,idle=0;
+const ring=(r,x,a)=>{r.held=null;r.pluck={x,t:performance.now()/1000,a};for(const o of rows)if(Math.abs(o.k-r.k)===1&&!o.held&&!o.pluck)o.pluck={x,t:r.pluck.t+.05,a:a*.28}};
+const letGo=()=>{for(const r of rows)if(r.held)ring(r,r.held.x,r.held.y);wake()};
+const move=e=>{
+  if(still||!gone||e.pointerType!=="mouse")return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,far=PULL(geo.small);
+  const on=x<geo.tip-10&&!e.target.closest("a,button");clearTimeout(idle);
+  for(const r of rows){
+    if(r.held){const d=y-r.Y;if(!on||Math.abs(d)>far)ring(r,r.held.x,clamp(d,-far,far));else r.held={x,y:d}}
+    else if(on&&py!==null&&py!==y&&(py-r.Y)*(y-r.Y)<=0&&(!r.hot||x>geo.turn+geo.R)){if(Math.abs(y-py)>far*1.5)ring(r,x,Math.sign(y-py)*far*.8);else{r.pluck=null;r.held={x,y:y-r.Y}}}
+  }
+  py=y;if(rows.some(r=>r.held))idle=setTimeout(letGo,350);wake()};
+const tap=e=>{if(still||!gone||e.pointerType==="mouse"||e.target.closest("a,button"))return;const b=root.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  if(x>geo.tip)return;const r=rows.reduce((m,o)=>Math.abs(o.Y-y)<Math.abs(m.Y-y)?o:m);if(Math.abs(r.Y-y)<24){ring(r,x,PULL(geo.small)*.8);wake()}};
+addEventListener("pointermove",move,{passive:true});addEventListener("click",tap);
+return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wake);removeEventListener("pointermove",move);removeEventListener("click",tap);clearTimeout(idle);cancelAnimationFrame(id);svg.remove()},skip(){gone=true;wake()},cut(){if(t0!==null||still||gone)return;t0=performance.now();wake();
   onCut&&onCut()}};
 };
 
-/* The end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
+/* On a computer the coral line doesn't stop at Selected Works. It runs down the left margin, hooks around each section number and
+   ends as the line under the footer heading. The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
+   The only line on this page that moves. badges: the section numbers. from: the hero, whose own line has to reach the first number before this one leaves it. word: the last word of the footer heading. Reduced motion gets the whole line. */
+window.runThread=function({badges,word,from}){
+const NS="http://www.w3.org/2000/svg",still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");svg.setAttribute("class","long-thread");document.body.append(svg);
+let bits=[],total=0,shown=still?1e9:0,id=0,last=0,first=true;
+const at=el=>{let x=0,y=0,e=el;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
+function build(){
+  const b=badges.map(at),w=at(word),R=16,g=Math.round(b[0].x-40),end=w.y+w.h+parseFloat(getComputedStyle(word).fontSize)*.13;
+  /* each stretch leaves one number and hooks into the next */
+  const paths=b.map((p,i)=>{const out=p.y+p.h*(i?.72:.5),n=b[i+1],to=n?n.y+n.h*.28:end;
+    return`M${p.x-4} ${out}H${g+R}Q${g} ${out} ${g} ${out+R}V${to-R}Q${g} ${to} ${g+R} ${to}H${n?n.x-4:w.x+w.w}`});
+  svg.textContent="";total=0;
+  bits=paths.map(d=>{const el=document.createElementNS(NS,"path");el.setAttribute("d",d);svg.append(el);const len=el.getTotalLength(),from=total;total+=len;el.style.strokeDasharray=len+" "+(len+9);
+    const a=+d.match(/ ([\d.]+)H/)[1],z=+d.match(/ ([\d.]+)H[\d.]+$/)[1];return{el,len,from,a,z}});
+}
+/* how far the line should be: level with a spot a little below the middle of the screen, and all the way at the end of the page */
+function want(){
+  const left=document.documentElement.scrollHeight-innerHeight-scrollY,k=.62+.38*Math.max(0,1-left/(innerHeight*.6)),y=scrollY+innerHeight*k;let to=0;
+  for(const s of bits){if(y<s.a)break;to=s.from+(y>=s.z?s.len:s.len*Math.min(1,(y-s.a)/(s.z-s.a))*(1-60/s.len))}
+  return left<4?total:to;
+}
+function draw(now){
+  id=0;if(!svg.isConnected)return;const to=want(),dt=Math.min(50,now-last);last=now;
+  const wait=!first&&!shown&&!from.arrived;
+  if(!still&&to>shown&&!wait)shown=first||to-shown>innerHeight*1.2?to:Math.min(to,shown+Math.max(1,(to-shown)*(1-Math.exp(-dt*.008))));first=false;
+  for(const s of bits){const n=Math.min(s.len,Math.max(0,shown-s.from));s.el.style.strokeDashoffset=s.len-n;s.el.style.visibility=n?"visible":"hidden"}
+  if(!still&&to-shown>.5)id=requestAnimationFrame(draw);
+}
+const wake=()=>{if(!id){last=performance.now()-16;id=requestAnimationFrame(draw)}};
+/* a change of size keeps the same share drawn */
+const redo=()=>{const share=total?shown/total:0;build();if(!still&&share)shown=share*total;wake()};redo();
+const size=new ResizeObserver(redo);size.observe(document.body);addEventListener("scroll",wake,{passive:true});
+return()=>{size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()};
+};
+
+/* On phones and small windows, the end of the page: one last loose thread hangs beside the footer heading, then pulls straight and becomes the line under "clarity".
    svg: sits inside the word, with data-motion="thread" (initMotion says when). Once. A jump, reduced motion or print gets the straight line. */
 window.pullThread=function(svg){
   const path=svg.firstChild,word=svg.parentNode,N=150,TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t;let loose=0,id=0;

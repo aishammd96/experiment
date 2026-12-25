@@ -29,8 +29,9 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=7"></script>
-<script src="da-drawings.js?v=31"></script>
-<script src="cut-the-tangle.js?v=4"></script>
+<script src="da-drawings.js?v=32"></script>
+<script src="cut-the-tangle.js?v=5"></script>
+<script src="live-covers.js?v=1"></script>
 <script defer src="ora.js?v=10"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-cover.webp" data-resource-id="kindex" />
@@ -83,6 +84,8 @@
 @keyframes cut-top{18%{transform:translate(-.05em,-.07em);opacity:1}100%{transform:translate(-.3em,-.5em) rotate(-3deg);opacity:0}}
 @keyframes cut-low{18%{transform:translate(.05em,.07em);opacity:1}100%{transform:translate(.25em,1.15em) rotate(4deg);opacity:0}}
 @keyframes cut-rise{from{opacity:0;transform:translateY(.42em)}}
+/* The coral line down the left margin (runThread in cut-the-tangle.js) */
+.long-thread{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;pointer-events:none;fill:none;stroke:var(--coral-500);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}@media (max-width:1000px),print{.long-thread{display:none}}
 /* The front page */
 /* The second half of the intro starts on its own line whenever both don’t fit on one */
 .intro{font:var(--text-display-md);color:var(--text-body);margin:0}.intro span{display:inline-block;text-wrap:balance}
@@ -280,12 +283,15 @@ function Hero({ mobile }) {
 
 const lineOf = p => { const t = p.title.split(" — ")[1]; return t.charAt(0).toUpperCase()+t.slice(1); };
 
+/* the cover’s moving parts (live-covers.js) go by its file name */
+const liveName = p => p.img.match(/([^/]+)\.webp$/)[1];
+
 const ReadIt = () => <span className="story-more">Read the case study <span aria-hidden="true">→</span></span>;
 
 function WorkCard({ p }) {
   return (
     <a href={p.href} className="work-card" style={{display:"grid",gap:16,textDecoration:"none"}}>
-      <div data-settle className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",background:`url(${p.img}) center/cover no-repeat border-box`,border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
+      <div data-settle data-live={liveName(p)} className="work-media" style={{aspectRatio:"2560/1558",borderRadius:"var(--radius-card)",background:`url(${p.img}) center/cover no-repeat border-box`,border:"0.56px solid rgba(255,255,255,0.4)"}}></div>
       <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12}}>
         <h3 className="work-title" style={{font:"var(--text-display-md)",letterSpacing:"var(--track-display)",margin:0}}>{p.title.split(" — ")[0]}</h3>
         <span style={{font:"var(--text-body-md)",color:"var(--text-body)"}}>{lineOf(p)}</span>
@@ -306,7 +312,7 @@ function Story({ p, kind }) {
   return (
     <a href={p.href} data-motion-group className={"work-card story story-"+kind}>
       <h3 className="work-title">{name}</h3>
-      <div data-settle className="work-media" style={{backgroundImage:`url(${p.img})`}}></div>
+      <div data-settle data-live={liveName(p)} className="work-media" style={{backgroundImage:`url(${p.img})`}}></div>
       <div className="story-words">
         <p className="story-line">{lineOf(p)}</p>
         <div className="story-tags">{p.tags.map(t=><Tag key={t}>{t}</Tag>)}</div>
@@ -316,8 +322,11 @@ function Story({ p, kind }) {
   );
 }
 
-/* The word, with the last loose thread of the tangle under it (pullThread in cut-the-tangle.js) */
-function LastThread() {
+/* The word the thread ends under. On a computer the long thread arrives here (runThread); on a phone a last loose one pulls straight (pullThread). Both are in cut-the-tangle.js */
+function LastThread({ mobile }) {
+  return mobile ? <LooseThread /> : <span className="thread-word">clarity.</span>;
+}
+function LooseThread() {
   const svg = React.useRef(null);
   React.useLayoutEffect(() => window.pullThread(svg.current), []);
   return <span className="thread-word">clarity.<svg ref={svg} data-motion="thread" aria-hidden="true"><path /></svg></span>;
@@ -427,6 +436,10 @@ function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
   React.useEffect(() => {
+    const covers = window.liveCovers(), thread = mobile ? null : window.runThread({ badges: [...document.querySelectorAll("#main .num-badge")], word: document.querySelector(".thread-word"), from: document.getElementById("opening") });
+    return () => { covers(); thread && thread(); };
+  }, [mobile]);
+  React.useEffect(() => {
     if (window.location.hash === "#work") {
       setTimeout(() => {
         document.getElementById("work")?.scrollIntoView({ behavior: "instant", block: "start" });
@@ -444,7 +457,7 @@ function App() {
         <MoreWork mobile={mobile} />
         <Testimonials mobile={mobile} />
       </main>
-      <Footer heading={<>Let’s build <LastThread /></>} />
+      <Footer heading={<>Let’s build <LastThread mobile={mobile} /></>} />
     </React.Fragment>
   );
 }

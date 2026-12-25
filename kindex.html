@@ -30,8 +30,9 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=7"></script>
+<script src="live-covers.js?v=1"></script>
 <script defer src="ora.js?v=10" data-stay></script>
-<script src="da-drawings.js?v=31"></script>
+<script src="da-drawings.js?v=32"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-cover.webp" data-resource-id="kindex" />
 <meta name="ext-resource-dependency" content="assets/mapping-brainstorm.webp" data-resource-id="mapping" />
@@ -233,6 +234,7 @@ function TableOfContents() {
 function App() {
   const mobile = useIsMobile();
   React.useLayoutEffect(() => { window.initMotion(); }, []);
+  React.useEffect(() => window.liveCovers(), []);
   return (
     <React.Fragment>
       <Navbar />
@@ -259,7 +261,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div data-settle style={{aspectRatio:"2560/1558",width:"100%",borderRadius:"var(--radius-card)",background:"var(--coral-500)",overflow:"hidden",marginBottom:24}}><img src="assets/kindex-cover.webp" srcSet="assets/kindex-cover-small.webp 1120w, assets/kindex-cover.webp 2560w" sizes="(max-width:1200px) 92vw, 1120px" width="2560" height="1558" alt="" fetchpriority="high" onError={retryPicture} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}} /></div>
+          <div data-settle data-live="kindex-cover" style={{position:"relative",aspectRatio:"2560/1558",width:"100%",borderRadius:"var(--radius-card)",background:"var(--coral-500)",overflow:"hidden",marginBottom:24}}><img src="assets/kindex-cover.webp" srcSet="assets/kindex-cover-small.webp 1120w, assets/kindex-cover.webp 2560w" sizes="(max-width:1200px) 92vw, 1120px" width="2560" height="1558" alt="" fetchpriority="high" onError={retryPicture} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}} /></div>
           <p style={captionStyle}>Wanda, the person I designed Kindex for, with three of its screens: the AI concierge, the live event map and a match’s profile.</p>
           <nav aria-label="Table of contents" style={{marginTop:60,marginBottom:0,paddingTop:40,borderTop:"1px solid var(--border-divider)"}}>
             <span style={{...labelStyle,display:"block",marginBottom:28}}>On This Page</span>

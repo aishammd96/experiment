@@ -330,7 +330,7 @@ window.DA_HERO=big=>{const id="da-cut"+(++uid),C="var(--cream-50)",
   answer=(x,r,s,fill,c)=>at(x,392,1,shape("M-122 -112L120 -114Q130 -114 130 -104L132 102Q132 112 122 112L-120 114Q-130 114 -130 104L-132 -102Q-132 -112 -122 -112Z",fill,7)+word(0,38,big?128:120,s,c),r);
   return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="a"/><feFlood style="flood-color:${C}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
     cut(at(600,398,.76,person({...NEW,badge:false,mood:"worry"})))+dot(608,307,9,PAPER)+
-    answer(226,-5,"Yes",PAPER,INK)+answer(974,5,"No",BUTTER,"var(--coral-600)")+
+    `<g data-part="yes">${answer(226,-5,"Yes",PAPER,INK)}</g><g data-part="no">${answer(974,5,"No",BUTTER,"var(--coral-600)")}</g>`+
     shape("M330 22C480 17 720 17 870 22C884 22 890 30 890 42V104C890 116 884 124 870 124C780 127 700 128 640 127L606 154L590 127C500 128 420 127 330 124C316 124 310 116 310 104V42C310 30 316 22 330 22Z",PAPER,7)+
     word(600,big?92:89,big?56:50,"Can I use this software?",INK)};
 })();
