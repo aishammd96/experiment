@@ -164,7 +164,7 @@ function Corners() {
 var MOTION = [["duration-press", "100ms", "ease-out", "A button going down when you press it."], ["duration-fast", "160ms", "ease-out", "Pointing at something, letting go, or leaving."], ["duration-base", "240ms", "ease-out", "A menu opening, or the form telling you something."], ["duration-slow", "400ms", "ease-out", "Words fading in, or a picture opening."]];
 /* the same distance and time for all four, so only the feel is different */
 var EASES = [["ease-out", "800ms", "ease-out", "Fast, then a soft landing. The one I use for almost everything."], ["ease-in-out", "800ms", "ease-in-out", "Slow at both ends, for something going from one place to another."], ["ease-exit", "800ms", "ease-exit", "Slow, then gone. For leaving."], ["ease-play", "800ms", "ease-play", "A little bounce. Only Ora, her ears and my drawings get this one."]];
-var MANNERS = [["Nobody waits", "The first screen is just there. If you jump to a section, the words are already in it."], ["It answers you first", "A button goes down the moment you press it, with a finger or a mouse."], ["Things keep their place", "A picture opens from the spot you pressed, and goes back there after."], ["You can change your mind", "Close something while it’s still opening and it just turns around."], ["Then it stops", "Only Ora keeps moving, and you can send her away."], ["Less motion is a real choice", "If your device asks for less, nothing slides, grows or bounces. Colours still change, so you know it heard you."]];
+var MANNERS = [["Nobody waits", "The first screen is just there. If you jump to a section, the words are already in it."], ["It answers you first", "A button goes down the moment you press it, with a finger or a mouse."], ["Things keep their place", "A picture opens from the spot you pressed, and goes back there after."], ["You can change your mind", "Close something while it’s still opening and it just turns around."], ["Then it stops", "Only Ora keeps moving, and you can send her away."], ["Once is enough", "The cut, the line, the knot and the covers each play once per visit. Come back in the same tab and they’re already done."], ["Less motion is a real choice", "If your device asks for less, nothing slides, grows or bounces. Colours still change, so you know it heard you."]];
 var SCROLL = [["settle-from", "88%", "The size a big picture starts at. It’s full size by the time it reaches the middle of the screen."], ["rise", "12px", "How far words lift as they fade in. Just enough to notice."], ["stagger", "40ms", "The gap between one block of words and the next, so they arrive in reading order."]];
 /* a small page to scroll, with the real effect in it. The number is read from the picture itself. */
 var SCENES = [["assets/map-cover.webp", "Lay of the Land", 1920, 1168], ["assets/vibe-cover.webp", "How I Vibe Coded This Site", 2560, 1558], ["assets/kindex-cover-small.webp", "Kindex", 1120, 682]];
@@ -177,6 +177,25 @@ function ScrollDemo() {
     SCENES.map(function (x, i) { return h("figure", { key: x[0] }, h(A.Settle, { src: x[0], width: x[2], height: x[3], onLoad: read }), h("figcaption", null, h("span", null, x[1]), h("b", { "aria-hidden": true }, (size[i] || 100) + "%"))); }),
     works ? h("p", { className: "dsw-end" }, "Now go back up. You’re the one moving them.") : null);
 }
+/* the end of the homepage, with the real thread (pullThread in cut-the-tangle.js). go: how many times it has been played */
+var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function Knot(p) {
+  var svg = R.useRef(null);
+  R.useLayoutEffect(function () { if (!window.pullThread) return; window.pullThread(svg.current, !!p.go); if (p.go) svg.current.dispatchEvent(new CustomEvent("motion", { detail: { now: false } })); }, []);
+  return h("span", { className: "dsw-knot" }, "clarity.", h("svg", { ref: svg, "aria-hidden": true }, h("path")));
+}
+function ThreadDemo() {
+  var s = useState(0), go = s[0], set = s[1];
+  return h("div", { className: "dsw-thread" }, h("p", null, "Let’s build ", h(Knot, { key: go, go: go })), calm ? null : h(A.Button, { variant: "secondary", size: "sm", onClick: function () { set(go + 1); } }, "Tie the knot"));
+}
+/* the covers, with the real motion (liveCovers in live-covers.js) */
+var COVERS = [["map-cover", "Lay of the Land", "Someone asks a vague question. Then the numbers land, so you can point at a place."], ["guidance-cover-9", "AI Readiness", "One question, and two different answers slide in."], ["vibe-cover", "How I Vibe Coded This Site", "The page gets put together, piece by piece."], ["kindex-cover", "Kindex", "The three screens rise, middle one first."]];
+function CoverDemo() {
+  var s = useState([0, 0]), n = s[0][0], go = s[0][1], set = s[1], box = R.useRef(null);
+  R.useEffect(function () { if (go && window.liveCovers) return window.liveCovers(box.current); }, [go]);
+  return h("div", { className: "dsw-covers" }, h("figure", null, h("div", { key: go, ref: box, "data-live": COVERS[n][0] }, h("img", { src: "assets/" + COVERS[n][0] + ".webp", alt: "", width: 1920, height: 1168, loading: "lazy" })), h("figcaption", { "aria-live": "polite" }, h("b", null, COVERS[n][1]), " " + COVERS[n][2])),
+    h("div", { className: "dsw-picks" }, COVERS.map(function (x, i) { return h(A.Button, { key: x[0], variant: "secondary", size: "sm", onClick: function () { set([i, go + 1]); } }, x[1]); })));
+}
 function Races(p) {
   var s = useState({}), on = s[0], set = s[1]; var run = function (k) { set(function (o) { var n = Object.assign({}, o); n[k] = !o[k]; return n; }); };
   return h(F, null, h("ul", { className: "dsw-motion" }, p.of.map(function (m) { return h("li", { key: m[0] }, h("div", null, h("b", null, m[0]), p.times ? h("span", null, m[1]) : null, h("p", null, m[3])), h("div", { className: "dsw-track" + (on[m[0]] ? " on" : "") }, h("i", { style: { transition: "transform " + (p.times ? "var(--" + m[0] + ")" : m[1]) + " var(--" + m[2] + ")" } })), h(A.Button, { variant: "secondary", size: "sm", onClick: function () { run(m[0]); }, "aria-label": "Play " + m[0] }, "Play")); })),
@@ -184,8 +203,11 @@ function Races(p) {
 }
 function Motion() {
   return h(F, null, h(Head, { title: "Motion" }, "Things move to answer you or to explain something, and then they stop."),
-    h("h5", null, "Scrolling"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "Big pictures grow gently into place, and your scroll is what moves them. Stop and they stop. They’re never hidden, so nobody waits to see the work. Lines stay still, and words just fade in."),
+    h("h5", null, "Scrolling"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "Big pictures grow gently into place, and your scroll is what moves them. Stop and they stop. They’re never hidden, so nobody waits to see the work. Words just fade in, and dividers stay still."),
     h(ScrollDemo), h("dl", { className: "dsw-list" }, SCROLL.map(function (x) { return h("div", { key: x[0] }, h("dt", null, x[0], h("span", null, x[1])), h("dd", null, x[2])); })),
+    h("h5", null, "The thread"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "When I cut the tangle on the homepage, one coral line keeps going. Your scroll draws it down the side of the page. At the end it loops into a knot, rests for a moment and pulls straight under “clarity.” It’s full coral at both ends and softer beside the work, so the two never compete. It’s the only line that moves, and it never crosses words. Phones don’t have room for the long part, so they only get the knot."), h(ThreadDemo),
+    h("h5", null, "The covers"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "Each project cover does one small thing as you reach it, and it has to say something about the project. The finished picture is always there underneath, so nothing goes missing if it doesn’t play. " + (calm ? "Your device asks for less motion, so here they are, finished." : "Pick one to play it.")), h(CoverDemo),
+    h("h5", null, "Lines you can pluck"), h("p", { className: "dsw-sub", style: { maxWidth: 620 } }, "The straight lines at the top of the homepage are strings. Pull one with your mouse and it slips off and rings. On a phone, tap one. Nothing depends on it. It’s there for people who like to poke at things."),
     h("h5", null, "How it behaves"), h("dl", { className: "dsw-list" }, MANNERS.map(function (x) { return h("div", { key: x[0] }, h("dt", null, x[0]), h("dd", null, x[1])); })),
     h("h5", null, "How long"), h(Races, { of: MOTION, times: true }),
     h("h5", null, "How it feels"), h("p", { className: "dsw-sub", style: { maxWidth: 620, marginBottom: 16 } }, "These all run at the same slow speed, so you can see the difference. On the site they’re much quicker."), h(Races, { of: EASES }));
