@@ -76,7 +76,7 @@ return{done:()=>gone,remove(){size.disconnect();removeEventListener("scroll",wak
 
 /* On a computer the coral line doesn't stop at Selected Works. It runs down the left margin, hooks around each section number and
    ends at the last word of the footer heading, where it loops into a knot and pulls straight (pullThread). The scroll draws it: it follows the reader and stops when they stop. It never crosses words.
-   The only line on this page that moves. badges: the section numbers. from: the hero, whose own line has to reach the first number before this one leaves it. word: the last word of the footer heading. Reduced motion gets the whole line. */
+   The only line on this page that moves. Its colours are in index.html (.long-thread). badges: the section numbers. from: the hero, whose own line has to reach the first number before this one leaves it. word: the last word of the footer heading. Reduced motion gets the whole line. */
 window.runThread=function({badges,word,from}){
 const NS="http://www.w3.org/2000/svg",still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");svg.setAttribute("class","long-thread");document.body.append(svg);
@@ -87,7 +87,9 @@ function build(){
   /* each stretch leaves one number and hooks into the next */
   const paths=b.map((p,i)=>{const out=p.y+p.h*(i?.72:.5),n=b[i+1],to=n?n.y+n.h*.28:end;
     return`M${p.x-4} ${out}H${g+R}Q${g} ${out} ${g} ${out+R}V${to-R}Q${g} ${to} ${g+R} ${to}H${n?n.x-4:w.x}`});
-  svg.textContent="";total=0;
+  /* full coral where it leaves the cut and where it ties the knot, soft beside the work so it never competes with it */
+  const top=b[0].y,tall=end-top,stop=(y,c)=>`<stop offset="${(y/tall).toFixed(4)}" class="${c}"/>`;
+  svg.innerHTML=`<defs><linearGradient id="thread-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${top}" y2="${end}">${stop(40,"")+stop(320,"soft")+stop(tall-330,"soft")+stop(tall-110,"")}</linearGradient></defs>`;total=0;
   bits=paths.map(d=>{const el=document.createElementNS(NS,"path");el.setAttribute("d",d);svg.append(el);const len=el.getTotalLength(),from=total;total+=len;el.style.strokeDasharray=len+" "+(len+9);
     const a=+d.match(/ ([\d.]+)H/)[1],z=+d.match(/ ([\d.]+)H[\d.]+$/)[1];return{el,len,from,a,z}});
 }

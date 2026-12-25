@@ -85,7 +85,7 @@
 @keyframes cut-low{18%{transform:translate(.05em,.07em);opacity:1}100%{transform:translate(.25em,1.15em) rotate(4deg);opacity:0}}
 @keyframes cut-rise{from{opacity:0;transform:translateY(.42em)}}
 /* The coral line down the left margin (runThread in cut-the-tangle.js) */
-.long-thread{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;pointer-events:none;fill:none;stroke:var(--coral-500);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}@media (max-width:1000px),print{.long-thread{display:none}}
+.long-thread{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;pointer-events:none;fill:none;stroke:url(#thread-ink) var(--coral-500);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.long-thread stop{stop-color:var(--coral-500)}.long-thread .soft{stop-color:color-mix(in srgb,var(--coral-500) 48%,var(--surface-page))}@media (max-width:1000px),print{.long-thread{display:none}}
 /* The front page */
 /* The second half of the intro starts on its own line whenever both don’t fit on one */
 .intro{font:var(--text-display-md);color:var(--text-body);margin:0}.intro span{display:inline-block;text-wrap:balance}
