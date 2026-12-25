@@ -447,15 +447,15 @@ const KIN_DIFFS = [
   ["Picture",[66,752,1308,340],[66,808,1308,286],"The dark green background became my coral, and Wanda, the person I designed Kindex for, moved in. The screens didn’t change.","The green and purple are Kindex’s brand, so I left them alone. Everything around them is mine."],
 ];
 const PAGES = [
-  {name:"Homepage",h:800,Old:FirstHomepage,live:"assets/case-home-live.webp",lh:1000,alt:"The live homepage. The headline says I build clarity, and in a coloured drawing I cut through a set of straight lines with scissors. Below is a yellow button that says See the work."},
+  {name:"Homepage",h:800,Old:FirstHomepage,live:"assets/case-home-live.webp?v=2",lh:1000,alt:"The live homepage. The headline says I build clarity, the intro starts with I’m Aisha, and in a coloured drawing I cut through a set of straight lines with scissors. Below is a yellow button that says See the work."},
   {name:"Kindex page",h:1100,Old:FirstKindex,live:"assets/case-kindex-live.webp",lh:1375,alt:"The live Kindex page. A progress bar sits under the menu, the title is coral, and one sentence says it’s a 2nd-place AI assistant that helps professionals navigate events."},
 ];
 const DIFFS = [
   ["Headline",[62,186,800,154],[70,200,436,112],"“I cut the complexity” became “I build clarity”.","I wanted to lead with what people get from working with me. Cutting is just how I get there."],
-  ["Drawing",[940,238,410,410],[814,152,486,506],"A one-colour sketch became a coloured drawing, and the scissors now cut through real lines on the page.","Now you can see what I mean by clarity. And because it’s drawn in code, the scissors can move."],
-  ["Intro",[66,374,790,182],[66,138,640,284],"A pair of questions and a small paragraph became one large sentence, with my role above it.","Someone skimming can see what I do before they read anything else."],
-  ["Tags",[66,592,612,130],[66,424,678,50],"Five tags in three colours became four in one colour. “Research” went in, and my degree and employer came out.","With three colours it looked like each one meant something. They didn’t."],
-  ["Main button",null,[66,672,240,92],"There wasn’t a button here. Now there’s one: “See the work”.","A first screen should make the next step obvious."],
+  ["Drawing",[940,238,410,410],[814,191,486,506],"A one-colour sketch became a coloured drawing, and the scissors now cut through real lines on the page.","Now you can see what I mean by clarity. And because it’s drawn in code, the scissors can move."],
+  ["Intro",[66,374,790,182],[66,138,640,322],"A pair of questions and a small paragraph became a short introduction that starts with my name. My role sits above the headline.","Someone skimming can see who I am and what I do before they read anything else."],
+  ["Tags",[66,592,612,130],[66,463,694,50],"Five tags in three colours became four in one colour. “Research” went in, and my degree and employer came out.","With three colours it looked like each one meant something. They didn’t."],
+  ["Main button",null,[66,712,240,82],"There wasn’t a button here. Now there’s one: “See the work”.","A first screen should make the next step obvious."],
   ["Logo",[66,10,232,82],[66,8,240,74],"A detailed portrait became a single curl that’s also an “a”.","The fine lines were hard to make out at this size."],
 ];
 const Ring = ({ box, h }) => box ? <span aria-hidden="true" className="ring" style={{left:`${box[0]/14.4}%`,top:`${box[1]/h*100}%`,width:`${box[2]/14.4}%`,height:`${box[3]/h*100}%`}}></span> : null;
