@@ -1,10 +1,12 @@
-/* The project covers come alive, once each, as they are scrolled to, on the homepage and at the top of the case studies: the question and the numbers land on the map, Yes and No
+/* The project covers come alive, once each per visit, as they are scrolled to, on the homepage and at the top of the case studies: the question and the numbers land on the map, Yes and No
    slide in, the page is put together on the board, the phones rise. On the Lay of the Land page the line is drawn from the name to its place.
    Mark a cover with data-live="its name in PARTS" and call liveCovers(). A drawing made in code needs no sheet: mark its pieces data-part="kind".
    The real cover is always there underneath. A canvas hides the moving parts just before the cover comes into view, plays, and is
    then taken away. If the cover is already on screen, or the page jumps, or the person prefers less motion, nothing moves.
    PARTS comes from tools/make-live-covers.py. Run it again when a cover changes, or the parts won't match.
    [kind, x, y, w, h, x and y of the part in the sheet, x and y of the patch that hides it], on a cover 1920 wide. */
+/* Remembers, for this tab only, that something has played on this page, so coming back finds it finished. seenHere("x") asks, seenHere("x", 1) remembers. */
+window.seenHere=(key,value)=>{key="seen:"+location.pathname.replace(/index\.html$/,"")+":"+key;try{if(value)sessionStorage.setItem(key,value);return +sessionStorage.getItem(key)||0}catch(e){return 0}};
 (function(){
 const PARTS={
   "map-cover": [["bubble",287,91,1026,227,0,0,0,231],["pin",614,776,87,86,1030,231,1121,231],["pin",637,989,87,87,1212,231,1303,231],["pin",799,639,87,87,1394,231,1485,231],["pin",751,807,87,87,1576,231,1667,231],["pin",440,963,87,87,1758,231,1849,231],["pin",558,1137,81,31,0,462,85,462],["pin",1129,604,87,87,170,462,261,462]],
@@ -69,7 +71,7 @@ window.liveCovers=function(){
   /* two side by side take turns */
   let busy=0;
   function run(el){
-    const r=ready.get(el),now=performance.now(),from=Math.max(now,busy);start.unobserve(el);busy=from+600;
+    const r=ready.get(el),now=performance.now(),from=Math.max(now,busy);start.unobserve(el);busy=from+600;seenHere(el.dataset.live,1);
     const step=n=>{const t=n-from;if(t>=r.end){drop(el);return}if(t>0)r.draw(t);r.id=requestAnimationFrame(step)};r.id=requestAnimationFrame(step);
   }
   const start=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&ready.has(e.target)&&run(e.target)),{threshold:.4});
@@ -77,7 +79,7 @@ window.liveCovers=function(){
   /* a jump: whatever it lands on, or has gone past, is simply finished */
   const moved=()=>{const far=Math.abs(scrollY-y);y=scrollY;for(const el of [...ready.keys()])if(far>innerHeight*.6&&seen(el,.25)||el.getBoundingClientRect().bottom<0)drop(el)};
   const all=()=>[...ready.keys()].forEach(drop);
-  document.querySelectorAll("[data-live]").forEach(el=>near.observe(el));
+  document.querySelectorAll("[data-live]").forEach(el=>seenHere(el.dataset.live)||near.observe(el));
   addEventListener("scroll",moved,{passive:true});addEventListener("resize",all);addEventListener("beforeprint",all);
   return()=>{near.disconnect();start.disconnect();all();removeEventListener("scroll",moved);removeEventListener("resize",all);removeEventListener("beforeprint",all)};
 };

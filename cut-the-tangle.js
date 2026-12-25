@@ -9,7 +9,7 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3);
 const svg=mk(root,"svg",{"aria-hidden":"true",fill:"none","stroke-linecap":"round","stroke-linejoin":"round",style:"position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden"});
-let S,rows=[],bits=[],lead,geo={},t0=null,id=0,shown=0,gone=!!finished;
+let S,rows=[],bits=[],lead,geo={},t0=null,id=0,shown=finished&&seenHere("thread")?1:0,gone=!!finished;
 const at=el=>{let x=0,y=0,e=el;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 
 function build(){
@@ -110,10 +110,11 @@ function draw(now){
   if(!still&&to-shown>.5)id=requestAnimationFrame(draw);
 }
 const wake=()=>{if(!id){last=performance.now()-16;id=requestAnimationFrame(draw)}};
-/* a change of size keeps the same share drawn */
-const redo=()=>{const share=total?shown/total:0;build();if(!still&&share)shown=share*total;wake()};redo();
+/* a change of size keeps the same share drawn, and so does coming back to the page later in the visit */
+const keep=()=>{if(shown&&!still)seenHere("thread",tied?1:Math.max(seenHere("thread"),shown/total))};addEventListener("pagehide",keep);
+const redo=()=>{const share=total?shown/total:seenHere("thread");build();if(!still&&share)shown=share*total;wake()};redo();
 const size=new ResizeObserver(redo);size.observe(document.body);addEventListener("scroll",wake,{passive:true});
-return()=>{size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()};
+return()=>{keep();removeEventListener("pagehide",keep);size.disconnect();removeEventListener("scroll",wake);cancelAnimationFrame(id);svg.remove()};
 };
 
 /* The end of the page: the thread is knotted beside the footer heading, then pulls straight and becomes the line under "clarity".
@@ -136,6 +137,6 @@ window.pullThread=function(svg){
   /* the long thread runs on into the knot, rests a moment, then pulls */
   const tie=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/620);inked(t<1?1-Math.pow(1-t,1.8):1);id=t<1?requestAnimationFrame(go):0;if(t===1)setTimeout(pull,140)};id=requestAnimationFrame(go)};
   const pull=()=>{let t0;const go=now=>{t0=t0??now;const t=Math.min(1,(now-t0)/600);loose=t<1?(t<.5?1-4*t*t*t:4*Math.pow(1-t,3)):0;draw();if(t<1)id=requestAnimationFrame(go)};id=requestAnimationFrame(go)};
-  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){loose=1;if(!svg.dataset.motion){path.setAttribute("pathLength",1);inked(0)}svg.addEventListener("motion",e=>e.detail.now?straight():svg.dataset.motion?setTimeout(pull,300):tie(),{once:true});addEventListener("beforeprint",straight,{once:true})}
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&seenHere("thread")<1){loose=1;if(!svg.dataset.motion){path.setAttribute("pathLength",1);inked(0)}svg.addEventListener("motion",e=>seenHere("thread",1)&&e.detail.now?straight():svg.dataset.motion?setTimeout(pull,300):tie(),{once:true});addEventListener("beforeprint",straight,{once:true})}
   draw();new ResizeObserver(draw).observe(word);
 };

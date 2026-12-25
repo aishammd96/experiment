@@ -30,8 +30,8 @@
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/_ds_bundle.js?v=lean-4"></script>
 <script src="_ds/aisha-momand-design-system-ae68735d-cf1b-4595-a743-23d3395d1e32/effects.js?v=7"></script>
 <script src="da-drawings.js?v=32"></script>
-<script src="cut-the-tangle.js?v=6"></script>
-<script src="live-covers.js?v=1"></script>
+<script src="cut-the-tangle.js?v=7"></script>
+<script src="live-covers.js?v=2"></script>
 <script defer src="ora.js?v=10"></script>
 <meta name="ext-resource-dependency" content="assets/logo-mark.svg" data-resource-id="logo" />
 <meta name="ext-resource-dependency" content="assets/kindex-cover.webp" data-resource-id="kindex" />
@@ -373,7 +373,8 @@ function Scene({ name, label }) {
   const [viewBox, drawing] = window.DA_DRAWINGS[name];
   const again = () => { const c = ref.current.classList; c.add("in", "again"); void ref.current.getBoundingClientRect(); c.remove("again"); };
   React.useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ref.current.classList.add("in"); seen.disconnect(); } }, { threshold: 0.4 });
+    if (seenHere(name)) { ref.current.classList.add("in", "again"); return; }
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ref.current.classList.add("in"); seenHere(name, 1); seen.disconnect(); } }, { threshold: 0.4 });
     seen.observe(ref.current);
     return () => seen.disconnect();
   }, []);
